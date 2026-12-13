@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Ready · The FDE Roadmap in Animated Lessons</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  // apply saved theme before first paint
+  (function(){var t=localStorage.getItem('fr.theme');if(t)document.documentElement.dataset.theme=t;})();
+</script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">◆</span>
+      <span><strong>Field Ready</strong><small>FDE roadmap, animated</small></span>
+    </a>
+    <label class="search">
+      <span class="sr-only">Search lessons</span>
+      <input id="search" type="search" placeholder="Search lessons  ( / )" autocomplete="off">
+    </label>
+    <div class="overall" id="overall"></div>
+    <nav id="nav" aria-label="Lessons"></nav>
+    <div class="sidebar-foot">
+      <button class="ghost" id="themeBtn" type="button">Toggle theme</button>
+      <button class="ghost" id="resetBtn" type="button">Reset progress</button>
+    </div>
+  </aside>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Show lessons">☰</button>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<!-- data: roadmap (generated) then lessons, one file per roadmap step -->
+<script src="content/roadmap.js"></script>
+<script>window.LESSONS = [];</script>
+<script src="content/lessons/step00.js"></script>
+<script src="content/lessons/step01.js"></script>
+<script src="content/lessons/step02.js"></script>
+<script src="content/lessons/step03.js"></script>
+<script src="content/lessons/step04.js"></script>
+<script src="content/lessons/step05.js"></script>
+<script src="content/lessons/step06.js"></script>
+<script src="content/lessons/step07.js"></script>
+<script src="content/lessons/step08.js"></script>
+<script src="content/lessons/step09.js"></script>
+<script src="content/lessons/step10.js"></script>
+<script src="content/lessons/step11.js"></script>
+<script src="content/lessons/step12.js"></script>
+<script src="content/lessons/step13.js"></script>
+<script src="content/lessons/step14.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
