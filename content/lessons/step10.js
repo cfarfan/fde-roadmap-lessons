@@ -116,3 +116,117 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'kv-cache-continuous-batching',
+  step: 10,
+  title: 'Serving many users: KV cache memory, paged attention and continuous batching',
+  summary: 'See why GPU memory, not compute, caps how many users one GPU can serve, and how vLLM-style servers raise that cap.',
+  groups: [
+    { id: 'gpu', label: 'One 80 GB GPU', x: 470, y: 20, w: 330, h: 500 },
+  ],
+  nodes: [
+    { id: 'queue', label: 'Request queue', sub: '400 staff, chat + search', kind: 'user', x: 110, y: 270, w: 160 },
+    { id: 'sched', label: 'Scheduler', sub: 'decides who runs', kind: 'service', x: 330, y: 270, w: 140 },
+    { id: 'weights', label: 'Model weights', sub: '8B params × 2 bytes = 16 GB', kind: 'data', x: 635, y: 95, w: 230 },
+    { id: 'kv', label: 'KV cache', sub: '~60 GB free', kind: 'data', x: 635, y: 270, w: 230 },
+    { id: 'batch', label: 'Running batch', sub: 'requests decoding together', kind: 'infra', x: 635, y: 440, w: 230 },
+    { id: 'out', label: 'Users', sub: 'streamed tokens', kind: 'user', x: 875, y: 440, w: 110, appear: 4 },
+  ],
+  edges: [
+    { id: 'q-s', from: 'queue', to: 'sched', label: 'waiting' },
+    { id: 's-b', from: 'sched', to: 'batch', label: 'admit', appear: 4 },
+    { id: 'b-kv', from: 'batch', to: 'kv', label: 'read / write', appear: 1 },
+    { id: 'b-o', from: 'batch', to: 'out', label: '', appear: 4 },
+  ],
+  steps: [
+    {
+      title: 'One GPU, 400 users: what is the limit?',
+      text: [
+        'A manufacturer self-hosts an 8B open model on one 80 GB GPU for 400 internal users. The weights take 16 GB. The remaining ~60 GB decides how many conversations can run at once.',
+        'That free memory holds the KV cache, and it fills up much faster than most people expect.',
+      ],
+      focus: ['weights', 'kv', 'gpu'],
+      metrics: [{ label: 'Weights', value: '16 GB', tone: 'info' }, { label: 'Free for KV', value: '~60 GB', tone: 'good' }],
+      takeaway: 'After the weights, the KV cache decides how many users fit.',
+    },
+    {
+      title: 'Every token in flight costs memory',
+      text: [
+        'For this model each token keeps about 128 KB of keys and values (32 layers × 8 heads × 128 dims × 2 × 2 bytes). A 4,000-token conversation holds 0.5 GB while it runs.',
+        'So the number of users at once is roughly free memory divided by tokens in flight. Long prompts directly reduce how many users fit.',
+      ],
+      focus: ['kv', 'batch', 'b-kv'],
+      flows: [{ edge: 'b-kv', label: 'K,V', tone: 'info', count: 3 }],
+      subs: { kv: '128 KB per token' },
+      metrics: [{ label: '4k-token chat', value: '0.5 GB', tone: 'warn' }],
+    },
+    {
+      title: 'Naive allocation wastes most of it',
+      text: [
+        'A simple server reserves a block for the maximum length (8,192 tokens = 1 GB) for every request up front. That gives 60 slots.',
+        'But the average request uses only 1,500 tokens, so about 80% of the reserved memory sits empty while new users wait in the queue.',
+      ],
+      focus: ['kv', 'queue'],
+      states: { kv: 'bad', queue: 'warn' },
+      subs: { kv: '60 slots, ~80% reserved but empty', queue: '140 waiting' },
+      metrics: [{ label: 'Concurrent', value: '60', tone: 'bad' }, { label: 'Memory wasted', value: '~80%', tone: 'bad' }],
+    },
+    {
+      title: 'Paged attention: allocate in small pages',
+      text: [
+        '<b>Paged attention</b> splits the KV cache into small blocks (16 tokens each) handed out as a request grows, like pages of virtual memory in an operating system. Blocks do not need to sit next to each other.',
+        'Waste drops to a few percent, and the same 60 GB now holds about 300 average conversations.',
+      ],
+      focus: ['kv'],
+      states: { kv: 'good', queue: 'good' },
+      subs: { kv: '16-token pages, ~300 chats', queue: '0 waiting' },
+      metrics: [{ label: 'Concurrent', value: '~300', tone: 'good' }, { label: 'Memory wasted', value: '< 4%', tone: 'good' }],
+    },
+    {
+      title: 'Static batching: everyone waits for the slowest',
+      text: [
+        'GPUs are efficient when they decode many requests in one batch. A static batch of 32 starts together and finishes together.',
+        'If one request writes 900 tokens and most write 40, the finished slots sit idle until the long one ends, and new requests cannot join.',
+      ],
+      focus: ['sched', 'batch', 'out', 's-b', 'b-o'],
+      flows: [{ edge: 's-b', label: '32' }, { edge: 'b-o', label: 'tok', delay: 0.6 }],
+      states: { batch: 'bad' },
+      subs: { batch: '29 of 32 slots idle, waiting on 1' },
+      metrics: [{ label: 'Throughput', value: '1,100 tok/s', tone: 'warn' }],
+    },
+    {
+      title: 'Continuous batching: join and leave every step',
+      text: [
+        'With <b>continuous batching</b>, the scheduler checks after every decode step: finished requests leave, waiting ones join right away. The batch stays full.',
+        'Servers like vLLM combine this with paged attention by default. On the same GPU, throughput went from 1,100 to about 3,900 tokens per second.',
+      ],
+      focus: ['queue', 'sched', 'batch', 'kv', 'out', 'q-s', 's-b', 'b-o'],
+      flows: [{ edge: 'q-s', label: 'req', count: 2 }, { edge: 's-b', label: 'join', delay: 0.4, count: 2 }, { edge: 'b-o', label: 'tok', tone: 'good', delay: 0.8, count: 3 }],
+      states: { batch: 'good' },
+      subs: { batch: 'slots refilled every step' },
+      metrics: [{ label: 'Throughput', value: '3,900 tok/s', tone: 'good' }, { label: 'Median wait', value: '< 0.3 s', tone: 'good' }],
+      takeaway: 'Paged attention fits more users; continuous batching keeps the GPU busy with them.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Users report long queues on a self-hosted model, but GPU compute is only 30% used. What is the most likely limit?',
+      options: ['The model is too small', 'KV cache memory, wasted by reserving the maximum length per request', 'The network card', 'The tokenizer'],
+      answer: 1,
+      why: 'When memory is reserved per request at maximum length, the GPU runs out of room for users long before it runs out of compute.',
+    },
+    {
+      q: 'What does continuous batching change?',
+      options: ['It makes each token faster to compute', 'Requests can join or leave the batch after every decode step', 'It compresses the model weights', 'It caches answers to repeated questions'],
+      answer: 1,
+      why: 'Slots freed by finished requests are refilled immediately, so the GPU never waits for the slowest request in a fixed batch.',
+    },
+  ],
+  readMore: [
+    { title: 'What is KV Cache in LLMs?', url: 'https://outcomeschool.com/blog/kv-cache-in-llms' },
+    { title: 'What is Paged Attention in LLMs?', url: 'https://outcomeschool.com/blog/paged-attention-in-llms' },
+    { title: 'What is Continuous Batching in LLMs?', url: 'https://outcomeschool.com/blog/continuous-batching-in-llms' },
+    { title: 'How does an LLM use GPU memory?', url: 'https://outcomeschool.com/blog/llm-gpu-memory' },
+  ],
+});
+
