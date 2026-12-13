@@ -13,10 +13,17 @@
   // Break text into pieces a line may end after: words for spaced scripts, single characters for CJK.
   function pieces(text) {
     const out = [];
-    String(text).split(/\s+/).filter(Boolean).forEach((word, wi) => {
+    // spaces break; a no-break space (U+00A0) does not, so "84\u00a0%" stays together
+    String(text).split(/[ \t\r\n]+/).filter(Boolean).forEach((word, wi) => {
       let buf = '', first = true;
       const push = t => { out.push({ t, space: first && wi > 0 }); first = false; };
-      for (const ch of word) { if (WIDE.test(ch)) { if (buf) { push(buf); buf = ''; } push(ch); } else buf += ch; }
+      const chars = [...word];
+      chars.forEach((ch, k) => {
+        if (WIDE.test(ch)) { if (buf) { push(buf); buf = ''; } push(ch); return; }
+        buf += ch;
+        // a line may also end after a hyphen inside a word ("Support-|Lead"), not at a leading or trailing one
+        if (ch === '-' && k > 0 && k < chars.length - 1 && /\p{L}/u.test(chars[k - 1]) && /\p{L}/u.test(chars[k + 1])) { push(buf); buf = ''; }
+      });
       if (buf) push(buf);
     });
     return out;
