@@ -105,3 +105,119 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'interview-rag-system-design',
+  step: 14,
+  title: 'System design interview: a RAG support assistant',
+  summary: 'Walk an AI system design question from requirements to trade-offs on quality, latency, cost and security.',
+  nodes: [
+    { id: 'user', label: 'Support agents', sub: '200 people', kind: 'user', x: 110, y: 270, w: 150 },
+    { id: 'api', label: 'API + auth', sub: 'SSO, user roles', kind: 'service', x: 320, y: 270, w: 150, appear: 1 },
+    { id: 'orch', label: 'Orchestrator', sub: 'builds the prompt', kind: 'app', x: 545, y: 270, w: 170, appear: 1 },
+    { id: 'ret', label: 'Retriever', sub: 'keyword + vector + rerank', kind: 'service', x: 545, y: 95, w: 190, appear: 2 },
+    { id: 'idx', label: 'Search index', sub: '50k docs, chunked', kind: 'data', x: 820, y: 95, w: 180, appear: 2 },
+    { id: 'ingest', label: 'Ingestion', sub: 'nightly sync, chunk, embed', kind: 'service', x: 820, y: 270, w: 180, appear: 2 },
+    { id: 'llm', label: 'LLM via gateway', sub: 'mid-size model, streaming', kind: 'model', x: 545, y: 445, w: 190, appear: 1 },
+    { id: 'obs', label: 'Evals + traces', sub: 'offline set + live feedback', kind: 'metric', x: 820, y: 445, w: 180, appear: 6 },
+  ],
+  edges: [
+    { id: 'u-a', from: 'user', to: 'api', appear: 1 },
+    { id: 'a-o', from: 'api', to: 'orch', appear: 1 },
+    { id: 'o-r', from: 'orch', to: 'ret', label: 'search', appear: 2 },
+    { id: 'r-i', from: 'ret', to: 'idx', label: 'query', appear: 2 },
+    { id: 'in-i', from: 'ingest', to: 'idx', label: 'update', appear: 2 },
+    { id: 'o-l', from: 'orch', to: 'llm', label: 'prompt', appear: 1 },
+    { id: 'l-ob', from: 'llm', to: 'obs', label: 'log', appear: 6 },
+  ],
+  steps: [
+    {
+      title: 'Start with requirements and numbers',
+      text: [
+        'Prompt: "Design an assistant that helps a SaaS company\'s 200 support agents answer tickets from 50,000 internal docs." Before drawing, pin down the numbers.',
+        '200 agents × about 15 questions an hour ≈ 1 question a second, peaking at 3. First words within 1 second, full answer under 4. Some docs are internal runbooks that not every agent may see.',
+      ],
+      focus: ['user'],
+      metrics: [{ label: 'Load', value: '≈ 1 q/s, peak 3', tone: 'info' }, { label: 'First token', value: '< 1 s', tone: 'info' }, { label: 'Docs', value: '50,000', tone: 'info' }],
+      takeaway: 'Numbers first: they justify every box you draw next.',
+    },
+    {
+      title: 'Draw the simple version first',
+      text: [
+        'Sketch the request path end to end: agents call an API that checks who they are, an orchestrator builds the prompt, and the LLM is reached through a gateway (routing, fallbacks, logging).',
+        'Say out loud that you will go deeper on retrieval, latency, cost and security next. Interviewers like a clear map before the details.',
+      ],
+      focus: ['user', 'api', 'orch', 'llm', 'u-a', 'a-o', 'o-l'],
+      flows: [{ edge: 'u-a', label: 'Q' }, { edge: 'a-o', label: 'Q', delay: 0.5 }, { edge: 'o-l', label: 'prompt', delay: 1 }],
+    },
+    {
+      title: 'Deep dive: retrieval decides quality',
+      text: [
+        'An ingestion job syncs docs nightly, splits them into chunks and embeds them. At query time, the retriever combines keyword search (it catches exact error codes like <code>ERR_4032</code>) with vector search, then reranks the top 50 down to 5.',
+        'Measure it: on 200 labeled questions, is the right chunk in the top 5? Target 90%.',
+      ],
+      focus: ['orch', 'ret', 'idx', 'ingest', 'o-r', 'r-i', 'in-i'],
+      flows: [{ edge: 'in-i', label: 'chunks', tone: 'info' }, { edge: 'o-r', label: 'Q', delay: 0.4 }, { edge: 'r-i', label: 'query', delay: 0.9 }],
+      metrics: [{ label: 'Right chunk in top 5', value: '90% target', tone: 'info' }],
+    },
+    {
+      title: 'Latency: budget each hop',
+      text: [
+        'Walk the budget: auth 20 ms, retrieval 150 ms, rerank 120 ms, LLM first token about 600 ms. That is roughly 900 ms to the first word, and the rest is streamed.',
+        'If the budget breaks, the reranker and the model size are the levers, and you say which you would pull first.',
+      ],
+      focus: ['api', 'orch', 'ret', 'llm', 'a-o', 'o-r', 'o-l'],
+      flows: [{ edge: 'o-r', label: '150 ms' }, { edge: 'o-l', label: '600 ms', tone: 'warn', delay: 0.7 }],
+      metrics: [{ label: 'Retrieval + rerank', value: '270 ms' }, { label: 'LLM first token', value: '600 ms', tone: 'warn' }, { label: 'First word', value: '≈ 900 ms', tone: 'good' }],
+    },
+    {
+      title: 'Cost: estimate it, then cut it',
+      text: [
+        '24,000 questions a day × about 3,000 prompt tokens is 72 million tokens a day. On a mid-size model that is roughly $70 a day, about $2,100 a month.',
+        'Cuts you can offer: cache answers to repeated questions, send simple lookups to a smaller model through the gateway, and cap the context at 5 chunks.',
+      ],
+      focus: ['orch', 'llm', 'o-l'],
+      flows: [{ edge: 'o-l', label: '3k tok', count: 3 }],
+      states: { llm: 'warn' },
+      metrics: [{ label: 'Tokens / day', value: '72 M', tone: 'warn' }, { label: 'Cost / month', value: '≈ $2,100', tone: 'info' }],
+    },
+    {
+      title: 'Security: filter before the model sees it',
+      text: [
+        'Each chunk carries the access tags of its source doc. The retriever filters by the agent\'s role <em>before</em> ranking, so restricted runbooks never reach the prompt. Never rely on the LLM to hide what it was given.',
+        'Also: treat ticket text as untrusted (prompt injection), and mask customer data in logs.',
+      ],
+      focus: ['api', 'ret', 'idx', 'r-i', 'a-o'],
+      flows: [{ edge: 'r-i', label: 'role = L1', tone: 'good' }],
+      states: { ret: 'good', idx: 'good' },
+      subs: { idx: '50k docs, chunks tagged with access', ret: 'filters by role, then ranks' },
+    },
+    {
+      title: 'Close with evals and the trade-offs',
+      text: [
+        'Finish with how you will know it works: an offline eval set run on every prompt or index change, thumbs up/down from agents, and traces for each answer.',
+        'Then summarize the trade-offs in one breath: hybrid search and reranking for quality, streaming for latency, routing and caching for cost, role filtering for security.',
+      ],
+      focus: ['llm', 'obs', 'l-ob', 'ret', 'api'],
+      flows: [{ edge: 'l-ob', label: 'trace', tone: 'good', count: 2 }],
+      states: { obs: 'good', llm: 'good', ret: 'good' },
+      takeaway: 'Requirements → simple diagram → deep dives on quality, latency, cost, security → how you will measure it.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Some docs are restricted to senior agents. Where should that be enforced?',
+      options: ['In the system prompt: "do not reveal restricted docs"', 'In the retriever, filtering chunks by the user\'s role before they reach the prompt', 'In the UI, by hiding some answers', 'By fine-tuning the model not to mention them'],
+      answer: 1,
+      why: 'Anything in the prompt can leak. Access control belongs in retrieval, where restricted text never reaches the model.',
+    },
+    {
+      q: 'Why combine keyword search with vector search here?',
+      options: ['Vector search cannot run at 3 queries a second', 'Keyword search catches exact strings like error codes and product names that embeddings can blur', 'It removes the need for a reranker', 'Keyword search is required for streaming'],
+      answer: 1,
+      why: 'Embeddings capture meaning but can miss exact identifiers. Hybrid search gets both.',
+    },
+  ],
+  readMore: [
+    { title: 'AI System Design (step-by-step guide)', url: 'https://github.com/amitshekhariitbhu/ai-system-design' },
+  ],
+});
