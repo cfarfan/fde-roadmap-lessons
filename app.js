@@ -138,7 +138,44 @@
   }
 
   // ---------- diagram ----------
-  let anim = null;
+  let anim = null, paused = false;
+  const DEPTH = 9;                               // slab thickness of a node, in diagram units
+  // 24×24 line icons, one per node kind (drawn for this app)
+  const ICON = {
+    user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6z',
+    human: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6z',
+    customer: 'M4 20.5V6.5l8-3 8 3v14M4 20.5h16M8 9h2M14 9h2M8 13h2M14 13h2M10.5 20.5v-4h3v4',
+    client: 'M5 5.5h14v9.5H5zM2.5 18.5h19l-1.5-3.5h-16z',
+    app: 'M3.5 5h17v14h-17zM3.5 9h17M6 7h.01M8.5 7h.01',
+    service: 'M4 4.5h16v6H4zM4 13.5h16v6H4zM7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6',
+    agent: 'M5.5 8.5h13v11h-13zM12 8.5V5M12 4.5h.01M9.5 13h.01M14.5 13h.01M9.5 16.5h5M3 12.5v3M21 12.5v3',
+    model: 'M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2zM18.5 16.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z',
+    tool: 'M14.7 6.3a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.9-5.9a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z',
+    data: 'M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3',
+    infra: 'M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5',
+    external: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z',
+    metric: 'M3.5 17a8.5 8.5 0 0 1 17 0M12 17l4-5.5M12 17h.01M6.5 17h-1M18.5 17h-1M12 9.5v-1',
+  };
+  const UI = {
+    replay: 'M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5',
+    pause: 'M8 5v14M16 5v14',
+    play: 'M7 4.5l12 7.5-12 7.5z',
+    full: 'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7',
+  };
+  const svgIcon = (d, size = 16) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  function pill(parent, cls) {                    // outlined label; setPill() sizes it to its text
+    const g = el('g', { class: 'pill ' + (cls || '') }, parent);
+    el('rect', { class: 'pill-shadow', rx: 11, height: 22 }, g);
+    el('rect', { class: 'pill-box', rx: 11, height: 22 }, g);
+    el('text', { 'text-anchor': 'middle', y: 4 }, g);
+    return g;
+  }
+  function setPill(g, text) {
+    const t = g.querySelector('text'), w = String(text).length * 6.7 + 20;
+    t.textContent = text || '';
+    g.style.display = text ? '' : 'none';
+    g.querySelectorAll('rect').forEach((r, k) => { r.setAttribute('width', w); r.setAttribute('x', -w / 2 + (k ? 0 : 2)); r.setAttribute('y', k ? -11 : -8); });
+  }
   function geometry(l) {
     const nodes = new Map();
     (l.nodes || []).forEach(n => {
@@ -155,7 +192,8 @@
   function borderPoint(n, tx, ty) {          // where the ray from n's center toward (tx,ty) leaves its box
     const dx = tx - n.x, dy = ty - n.y;
     if (!dx && !dy) return [n.x, n.y];
-    const sx = (n.w / 2 + 4) / Math.abs(dx || 1e-9), sy = (n.h / 2 + 4) / Math.abs(dy || 1e-9);
+    const below = dy > 0 && n.kind !== 'note' ? DEPTH : 0;   // arrows from below stop at the slab's side, not its top
+    const sx = (n.w / 2 + 5) / Math.abs(dx || 1e-9), sy = (n.h / 2 + below + 5) / Math.abs(dy || 1e-9);
     const s = Math.min(sx, sy);
     return [n.x + dx * s, n.y + dy * s];
   }
@@ -179,20 +217,25 @@
   }
 
   function buildDiagram(l) {
-    const W = l.width || 960, H = l.height || 540;
-    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Diagram: ${l.title}` });
+    const W = l.width || 960, H = l.height || 540, P = 22;   // padding leaves room for slab depth and icon tiles
+    const svg = el('svg', { viewBox: `${-P} ${-P} ${W + 2 * P} ${H + 2 * P}`, role: 'img', 'aria-label': `Diagram: ${l.title}` });
     const defs = el('defs', {}, svg);
-    for (const [id, v] of [['arrow', '--ink-3'], ['arrow-on', '--accent']]) {
-      const m = el('marker', { id: `${id}-${l.id}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
-      el('path', { d: 'M0,0 L10,5 L0,10 z', fill: css(v) }, m);
+    for (const id of ['arrow', 'arrow-on']) {
+      const m = el('marker', { id: `${id}-${l.id}`, viewBox: '0 0 10 10', refX: 8.5, refY: 5, markerWidth: 6.5, markerHeight: 6.5, orient: 'auto-start-reverse' }, defs);
+      el('path', { d: 'M0,0.5 L10,5 L0,9.5 L2.5,5 z', class: id === 'arrow' ? 'm-off' : 'm-on' }, m);
     }
+    const sheen = el('linearGradient', { id: `sheen-${l.id}`, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el('stop', { offset: 0, class: 'sheen-a' }, sheen); el('stop', { offset: .7, class: 'sheen-b' }, sheen);
+    const blur = el('filter', { id: `soft-${l.id}`, x: '-30%', y: '-30%', width: '160%', height: '160%' }, defs);
+    el('feGaussianBlur', { stdDeviation: 7 }, blur);
     const nodes = geometry(l), parts = { nodes: new Map(), edges: new Map(), groups: new Map(), paths: new Map() };
-    const gGroups = el('g', {}, svg), gEdges = el('g', {}, svg), gNodes = el('g', {}, svg);
+    const gGroups = el('g', {}, svg), gEdges = el('g', {}, svg), gNodes = el('g', {}, svg), gLabels = el('g', {}, svg);
     const gTokens = el('g', {}, svg), gCall = el('g', {}, svg);
     (l.groups || []).forEach(g => {
       const gg = el('g', { class: 'd-group' }, gGroups);
-      el('rect', { x: g.x, y: g.y, width: g.w, height: g.h, rx: 14 }, gg);
-      const t = el('text', { x: g.x + 12, y: g.y + 18 }, gg); t.textContent = g.label || '';
+      el('rect', { class: 'side', x: g.x, y: g.y + 6, width: g.w, height: g.h, rx: 16 }, gg);
+      el('rect', { class: 'top', x: g.x, y: g.y, width: g.w, height: g.h, rx: 16 }, gg);
+      const t = el('text', { x: g.x + 14, y: g.y + 19 }, gg); t.textContent = g.label || '';
       parts.groups.set(g.id, { el: gg, def: g });
     });
     (l.edges || []).forEach(e => {
@@ -200,24 +243,36 @@
       const g = el('g', { class: 'd-edge' + (e.dashed ? ' dashed' : '') }, gEdges);
       const path = el('path', { d: p.d, 'marker-end': e.oneway === false ? null : `url(#arrow-${l.id})`,
         'marker-start': e.both ? `url(#arrow-${l.id})` : null }, g);
-      const t = el('text', { x: p.lx, y: p.ly - 6, 'text-anchor': 'middle' }, g); t.textContent = e.label || '';
-      parts.edges.set(e.id, { el: g, path, label: t, def: e });
+      const lg = el('g', { class: 'd-edge-label', transform: `translate(${p.lx},${p.ly})` }, gLabels);
+      const label = pill(lg); setPill(label, e.label || '');
+      parts.edges.set(e.id, { el: g, lg, path, label, def: e });
       parts.paths.set(e.id, path);
     });
     nodes.forEach(n => {
       const [color, tag] = KIND[n.kind] || KIND.app;
-      const g = el('g', { class: 'd-node', transform: `translate(${n.x - n.w / 2},${n.y - n.h / 2})` }, gNodes);
-      el('rect', { class: 'box', width: n.w, height: n.h, rx: 10 }, g);
-      if (n.kind !== 'note') el('rect', { class: 'stripe', width: 4, height: n.h - 16, x: 0, y: 8, rx: 2, fill: css(color) }, g);
+      const g = el('g', { class: `d-node k-${n.kind || 'app'}`, style: `--k: var(${color})`, transform: `translate(${n.x - n.w / 2},${n.y - n.h / 2})` }, gNodes);
+      if (n.kind !== 'note') {
+        el('rect', { class: 'shadow', x: 6, y: DEPTH + 8, width: n.w - 12, height: n.h - 4, rx: 14, filter: `url(#soft-${l.id})` }, g);
+        el('rect', { class: 'side', y: DEPTH, width: n.w, height: n.h, rx: 12 }, g);
+      }
+      const top = el('g', { class: 'top' }, g);
+      el('rect', { class: 'box', width: n.w, height: n.h, rx: 12 }, top);
+      if (n.kind !== 'note') el('rect', { class: 'sheen', x: 1, y: 1, width: n.w - 2, height: n.h - 2, rx: 11, fill: `url(#sheen-${l.id})` }, top);
+      if (ICON[n.kind]) {                       // a small raised tile with the kind's icon, sitting on the top-left edge
+        const ic = el('g', { class: 'icon', transform: 'translate(10,-13)' }, top);
+        el('rect', { class: 'icon-side', y: 3, width: 26, height: 26, rx: 7 }, ic);
+        el('rect', { class: 'icon-box', width: 26, height: 26, rx: 7 }, ic);
+        el('path', { d: ICON[n.kind], transform: 'translate(4,4) scale(.75)' }, ic);
+      }
       const hasTag = n.kind !== 'note' && (n.tag ?? tag);
       const sub = n.sub ? wrap(n.sub, Math.max(14, Math.floor(n.w / 6.6))) : [];
       const lines = wrap(n.label, Math.max(10, Math.floor(n.w / 8.2)));
       const blockH = (hasTag ? 13 : 0) + lines.length * 17 + sub.length * 15;
       let y = n.h / 2 - blockH / 2 + 11;
-      if (hasTag) { const t = el('text', { class: 'tag', x: n.w / 2, y, 'text-anchor': 'middle' }, g); t.textContent = n.tag ?? tag; y += 15; }
-      lines.forEach(line => { const t = el('text', { x: n.w / 2, y: y + 1, 'text-anchor': 'middle' }, g); t.textContent = line; y += 17; });
-      const subEls = sub.map(line => { const t = el('text', { class: 'sub', x: n.w / 2, y, 'text-anchor': 'middle' }, g); t.textContent = line; y += 15; return t; });
-      parts.nodes.set(n.id, { el: g, def: n, subEls, subG: g });
+      if (hasTag) { const t = el('text', { class: 'tag', x: n.w / 2, y, 'text-anchor': 'middle' }, top); t.textContent = n.tag ?? tag; y += 15; }
+      lines.forEach(line => { const t = el('text', { x: n.w / 2, y: y + 1, 'text-anchor': 'middle' }, top); t.textContent = line; y += 17; });
+      const subEls = sub.map(line => { const t = el('text', { class: 'sub', x: n.w / 2, y, 'text-anchor': 'middle' }, top); t.textContent = line; y += 15; return t; });
+      parts.nodes.set(n.id, { el: g, top, def: n, subEls });
     });
     return { svg, parts, nodes, gTokens, gCall };
   }
@@ -230,10 +285,10 @@
     const nameLines = wrap(n.label, Math.max(10, Math.floor(n.w / 8.2)));
     const blockH = (hasTag ? 13 : 0) + nameLines.length * 17 + lines.length * 15;
     // re-layout every text line so the block stays centered
-    const texts = [...part.el.querySelectorAll('text')];
+    const texts = [...part.top.querySelectorAll('text')];
     let y = n.h / 2 - blockH / 2 + 11;
     texts.forEach(t => { t.setAttribute('y', t.classList.contains('tag') ? y : y + 1); y += t.classList.contains('tag') ? 15 : 17; });
-    part.subEls = lines.map(line => { const t = el('text', { class: 'sub', x: n.w / 2, y, 'text-anchor': 'middle' }, part.el); t.textContent = line; y += 15; return t; });
+    part.subEls = lines.map(line => { const t = el('text', { class: 'sub', x: n.w / 2, y, 'text-anchor': 'middle' }, part.top); t.textContent = line; y += 15; return t; });
   }
 
   function applyStep(D, l, i) {
@@ -258,11 +313,11 @@
       const from = D.parts.nodes.get(p.def.from), to = D.parts.nodes.get(p.def.to);
       const vis = visible(p.def) && from && to && visible(from.def) && visible(to.def);
       const on = focus.has(id) || flowEdges.has(id);
-      p.el.classList.toggle('hidden', !vis);
-      p.el.classList.toggle('active', on);
-      p.el.classList.toggle('dim', (focus.size > 0 || flowEdges.size > 0) && !on && !(focus.has(p.def.from) && focus.has(p.def.to)));
+      const dim = (focus.size > 0 || flowEdges.size > 0) && !on && !(focus.has(p.def.from) && focus.has(p.def.to));
+      for (const node of [p.el, p.lg]) { node.classList.toggle('hidden', !vis); node.classList.toggle('active', on); node.classList.toggle('dim', dim); }
       p.path.setAttribute('marker-end', p.def.oneway === false ? '' : `url(#${on ? 'arrow-on' : 'arrow'}-${l.id})`);
-      p.label.textContent = id in labels ? labels[id] : p.def.label || '';
+      if (p.def.both) p.path.setAttribute('marker-start', `url(#${on ? 'arrow-on' : 'arrow'}-${l.id})`);
+      setPill(p.label, id in labels ? labels[id] : p.def.label || '');
     });
     // callouts
     D.gCall.innerHTML = '';
@@ -270,10 +325,11 @@
       const n = D.nodes.get(c.node); if (!n) return;
       const lines = wrap(c.text, 34), w = Math.min(260, Math.max(...lines.map(s => s.length)) * 6.6 + 20), h = lines.length * 16 + 12;
       const W = l.width || 960;
-      let x = n.x - w / 2, y = c.below ? n.y + n.h / 2 + 10 : n.y - n.h / 2 - h - 10;
-      x = Math.max(6, Math.min(W - w - 6, x)); if (y < 4) y = n.y + n.h / 2 + 10;
+      let x = n.x - w / 2, y = c.below ? n.y + n.h / 2 + DEPTH + 12 : n.y - n.h / 2 - h - 16;
+      x = Math.max(6, Math.min(W - w - 6, x)); if (y < -12) y = n.y + n.h / 2 + DEPTH + 12;
       const g = el('g', { class: 'd-callout' }, D.gCall);
-      el('rect', { x, y, width: w, height: h, rx: 8 }, g);
+      el('rect', { class: 'c-shadow', x: x + 3, y: y + 3, width: w, height: h, rx: 10 }, g);
+      el('rect', { class: 'c-box', x, y, width: w, height: h, rx: 10 }, g);
       lines.forEach((s, k) => { const t = el('text', { x: x + 10, y: y + 19 + k * 16 }, g); t.textContent = s; });
     });
     startFlows(D, st.flows || []);
@@ -291,16 +347,17 @@
       const count = f.count || 1;
       for (let k = 0; k < count; k++) {
         const g = el('g', { class: 'd-token' }, D.gTokens);
-        el('circle', { r: f.size || 6, fill: color }, g);
-        let t = null;
-        if (f.label) { t = el('text', { y: -10, 'text-anchor': 'middle' }, g); t.textContent = f.label; }
+        if (f.label && k === 0) { const lp = pill(g, 'tok'); lp.setAttribute('transform', 'translate(0,-20)'); setPill(lp, f.label); }
+        el('circle', { r: f.size || 6.5, fill: color }, g);
         toks.push({ g, path, len, f, offset: (f.delay ?? idx * 0.35) + k * ((f.duration || 1.6) / count) });
       }
     });
+    renderLegend(flows);
     if (!toks.length) return;
-    const t0 = performance.now();
+    anim = { t0: performance.now(), pausedAt: null, raf: 0 };
     const frame = now => {
-      const s = (now - t0) / 1000;
+      if (anim.pausedAt != null) { anim.raf = requestAnimationFrame(frame); return; }
+      const s = (now - anim.t0) / 1000;
       for (const tk of toks) {
         const dur = tk.f.duration || 1.6, cycle = dur + (tk.f.pause ?? 0.6);
         let u = reduce ? 0.5 : ((s - tk.offset) % cycle + cycle) % cycle / dur;
@@ -313,7 +370,22 @@
       }
       anim.raf = requestAnimationFrame(frame);
     };
-    anim = { raf: requestAnimationFrame(frame) };
+    anim.raf = requestAnimationFrame(frame);
+    if (paused) anim.pausedAt = performance.now();
+  }
+  function setPaused(v) {
+    paused = v;
+    if (anim) {
+      if (v && anim.pausedAt == null) anim.pausedAt = performance.now();
+      if (!v && anim.pausedAt != null) { anim.t0 += performance.now() - anim.pausedAt; anim.pausedAt = null; }
+    }
+    const b = $('#pause'); if (b) { b.innerHTML = svgIcon(v ? UI.play : UI.pause); b.title = v ? 'Play' : 'Pause'; b.setAttribute('aria-label', b.title); }
+  }
+  function renderLegend(flows) {                 // one entry per labeled token in this step
+    const box = $('#legend'); if (!box) return;
+    const seen = new Set(), items = [];
+    flows.forEach(f => { const key = (f.tone || 'accent') + '|' + (f.label || ''); if (f.label && !seen.has(key)) { seen.add(key); items.push(f); } });
+    box.innerHTML = items.slice(0, 5).map(f => `<span><i style="background:var(${TONE[f.tone || 'accent']})"></i>${esc(f.label)}</span>`).join('');
   }
 
   // ---------- lesson view ----------
@@ -327,17 +399,26 @@
         <h1>${esc(l.title)}</h1>
         <p class="lede">${esc(l.summary || '')}</p>
         <div class="player">
-          <div class="stage" id="stage"></div>
+          <div class="stage" id="stage">
+            <div class="hud" id="hud"></div>
+            <div class="canvas" id="canvas"></div>
+            <div class="stage-foot">
+              <div class="legend" id="legend"></div>
+              <div class="stage-ctl">
+                <button type="button" id="replay" title="Replay this step" aria-label="Replay this step">${svgIcon(UI.replay)}</button>
+                <button type="button" id="pause" title="Pause" aria-label="Pause">${svgIcon(UI.pause)}</button>
+                <button type="button" id="full" title="Full screen" aria-label="Full screen">${svgIcon(UI.full)}</button>
+              </div>
+            </div>
+          </div>
           <div class="panel" aria-live="polite">
             <div class="step-count" id="count"></div>
             <h2 id="stitle"></h2>
             <div class="text" id="stext"></div>
-            <div class="metrics" id="smetrics"></div>
             <div id="stake"></div>
             <div class="pips" id="pips"></div>
             <div class="controls">
               <button class="btn" id="back" type="button">← Back</button>
-              <button class="btn" id="replay" type="button" title="Replay this step">↻</button>
               <span class="spacer"></span>
               <button class="btn primary" id="next" type="button">Next →</button>
             </div>
@@ -345,11 +426,13 @@
         </div>
         <div id="after"></div>`;
       const D = buildDiagram(l);
-      $('#stage').appendChild(D.svg);
+      $('#canvas').appendChild(D.svg);
       current = { l, D, i: -1 };
       $('#back').onclick = () => go(l, current.i - 1);
       $('#next').onclick = () => go(l, current.i + 1);
-      $('#replay').onclick = () => applyStep(current.D, l, current.i);
+      $('#replay').onclick = () => { setPaused(false); applyStep(current.D, l, current.i); };
+      $('#pause').onclick = () => setPaused(!paused);
+      $('#full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('#stage').requestFullscreen?.();
     }
     current.i = i;
     const st = l.steps[i];
@@ -357,7 +440,8 @@
     $('#count').textContent = `Step ${i + 1} of ${l.steps.length}`;
     $('#stitle').textContent = st.title;
     $('#stext').innerHTML = para(st.text || '');
-    $('#smetrics').innerHTML = (st.metrics || []).map(m => `<div class="metric ${m.tone || ''}"><span>${esc(m.label)}</span><b>${esc(m.value)}</b></div>`).join('');
+    $('#hud').innerHTML = (st.metrics || []).map(m => `<div class="chip-m ${m.tone || ''}"><span>${esc(m.label)}</span><b>${esc(m.value)}</b></div>`).join('');
+    setPaused(false);
     $('#stake').innerHTML = st.takeaway ? `<div class="takeaway">${st.takeaway}</div>` : '';
     $('#pips').innerHTML = l.steps.map((_, k) => `<button type="button" class="${k === i ? 'on' : k <= lessonState(l.id).seen ? 'seen' : ''}" aria-label="Go to step ${k + 1}" data-k="${k}"></button>`).join('');
     $('#pips').querySelectorAll('button').forEach(b => b.onclick = () => go(l, +b.dataset.k));

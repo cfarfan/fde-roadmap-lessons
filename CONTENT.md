@@ -31,7 +31,7 @@ window.LESSONS.push({
       states: { app: 'good' },           // per-node look: good | bad | warn | pulse
       subs: { app: 'new sub text' },     // change a node's sub text (carries forward to later steps)
       labels: { 'u-app': 'new label' },  // change an edge label (carries forward)
-      metrics: [{ label: 'Latency', value: '420 ms', tone: 'warn' }], // tone: good|bad|warn|info
+      metrics: [{ label: 'Latency', value: '420 ms', tone: 'warn' }], // shown as chips across the top of the diagram; tone: good|bad|warn|info
       callout: { node: 'app', text: 'Speech bubble near a node', below: false }, // or an array
       takeaway: 'One-line lesson to remember.',
     },
@@ -41,7 +41,7 @@ window.LESSONS.push({
 });
 ```
 
-**Node kinds** set the colored stripe and the small tag above the label:
+**Node kinds** set the slab color, the icon tile on its top-left corner and the small tag above the label
 `user, client, customer, human, app, service, agent, model, tool, data, infra, external, metric, note`.
 Override the tag text with `tag: 'vector db'` (or `tag: ''` to hide it).
 
