@@ -123,3 +123,114 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'lora-qlora-one-gpu',
+  step: 11,
+  title: 'LoRA and QLoRA: fine-tuning on one GPU',
+  summary: 'Freeze the big model, train two thin matrices, and squeeze an 8B fine-tune into 24 GB.',
+  nodes: [
+    { id: 'x', label: 'Layer input x', sub: '4,096 numbers per token', kind: 'data', x: 120, y: 150, w: 170 },
+    { id: 'W', label: 'Base weights W', sub: '4,096 × 4,096, trainable', kind: 'model', x: 450, y: 150, w: 210 },
+    { id: 'A', label: 'A: squeeze', sub: '4,096 → 16', kind: 'model', tag: 'adapter', x: 340, y: 330, w: 150, appear: 2 },
+    { id: 'B', label: 'B: expand', sub: '16 → 4,096', kind: 'model', tag: 'adapter', x: 560, y: 330, w: 150, appear: 2 },
+    { id: 'sum', label: 'Layer output', sub: 'W·x', kind: 'service', x: 830, y: 150, w: 170 },
+    { id: 'gpu', label: 'One GPU', sub: '24 GB memory', kind: 'infra', x: 120, y: 450, w: 170 },
+    { id: 'files', label: 'Adapter files', sub: 'NDA · lease · M&A, ~80 MB each', kind: 'data', x: 830, y: 450, w: 200, appear: 5 },
+  ],
+  edges: [
+    { id: 'x-W', from: 'x', to: 'W', label: 'x' },
+    { id: 'W-s', from: 'W', to: 'sum' },
+    { id: 'x-A', from: 'x', to: 'A', appear: 2 },
+    { id: 'A-B', from: 'A', to: 'B', label: 'rank 16', appear: 2 },
+    { id: 'B-s', from: 'B', to: 'sum', label: '+ B·A·x', appear: 2 },
+    { id: 'f-B', from: 'files', to: 'B', label: 'swap in', dashed: true, appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'The data cannot leave, and there is one GPU',
+      text: [
+        'A law firm wants an 8-billion-parameter open model tuned to extract clauses from contracts. The contracts cannot leave their network, and their ML box has one 24 GB GPU.',
+        'A full fine-tune updates every weight and keeps optimizer state for each one: roughly 16 bytes per parameter, so about 128 GB. It does not fit.',
+      ],
+      focus: ['W', 'gpu'],
+      states: { gpu: 'bad' },
+      subs: { gpu: 'needs ~128 GB, has 24' },
+      metrics: [{ label: 'Trainable params', value: '8 B', tone: 'bad' }, { label: 'Memory needed', value: '≈ 128 GB', tone: 'bad' }],
+    },
+    {
+      title: 'Freeze the base model',
+      text: [
+        'The insight behind LoRA (Low-Rank Adaptation): the change a task needs is small compared with everything the model already knows. So leave the original weights exactly as they are.',
+        'Frozen weights need no gradients and no optimizer state, which is where most of the memory went.',
+      ],
+      focus: ['x', 'W', 'sum', 'x-W', 'W-s'],
+      flows: [{ edge: 'x-W', label: 'x' }, { edge: 'W-s', label: 'W·x', delay: 0.8 }],
+      subs: { W: '4,096 × 4,096, frozen' },
+    },
+    {
+      title: 'Learn the change with two thin matrices',
+      text: [
+        'Next to each frozen layer, add two small matrices: <b>A</b> squeezes the input down to 16 numbers, <b>B</b> expands it back. Their product B·A is the learned correction, added to the normal output.',
+        'For this layer that is 131,000 trainable numbers instead of 16.7 million, under 1%. Across the model, about 40 million instead of 8 billion.',
+      ],
+      focus: ['x', 'A', 'B', 'sum', 'x-A', 'A-B', 'B-s'],
+      flows: [{ edge: 'x-A', label: 'x' }, { edge: 'A-B', label: '16', tone: 'good', delay: 0.7 }, { edge: 'B-s', label: 'Δ', tone: 'good', delay: 1.3 }],
+      subs: { sum: 'W·x + B·A·x' },
+      metrics: [{ label: 'Trainable params', value: '≈ 40 M (0.5%)', tone: 'good' }],
+    },
+    {
+      title: 'LoRA alone is still tight',
+      text: [
+        'The frozen base still has to sit in GPU memory. In 16-bit precision, 8 billion weights take 16 GB, and the activations for long contracts add several more.',
+        'It runs at around 22 GB, with short batches and no room for longer documents. Workable, but one long contract away from an out-of-memory crash.',
+      ],
+      focus: ['W', 'gpu', 'A', 'B'],
+      states: { gpu: 'warn' },
+      subs: { gpu: '≈ 22 of 24 GB used' },
+      metrics: [{ label: 'Base weights', value: '16 GB', tone: 'warn' }, { label: 'Total', value: '≈ 22 GB', tone: 'warn' }],
+    },
+    {
+      title: 'QLoRA: store the base in 4 bits',
+      text: [
+        'QLoRA keeps the frozen base in 4-bit form, about 5 GB, and expands each layer to 16-bit only while computing with it. The adapters still train in full precision, so quality stays close to plain LoRA.',
+        'Now training uses about 10 GB, leaving room for 8k-token contracts. The whole fine-tune runs overnight on the firm\'s own GPU.',
+      ],
+      focus: ['W', 'gpu', 'A', 'B', 'A-B'],
+      flows: [{ edge: 'A-B', label: 'train', tone: 'good' }],
+      states: { gpu: 'good', W: 'pulse' },
+      subs: { W: '4-bit, frozen (≈ 5 GB)', gpu: '≈ 10 of 24 GB used' },
+      metrics: [{ label: 'Base weights', value: '≈ 5 GB', tone: 'good' }, { label: 'Total', value: '≈ 10 GB', tone: 'good' }],
+    },
+    {
+      title: 'Adapters are small, swappable files',
+      text: [
+        'The output of training is just A and B for each layer: an 80 MB file. The firm trains one for NDAs, one for leases, one for M&A, and serves all of them on a single copy of the base model.',
+        'Prefix tuning is an even lighter cousin: it trains a few virtual tokens placed in front of the input. It is cheaper still, but usually less accurate than LoRA on hard tasks.',
+      ],
+      focus: ['files', 'B', 'sum', 'f-B', 'B-s'],
+      flows: [{ edge: 'f-B', label: 'lease', tone: 'accent' }, { edge: 'B-s', label: 'Δ', tone: 'good', delay: 0.8 }],
+      states: { files: 'good' },
+      takeaway: 'LoRA trains a tiny add-on; QLoRA shrinks the frozen base so it all fits on one GPU.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Why does LoRA need so much less GPU memory than a full fine-tune?',
+      options: ['It deletes half the layers of the model', 'The base weights are frozen, so only the small adapters need gradients and optimizer state', 'It trains on fewer examples', 'It runs the model on the CPU'],
+      answer: 1,
+      why: 'Most full fine-tune memory is gradients and optimizer state for every weight. LoRA only keeps those for the tiny A and B matrices.',
+    },
+    {
+      q: 'What does the Q in QLoRA change?',
+      options: ['The adapters are trained in 4-bit', 'The frozen base model is stored in 4-bit, while adapters train in higher precision', 'The training data is compressed', 'The rank of the adapters is quartered'],
+      answer: 1,
+      why: 'Quantizing the frozen base saves most of the memory; the trainable adapters stay in higher precision to keep quality.',
+    },
+  ],
+  readMore: [
+    { title: 'What is LoRA (Low-Rank Adaptation)?', url: 'https://outcomeschool.com/blog/lora-low-rank-adaptation-of-llms' },
+    { title: 'How does QLoRA fine-tune on one GPU?', url: 'https://outcomeschool.com/blog/quantized-low-rank-adaptation-qlora' },
+    { title: 'How does Prefix Tuning work?', url: 'https://outcomeschool.com/blog/how-does-prefix-tuning-work' },
+  ],
+});
+
