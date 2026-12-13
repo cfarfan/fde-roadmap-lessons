@@ -228,3 +228,116 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'hybrid-search-rerank',
+  step: 5,
+  title: 'Hybrid search and reranking',
+  summary: 'Combine keyword and vector search with reciprocal rank fusion, then let a reranker pick the final five.',
+  nodes: [
+    { id: 'tech', label: 'Field technician', sub: '"E-4417 on HX-200 pump"', kind: 'user', x: 110, y: 270, w: 160 },
+    { id: 'dense', label: 'Dense search', sub: 'meaning · vector db', kind: 'data', tag: 'vector', x: 345, y: 420, w: 170 },
+    { id: 'bm25', label: 'BM25 search', sub: 'exact words · inverted index', kind: 'data', tag: 'keyword', x: 345, y: 120, w: 170, appear: 2 },
+    { id: 'rrf', label: 'Fusion (RRF)', sub: 'merge two ranked lists', kind: 'service', x: 590, y: 270, w: 160, appear: 3 },
+    { id: 'rerank', label: 'Reranker', sub: 'cross-encoder', kind: 'model', x: 840, y: 270, w: 160, appear: 4 },
+    { id: 'top', label: 'Top 5 → LLM', sub: 'SB-2291 is #1', kind: 'note', x: 840, y: 440, w: 160, appear: 5 },
+  ],
+  edges: [
+    { id: 't-d', from: 'tech', to: 'dense', label: 'query' },
+    { id: 't-b', from: 'tech', to: 'bm25', label: 'query', appear: 2 },
+    { id: 'b-r', from: 'bm25', to: 'rrf', label: 'top 50', appear: 3 },
+    { id: 'd-r', from: 'dense', to: 'rrf', label: 'top 50', appear: 3 },
+    { id: 'r-rr', from: 'rrf', to: 'rerank', label: '50 merged', appear: 4 },
+    { id: 'rr-t', from: 'rerank', to: 'top', label: 'best 5', appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'A query full of codes',
+      text: [
+        'An industrial pump maker gives its 600 field technicians a search assistant over 8,000 manuals and service bulletins. Technicians type things like "E-4417 on HX-200 pump, pressure drops after 10 min".',
+        'The answer is service bulletin SB-2291, which mentions E-4417 exactly once.',
+      ],
+      focus: ['tech'],
+      metrics: [{ label: 'Searches / week', value: '4,000' }, { label: 'Documents', value: '8,000', tone: 'info' }],
+    },
+    {
+      title: 'Dense search finds the topic, misses the code',
+      text: [
+        'Vector search compares meanings. It happily returns ten documents about hydraulic pressure loss in pumps, but to an embedding "E-4417" is just a few odd tokens, so SB-2291 lands at rank 38.',
+        'Dense search is great at paraphrases ("won\'t build pressure" ≈ "pressure drops") and weak at exact identifiers: error codes, part numbers, names.',
+      ],
+      focus: ['tech', 'dense', 't-d'],
+      flows: [{ edge: 't-d', label: 'Q' }],
+      states: { dense: 'warn' },
+      subs: { dense: 'SB-2291 at rank 38' },
+      callout: { node: 'dense', text: '#1 "Pressure loss in centrifugal pumps" (generic)', below: true },
+    },
+    {
+      title: 'BM25 finds the exact words',
+      text: [
+        'BM25 is classic keyword search over an inverted index: a map from each word to the documents that contain it. It scores documents by how often the query words appear, giving more weight to rare words.',
+        '"E-4417" appears in only 3 of 8,000 documents, so it counts for a lot, and SB-2291 comes back at rank 1. But BM25 misses paraphrases that share no words with the query.',
+      ],
+      focus: ['tech', 'bm25', 't-b'],
+      flows: [{ edge: 't-b', label: 'Q' }],
+      states: { bm25: 'good' },
+      subs: { bm25: 'SB-2291 at rank 1' },
+      metrics: [{ label: 'Docs with "E-4417"', value: '3 of 8,000', tone: 'info' }],
+      takeaway: 'Sparse (keyword) and dense (meaning) search fail on different queries.',
+    },
+    {
+      title: 'Run both and fuse with RRF',
+      text: [
+        'Hybrid search runs both and merges the lists. The scores are not comparable (BM25 might say 14.2, cosine says 0.81), so <b>reciprocal rank fusion</b> ignores scores and uses only ranks: each document gets <code>1/(60 + rank)</code> from each list, summed.',
+        'A document that ranks well in both lists rises to the top; one that is #1 in a single list still stays near the top.',
+      ],
+      focus: ['bm25', 'dense', 'rrf', 'b-r', 'd-r'],
+      flows: [{ edge: 'b-r', label: '50', delay: 0 }, { edge: 'd-r', label: '50', delay: 0.2 }],
+      callout: { node: 'bm25', text: '§7.3: 1/64+1/62 = 0.032 · SB-2291: 1/61+1/98 = 0.026', below: false },
+      metrics: [{ label: 'Recall@5', value: '64% → 81%', tone: 'good' }],
+    },
+    {
+      title: 'A reranker reads query and document together',
+      text: [
+        'The first-stage searches are fast because they compare precomputed vectors or word lists. A <b>reranker</b> (a cross-encoder) is slower but sharper: it reads the query and each candidate together and scores how well that passage answers that query.',
+        'Too slow for 8,000 documents, fine for 50: here about 120 ms. SB-2291 moves from #3 to #1.',
+      ],
+      focus: ['rrf', 'rerank', 'r-rr'],
+      flows: [{ edge: 'r-rr', label: '50', count: 3 }],
+      states: { rerank: 'pulse' },
+      metrics: [{ label: 'Rerank time', value: '120 ms', tone: 'warn' }],
+    },
+    {
+      title: 'Only the best five reach the prompt',
+      text: [
+        'The LLM gets five passages, with the bulletin first. Shorter prompts are cheaper and leave less room for the model to grab the wrong passage.',
+        'The pattern to remember: cheap and broad first (retrieve 50 with hybrid search), expensive and precise second (rerank to 5).',
+      ],
+      focus: ['rerank', 'top', 'rr-t'],
+      flows: [{ edge: 'rr-t', label: '5', tone: 'good' }],
+      states: { top: 'good' },
+      metrics: [{ label: 'Dense only', value: '64%', tone: 'bad' }, { label: 'Hybrid', value: '81%', tone: 'warn' }, { label: 'Hybrid + rerank', value: '90%', tone: 'good' }],
+      takeaway: 'Retrieve wide with hybrid search, then rerank narrow.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Why does reciprocal rank fusion use ranks instead of the raw scores from BM25 and vector search?',
+      options: ['Ranks are faster to compute', 'The two scores are on different scales and cannot be added directly', 'Raw scores are not returned by vector databases', 'RRF needs integers to work'],
+      answer: 1,
+      why: 'A BM25 score of 14 and a cosine similarity of 0.8 mean different things. Ranks put both lists on the same footing.',
+    },
+    {
+      q: 'Why not run the reranker over all 8,000 documents directly?',
+      options: ['It would be too slow: it has to read the query with every document', 'Rerankers only accept 50 inputs', 'It would make recall worse', 'Rerankers cannot read error codes'],
+      answer: 0,
+      why: 'Cross-encoders score each query–document pair from scratch, so they are used on a short candidate list from fast first-stage search.',
+    },
+  ],
+  readMore: [
+    { title: 'How does BM25 work?', url: 'https://outcomeschool.com/blog/bm25' },
+    { title: 'How do sparse and dense embeddings differ?', url: 'https://outcomeschool.com/blog/sparse-vs-dense-embeddings' },
+    { title: 'How does Hybrid Search work?', url: 'https://outcomeschool.com/blog/how-does-hybrid-search-work' },
+    { title: 'How does a Reranker work?', url: 'https://outcomeschool.com/blog/how-does-a-reranker-work' },
+  ],
+});
+
