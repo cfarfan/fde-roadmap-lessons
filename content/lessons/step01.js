@@ -114,3 +114,115 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'precision-recall-confusion-matrix',
+  step: 1,
+  title: 'Precision, recall and the confusion matrix',
+  summary: 'Why 98% accuracy can mean a useless fraud model, and how to talk about the trade-off.',
+  groups: [
+    { id: 'cm', label: 'Confusion matrix · 10,000 claims', x: 470, y: 40, w: 470, h: 460, appear: 1 },
+  ],
+  nodes: [
+    { id: 'claims', label: 'This month\'s claims', sub: '10,000 · 200 are fraud', kind: 'data', x: 115, y: 270, w: 170 },
+    { id: 'model', label: 'Fraud model', sub: 'flags suspicious claims', kind: 'model', x: 330, y: 270, w: 160 },
+    { id: 'tp', label: 'Caught fraud', sub: 'true positive', kind: 'metric', tag: 'fraud · flagged', x: 590, y: 160, w: 180, appear: 1 },
+    { id: 'fn', label: 'Missed fraud', sub: 'false negative', kind: 'metric', tag: 'fraud · not flagged', x: 815, y: 160, w: 180, appear: 1 },
+    { id: 'fp', label: 'False alarm', sub: 'false positive', kind: 'metric', tag: 'legit · flagged', x: 590, y: 390, w: 180, appear: 1 },
+    { id: 'tn', label: 'Correctly cleared', sub: 'true negative', kind: 'metric', tag: 'legit · not flagged', x: 815, y: 390, w: 180, appear: 1 },
+  ],
+  edges: [
+    { id: 'c-m', from: 'claims', to: 'model', label: 'score' },
+    { id: 'm-tp', from: 'model', to: 'tp', label: 'flagged', appear: 1 },
+    { id: 'm-fp', from: 'model', to: 'fp', label: 'flagged', appear: 1 },
+  ],
+  steps: [
+    {
+      title: 'The insurer asks: "Is it accurate?"',
+      text: [
+        'The fraud model scores every claim. Out of 10,000 claims this month, 200 are actually fraud. Investigators can review a few hundred claims a month.',
+        'The customer wants one number. Accuracy is the obvious one, and it is the wrong one here.',
+      ],
+      focus: ['claims', 'model', 'c-m'],
+      flows: [{ edge: 'c-m', label: 'claim', count: 3 }],
+      metrics: [{ label: 'Claims', value: '10,000' }, { label: 'Fraud', value: '200 (2%)', tone: 'warn' }],
+    },
+    {
+      title: 'The 98% model that catches nothing',
+      text: [
+        'Imagine a lazy model that says "legit" to every claim. It is right on all 9,800 legit claims and wrong on 200 fraud ones: 98% accuracy, zero fraud caught.',
+        'The four boxes are the <b>confusion matrix</b>: every claim lands in exactly one, based on what it really was and what the model said. Accuracy hides which box the errors land in.',
+      ],
+      focus: ['tn', 'fn'],
+      subs: { model: 'lazy: flags nothing', tp: '0', fp: '0', fn: '200 missed', tn: '9,800' },
+      states: { fn: 'bad', tn: 'good' },
+      metrics: [{ label: 'Accuracy', value: '98%', tone: 'good' }, { label: 'Fraud caught', value: '0 of 200', tone: 'bad' }],
+      takeaway: 'With rare events, accuracy rewards doing nothing.',
+    },
+    {
+      title: 'The real model flags 300 claims',
+      text: [
+        'The trained model flags 300 claims. Investigators check them: 150 are real fraud (true positives) and 150 are honest customers (false positives). It misses 50 fraud claims (false negatives).',
+        'The other 9,650 are correctly cleared. Accuracy is still 98%, but now the boxes tell a very different story.',
+      ],
+      focus: ['model', 'tp', 'fp', 'fn', 'm-tp', 'm-fp'],
+      flows: [{ edge: 'm-tp', label: '150', tone: 'good' }, { edge: 'm-fp', label: '150', tone: 'bad', delay: 0.4 }],
+      subs: { model: 'threshold 0.5', tp: '150 · true positive', fp: '150 · false positive', fn: '50 · false negative', tn: '9,650 · true negative' },
+      states: { tp: 'good', fp: 'warn', fn: 'bad' },
+      metrics: [{ label: 'Flagged', value: '300' }, { label: 'Accuracy', value: '98%' }],
+    },
+    {
+      title: 'Precision: of what we flagged, how much was fraud?',
+      text: [
+        '<b>Precision</b> = caught ÷ flagged = 150 ÷ 300 = 50%. Half of every investigator\'s day is spent on honest customers, and those customers get a delayed payout.',
+        'Say it to the customer in their words: "One in two alerts is real."',
+      ],
+      focus: ['tp', 'fp', 'm-tp', 'm-fp'],
+      states: { tp: 'good', fp: 'bad' },
+      metrics: [{ label: 'Precision', value: '50%', tone: 'warn' }],
+      takeaway: 'Precision measures the cost of false alarms.',
+    },
+    {
+      title: 'Recall: of all the fraud, how much did we catch?',
+      text: [
+        '<b>Recall</b> = caught ÷ all real fraud = 150 ÷ 200 = 75%. A quarter of fraud still gets paid out.',
+        'In the customer\'s words: "We catch three out of four fraudulent claims." If fraud averages $8,000 a claim, the 50 misses cost $400,000 a month.',
+      ],
+      focus: ['tp', 'fn'],
+      states: { tp: 'good', fn: 'bad' },
+      metrics: [{ label: 'Recall', value: '75%', tone: 'warn' }, { label: 'Missed fraud', value: '$400k / mo', tone: 'bad' }],
+      takeaway: 'Recall measures the cost of misses.',
+    },
+    {
+      title: 'Move the threshold, trade one for the other',
+      text: [
+        'Lower the model\'s threshold from 0.5 to 0.3 and it flags 600 claims: 185 fraud caught (recall 92%), but 415 false alarms (precision 31%). Raise it and the opposite happens.',
+        'There is no free lunch. The right point is a business decision: a missed fraud costs $8,000, a review costs about $40 of investigator time. Put both numbers in front of the customer and let them choose.',
+      ],
+      focus: ['model', 'tp', 'fp', 'fn', 'm-tp', 'm-fp'],
+      flows: [{ edge: 'm-tp', label: '185', tone: 'good' }, { edge: 'm-fp', label: '415', tone: 'bad', delay: 0.3, count: 2 }],
+      subs: { model: 'threshold 0.3', tp: '185 · true positive', fp: '415 · false positive', fn: '15 · false negative', tn: '9,385 · true negative' },
+      states: { tp: 'good', fp: 'bad', fn: 'good' },
+      metrics: [{ label: 'Recall', value: '92%', tone: 'good' }, { label: 'Precision', value: '31%', tone: 'bad' }, { label: 'Reviews', value: '600 / mo', tone: 'warn' }],
+      takeaway: 'Pick the threshold from the cost of a miss vs. the cost of a false alarm.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A cancer screening tool must not miss sick patients; a follow-up test is cheap. Which metric do you prioritize?',
+      options: ['Precision', 'Recall', 'Accuracy', 'Training loss'],
+      answer: 1,
+      why: 'Misses are the expensive error, so you want high recall and accept more false alarms that the cheap follow-up test will clear.',
+    },
+    {
+      q: 'A spam filter flags 1,000 emails; 950 are spam. What is its precision?',
+      options: ['95%', '5%', 'Cannot tell without the number of missed spam emails', '50%'],
+      answer: 0,
+      why: 'Precision only needs the flagged emails: 950 ÷ 1,000 = 95%. It is recall that needs the missed spam count.',
+    },
+  ],
+  readMore: [
+    { title: 'How does a confusion matrix work?', url: 'https://outcomeschool.com/blog/confusion-matrix' },
+    { title: 'Precision vs Recall', url: 'https://outcomeschool.com/blog/precision-vs-recall' },
+  ],
+});
+
