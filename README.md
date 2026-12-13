@@ -25,6 +25,9 @@ xdg-open index.html            # or: python3 -m http.server and visit http://loc
 index.html, app.js, styles.css   the player (vanilla JS, SVG diagrams, hash routing)
 layout.js                        node text layout, shared by the app and the validator
 icons.js                         the icon set and the rules that pick an icon for each node
+i18n/core.js, i18n/ui.js         language choice, translation overlay, interface strings
+content/i18n/<lang>/             translated roadmap and lessons (es, pt-BR, de, ja)
+scripts/i18n.js                  print English source for translators; check translations
 content/roadmap.js               generated from the roadmap README: steps, intros, 206 reading links
 content/lessons/stepNN.js        lessons for roadmap step NN (schema in CONTENT.md)
 scripts/gen_roadmap.py           regenerate roadmap.js when the upstream roadmap changes

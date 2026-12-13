@@ -60,3 +60,29 @@ Override the tag text with `tag: 'vector db'` (or `tag: ''` to hide it).
 - Keep nodes inside the canvas with ≥ 20 px margins; leave ≥ 30 px between boxes.
 - End with 1–2 quiz questions whose wrong answers are plausible.
 - `readMore` links come from the roadmap's reading list for that step (`content/roadmap.js`).
+
+## Translations
+
+English is the source. The app ships Spanish (`es`), Brazilian Portuguese (`pt-BR`), German (`de`) and Japanese (`ja`);
+the language comes from the picker at the bottom of the sidebar, else from the browser's languages.
+
+- `i18n/core.js` picks the language, loads its files and overlays translated text on the English lessons and roadmap.
+- `i18n/ui.js` holds the interface strings for every language, including the default node tags (`kind.*`).
+- `content/i18n/<lang>/roadmap.js` translates step titles, phases and intros. Reading-list titles stay in English
+  because the posts and videos they link to are in English.
+- `content/i18n/<lang>/stepNN.js` translates the lessons in `content/lessons/stepNN.js`, keyed by lesson id.
+
+A translation holds text only, never structure. Get the English source of a file, in exactly the shape its
+translation uses, with `node scripts/i18n.js source step05` (or `source roadmap`), translate the values, and keep
+every key, id, list length, `null` and HTML tag. Anything missing falls back to English.
+
+When you change an English lesson, update its translations too, then run:
+
+```
+node scripts/i18n.js check        # every language: same shape, tags, links and placeholders as English
+node scripts/validate.js          # layout checks in every language (translated text can make boxes taller)
+```
+
+To add a language, add it to `LANGS` in `i18n/core.js`, add its strings to `i18n/ui.js`, and create
+`content/i18n/<code>/`. Keep diagram text short in every language; Japanese and other CJK text wraps per character
+and counts about twice the width of a Latin letter.
