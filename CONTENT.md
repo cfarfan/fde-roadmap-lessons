@@ -41,7 +41,7 @@ window.LESSONS.push({
 });
 ```
 
-**Node kinds** set the slab color, the icon tile on its top-left corner and the small tag above the label
+**Node kinds** set the slab color, the icon tile on its top-left corner and the small tag above the label:
 `user, client, customer, human, app, service, agent, model, tool, data, infra, external, metric, note`.
 Override the tag text with `tag: 'vector db'` (or `tag: ''` to hide it).
 
