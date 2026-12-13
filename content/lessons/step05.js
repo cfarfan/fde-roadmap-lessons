@@ -111,3 +111,120 @@ window.LESSONS.push({
     { title: 'How to Chunk Documents for RAG?', url: 'https://outcomeschool.com/blog/chunking-strategies-for-rag' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'chunking-strategies',
+  step: 5,
+  title: 'Chunking: how you split decides what you find',
+  summary: 'Fix a bank assistant that quotes the wrong card\'s fees by changing how documents are cut.',
+  nodes: [
+    { id: 'doc', label: 'Card terms PDFs', sub: '38 products · 900 pages', kind: 'data', tag: 'customer data', x: 115, y: 270, w: 160 },
+    { id: 'chunker', label: 'Chunker', sub: 'every 400 tokens', kind: 'service', x: 335, y: 270, w: 160 },
+    { id: 'c1', label: 'Chunk 211', sub: '"...Platinum Card. 5. Fees and charges. The fees below apply to..."', kind: 'note', x: 590, y: 110, w: 220 },
+    { id: 'c2', label: 'Chunk 212', sub: '"| Late payment | $39 | Returned payment | $29 |..."', kind: 'note', x: 590, y: 270, w: 220 },
+    { id: 'c3', label: 'Chunk 213', sub: '"...foreign transaction fee 2.5%. 6. Rewards..."', kind: 'note', x: 590, y: 430, w: 220 },
+    { id: 'q', label: 'Question', sub: '"Late fee on the Platinum card?"', kind: 'user', x: 850, y: 270, w: 160 },
+    { id: 'ctxw', label: 'Context writer', sub: 'LLM, one call per chunk', kind: 'model', x: 335, y: 445, w: 160, appear: 4 },
+  ],
+  edges: [
+    { id: 'd-c', from: 'doc', to: 'chunker', label: 'split' },
+    { id: 'c-1', from: 'chunker', to: 'c1' },
+    { id: 'c-2', from: 'chunker', to: 'c2' },
+    { id: 'c-3', from: 'chunker', to: 'c3' },
+    { id: 'q-2', from: 'q', to: 'c2', label: 'top hit?', appear: 1 },
+    { id: 'ch-w', from: 'chunker', to: 'ctxw', label: 'chunk + doc', appear: 4 },
+    { id: 'w-3', from: 'ctxw', to: 'c3', label: '+ 1 line', appear: 4 },
+  ],
+  steps: [
+    {
+      title: 'Before search, someone decides where to cut',
+      text: [
+        'A retail bank wants its contact-center assistant to answer fee questions from the terms of its 38 card and loan products, about 900 pages of PDFs.',
+        'Nothing gets embedded whole. A chunker cuts every document into pieces first, and each piece is searched on its own. The cut decides what a search can find.',
+      ],
+      focus: ['doc', 'chunker', 'd-c'],
+      flows: [{ edge: 'd-c', label: 'PDF', count: 2 }],
+      metrics: [{ label: 'Pages', value: '900' }],
+      takeaway: 'A chunk is the unit of retrieval: it must make sense on its own.',
+    },
+    {
+      title: 'Fixed-size chunks cut through meaning',
+      text: [
+        'The first version cuts every 400 tokens, wherever that lands. Chunk 212 holds the fee table, but the words "Platinum Card" ended up in chunk 211.',
+        'Asked about the Platinum late fee, search returns a chunk with "$39" and no product name. It ranks no higher than the Gold card\'s table, and the assistant quotes the wrong one 1 time in 4.',
+      ],
+      focus: ['chunker', 'c1', 'c2', 'c3', 'q', 'q-2', 'c-1', 'c-2', 'c-3'],
+      flows: [{ edge: 'c-1', delay: 0 }, { edge: 'c-2', delay: 0.2 }, { edge: 'c-3', delay: 0.4 }, { edge: 'q-2', label: '?', tone: 'warn', delay: 0.9 }],
+      states: { c2: 'bad' },
+      callout: { node: 'c2', text: 'A fee table with no product name', below: false },
+      metrics: [{ label: 'Recall@5', value: '61%', tone: 'bad' }],
+    },
+    {
+      title: 'Overlap helps sentences, not structure',
+      text: [
+        'A common first fix is overlap: each chunk repeats the last 60 tokens of the previous one, so a sentence cut at a boundary appears whole somewhere.',
+        'That rescues split sentences, but the heading is 300 tokens above the table, still out of reach. Overlap is cheap insurance, not a cure.',
+      ],
+      focus: ['chunker', 'c1', 'c2'],
+      subs: { chunker: '400 tokens · 60 overlap' },
+      states: { c2: 'warn' },
+      metrics: [{ label: 'Recall@5', value: '64%', tone: 'warn' }, { label: 'Chunks', value: '+15%', tone: 'info' }],
+    },
+    {
+      title: 'Structure-aware chunking',
+      text: [
+        'Instead, parse the document\'s structure: split on headings and sections, and never split a table. Each chunk carries its heading path, like "Platinum Card › 5. Fees › Late payment".',
+        'Scanned PDFs need OCR first so the parser can see headings and table borders. This is often the slowest part of a real engagement.',
+      ],
+      focus: ['chunker', 'c1', 'c2', 'c3', 'q-2', 'q'],
+      flows: [{ edge: 'q-2', label: 'match', tone: 'good' }],
+      subs: {
+        chunker: 'by section, tables whole',
+        c1: 'Platinum Card › 4. Interest › Purchase APR 24.9%...',
+        c2: 'Platinum Card › 5. Fees › Late payment $39, returned payment $29',
+        c3: 'Platinum Card › 5. Fees › Foreign transactions 2.5%',
+      },
+      states: { c2: 'good' },
+      metrics: [{ label: 'Recall@5', value: '78%', tone: 'warn' }],
+      takeaway: 'Cut where the author cut: sections, list items, whole tables.',
+    },
+    {
+      title: 'Contextual retrieval: add a line of context',
+      text: [
+        'Some chunks still lose meaning out of place: "This fee is waived in the first year" (which fee? which card?). So before embedding, an LLM reads each chunk together with its whole document and writes one short sentence that situates it.',
+        'That sentence is stored with the chunk, in both the vector and the keyword index. It costs one cheap LLM call per chunk at indexing time, and prompt caching on the document keeps that cost low.',
+      ],
+      focus: ['chunker', 'ctxw', 'c3', 'ch-w', 'w-3'],
+      flows: [{ edge: 'ch-w', label: 'chunk' }, { edge: 'w-3', label: '+ context', tone: 'good', delay: 0.8 }],
+      subs: { c3: '[Platinum Card terms, 2026, fees section] This fee is waived in the first year.' },
+      states: { c3: 'good' },
+      metrics: [{ label: 'Recall@5', value: '89%', tone: 'good' }, { label: 'Indexing cost', value: '≈ $18 one-off', tone: 'info' }],
+    },
+    {
+      title: 'Choose by measuring, not by rule of thumb',
+      text: [
+        'Small chunks match precisely but carry little context; big chunks carry context but blur the embedding and fill the prompt. Somewhere between 300 and 800 tokens is a common start.',
+        'The FDE settles it with data: 100 real questions from call logs, each with the passage that answers it, and recall@5 for every chunking option.',
+      ],
+      focus: ['c1', 'c2', 'c3', 'q', 'q-2'],
+      flows: [{ edge: 'q-2', label: '✓', tone: 'good' }],
+      states: { c1: 'good', c2: 'good', c3: 'good', q: 'good' },
+      metrics: [{ label: 'Fixed 400', value: '61%', tone: 'bad' }, { label: 'By section', value: '78%', tone: 'warn' }, { label: '+ context line', value: '89%', tone: 'good' }],
+      takeaway: 'Build a small question set first; then chunking becomes a measurable choice.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Search keeps returning a fee table chunk that does not say which product it belongs to. What fixes the root cause?',
+      options: ['Increase the overlap to 200 tokens', 'Use a bigger embedding model', 'Split by document structure and attach the heading path (or a context line) to each chunk', 'Return the top 20 chunks instead of the top 5'],
+      answer: 2,
+      why: 'The chunk itself is missing the information that identifies it. Structure-aware chunking and contextual retrieval put that information back into the chunk.',
+    },
+  ],
+  readMore: [
+    { title: 'How to Chunk Documents for RAG? Chunking Strategies Explained', url: 'https://outcomeschool.com/blog/chunking-strategies-for-rag' },
+    { title: 'How does Contextual Retrieval work?', url: 'https://outcomeschool.com/blog/how-does-contextual-retrieval-work' },
+    { title: 'How does OCR with Deep Learning work?', url: 'https://outcomeschool.com/blog/optical-character-recognition-ocr' },
+  ],
+});
+
