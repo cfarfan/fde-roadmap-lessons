@@ -116,3 +116,118 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'coding-agent-in-repo',
+  step: 7,
+  title: 'A coding agent inside a customer repo',
+  summary: 'Watch a coding agent explore, plan, edit and test its way to a reviewed change in an unfamiliar codebase.',
+  nodes: [
+    { id: 'fde', label: 'You (FDE)', sub: '"Add a return-eligibility endpoint"', kind: 'human', x: 115, y: 280, w: 170 },
+    { id: 'agent', label: 'Coding agent', sub: 'Claude Code-style loop', kind: 'agent', x: 370, y: 280, w: 170 },
+    { id: 'repo', label: 'Customer repo', sub: '180k lines of Django', kind: 'data', x: 370, y: 85, w: 180 },
+    { id: 'plan', label: 'Plan', sub: '3 files, 1 migration, 6 tests', kind: 'note', x: 610, y: 85, w: 190, appear: 2 },
+    { id: 'edit', label: 'Edit files', sub: 'targeted replacements', kind: 'tool', x: 610, y: 280, w: 160, appear: 3 },
+    { id: 'tests', label: 'Test runner', sub: 'pytest, 412 tests', kind: 'tool', x: 860, y: 280, w: 140, appear: 4 },
+    { id: 'diff', label: 'Diff for review', sub: '+184 / -12 lines', kind: 'note', x: 370, y: 465, w: 180, appear: 6 },
+  ],
+  edges: [
+    { id: 'f-a', from: 'fde', to: 'agent', label: 'task' },
+    { id: 'a-r', from: 'agent', to: 'repo', label: 'search, read', bend: -25 },
+    { id: 'r-a', from: 'repo', to: 'agent', bend: -25 },
+    { id: 'a-p', from: 'agent', to: 'plan', label: 'proposes', appear: 2 },
+    { id: 'p-e', from: 'plan', to: 'edit', label: 'apply', appear: 3 },
+    { id: 'e-t', from: 'edit', to: 'tests', label: 'run', bend: -25, appear: 4 },
+    { id: 't-e', from: 'tests', to: 'edit', label: 'failures', bend: -25, appear: 4 },
+    { id: 't-d', from: 'tests', to: 'diff', label: 'all green', appear: 6 },
+    { id: 'd-f', from: 'diff', to: 'fde', label: 'review', appear: 6 },
+  ],
+  steps: [
+    {
+      title: 'Day 2 at a new customer, unfamiliar code',
+      text: [
+        'A retailer asks for an API that tells the support bot whether an order can still be returned. Their codebase is 180,000 lines you have never seen.',
+        'You hand the task to a coding agent running in your terminal. It has the same kind of harness as any agent: a model in a loop with tools to search, read, edit and run commands.',
+      ],
+      focus: ['fde', 'agent', 'f-a'],
+      flows: [{ edge: 'f-a', label: 'task' }],
+      takeaway: 'A coding agent is an agent whose tools are your shell and your files.',
+    },
+    {
+      title: 'Explore before touching anything',
+      text: [
+        'The agent first searches the repo (<code>grep</code> for "return", lists the <code>orders/</code> app) and reads only the files that matter, instead of loading everything into context.',
+        'It also reads the project notes file the team keeps for agents, which says how to run tests and which patterns to follow.',
+      ],
+      focus: ['agent', 'repo', 'a-r', 'r-a'],
+      flows: [{ edge: 'a-r', label: 'grep' }, { edge: 'r-a', label: 'file', tone: 'info', delay: 0.8, count: 2 }],
+      callout: { node: 'repo', text: 'Notes file: "run tests with make test; use services/ for logic"', below: false },
+      metrics: [{ label: 'Files read', value: '14 of 2,300', tone: 'good' }],
+    },
+    {
+      title: 'Plan, and let the human approve it',
+      text: [
+        'The agent writes a short plan: a new service function, a view, a URL route, a migration for a <code>return_window_days</code> field, and six tests.',
+        'You read it in 30 seconds and correct one thing: final-sale items are never returnable. Fixing a plan is far cheaper than fixing 200 lines of code.',
+      ],
+      focus: ['agent', 'plan', 'a-p'],
+      flows: [{ edge: 'a-p', label: 'plan' }],
+      states: { plan: 'pulse' },
+      subs: { plan: '3 files, 1 migration, 7 tests (+ final-sale rule)' },
+    },
+    {
+      title: 'Edit with small, targeted changes',
+      text: [
+        'The agent edits by replacing exact snippets in specific files rather than rewriting whole files. Small edits are easy to review and rarely break unrelated code.',
+      ],
+      focus: ['plan', 'edit', 'p-e'],
+      flows: [{ edge: 'p-e', label: 'edit', count: 3 }],
+      metrics: [{ label: 'Files changed', value: '5', tone: 'info' }],
+    },
+    {
+      title: 'Run the tests and read the failures',
+      text: [
+        'The agent runs the test suite itself. Two tests fail: it compared a timezone-aware date with a naive one.',
+        'It reads the traceback, fixes the comparison, and runs again. This edit, test, fix cycle is where coding agents earn their keep: the test suite is the verifier.',
+      ],
+      focus: ['edit', 'tests', 'e-t', 't-e'],
+      flows: [{ edge: 'e-t', label: 'run' }, { edge: 't-e', label: '2 ✗', tone: 'bad', delay: 0.9 }],
+      states: { tests: 'bad' },
+      subs: { tests: '410 passed, 2 failed' },
+    },
+    {
+      title: 'Green on the second run',
+      text: [
+        'After the fix, all 419 tests pass, including the 7 new ones. If the repo had no tests, your first job would be to have the agent write some, because without a verifier the loop has nothing to steer by.',
+      ],
+      focus: ['edit', 'tests', 'e-t'],
+      flows: [{ edge: 'e-t', label: 'run' }],
+      states: { tests: 'good' },
+      subs: { tests: '419 passed' },
+      metrics: [{ label: 'Test runs', value: '2', tone: 'good' }, { label: 'Elapsed', value: '11 min', tone: 'good' }],
+    },
+    {
+      title: 'You review the diff; you own the change',
+      text: [
+        'The agent hands back a diff. You read it like a teammate\'s pull request, check the final-sale rule, and push it to the customer\'s review process.',
+        'This is how an FDE ships a working prototype in days: the agent does the typing and the test loop, you supply the judgment and the customer context.',
+      ],
+      focus: ['tests', 'diff', 'fde', 't-d', 'd-f'],
+      flows: [{ edge: 't-d', label: 'diff', tone: 'good' }, { edge: 'd-f', label: 'PR', tone: 'good', delay: 0.8 }],
+      states: { fde: 'good' },
+      takeaway: 'Explore, plan, edit, test, review: the human approves the plan and the diff.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'The customer repo has almost no automated tests. What should you do before asking the agent for a big change?',
+      options: ['Nothing, the model can check its own code by reading it', 'Have the agent write tests for the current behavior first so the loop has a verifier', 'Use a bigger context window so it can read the whole repo', 'Turn off the plan step to save time'],
+      answer: 1,
+      why: 'The edit-test-fix loop only works if something can tell the agent it is wrong. Tests are that signal.',
+    },
+  ],
+  readMore: [
+    { title: 'How does Claude Code work?', url: 'https://outcomeschool.com/blog/how-does-claude-code-work' },
+    { title: 'How does Cursor work?', url: 'https://outcomeschool.com/blog/how-does-cursor-work' },
+    { title: 'What is Harness Engineering?', url: 'https://outcomeschool.com/blog/harness-engineering-in-ai' },
+  ],
+});
