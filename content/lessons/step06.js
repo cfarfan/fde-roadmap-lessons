@@ -358,3 +358,130 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'subagents-human-approval',
+  step: 6,
+  title: 'Subagents, orchestration and human approval',
+  summary: 'Split a bank\'s vendor review across focused subagents, merge their findings, and pause for a human before anything is approved.',
+  nodes: [
+    { id: 'req', label: 'Procurement', sub: 'new vendor: CloudPay Ltd', kind: 'user', x: 110, y: 110, w: 160 },
+    { id: 'orch', label: 'Orchestrator', sub: 'one agent, 22 tools', kind: 'agent', x: 400, y: 110, w: 190 },
+    { id: 'sanc', label: 'Sanctions', sub: '2 watchlists', kind: 'agent', tag: 'subagent', x: 110, y: 310, w: 150, appear: 1 },
+    { id: 'fin', label: 'Financials', sub: '3 annual reports', kind: 'agent', tag: 'subagent', x: 300, y: 310, w: 150, appear: 1 },
+    { id: 'sec', label: 'Security', sub: 'SOC 2 + questionnaire', kind: 'agent', tag: 'subagent', x: 490, y: 310, w: 150, appear: 1 },
+    { id: 'con', label: 'Contract', sub: 'MSA, 42 pages', kind: 'agent', tag: 'subagent', x: 680, y: 310, w: 150, appear: 1 },
+    { id: 'memo', label: 'Risk memo', sub: '2 pages, with sources', kind: 'note', x: 855, y: 110, w: 150, appear: 3 },
+    { id: 'off', label: 'Compliance officer', sub: 'approves or rejects', kind: 'human', x: 855, y: 460, w: 150, appear: 4 },
+    { id: 'reg', label: 'Vendor registry', sub: 'system of record', kind: 'external', x: 560, y: 460, w: 160, appear: 5 },
+  ],
+  edges: [
+    { id: 'r-o', from: 'req', to: 'orch', label: 'review' },
+    { id: 'o-1', from: 'orch', to: 'sanc', appear: 1 },
+    { id: 'o-2', from: 'orch', to: 'fin', appear: 1 },
+    { id: 'o-3', from: 'orch', to: 'sec', appear: 1 },
+    { id: 'o-4', from: 'orch', to: 'con', appear: 1 },
+    { id: 'o-m', from: 'orch', to: 'memo', label: 'merge', appear: 3 },
+    { id: 'm-o', from: 'memo', to: 'off', label: 'approve?', appear: 4 },
+    { id: 'o-r', from: 'off', to: 'reg', label: 'approved', appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'One job, too much for one context',
+      text: [
+        'A bank\'s analysts spend 6 hours on every new-vendor review: sanctions screening, financial health, security posture, contract terms. There are 40 vendors a month.',
+        'The first prototype is one agent with all 22 tools and every document. By the time it has read 300 pages, its context is full of annual-report tables and it forgets the sanctions result it found an hour ago.',
+      ],
+      focus: ['req', 'orch', 'r-o'],
+      flows: [{ edge: 'r-o', label: 'vendor' }],
+      states: { orch: 'bad' },
+      metrics: [{ label: 'Analyst time', value: '6 h / vendor', tone: 'bad' }, { label: 'Context used', value: '180k tokens', tone: 'bad' }],
+    },
+    {
+      title: 'Orchestrator plans and delegates',
+      text: [
+        'Restructure it. An <b>orchestrator</b> agent does not do the checks itself; it breaks the review into four independent tasks and hands each one to a <b>subagent</b>.',
+        'Each subagent gets a short, specific brief ("screen CloudPay Ltd and its 3 directors against these two lists") and only the 3–5 tools that task needs.',
+      ],
+      focus: ['orch', 'sanc', 'fin', 'sec', 'con', 'o-1', 'o-2', 'o-3', 'o-4'],
+      flows: [
+        { edge: 'o-1', label: 'brief', delay: 0 }, { edge: 'o-2', label: 'brief', delay: 0.15 },
+        { edge: 'o-3', label: 'brief', delay: 0.3 }, { edge: 'o-4', label: 'brief', delay: 0.45 },
+      ],
+      subs: { orch: 'plans, delegates, merges' },
+      takeaway: 'Give each subagent one job, a clean context, and only the tools it needs.',
+    },
+    {
+      title: 'Subagents work in parallel and report back short',
+      text: [
+        'The four run at the same time, each in its own context window. The financials subagent reads 180 pages of reports; the orchestrator never sees them, only its 400-word summary with page references.',
+        'This is the main reason to use subagents: they keep the big, messy work out of the coordinator\'s context.',
+      ],
+      focus: ['orch', 'sanc', 'fin', 'sec', 'con', 'o-1', 'o-2', 'o-3', 'o-4'],
+      flows: [
+        { edge: 'o-1', label: 'clear', tone: 'good', reverse: true, delay: 0 },
+        { edge: 'o-2', label: 'stable', tone: 'good', reverse: true, delay: 0.3 },
+        { edge: 'o-3', label: 'summary', tone: 'warn', reverse: true, delay: 0.6 },
+        { edge: 'o-4', label: 'summary', tone: 'good', reverse: true, delay: 0.9 },
+      ],
+      states: { sanc: 'good', fin: 'good' },
+      subs: { orch: 'holds 4 summaries · 9k tokens' },
+      metrics: [{ label: 'Wall time', value: '9 min (vs 30 one by one)', tone: 'good' }],
+    },
+    {
+      title: 'Merge, and surface the conflicts',
+      text: [
+        'The orchestrator merges the four reports into a two-page risk memo. It also checks them against each other: the security subagent found the SOC 2 report expired in August, while the contract claims current certification.',
+        'Flagging that mismatch is more useful than any single check, and it is exactly what a tired analyst might miss.',
+      ],
+      focus: ['orch', 'memo', 'sec', 'con', 'o-m'],
+      flows: [{ edge: 'o-m', label: 'memo', tone: 'warn' }],
+      states: { sec: 'warn', con: 'warn', memo: 'warn' },
+      callout: { node: 'memo', text: 'Conflict: SOC 2 expired Aug, but contract §9 claims it is current', below: true },
+    },
+    {
+      title: 'Human in the loop: the agent stops and waits',
+      text: [
+        'The agent can research and draft, but it is not allowed to approve a vendor. Approval is a separate step that pauses the workflow until a compliance officer acts.',
+        'The officer sees the memo, the evidence links and the flagged conflict, and can approve, reject, or send a follow-up question back to the agents.',
+      ],
+      focus: ['memo', 'off', 'm-o'],
+      flows: [{ edge: 'm-o', label: 'review', tone: 'warn' }],
+      states: { off: 'pulse', memo: 'warn' },
+      subs: { orch: 'paused · waiting for approval' },
+      metrics: [{ label: 'Status', value: 'waiting for human', tone: 'warn' }],
+      takeaway: 'Agents prepare decisions; people make the ones with real consequences.',
+    },
+    {
+      title: 'Approved with a condition, and recorded',
+      text: [
+        'The officer approves on the condition that a renewed SOC 2 report arrives within 60 days. Only now is the decision written to the vendor registry, with who approved it and the memo attached as an audit trail.',
+        'Analyst time drops from 6 hours to about 50 minutes of review. When agents from different companies need to work together, protocols such as A2A let them exchange tasks the way MCP connects tools.',
+      ],
+      focus: ['off', 'reg', 'o-r'],
+      flows: [{ edge: 'o-r', label: 'approved', tone: 'good' }],
+      states: { off: 'good', reg: 'good' },
+      subs: { orch: 'done · decision recorded' },
+      metrics: [{ label: 'Analyst time', value: '6 h → 50 min', tone: 'good' }, { label: 'Vendors / month', value: '40' }],
+    },
+  ],
+  quiz: [
+    {
+      q: 'What is the main benefit of having subagents return short summaries instead of full transcripts?',
+      options: ['It makes each subagent cheaper to run', 'The orchestrator\'s context stays small and focused on the decision', 'Summaries are always more accurate', 'It avoids the need for tools'],
+      answer: 1,
+      why: 'The heavy reading happens in the subagents\' own contexts. The orchestrator only holds what it needs to coordinate and decide.',
+    },
+    {
+      q: 'Where should the human approval step sit in this workflow?',
+      options: ['Before the subagents start researching', 'Before the decision is written to the vendor registry', 'Only when the agent is unsure', 'After the vendor has been onboarded'],
+      answer: 1,
+      why: 'Research is safe to automate; the consequential, hard-to-undo action is recording the approval, so the pause goes right before it.',
+    },
+  ],
+  readMore: [
+    { title: 'What are Multi-Agent Systems?', url: 'https://outcomeschool.com/blog/multi-agent-systems' },
+    { title: 'What are AI SubAgents?', url: 'https://outcomeschool.com/blog/ai-subagents' },
+    { title: 'How do Human-in-the-Loop agents work?', url: 'https://outcomeschool.com/blog/human-in-the-loop-agents' },
+    { title: 'What is AI Orchestration?', url: 'https://outcomeschool.com/blog/ai-orchestration' },
+  ],
+});
