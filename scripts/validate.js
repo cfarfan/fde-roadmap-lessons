@@ -28,7 +28,7 @@ const ids = new Set();
 function check(lessons, lang) {
 for (const l of lessons) {
   const id = (lang === 'en' ? '' : `[${lang}] `) + (l.id || '(no id)');
-  if (!/^[a-z0-9-]+$/.test(id)) err(id, 'id must be kebab-case');
+  if (!/^[a-z0-9-]+$/.test(l.id || '')) err(id, 'id must be kebab-case');
   if (ids.has(id)) err(id, 'duplicate id'); ids.add(id);
   for (const k of ['title', 'summary', 'steps', 'nodes']) if (!l[k]) err(id, `missing ${k}`);
   if (!l.steps || !l.nodes) continue;
