@@ -338,3 +338,117 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'voice-phone-production',
+  step: 13,
+  title: 'From phone line to production: SIP, handoff, evals',
+  summary: 'Connect the agent to real phone calls, hand off to a human with context, and measure it in production.',
+  nodes: [
+    { id: 'caller', label: 'Driver after a crash', sub: 'calls the claims line', kind: 'user', x: 120, y: 110, w: 180 },
+    { id: 'carrier', label: 'Phone carrier', sub: 'SIP trunk', kind: 'external', x: 360, y: 110, w: 170 },
+    { id: 'media', label: 'Media gateway', sub: 'phone audio ↔ agent stream', kind: 'service', x: 600, y: 110, w: 180 },
+    { id: 'agent', label: 'Voice agent', sub: 'ASR · LLM · TTS + tools', kind: 'agent', x: 840, y: 110, w: 170 },
+    { id: 'human', label: 'Claims adjuster', sub: 'gets the call + summary', kind: 'human', x: 840, y: 300, w: 170, appear: 2 },
+    { id: 'sim', label: 'Simulated callers', sub: '500 test personas', kind: 'tool', x: 360, y: 300, w: 170, appear: 3 },
+    { id: 'evals', label: 'Evals + metrics', sub: 'every call scored', kind: 'metric', x: 560, y: 450, w: 180, appear: 3 },
+    { id: 'trace', label: 'Call trace', sub: 'audio + text + timings', kind: 'data', x: 840, y: 450, w: 170, appear: 5 },
+  ],
+  edges: [
+    { id: 'c-ca', from: 'caller', to: 'carrier', label: 'call' },
+    { id: 'ca-m', from: 'carrier', to: 'media', label: 'SIP + RTP' },
+    { id: 'm-a', from: 'media', to: 'agent', label: 'audio' },
+    { id: 'a-h', from: 'agent', to: 'human', label: 'warm transfer', appear: 2 },
+    { id: 's-ca', from: 'sim', to: 'carrier', label: 'test calls', appear: 3 },
+    { id: 'a-e', from: 'agent', to: 'evals', label: 'transcripts', appear: 3 },
+    { id: 'e-t', from: 'evals', to: 'trace', label: 'drill in', appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'How a phone call reaches your agent',
+      text: [
+        'A car insurer wants an agent on its claims hotline: 4,000 calls a day, many from the roadside. The call travels from the phone network to a carrier, which forwards it to your system over <b>SIP</b>.',
+        'SIP is the signaling: who is calling, which audio format to use, hang-up. The audio itself flows separately as <b>RTP</b> packets, each carrying 20 ms of sound.',
+      ],
+      focus: ['caller', 'carrier', 'media', 'c-ca', 'ca-m'],
+      flows: [{ edge: 'c-ca', label: 'ring' }, { edge: 'ca-m', label: 'INVITE', delay: 0.6 }, { edge: 'ca-m', label: 'RTP', tone: 'info', delay: 1.2, count: 2 }],
+      metrics: [{ label: 'Calls / day', value: '4,000' }, { label: 'Phone audio', value: '8 kHz', tone: 'warn' }],
+    },
+    {
+      title: 'Bridge phone audio to the agent',
+      text: [
+        'The media gateway turns the narrow-band phone audio into the stream your ASR expects, and turns TTS audio back into RTP. It also passes keypad presses (DTMF) as clean events.',
+        'For a 12-digit policy number, "please type it on your keypad" beats speech recognition on a windy roadside.',
+      ],
+      focus: ['media', 'agent', 'm-a'],
+      flows: [{ edge: 'm-a', label: 'audio', count: 2 }, { edge: 'm-a', label: 'audio', reverse: true, tone: 'good', delay: 0.8 }],
+      states: { agent: 'good' },
+      callout: { node: 'media', text: 'DTMF: 4 0 1 7 … #', below: true },
+    },
+    {
+      title: 'Hand off to a human, with context',
+      text: [
+        'The driver mentions that a passenger is hurt. Policy says injuries go to a person. The agent calls its transfer tool and does a <b>warm transfer</b>: it brings the adjuster on the line and sends a summary to their screen first.',
+        'Name, policy, location, vehicles, injury reported, what was already collected. The driver never has to repeat the story.',
+      ],
+      focus: ['agent', 'human', 'a-h'],
+      flows: [{ edge: 'a-h', label: 'call + summary', tone: 'good' }],
+      states: { human: 'good' },
+      callout: { node: 'human', text: 'Policy 40-17… · I-95 exit 12 · 1 passenger injured', below: true },
+      metrics: [{ label: 'Transfers with summary', value: '100%', tone: 'good' }],
+    },
+    {
+      title: 'Test with simulated callers before launch',
+      text: [
+        'Before go-live, 500 simulated callers dial in through the real phone path: an angry driver, a heavy accent, highway noise, someone who gives the wrong policy number.',
+        'An LLM judge grades each transcript against the expected outcome. The first run passes 87%, and the failures become a fix list.',
+      ],
+      focus: ['sim', 'carrier', 'agent', 'evals', 's-ca', 'a-e'],
+      flows: [{ edge: 's-ca', label: 'call', count: 3 }, { edge: 'a-e', label: 'grade', delay: 0.8 }],
+      states: { evals: 'warn' },
+      metrics: [{ label: 'Simulated pass rate', value: '87%', tone: 'warn' }],
+    },
+    {
+      title: 'Measure what matters in production',
+      text: [
+        'Live, the team tracks a few numbers per day: task completion (claim opened correctly), transfer rate, voice-to-voice latency at p50 and p95, interruptions per call, and cost per minute.',
+        'p95 matters more than the average: the slowest 1 call in 20 is where callers hang up.',
+      ],
+      focus: ['agent', 'evals', 'a-e'],
+      flows: [{ edge: 'a-e', label: 'call', tone: 'good', count: 3 }],
+      states: { evals: 'good' },
+      metrics: [{ label: 'Task completion', value: '91%', tone: 'good' }, { label: 'Transfer rate', value: '18%', tone: 'info' }, { label: 'Latency p95', value: '1.1 s', tone: 'warn' }, { label: 'Cost / min', value: '$0.09', tone: 'info' }],
+    },
+    {
+      title: 'Debug a bad call from its trace',
+      text: [
+        'A claim was opened for a "Kia Nero". The trace for that call shows, turn by turn, the audio, what ASR heard, what the LLM saw and did, and how long each step took.',
+        'Cause: the ASR did not know the model name. Fix: boost vehicle names in the ASR vocabulary and confirm key facts back ("a 2021 Kia Niro, is that right?").',
+      ],
+      focus: ['evals', 'trace', 'e-t'],
+      flows: [{ edge: 'e-t', label: 'call 7731', tone: 'info' }],
+      states: { trace: 'good' },
+      callout: { node: 'trace', text: 'turn 6 · ASR: "Kia Nero" ✕', below: false },
+      takeaway: 'A voice agent is a phone system plus an AI: plan the telephony, the human handoff and the evals from day one.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'In a phone call to a voice agent, what do SIP and RTP each carry?',
+      options: ['SIP carries audio, RTP carries the transcript', 'SIP sets up and ends the call; RTP carries the audio packets', 'Both carry audio in different codecs', 'SIP is for mobile, RTP is for landlines'],
+      answer: 1,
+      why: 'SIP is signaling (who, how, hang up). RTP carries the actual sound in small timed packets.',
+    },
+    {
+      q: 'What makes a transfer to a human "warm" rather than cold?',
+      options: ['It happens faster', 'The human gets the context (a summary) before or as the caller joins, so the caller does not repeat themselves', 'The agent stays on the line forever', 'The caller is put on hold first'],
+      answer: 1,
+      why: 'The value of a warm transfer is the context handoff. A cold transfer just moves the call.',
+    },
+  ],
+  readMore: [
+    { title: 'How do SIP and RTP carry a phone call to a voice agent?', url: 'https://outcomeschool.com/blog/sip-and-rtp' },
+    { title: 'How does a voice agent transfer a call to a human with context?', url: 'https://outcomeschool.com/blog/call-transfer-with-context' },
+    { title: 'How do simulated callers test a voice agent automatically?', url: 'https://outcomeschool.com/blog/simulated-caller-testing' },
+    { title: 'What metrics matter for a production voice agent?', url: 'https://outcomeschool.com/blog/voice-agent-metrics' },
+  ],
+});
