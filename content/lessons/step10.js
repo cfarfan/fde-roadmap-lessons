@@ -230,3 +230,114 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'api-vs-self-host-cost',
+  step: 10,
+  title: 'API or self-hosted? Quantization and cost per request',
+  summary: 'Work out the cost of one request, then decide when quantizing and running an open model yourself is worth it.',
+  nodes: [
+    { id: 'app', label: 'Claims app', sub: '2M requests / month', kind: 'app', x: 110, y: 270, w: 160 },
+    { id: 'api', label: 'Hosted API', sub: '$3 in / $15 out per 1M tokens', kind: 'external', x: 450, y: 90, w: 220 },
+    { id: 'vllm', label: 'vLLM server', sub: 'open 70B model, your GPUs', kind: 'infra', x: 450, y: 300, w: 200, appear: 2 },
+    { id: 'weights', label: 'Model weights', sub: '70B × 16-bit = 140 GB', kind: 'data', x: 790, y: 300, w: 190, appear: 2 },
+    { id: 'evals', label: 'Eval set', sub: 'baseline 86.0%', kind: 'metric', x: 790, y: 470, w: 190, appear: 3 },
+    { id: 'laptop', label: 'Ollama on a laptop', sub: 'GGUF via llama.cpp', kind: 'infra', x: 450, y: 470, w: 200, appear: 5 },
+  ],
+  edges: [
+    { id: 'a-api', from: 'app', to: 'api', label: '3,000 in + 300 out' },
+    { id: 'a-v', from: 'app', to: 'vllm', label: 'same request', appear: 2 },
+    { id: 'v-w', from: 'vllm', to: 'weights', label: 'loads', appear: 2 },
+    { id: 'w-e', from: 'weights', to: 'evals', label: 'check quality', appear: 3 },
+    { id: 'a-l', from: 'app', to: 'laptop', label: 'demos, dev', dashed: true, appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'Price one request first',
+      text: [
+        'An insurer\'s claims app sends 2 million requests a month, each about 3,000 input and 300 output tokens. At $3 per million input tokens and $15 per million output tokens:',
+        '3,000 × $3/1M + 300 × $15/1M = $0.009 + $0.0045 = <b>$0.0135 per request</b>, or about $27,000 a month. That single number drives every later decision.',
+      ],
+      focus: ['app', 'api', 'a-api'],
+      flows: [{ edge: 'a-api', label: 'req', count: 2 }],
+      metrics: [{ label: 'Per request', value: '$0.0135', tone: 'info' }, { label: 'Per month', value: '$27,000', tone: 'warn' }],
+      takeaway: 'Cost per request × volume is the number the customer\'s finance team will ask for.',
+    },
+    {
+      title: 'Cheapest lever: send fewer tokens',
+      text: [
+        'Two-thirds of the cost is input. Trimming duplicated policy text cuts the prompt from 3,000 to 1,800 tokens, and prompt caching bills the fixed 1,200-token prefix at a discount.',
+        'Before talking about GPUs, the bill drops by roughly 40% with no change in quality on the eval set.',
+      ],
+      focus: ['app', 'api', 'a-api'],
+      flows: [{ edge: 'a-api', label: 'req', tone: 'good', count: 2 }],
+      labels: { 'a-api': '1,800 in (1,200 cached) + 300 out' },
+      states: { api: 'good' },
+      metrics: [{ label: 'Per request', value: '≈ $0.008', tone: 'good' }, { label: 'Per month', value: '≈ $16,000', tone: 'good' }],
+    },
+    {
+      title: 'Self-hosting: the model has to fit',
+      text: [
+        'Some claims contain medical records that must stay in the insurer\'s data center, so you consider running an open 70B model on vLLM.',
+        'At 16 bits per weight, 70B parameters need 140 GB just to load, before any KV cache. That is two 80 GB GPUs per copy of the model.',
+      ],
+      focus: ['app', 'vllm', 'weights', 'a-v', 'v-w'],
+      flows: [{ edge: 'a-v', label: 'req' }, { edge: 'v-w', label: 'load', tone: 'bad', delay: 0.7 }],
+      states: { weights: 'bad' },
+      callout: { node: 'weights', text: '140 GB > one 80 GB GPU', below: false },
+    },
+    {
+      title: 'Quantization: fewer bits per weight',
+      text: [
+        '<b>Quantization</b> stores each weight in 4 bits instead of 16, with a scale factor per small group of weights. The model shrinks to about 38 GB and fits on one GPU with room for KV cache. Decode also gets faster, because fewer bytes are read per token.',
+        'It is not free: rerun the eval set. Here the score drops from 86.0% to 84.9%, which the customer accepts for this workload.',
+      ],
+      focus: ['weights', 'evals', 'w-e'],
+      flows: [{ edge: 'w-e', label: 'run', tone: 'info' }],
+      states: { weights: 'good', evals: 'good' },
+      subs: { weights: '4-bit: ≈ 38 GB', evals: '86.0% → 84.9%' },
+      metrics: [{ label: 'Size', value: '140 → 38 GB', tone: 'good' }, { label: 'Quality', value: '−1.1 pts', tone: 'warn' }],
+    },
+    {
+      title: 'Compare the full monthly cost',
+      text: [
+        'Two GPUs (one model each, for redundancy and peaks) at about $2.50 an hour is roughly $3,600 a month, plus a share of an engineer to run them.',
+        'At this steady volume, self-hosting wins and keeps data on site. At 50,000 requests a month, the API would cost about $400 and the GPUs would mostly sit idle. Volume and data rules decide, not taste.',
+      ],
+      focus: ['api', 'vllm', 'app'],
+      states: { vllm: 'good', api: 'warn' },
+      subs: { vllm: '2 GPUs, ≈ $3,600 / month' },
+      metrics: [{ label: 'API (trimmed)', value: '≈ $16,000/mo', tone: 'warn' }, { label: 'Self-host', value: '≈ $3,600/mo + ops', tone: 'good' }],
+    },
+    {
+      title: 'Pick the engine for the job',
+      text: [
+        'For many concurrent users, use a serving engine built for throughput: vLLM, SGLang or TensorRT-LLM, with paged attention and continuous batching.',
+        'For a laptop demo in a customer meeting with no internet, Ollama runs a quantized GGUF file through llama.cpp on a CPU or small GPU. Great for one person, not for 2 million requests.',
+      ],
+      focus: ['laptop', 'vllm', 'app', 'a-l', 'a-v'],
+      flows: [{ edge: 'a-v', label: 'prod', tone: 'good', count: 2 }, { edge: 'a-l', label: 'demo', tone: 'info', delay: 0.6 }],
+      states: { laptop: 'pulse' },
+      takeaway: 'Trim tokens first; self-host when volume or data rules justify it; always re-check quality.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A request has 2,000 input and 500 output tokens, priced at $3 and $15 per million. What does it cost?',
+      options: ['$0.0060', '$0.0135', '$0.0315', '$0.0075'],
+      answer: 1,
+      why: '2,000 × $3/1M = $0.006 and 500 × $15/1M = $0.0075, so $0.0135. Output tokens are often the pricier part.',
+    },
+    {
+      q: 'You quantize a model from 16-bit to 4-bit. What must you do before shipping it?',
+      options: ['Nothing, quality is identical', 'Rerun the eval set and confirm the quality drop is acceptable', 'Retrain it from scratch', 'Double the context window'],
+      answer: 1,
+      why: 'Quantization usually costs a little quality, sometimes more on specific tasks. Only your eval set tells you whether it is acceptable.',
+    },
+  ],
+  readMore: [
+    { title: 'How does Model Quantization work?', url: 'https://outcomeschool.com/blog/how-does-model-quantization-work' },
+    { title: 'How does vLLM work?', url: 'https://outcomeschool.com/blog/how-does-vllm-work' },
+    { title: 'How does Ollama work?', url: 'https://outcomeschool.com/blog/how-does-ollama-work' },
+    { title: 'How does GGUF work?', url: 'https://outcomeschool.com/blog/how-does-gguf-work' },
+  ],
+});
