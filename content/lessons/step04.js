@@ -249,3 +249,125 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'context-compaction-caching',
+  step: 4,
+  title: 'Context engineering: compaction and prompt caching',
+  summary: 'Keep a long support session sharp and cheap by choosing what fills the context window.',
+  groups: [
+    { id: 'win', label: 'Context window · 200k tokens', x: 250, y: 20, w: 360, h: 500 },
+  ],
+  nodes: [
+    { id: 'user', label: 'Support agent', sub: 'telecom, 2-hour shift', kind: 'user', x: 115, y: 420, w: 150 },
+    { id: 'sys', label: 'System prompt + tools', sub: '6k tokens · same every turn', kind: 'note', x: 430, y: 100, w: 300 },
+    { id: 'docs', label: 'Retrieved docs + tool results', sub: '12k tokens', kind: 'note', x: 430, y: 200, w: 300 },
+    { id: 'hist', label: 'Conversation history', sub: 'turn 3 · 8k tokens', kind: 'note', x: 430, y: 305, w: 300 },
+    { id: 'q', label: 'New question', sub: '"Why is this bill €40 higher?"', kind: 'note', x: 430, y: 420, w: 300 },
+    { id: 'llm', label: 'LLM', sub: 'reads the whole window', kind: 'model', x: 820, y: 280, w: 160 },
+    { id: 'cache', label: 'Prompt cache', sub: 'keyed on the prefix', kind: 'infra', x: 820, y: 100, w: 160, appear: 4 },
+    { id: 'summ', label: 'Summarizer', sub: 'small, cheap model', kind: 'model', x: 115, y: 280, w: 150, appear: 2 },
+  ],
+  edges: [
+    { id: 'u-q', from: 'user', to: 'q', label: 'asks' },
+    { id: 's-l', from: 'sys', to: 'llm' },
+    { id: 'd-l', from: 'docs', to: 'llm' },
+    { id: 'h-l', from: 'hist', to: 'llm' },
+    { id: 'q-l', from: 'q', to: 'llm' },
+    { id: 'h-s', from: 'hist', to: 'summ', label: 'old turns', bend: -30, appear: 2 },
+    { id: 's-h', from: 'summ', to: 'hist', label: '3k summary', bend: -30, appear: 2 },
+    { id: 's-c', from: 'sys', to: 'cache', label: 'same prefix?', dashed: true, appear: 4 },
+  ],
+  steps: [
+    {
+      title: 'The window is all the model knows',
+      text: [
+        'A telecom gives its support agents a copilot that stays open for a whole shift. On every turn, the model sees only what is in its context window: instructions, tool definitions, retrieved docs, the conversation so far, and the new question.',
+        '<b>Context engineering</b> is deciding what goes into that window on each turn, and what stays out.',
+      ],
+      focus: ['sys', 'docs', 'hist', 'q', 'llm', 's-l', 'd-l', 'h-l', 'q-l'],
+      flows: [{ edge: 'u-q', label: 'Q' }, { edge: 'q-l', delay: 0.6 }, { edge: 'h-l', delay: 0.6 }, { edge: 'd-l', delay: 0.6 }, { edge: 's-l', delay: 0.6 }],
+      metrics: [{ label: 'Window used', value: '26k / 200k', tone: 'good' }],
+      takeaway: 'Model quality is capped by the quality of the context you give it.',
+    },
+    {
+      title: 'Two hours later, the window is full',
+      text: [
+        'By turn 60 the history alone is 150k tokens: old accounts, pasted logs, abandoned threads. Each turn now costs more and is slower, and answers start mixing up the current customer with one from an hour ago.',
+        'Models also pay less attention to details buried in the middle of a very long context. More context is not better context.',
+      ],
+      focus: ['hist', 'h-l'],
+      flows: [{ edge: 'h-l', label: '150k', tone: 'bad' }],
+      subs: { hist: 'turn 60 · 150k tokens · 7 customers mixed in' },
+      states: { hist: 'bad', llm: 'warn' },
+      metrics: [{ label: 'Window used', value: '170k / 200k', tone: 'bad' }, { label: 'Cost per turn', value: '$0.52', tone: 'bad' }, { label: 'Latency', value: '9 s', tone: 'bad' }],
+    },
+    {
+      title: 'Compaction: summarize the old turns',
+      text: [
+        'When the history passes a threshold (say 60k tokens), a cheaper model rewrites turns 1–50 into a short summary: which customer, what was found, what was promised. The last 10 turns stay word for word.',
+        'The window drops back to around 30k tokens, and the current customer is front and center again.',
+      ],
+      focus: ['hist', 'summ', 'h-s', 's-h'],
+      flows: [{ edge: 'h-s', label: '140k', tone: 'warn' }, { edge: 's-h', label: '3k', tone: 'good', delay: 0.9 }],
+      subs: { hist: 'summary 3k + last 10 turns 9k' },
+      states: { hist: 'good' },
+      metrics: [{ label: 'Window used', value: '30k / 200k', tone: 'good' }, { label: 'Cost per turn', value: '$0.09', tone: 'good' }],
+      takeaway: 'Compaction keeps decisions and facts, and drops the noise around them.',
+    },
+    {
+      title: 'Select, don\'t dump',
+      text: [
+        'The same discipline applies to everything else in the window. The billing API returns 40k tokens of JSON per account; the copilot needs six fields of it. Trim tool results before they enter the context.',
+        'Retrieve the 3 most relevant docs, not 20. Every token you add competes for the model\'s attention.',
+      ],
+      focus: ['docs', 'd-l'],
+      flows: [{ edge: 'd-l', label: '4k', tone: 'good' }],
+      subs: { docs: '3 docs + 6 billing fields · 4k tokens' },
+      states: { docs: 'good' },
+      metrics: [{ label: 'Window used', value: '22k / 200k', tone: 'good' }],
+    },
+    {
+      title: 'Prompt caching: reuse the stable prefix',
+      text: [
+        'The first 6k tokens are identical on every turn. With <b>prompt caching</b>, the provider keeps the processed prefix for a few minutes, and later requests that start with the exact same tokens reuse it.',
+        'Cached input tokens are billed at a fraction of the normal price, and the time to first token drops because that part is not processed again.',
+      ],
+      focus: ['sys', 'cache', 's-c', 's-l'],
+      flows: [{ edge: 's-c', label: 'hit', tone: 'good' }],
+      states: { cache: 'good', sys: 'good' },
+      subs: { sys: '6k tokens · cached after turn 1' },
+      metrics: [{ label: 'Cache hit rate', value: '92%', tone: 'good' }, { label: 'Time to first token', value: '1.9 s → 0.7 s', tone: 'good' }],
+    },
+    {
+      title: 'Order the window from stable to changing',
+      text: [
+        'The cache only matches an exact prefix. If you put today\'s timestamp or the customer\'s name at the top of the system prompt, every request looks new and the hit rate falls to zero.',
+        'So the FDE orders the context deliberately: fixed instructions and tools first, then the parts that change from turn to turn, and the new question last.',
+      ],
+      focus: ['sys', 'docs', 'hist', 'q', 'cache'],
+      states: { sys: 'good', cache: 'good' },
+      callout: { node: 'cache', text: '"Today is 13 Dec, 14:02" at the top → 0% cache hits', below: false },
+      metrics: [{ label: 'Cost per turn', value: '$0.03', tone: 'good' }],
+      takeaway: 'Stable content first, volatile content last: it helps caching and keeps prompts readable.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A team adds the current time as the first line of the system prompt, and the prompt-cache hit rate drops to near zero. Why?',
+      options: ['Timestamps are not allowed in prompts', 'The cache only matches an identical prefix, and the first line now changes every request', 'The model gets confused by dates', 'Caching only works with short prompts'],
+      answer: 1,
+      why: 'Prompt caching reuses work for an exact matching prefix. Anything that changes per request belongs after the stable part.',
+    },
+    {
+      q: 'What does context compaction trade away?',
+      options: ['Nothing; it is lossless', 'Word-for-word detail of older turns, in exchange for a smaller, more focused window', 'The system prompt', 'The ability to call tools'],
+      answer: 1,
+      why: 'A summary keeps the important facts and decisions but loses exact wording. Recent turns stay verbatim for that reason.',
+    },
+  ],
+  readMore: [
+    { title: 'What is Context Engineering?', url: 'https://outcomeschool.com/blog/context-engineering' },
+    { title: 'How does Context Compaction work?', url: 'https://outcomeschool.com/blog/how-does-context-compaction-work' },
+    { title: 'How does Prompt Caching work?', url: 'https://outcomeschool.com/blog/how-does-prompt-caching-work' },
+  ],
+});
