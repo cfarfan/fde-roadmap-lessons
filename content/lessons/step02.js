@@ -116,3 +116,122 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'context-window-lost-in-middle',
+  step: 2,
+  title: 'The context window and the lost middle',
+  summary: 'Embeddings, attention, and why a 300-page contract in one prompt can still give the wrong answer.',
+  groups: [
+    { id: 'win', label: 'Context window · 200k tokens', x: 20, y: 30, w: 270, h: 480 },
+  ],
+  nodes: [
+    { id: 'start', label: 'Start of prompt', sub: 'pp. 1–20 · parties, §3 notice: 30 days', kind: 'data', tag: 'prompt text', x: 155, y: 120, w: 220 },
+    { id: 'mid', label: 'Middle of prompt', sub: 'p. 141 · §14.2 termination: 90 days', kind: 'data', tag: 'prompt text', x: 155, y: 270, w: 220 },
+    { id: 'end', label: 'End of prompt', sub: 'pp. 280–300 + "What notice ends the contract?"', kind: 'data', tag: 'prompt text', x: 155, y: 420, w: 220 },
+    { id: 'emb', label: 'Embeddings', sub: 'each token → 4,096 numbers', kind: 'model', x: 430, y: 270, w: 170, appear: 1 },
+    { id: 'attn', label: 'Self-attention', sub: 'every token looks at every other', kind: 'model', x: 665, y: 270, w: 180, appear: 2 },
+    { id: 'ans', label: 'Answer', sub: 'pending', kind: 'app', x: 870, y: 270, w: 120, appear: 3 },
+  ],
+  edges: [
+    { id: 's-e', from: 'start', to: 'emb', appear: 1 },
+    { id: 'm-e', from: 'mid', to: 'emb', appear: 1 },
+    { id: 'e-e', from: 'end', to: 'emb', appear: 1 },
+    { id: 'e-a', from: 'emb', to: 'attn', label: 'vectors', appear: 2 },
+    { id: 'a-ans', from: 'attn', to: 'ans', appear: 3 },
+  ],
+  steps: [
+    {
+      title: 'Everything the model sees fits in one window',
+      text: [
+        'A law firm pastes a 300-page supplier contract into the prompt and asks: "What notice period ends this contract?" That is about 150,000 tokens.',
+        'The model\'s <b>context window</b> is 200,000 tokens: the most text it can consider at once, counting the prompt, the chat history and its own reply. It fits, so the firm assumes the model "read" all of it.',
+      ],
+      focus: ['start', 'mid', 'end', 'win'],
+      metrics: [{ label: 'Contract', value: '150k tokens' }, { label: 'Window', value: '200k tokens', tone: 'good' }],
+      takeaway: 'The context window is the model\'s entire working memory for one request.',
+    },
+    {
+      title: 'Tokens become embeddings',
+      text: [
+        'Each token is turned into an <b>embedding</b>: a long list of numbers that places it in a space of meaning. "Terminate", "cancel" and "end" sit close together; "invoice" sits far away.',
+        'Closeness is usually measured with cosine similarity, the same trick vector search uses in RAG.',
+      ],
+      focus: ['start', 'mid', 'end', 'emb', 's-e', 'm-e', 'e-e'],
+      flows: [{ edge: 's-e', label: 'tokens' }, { edge: 'm-e', label: 'tokens', delay: 0.3 }, { edge: 'e-e', label: 'tokens', delay: 0.6 }],
+      takeaway: 'Embeddings turn words into positions; similar meaning, nearby position.',
+    },
+    {
+      title: 'Attention links tokens across the document',
+      text: [
+        'In every layer, <b>self-attention</b> lets each token weigh every other token. In "the Supplier may terminate if it gives notice", attention links "it" back to "the Supplier".',
+        'The catch: comparing every token with every other grows with the square of the length. 150,000 tokens means about 22 billion pairs per layer. That is why windows have limits and long prompts are slow and costly.',
+      ],
+      focus: ['emb', 'attn', 'e-a'],
+      flows: [{ edge: 'e-a', label: 'vectors', count: 2 }],
+      states: { attn: 'pulse' },
+      metrics: [{ label: 'Token pairs / layer', value: '≈ 22 billion', tone: 'warn' }, { label: 'Time to first token', value: '≈ 20 s', tone: 'warn' }],
+      takeaway: 'Double the prompt, roughly quadruple the attention work.',
+    },
+    {
+      title: 'Lost in the middle',
+      text: [
+        'The model answers "30 days", from the generic notice clause on page 6. The real answer, 90 days in §14.2 on page 141, was in the prompt the whole time.',
+        'Models attend most reliably to the start and the end of a long prompt; facts buried in the middle are used less. In the window does not mean <em>used</em>.',
+      ],
+      focus: ['start', 'mid', 'end', 'ans', 'a-ans'],
+      flows: [
+        { edge: 's-e', label: 'strong', tone: 'good' }, { edge: 'e-e', label: 'strong', tone: 'good', delay: 0.3 },
+        { edge: 'm-e', label: 'weak', tone: 'warn', delay: 0.6, duration: 3 }, { edge: 'a-ans', label: '30', tone: 'bad', delay: 1 },
+      ],
+      subs: { ans: '"30 days" ✗' },
+      states: { mid: 'warn', ans: 'bad', start: 'good', end: 'good' },
+      takeaway: 'Long context is not perfect recall. The middle is the weakest spot.',
+    },
+    {
+      title: 'The window is a budget, not a guarantee',
+      text: [
+        'Next week the firm adds the 80-page amendment and asks follow-ups. Contract, amendment, chat history and room for the reply now need 230k tokens, more than the window.',
+        'Something has to be dropped, and if your app truncates silently it may drop exactly the page that matters. Count tokens before you send.',
+      ],
+      focus: ['win', 'start', 'mid', 'end'],
+      subs: { end: 'pp. 280–300 + 80-page amendment + chat history' },
+      states: { end: 'bad' },
+      metrics: [{ label: 'Needed', value: '230k tokens', tone: 'bad' }, { label: 'Window', value: '200k tokens' }],
+      callout: { node: 'end', text: 'Over budget by 30k: something gets cut', below: true },
+    },
+    {
+      title: 'Send less, and put it where the model looks',
+      text: [
+        'The fix is retrieval, not a bigger window: find the 8 most relevant pages (about 6,000 tokens), put them near the top, and the question at the end.',
+        'The model now answers "90 days, §14.2" in under 2 seconds, at a fraction of the cost. Tell the customer: a big window is a ceiling, not a strategy.',
+      ],
+      focus: ['start', 'end', 'emb', 'attn', 'ans', 's-e', 'e-e', 'e-a', 'a-ans'],
+      flows: [{ edge: 's-e', label: '8 pages', tone: 'good' }, { edge: 'e-e', label: 'Q', delay: 0.3 }, { edge: 'e-a', delay: 0.5 }, { edge: 'a-ans', label: '90', tone: 'good', delay: 1 }],
+      subs: { start: 'retrieved: §14.2 + 7 related pages', mid: 'not sent', ans: '"90 days, §14.2" ✓', end: 'the question, placed last' },
+      states: { start: 'good', ans: 'good', end: 'good' },
+      metrics: [{ label: 'Prompt', value: '6k tokens', tone: 'good' }, { label: 'Latency', value: '1.8 s', tone: 'good' }, { label: 'Cost / question', value: '≈ 25× less', tone: 'good' }],
+      takeaway: 'Short, relevant context beats a stuffed window.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A 120k-token document fits the 200k window, yet the model misses a key fact on page 60. What is the likely cause?',
+      options: ['The document was too short', 'Lost in the middle: facts mid-context get less attention', 'Temperature was 0', 'The embedding model is different from the LLM'],
+      answer: 1,
+      why: 'Long-context models use the start and end of the prompt more reliably than the middle. Retrieve and reorder the relevant part instead.',
+    },
+    {
+      q: 'Why do longer prompts cost more time, not just more money?',
+      options: ['Self-attention compares tokens pairwise, so work grows quickly with length', 'The model reads the prompt one word per second', 'Longer prompts always produce longer answers', 'The tokenizer is slow'],
+      answer: 0,
+      why: 'Every token attends to every other, so the prompt-processing work grows roughly with the square of its length.',
+    },
+  ],
+  readMore: [
+    { title: 'How does the Context Window work?', url: 'https://outcomeschool.com/blog/context-window' },
+    { title: 'What is the Lost in the Middle Problem in LLMs?', url: 'https://outcomeschool.com/blog/lost-in-the-middle-problem-in-llms' },
+    { title: 'What is Self Attention in Transformers?', url: 'https://outcomeschool.com/blog/self-attention-in-transformers' },
+    { title: 'What are Embeddings?', url: 'https://outcomeschool.com/blog/what-are-embeddings' },
+  ],
+});
+
