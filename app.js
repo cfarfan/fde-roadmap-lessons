@@ -109,8 +109,9 @@
           <p>${esc(t('n.lessons', { n: ls.length }))} · ${esc(t('n.readings', { n: s.links.length }))}</p>
           <div class="bar"><i style="width:${ls.length ? d / ls.length * 100 : 0}%"></i></div></a>`;
       }).join('')}</div>
-      <p class="lede" style="margin-top:24px;font-size:13px">${esc(t('home.keys', { left: '\u0001', right: '\u0002', slash: '\u0003' }))
-        .replace('\u0001', '<span class="kbd">←</span>').replace('\u0002', '<span class="kbd">→</span>').replace('\u0003', '<span class="kbd">/</span>')}</p>`;
+      <p class="lede" style="margin-top:24px;font-size:13px">${esc(t('home.keys', { left: '\u0001', right: '\u0002', slash: '\u0003', theme: '\u0004' }))
+        .replace('\u0001', '<span class="kbd">←</span>').replace('\u0002', '<span class="kbd">→</span>').replace('\u0003', '<span class="kbd">/</span>')
+        .replace('\u0004', '<span class="kbd">Alt+T</span>')}</p>`;
   }
 
   function viewStep(s) {
@@ -353,6 +354,7 @@
     if (anim) cancelAnimationFrame(anim.raf);
     D.gTokens.innerHTML = '';
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pixel = document.documentElement.dataset.theme === '8bit';   // square tokens that hop on a 6px grid
     const toks = [];
     flows.forEach((f, idx) => {
       const path = D.parts.paths.get(f.edge); if (!path) { console.warn('flow on unknown edge', f); return; }
@@ -362,7 +364,8 @@
       for (let k = 0; k < count; k++) {
         const g = el('g', { class: 'd-token' }, D.gTokens);
         if (f.label && k === 0) { const lp = pill(g, 'tok'); lp.setAttribute('transform', 'translate(0,-20)'); setPill(lp, f.label); }
-        el('circle', { r: f.size || 6.5, fill: color }, g);
+        if (pixel) el('rect', { x: -6, y: -6, width: 12, height: 12, fill: color }, g);
+        else el('circle', { r: f.size || 6.5, fill: color }, g);
         toks.push({ g, path, len, f, offset: (f.delay ?? idx * 0.35) + k * ((f.duration || 1.6) / count) });
       }
     });
@@ -379,7 +382,8 @@
         if (u > 1 || before) { tk.g.style.opacity = 0; continue; }
         if (tk.f.reverse) u = 1 - u;
         const p = tk.path.getPointAtLength(u * tk.len);
-        tk.g.setAttribute('transform', `translate(${p.x},${p.y})`);
+        const x = pixel ? Math.round(p.x / 6) * 6 : p.x, y = pixel ? Math.round(p.y / 6) * 6 : p.y;
+        tk.g.setAttribute('transform', `translate(${x},${y})`);
         tk.g.style.opacity = tk.f.once && s - tk.offset > dur ? 0 : 1;
       }
       anim.raf = requestAnimationFrame(frame);
@@ -522,12 +526,37 @@
     if (e.key === 'ArrowRight') { e.preventDefault(); $('#next').click(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(current.l, current.i - 1); }
   });
-  $('#themeBtn').onclick = () => {
-    const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.dataset.theme = dark ? 'light' : 'dark';
-    localStorage.setItem('fr.theme', document.documentElement.dataset.theme);
-    if (current) { const { l, i } = current; current = null; viewLesson(l, i); } // rebuild so marker colors follow the theme
-  };
+  // ---------- themes ----------
+  // ids match [data-theme] blocks in styles.css / themes.css; no data-theme means "follow the system" (light or dark)
+  const THEMES = ['light', 'dark', 'citrus', 'bubblegum', 'synthwave', 'volt', '8bit'];
+  const root = document.documentElement;
+  const currentTheme = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const themeName = id => t('theme.' + id);
+  let toastTimer = null;
+  function toast(html) {
+    let el = $('#toast');
+    if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.innerHTML = html; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 1600);
+  }
+  function labelThemeButton() {
+    const b = $('#themeBtn');
+    b.textContent = t('theme.button', { name: themeName(currentTheme()) });
+    b.title = t('theme.hint');
+  }
+  function setTheme(id) {
+    root.dataset.theme = id;
+    localStorage.setItem('fr.theme', id);
+    labelThemeButton();
+    toast(`${esc(t('theme.button', { name: themeName(id) }))}<small>Alt+T</small>`);
+    if (current) { const { l, i } = current; current = null; viewLesson(l, i); }   // rebuild: token colors and shapes follow the theme
+  }
+  const cycleTheme = step => setTheme(THEMES[(THEMES.indexOf(currentTheme()) + step + THEMES.length) % THEMES.length]);
+  $('#themeBtn').onclick = () => cycleTheme(1);
+  document.addEventListener('keydown', e => {                    // Alt+T next theme, Alt+Shift+T previous; works anywhere
+    if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT') { e.preventDefault(); cycleTheme(e.shiftKey ? -1 : 1); }
+  });
+  labelThemeButton();
   let resetArmed = null;                     // two clicks to reset, no blocking dialog
   $('#resetBtn').onclick = e => {
     const b = e.currentTarget;

@@ -24,7 +24,7 @@ FR_I18N.ui.en = {
   'home.continue': 'Continue: {title} →',
   'home.start': 'Start from the beginning',
   'home.modules': 'Modules',
-  'home.keys': 'Keyboard: {left} / {right} move through a lesson, {slash} searches. Progress is saved in this browser only.', // (HTML)
+  'home.keys': 'Keyboard: {left} / {right} move through a lesson, {slash} searches, {theme} switches the theme. Progress is saved in this browser only.', // (HTML)
   'crumbs.home': 'Home',
   'step.lessons': 'Lessons',
   'step.noLessons': 'No lessons yet.',
@@ -52,6 +52,8 @@ FR_I18N.ui.en = {
   'kind.user': 'user', 'kind.client': 'client', 'kind.customer': 'customer', 'kind.human': 'human', 'kind.app': 'app',
   'kind.service': 'service', 'kind.agent': 'agent', 'kind.model': 'model', 'kind.tool': 'tool', 'kind.data': 'data',
   'kind.infra': 'infra', 'kind.external': 'external', 'kind.metric': 'metric',
+  'theme.button': 'Theme: {name}', 'theme.hint': 'Alt+T switches the theme',
+  'theme.light': 'Light', 'theme.dark': 'Dark', 'theme.citrus': 'Citrus', 'theme.bubblegum': 'Bubblegum', 'theme.synthwave': 'Synthwave', 'theme.volt': 'Volt', 'theme.8bit': '8-bit',
 };
 
 FR_I18N.ui.es = {
@@ -78,7 +80,7 @@ FR_I18N.ui.es = {
   'home.continue': 'Continuar: {title} →',
   'home.start': 'Empezar desde el principio',
   'home.modules': 'Módulos',
-  'home.keys': 'Teclado: {left} / {right} avanzan por una lección, {slash} busca. El progreso se guarda solo en este navegador.',
+  'home.keys': 'Teclado: {left} / {right} avanzan por una lección, {slash} busca, {theme} cambia el tema. El progreso se guarda solo en este navegador.',
   'crumbs.home': 'Inicio',
   'step.lessons': 'Lecciones',
   'step.noLessons': 'Aún no hay lecciones.',
@@ -106,6 +108,8 @@ FR_I18N.ui.es = {
   'kind.user': 'usuario', 'kind.client': 'cliente', 'kind.customer': 'cliente', 'kind.human': 'persona', 'kind.app': 'app',
   'kind.service': 'servicio', 'kind.agent': 'agente', 'kind.model': 'modelo', 'kind.tool': 'herramienta', 'kind.data': 'datos',
   'kind.infra': 'infra', 'kind.external': 'externo', 'kind.metric': 'métrica',
+  'theme.button': 'Tema: {name}', 'theme.hint': 'Alt+T cambia el tema',
+  'theme.light': 'Claro', 'theme.dark': 'Oscuro', 'theme.citrus': 'Cítrico', 'theme.bubblegum': 'Chicle', 'theme.synthwave': 'Synthwave', 'theme.volt': 'Volt', 'theme.8bit': '8 bits',
 };
 
 FR_I18N.ui['pt-BR'] = {
@@ -132,7 +136,7 @@ FR_I18N.ui['pt-BR'] = {
   'home.continue': 'Continuar: {title} →',
   'home.start': 'Começar do início',
   'home.modules': 'Módulos',
-  'home.keys': 'Teclado: {left} / {right} avançam pela lição, {slash} busca. O progresso fica salvo só neste navegador.',
+  'home.keys': 'Teclado: {left} / {right} avançam pela lição, {slash} busca, {theme} troca o tema. O progresso fica salvo só neste navegador.',
   'crumbs.home': 'Início',
   'step.lessons': 'Lições',
   'step.noLessons': 'Ainda não há lições.',
@@ -160,6 +164,8 @@ FR_I18N.ui['pt-BR'] = {
   'kind.user': 'usuário', 'kind.client': 'cliente', 'kind.customer': 'cliente', 'kind.human': 'pessoa', 'kind.app': 'app',
   'kind.service': 'serviço', 'kind.agent': 'agente', 'kind.model': 'modelo', 'kind.tool': 'ferramenta', 'kind.data': 'dados',
   'kind.infra': 'infra', 'kind.external': 'externo', 'kind.metric': 'métrica',
+  'theme.button': 'Tema: {name}', 'theme.hint': 'Alt+T troca o tema',
+  'theme.light': 'Claro', 'theme.dark': 'Escuro', 'theme.citrus': 'Cítrico', 'theme.bubblegum': 'Chiclete', 'theme.synthwave': 'Synthwave', 'theme.volt': 'Volt', 'theme.8bit': '8 bits',
 };
 
 FR_I18N.ui.de = {
@@ -186,7 +192,7 @@ FR_I18N.ui.de = {
   'home.continue': 'Weiter: {title} →',
   'home.start': 'Von vorne beginnen',
   'home.modules': 'Module',
-  'home.keys': 'Tastatur: {left} / {right} blättern durch eine Lektion, {slash} sucht. Der Fortschritt wird nur in diesem Browser gespeichert.',
+  'home.keys': 'Tastatur: {left} / {right} blättern durch eine Lektion, {slash} sucht, {theme} wechselt das Design. Der Fortschritt wird nur in diesem Browser gespeichert.',
   'crumbs.home': 'Start',
   'step.lessons': 'Lektionen',
   'step.noLessons': 'Noch keine Lektionen.',
@@ -214,6 +220,8 @@ FR_I18N.ui.de = {
   'kind.user': 'Nutzer', 'kind.client': 'Client', 'kind.customer': 'Kunde', 'kind.human': 'Mensch', 'kind.app': 'App',
   'kind.service': 'Dienst', 'kind.agent': 'Agent', 'kind.model': 'Modell', 'kind.tool': 'Tool', 'kind.data': 'Daten',
   'kind.infra': 'Infra', 'kind.external': 'extern', 'kind.metric': 'Metrik',
+  'theme.button': 'Design: {name}', 'theme.hint': 'Alt+T wechselt das Design',
+  'theme.light': 'Hell', 'theme.dark': 'Dunkel', 'theme.citrus': 'Zitrus', 'theme.bubblegum': 'Kaugummi', 'theme.synthwave': 'Synthwave', 'theme.volt': 'Volt', 'theme.8bit': '8-Bit',
 };
 
 FR_I18N.ui.ja = {
@@ -240,7 +248,7 @@ FR_I18N.ui.ja = {
   'home.continue': '続きから: {title} →',
   'home.start': '最初から始める',
   'home.modules': 'モジュール',
-  'home.keys': 'キーボード: {left} / {right} でレッスンを移動、{slash} で検索。進捗はこのブラウザにのみ保存されます。',
+  'home.keys': 'キーボード: {left} / {right} でレッスンを移動、{slash} で検索、{theme} でテーマ切替。進捗はこのブラウザにのみ保存されます。',
   'crumbs.home': 'ホーム',
   'step.lessons': 'レッスン',
   'step.noLessons': 'レッスンはまだありません。',
@@ -268,4 +276,6 @@ FR_I18N.ui.ja = {
   'kind.user': 'ユーザー', 'kind.client': 'クライアント', 'kind.customer': '顧客', 'kind.human': '担当者', 'kind.app': 'アプリ',
   'kind.service': 'サービス', 'kind.agent': 'エージェント', 'kind.model': 'モデル', 'kind.tool': 'ツール', 'kind.data': 'データ',
   'kind.infra': 'インフラ', 'kind.external': '外部', 'kind.metric': '指標',
+  'theme.button': 'テーマ: {name}', 'theme.hint': 'Alt+T でテーマを切り替え',
+  'theme.light': 'ライト', 'theme.dark': 'ダーク', 'theme.citrus': 'シトラス', 'theme.bubblegum': 'バブルガム', 'theme.synthwave': 'シンセウェイブ', 'theme.volt': 'ボルト', 'theme.8bit': '8ビット',
 };
