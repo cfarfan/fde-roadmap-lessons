@@ -227,3 +227,113 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'shadow-rollout-llmops',
+  step: 12,
+  title: 'Shipping a new model: shadow, canary, LLMOps',
+  summary: 'Test a cheaper model on real traffic without any customer seeing it, then roll it out safely.',
+  nodes: [
+    { id: 'users', label: 'Customers', sub: '120k chats a week', kind: 'user', x: 110, y: 270, w: 160 },
+    { id: 'router', label: 'Traffic router', sub: 'decides who answers', kind: 'service', x: 345, y: 270, w: 170 },
+    { id: 'v1', label: 'Model v1', sub: 'live · 100%', kind: 'model', tag: 'current', x: 610, y: 115, w: 190 },
+    { id: 'v2', label: 'Model v2', sub: 'fine-tuned, 60% cheaper', kind: 'model', tag: 'candidate', x: 610, y: 425, w: 190, appear: 1 },
+    { id: 'cmp', label: 'Compare', sub: 'judge + rule checks', kind: 'metric', x: 855, y: 270, w: 150, appear: 2 },
+    { id: 'bundle', label: 'Release bundle', sub: 'prompt · model · index · tools', kind: 'data', x: 300, y: 455, w: 180, appear: 5 },
+  ],
+  edges: [
+    { id: 'u-r', from: 'users', to: 'router', label: 'chat' },
+    { id: 'r-v1', from: 'router', to: 'v1', label: 'live' },
+    { id: 'r-v2s', from: 'router', to: 'v2', label: 'shadow copy', dashed: true, appear: 1, hide: 3 },
+    { id: 'r-v2', from: 'router', to: 'v2', label: '5% live', appear: 3 },
+    { id: 'v1-c', from: 'v1', to: 'cmp', appear: 2 },
+    { id: 'v2-c', from: 'v2', to: 'cmp', appear: 2 },
+    { id: 'b-v2', from: 'bundle', to: 'v2', label: 'deploy', appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'A cheaper model is ready. Now what?',
+      text: [
+        'A telecom\'s support bot handles 120,000 chats a week on model v1. The team has a fine-tuned v2 that is 60% cheaper and scores the same on the offline eval set.',
+        'The offline set has 400 questions. Real customers ask things nobody wrote down. Flipping the switch would be a bet, not a release.',
+      ],
+      focus: ['users', 'router', 'v1', 'u-r', 'r-v1'],
+      flows: [{ edge: 'u-r', label: 'chat' }, { edge: 'r-v1', label: 'chat', delay: 0.7 }],
+      metrics: [{ label: 'v1 cost', value: '$9.2k / wk', tone: 'warn' }, { label: 'Offline eval', value: 'v1 = v2', tone: 'info' }],
+    },
+    {
+      title: 'Shadow: v2 answers, nobody sees it',
+      text: [
+        'In a <b>shadow deployment</b>, the router copies every real request to v2 as well. v1\'s answer goes to the customer as usual; v2\'s answer is only stored.',
+        'Customers are never exposed to v2, yet v2 is tested on 100% of real traffic. The only cost is the extra inference.',
+      ],
+      focus: ['router', 'v1', 'v2', 'r-v1', 'r-v2s'],
+      flows: [{ edge: 'r-v1', label: 'chat' }, { edge: 'r-v2s', label: 'copy', tone: 'info' }],
+      states: { v2: 'pulse' },
+      subs: { v2: 'shadow · answers stored' },
+    },
+    {
+      title: 'Compare the pairs, find the gap',
+      text: [
+        'Over two weeks, 180,000 answer pairs are compared by an LLM judge plus rule checks (refund amounts, plan names). v2 is as good or better on 96% of them.',
+        'But on billing disputes it quotes wrong refund amounts 23% of the time. The team adds 800 billing examples, retrains and shadows again. Zero customers were affected.',
+      ],
+      focus: ['v1', 'v2', 'cmp', 'v1-c', 'v2-c'],
+      flows: [{ edge: 'v1-c', label: 'A' }, { edge: 'v2-c', label: 'B', tone: 'bad', delay: 0.4 }],
+      states: { v2: 'bad', cmp: 'warn' },
+      metrics: [{ label: 'Equal or better', value: '96%', tone: 'good' }, { label: 'Billing disputes', value: '23% wrong', tone: 'bad' }],
+    },
+    {
+      title: 'Canary: 5% of real customers',
+      text: [
+        'With billing fixed, v2 now answers 5% of customers for real. The team watches the numbers that matter: customer rating, escalations to humans, latency, cost.',
+        'Rollback is automatic: if escalations rise more than 2 points, the router sends everyone back to v1 within a minute.',
+      ],
+      focus: ['router', 'v1', 'v2', 'r-v1', 'r-v2'],
+      flows: [{ edge: 'r-v1', label: '95%' }, { edge: 'r-v2', label: '5%', tone: 'good', delay: 0.5 }],
+      states: { v2: 'warn' },
+      subs: { v2: 'canary · 5% live', v1: 'live · 95%' },
+      metrics: [{ label: 'Escalations', value: '11.8% vs 12.1%', tone: 'good' }, { label: 'Auto rollback', value: '+2 pts', tone: 'info' }],
+    },
+    {
+      title: 'Ramp up, keep the old one warm',
+      text: [
+        'Over a week the share goes 25%, 50%, 100%. v1 stays deployed for two more weeks as a standby, so a rollback is a router setting, not a redeploy.',
+      ],
+      focus: ['router', 'v1', 'v2', 'r-v2', 'r-v1'],
+      flows: [{ edge: 'r-v2', label: '100%', tone: 'good', count: 3 }],
+      labels: { 'r-v2': '100% live', 'r-v1': 'standby' },
+      states: { v2: 'good' },
+      subs: { v2: 'live · 100%', v1: 'standby · 0%' },
+      metrics: [{ label: 'Weekly cost', value: '$9.2k → $3.7k', tone: 'good' }],
+    },
+    {
+      title: 'LLMOps: everything is a release',
+      text: [
+        'Classic MLOps versions the model, its features and its training data. LLMOps adds more moving parts: the prompt, the retrieval index, tool definitions, guardrails and judge-based evals.',
+        'Changing any one of them can change answers, so they ship together as one versioned bundle through the same shadow → canary → ramp path. Even a one-line prompt edit.',
+      ],
+      focus: ['bundle', 'v2', 'b-v2'],
+      flows: [{ edge: 'b-v2', label: 'v2.3', tone: 'accent' }],
+      states: { bundle: 'good' },
+      takeaway: 'Test new models on real traffic in the shadows first; treat prompts and indexes as releases too.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'What is the key property of a shadow deployment?',
+      options: ['A small share of customers sees the new model', 'The new model gets a copy of real traffic but its answers are never shown to customers', 'The new model runs only on the offline eval set', 'Both models answer and the customer picks one'],
+      answer: 1,
+      why: 'Shadow means real inputs with zero customer exposure. Showing it to a small share of users is a canary, the next stage.',
+    },
+    {
+      q: 'Which of these is an LLMOps concern that classic MLOps usually does not have?',
+      options: ['Versioning the model weights', 'Monitoring latency', 'Versioning prompts and the retrieval index as part of a release', 'Rolling back a bad deployment'],
+      answer: 2,
+      why: 'Prompts, retrieval indexes and tool definitions change model behavior without touching weights, so LLMOps must version and test them like code.',
+    },
+  ],
+  readMore: [
+    { title: 'How does shadow deployment work?', url: 'https://outcomeschool.com/blog/shadow-deployment' },
+    { title: 'How do LLMOps and MLOps differ?', url: 'https://outcomeschool.com/blog/llmops-vs-mlops' },
+  ],
+});
