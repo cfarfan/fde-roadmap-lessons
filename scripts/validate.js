@@ -18,7 +18,10 @@ for (const f of files) {
   const want = parseInt(f.match(/step(\d+)/)[1], 10);
   ctx.window.LESSONS.slice(before).forEach(l => { if (l.step !== want) err(l.id, `step ${l.step} is in ${f}`); });
 }
-const steps = ctx.window.ROADMAP.steps, urls = new Set(steps.flatMap(s => s.links.map(k => k.url)));
+const steps = ctx.window.ROADMAP.steps;
+// allowed readMore targets: every reading-list link plus links written inside the step intros
+const urls = new Set([...steps.flatMap(s => s.links.map(k => k.url)),
+  ...steps.flatMap(s => s.intro.flatMap(t => [...t.matchAll(/\((https?:[^)]+)\)/g)].map(m => m[1])))]);
 const ids = new Set();
 const wrapCount = (t, max) => { let n = 0, cur = ''; for (const w of String(t).split(/\s+/)) { if ((cur + ' ' + w).trim().length > max && cur) { n++; cur = w; } else cur = (cur + ' ' + w).trim(); } return n + (cur ? 1 : 0); };
 for (const l of ctx.window.LESSONS) {
