@@ -109,3 +109,118 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'agent-loop-react',
+  step: 6,
+  title: 'The agent loop: think, act, observe, stop',
+  summary: 'An IT helpdesk agent fixes a VPN problem in three tool calls, and knows when to stop.',
+  nodes: [
+    { id: 'user', label: 'Employee', sub: '"VPN stopped working this morning"', kind: 'user', x: 120, y: 270, w: 170 },
+    { id: 'llm', label: 'Think', sub: 'LLM picks the next step', kind: 'model', x: 450, y: 120, w: 190 },
+    { id: 'act', label: 'Act', sub: 'lookup_user · check_vpn · reset_cert · open_ticket', kind: 'tool', x: 770, y: 270, w: 200 },
+    { id: 'obs', label: 'Observe', sub: 'tool result added to context', kind: 'service', x: 450, y: 420, w: 190 },
+    { id: 'guard', label: 'Stop rules', sub: 'max 8 steps · $0.50 · 60 s · same call twice → human', kind: 'note', x: 770, y: 450, w: 200, appear: 4 },
+  ],
+  edges: [
+    { id: 'u-l', from: 'user', to: 'llm', label: 'request' },
+    { id: 'l-a', from: 'llm', to: 'act', label: 'action', appear: 1 },
+    { id: 'a-o', from: 'act', to: 'obs', label: 'result', appear: 1 },
+    { id: 'o-l', from: 'obs', to: 'llm', label: 'next turn', appear: 1 },
+    { id: 'l-u', from: 'llm', to: 'user', label: 'final answer', bend: 50, appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'From one call to a loop',
+      text: [
+        'A 3,000-person company puts an agent on its IT helpdesk. An employee writes: "My VPN stopped working this morning."',
+        'A chatbot would answer once. An <b>agent</b> runs a loop: the model chooses a step, your code runs it, the result goes back to the model, and it chooses again, until the task is done.',
+      ],
+      focus: ['user', 'llm', 'u-l'],
+      flows: [{ edge: 'u-l', label: 'ticket' }],
+      metrics: [{ label: 'Tools', value: '4', tone: 'info' }],
+      takeaway: 'Agent = model + tools + a loop + a reason to stop.',
+    },
+    {
+      title: 'Loop 1: find out who and what',
+      text: [
+        'Thought: "I need to know which laptop this is." Action: <code>lookup_user("ana.ruiz")</code>.',
+        'Observation: laptop LT-2231, Windows 11, EU VPN profile. That result is appended to the context for the next turn.',
+      ],
+      focus: ['llm', 'act', 'obs', 'l-a', 'a-o', 'o-l'],
+      flows: [{ edge: 'l-a', label: 'lookup_user' }, { edge: 'a-o', label: 'result', delay: 0.7 }, { edge: 'o-l', label: 'LT-2231', tone: 'good', delay: 1.4 }],
+      subs: { act: 'lookup_user("ana.ruiz")', obs: 'laptop LT-2231 · EU profile' },
+      callout: { node: 'llm', text: 'Thought: which laptop and VPN profile?', below: false },
+      metrics: [{ label: 'Iteration', value: '1' }],
+    },
+    {
+      title: 'Loop 2: diagnose',
+      text: [
+        'With the laptop known, the next thought is to check the VPN gateway. Action: <code>check_vpn("LT-2231")</code>.',
+        'Observation: authentication failing since 06:00, the device certificate expired. The model did not plan this step in advance; the previous observation led to it.',
+      ],
+      focus: ['llm', 'act', 'obs', 'l-a', 'a-o', 'o-l'],
+      flows: [{ edge: 'l-a', label: 'check_vpn' }, { edge: 'a-o', label: 'result', delay: 0.7 }, { edge: 'o-l', label: 'expired', tone: 'warn', delay: 1.4 }],
+      subs: { act: 'check_vpn("LT-2231")', obs: 'cert expired at 06:00' },
+      states: { obs: 'warn' },
+      callout: { node: 'llm', text: 'Thought: is the gateway rejecting this device?', below: false },
+      metrics: [{ label: 'Iteration', value: '2' }],
+    },
+    {
+      title: 'Loop 3: fix it',
+      text: [
+        'Thought: the certificate needs renewing. Action: <code>reset_cert("LT-2231")</code>. Observation: new certificate issued, valid 365 days.',
+        'Interleaving a written thought with each action, and letting each observation shape the next thought, is the <b>ReAct</b> pattern (reason + act).',
+      ],
+      focus: ['llm', 'act', 'obs', 'l-a', 'a-o', 'o-l'],
+      flows: [{ edge: 'l-a', label: 'reset_cert' }, { edge: 'a-o', label: 'result', delay: 0.7 }, { edge: 'o-l', label: 'renewed', tone: 'good', delay: 1.4 }],
+      subs: { act: 'reset_cert("LT-2231")', obs: 'new cert, valid 365 days' },
+      states: { obs: 'good' },
+      callout: { node: 'llm', text: 'Thought: renew the certificate, then confirm.', below: false },
+      metrics: [{ label: 'Iteration', value: '3' }],
+    },
+    {
+      title: 'Every loop needs a way out',
+      text: [
+        'The normal exit: the model replies with text and no tool call. That means "done".',
+        'But models can loop: retrying a failing call, or wandering. So your code also enforces hard limits: a maximum number of steps, a cost budget, a time limit, and a rule that repeating the same call hands the ticket to a human via <code>open_ticket</code>.',
+      ],
+      focus: ['guard', 'llm'],
+      states: { guard: 'pulse' },
+      subs: { llm: 'no tool call this time → done' },
+      metrics: [{ label: 'Steps used', value: '3 of 8', tone: 'good' }, { label: 'Cost so far', value: '$0.03', tone: 'good' }],
+      takeaway: 'The stop condition is code you write, not something you hope the model does.',
+    },
+    {
+      title: 'Answer, and know the variants',
+      text: [
+        'The employee gets: "Your VPN certificate expired at 06:00. I renewed it; reconnect and it should work." Resolved in 9 seconds, with no human involved.',
+        'Variants change the loop\'s shape: <b>plan-and-execute</b> writes the full plan first and then runs it; a <b>reflection</b> agent critiques its own result before answering. Start with plain ReAct and add structure only when traces show you need it.',
+      ],
+      focus: ['llm', 'user', 'l-u'],
+      flows: [{ edge: 'l-u', label: 'fixed', tone: 'good' }],
+      states: { user: 'good' },
+      metrics: [{ label: 'Tool calls', value: '3' }, { label: 'LLM calls', value: '4' }, { label: 'Time', value: '9 s', tone: 'good' }],
+    },
+  ],
+  quiz: [
+    {
+      q: 'An agent keeps calling check_vpn with the same arguments and never finishes. What is the right protection?',
+      options: ['A better system prompt asking it to stop', 'Hard limits in your loop code: max steps, budget, and repeated-call detection that escalates to a human', 'A bigger context window', 'Removing the check_vpn tool'],
+      answer: 1,
+      why: 'Prompts help, but only code limits guarantee the loop ends. Repeated identical calls are a clear signal to stop and escalate.',
+    },
+    {
+      q: 'How does the agent decide its second action in ReAct?',
+      options: ['It was fixed in a plan before the first call', 'From the observation of the first action, added to its context', 'Randomly among the tools', 'The user chooses it'],
+      answer: 1,
+      why: 'In ReAct each observation feeds the next reasoning step, so the path adapts to what the tools return.',
+    },
+  ],
+  readMore: [
+    { title: 'What is an AI Agent Loop?', url: 'https://outcomeschool.com/blog/ai-agent-loop' },
+    { title: 'What is a ReAct Agent?', url: 'https://outcomeschool.com/blog/react-agent' },
+    { title: 'What is a Plan-and-Execute Agent?', url: 'https://outcomeschool.com/blog/plan-and-execute-agent' },
+    { title: 'What is a Reflection Agent?', url: 'https://outcomeschool.com/blog/reflection-agent' },
+  ],
+});
+
