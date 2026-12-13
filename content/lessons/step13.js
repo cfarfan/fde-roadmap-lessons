@@ -105,3 +105,120 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'voice-turn-taking',
+  step: 13,
+  title: 'Turn-taking: endpointing, barge-in, backchannels',
+  summary: 'Decide when the caller is done, stop the moment they interrupt, and ignore the "mm-hmm".',
+  nodes: [
+    { id: 'caller', label: 'Caller', sub: '"My account number is 4471…"', kind: 'user', x: 120, y: 270, w: 180 },
+    { id: 'vad', label: 'Voice activity detector', sub: 'speech or silence?', kind: 'service', x: 360, y: 110, w: 190 },
+    { id: 'turn', label: 'Turn detector', sub: 'is the thought finished?', kind: 'model', x: 610, y: 110, w: 180, appear: 2 },
+    { id: 'llm', label: 'LLM', sub: 'writes the reply', kind: 'model', x: 840, y: 270, w: 160 },
+    { id: 'tts', label: 'TTS playback', sub: 'speaking to the caller', kind: 'service', x: 610, y: 430, w: 180 },
+    { id: 'mem', label: 'Conversation memory', sub: 'what was actually said', kind: 'data', x: 360, y: 430, w: 190, appear: 5 },
+  ],
+  edges: [
+    { id: 'c-v', from: 'caller', to: 'vad', label: 'audio' },
+    { id: 'v-l', from: 'vad', to: 'llm', label: '500 ms silence = done', hide: 2 },
+    { id: 'v-t', from: 'vad', to: 'turn', appear: 2 },
+    { id: 't-l', from: 'turn', to: 'llm', label: 'turn over', appear: 2 },
+    { id: 'l-tts', from: 'llm', to: 'tts', label: 'reply' },
+    { id: 'tts-c', from: 'tts', to: 'caller', label: 'audio' },
+    { id: 'v-tts', from: 'vad', to: 'tts', label: 'stop!', dashed: true, appear: 3 },
+    { id: 'tts-m', from: 'tts', to: 'mem', label: 'heard part', appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'Two people, one phone line',
+      text: [
+        'A utility company\'s billing line takes 5,000 calls a day. A phone call is <b>full duplex</b>: both sides can talk at the same time. A walkie-talkie style (half-duplex) agent that goes deaf while speaking feels robotic.',
+        'So the agent must keep answering two questions: has the caller finished? And are they interrupting me?',
+      ],
+      focus: ['caller', 'tts', 'c-v', 'tts-c'],
+      flows: [{ edge: 'c-v', label: 'voice' }, { edge: 'tts-c', label: 'voice', delay: 0.5 }],
+      metrics: [{ label: 'Calls / day', value: '5,000' }],
+    },
+    {
+      title: 'Silence alone cuts people off',
+      text: [
+        'The simple rule: a voice activity detector waits for 500 ms of silence, then declares the turn over. It is fast, but people pause mid-thought.',
+        'The caller says "My account number is 4471…" and looks at the bill. The agent jumps in with "Sorry, that number is too short." 14% of calls have a cut-off like this.',
+      ],
+      focus: ['caller', 'vad', 'llm', 'c-v', 'v-l'],
+      flows: [{ edge: 'c-v', label: '4471…' }, { edge: 'v-l', label: 'done?', tone: 'bad', delay: 0.7 }],
+      states: { caller: 'bad' },
+      callout: { node: 'caller', text: '…9026 (too late, the agent is already talking)', below: true },
+      metrics: [{ label: 'Calls with a cut-off', value: '14%', tone: 'bad' }],
+    },
+    {
+      title: 'Listen to the words, not just the silence',
+      text: [
+        'A <b>turn detector</b> model looks at the words so far. "My account number is 4471" is clearly unfinished, so it waits up to 2 seconds. "Yes, that\'s right." is complete, so the agent replies after only 200 ms.',
+        'The wait can also adapt to the speaker: fast talkers get shorter timeouts, slow and thoughtful ones longer.',
+      ],
+      focus: ['vad', 'turn', 'llm', 'v-t', 't-l'],
+      flows: [{ edge: 'v-t', label: 'pause' }, { edge: 't-l', label: 'done', tone: 'good', delay: 0.7 }],
+      states: { turn: 'good' },
+      subs: { caller: '"…4471… 9026."' },
+      metrics: [{ label: 'Calls with a cut-off', value: '14% → 2%', tone: 'good' }, { label: 'Reply gap on clear ends', value: '200 ms', tone: 'good' }],
+    },
+    {
+      title: 'Barge-in: stop talking right away',
+      text: [
+        'The agent is reading out three payment options. Halfway through the first, the caller says "the direct debit one". That is a <b>barge-in</b>.',
+        'The detector hears speech while the agent is talking and sends stop: playback halts within about 150 ms, the LLM\'s unfinished reply is cancelled, and queued audio is thrown away.',
+      ],
+      focus: ['caller', 'vad', 'tts', 'c-v', 'v-tts'],
+      flows: [{ edge: 'c-v', label: 'speech' }, { edge: 'v-tts', label: 'stop', tone: 'bad', delay: 0.5 }],
+      states: { tts: 'bad' },
+      subs: { caller: '"The direct debit one."', tts: 'stopped mid-sentence' },
+      metrics: [{ label: 'Stop time', value: '≈ 150 ms', tone: 'good' }],
+    },
+    {
+      title: 'Not every sound is an interruption',
+      text: [
+        'A cough, a TV, or a polite "mm-hmm" should not stop the agent. Those little "I\'m listening" sounds are <b>backchannels</b>.',
+        'Require real words and at least about 300 ms of speech before stopping. If the agent did stop and the caller then says nothing, treat it as a false interruption and resume the sentence.',
+      ],
+      focus: ['caller', 'vad', 'tts', 'c-v'],
+      flows: [{ edge: 'c-v', label: 'mm-hmm', tone: 'info' }],
+      states: { tts: 'good' },
+      subs: { caller: '"mm-hmm"', tts: 'keeps speaking' },
+      callout: { node: 'vad', text: 'short + no real words → ignore', below: true },
+    },
+    {
+      title: 'Remember only what the caller heard',
+      text: [
+        'After the barge-in, the LLM had written all three options, but the caller heard only half of the first. If memory keeps the full text, the agent later says "as I mentioned, option three…" which the caller never heard.',
+        'The playback component reports exactly where it stopped, and the memory is cut there.',
+      ],
+      focus: ['tts', 'mem', 'tts-m'],
+      flows: [{ edge: 'tts-m', label: 'cut', tone: 'good' }],
+      states: { mem: 'good' },
+      subs: { mem: 'trimmed to the heard part' },
+      takeaway: 'Good turn-taking = wait for finished thoughts, stop instantly for real interruptions, ignore the rest.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Callers keep getting cut off while reading out long numbers. What is the best fix?',
+      options: ['Shorten the silence timeout to 200 ms', 'Use a turn detector that sees the sentence is unfinished and waits longer', 'Disable barge-in', 'Use a faster LLM'],
+      answer: 1,
+      why: 'Silence alone cannot tell a pause from an ending. Looking at the words lets the agent wait longer only when the thought is incomplete.',
+    },
+    {
+      q: 'While the agent speaks, the caller says "mm-hmm". What should happen?',
+      options: ['Stop immediately and ask what they meant', 'Keep speaking: it is a backchannel, not an interruption', 'End the call', 'Restart the sentence from the beginning'],
+      answer: 1,
+      why: 'Backchannels signal "I\'m listening". Stopping for them makes the agent feel jumpy.',
+    },
+  ],
+  readMore: [
+    { title: 'What is turn-taking in a voice AI agent?', url: 'https://outcomeschool.com/blog/what-is-turn-taking-in-a-voice-ai-agent' },
+    { title: 'How does endpointing decide when the user has finished speaking?', url: 'https://outcomeschool.com/blog/endpointing-in-voice-agents' },
+    { title: 'What is barge-in in a voice AI agent?', url: 'https://outcomeschool.com/blog/what-is-barge-in-in-a-voice-ai-agent' },
+    { title: 'What are backchannels, and why should "mm-hmm" not stop the agent?', url: 'https://outcomeschool.com/blog/backchannels-in-voice-agents' },
+  ],
+});
+
