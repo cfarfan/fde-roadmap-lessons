@@ -117,3 +117,135 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'chain-of-thought-prompt-chaining',
+  step: 4,
+  title: 'Chain-of-thought and prompt chaining',
+  summary: 'Make an insurance coverage decision reliable by letting the model reason, vote, and work in small checked steps.',
+  nodes: [
+    { id: 'claim', label: 'Claim file', sub: 'water damage, 14 pages', kind: 'data', x: 120, y: 110, w: 160 },
+    { id: 'llm1', label: 'LLM', sub: '"Is this covered? yes / no"', kind: 'model', x: 380, y: 110, w: 190, hide: 3 },
+    { id: 'vote', label: 'Majority vote', sub: 'over 5 samples', kind: 'service', x: 620, y: 110, w: 160, appear: 2, hide: 3 },
+    { id: 'out', label: 'Decision', sub: 'covered / not covered', kind: 'app', x: 850, y: 110, w: 160 },
+    { id: 'ex', label: '1 · Extract facts', sub: 'date, cause, policy no.', kind: 'model', x: 115, y: 400, w: 160, appear: 3 },
+    { id: 'gate', label: 'Check in code', sub: 'fields present? policy active?', kind: 'tool', x: 340, y: 400, w: 160, appear: 3 },
+    { id: 'cov', label: '2 · Coverage check', sub: 'facts + 3 policy clauses', kind: 'model', x: 565, y: 400, w: 160, appear: 3 },
+    { id: 'letter', label: '3 · Draft letter', sub: 'decision + cited clause', kind: 'model', x: 790, y: 400, w: 160, appear: 3 },
+    { id: 'adj', label: 'Adjuster', sub: 'handles the odd ones', kind: 'human', x: 340, y: 255, w: 150, appear: 4 },
+  ],
+  edges: [
+    { id: 'c-l', from: 'claim', to: 'llm1', label: 'whole file', hide: 3 },
+    { id: 'l-o', from: 'llm1', to: 'out', label: 'answer', hide: 2 },
+    { id: 'l-v', from: 'llm1', to: 'vote', label: '5 runs', appear: 2 },
+    { id: 'v-o', from: 'vote', to: 'out', label: '4 of 5', appear: 2 },
+    { id: 'c-ex', from: 'claim', to: 'ex', label: 'file', appear: 3 },
+    { id: 'ex-g', from: 'ex', to: 'gate', appear: 3 },
+    { id: 'g-c', from: 'gate', to: 'cov', appear: 3 },
+    { id: 'c-le', from: 'cov', to: 'letter', appear: 3 },
+    { id: 'le-o', from: 'letter', to: 'out', label: 'decision + letter', appear: 3 },
+    { id: 'g-a', from: 'gate', to: 'adj', label: 'missing data', appear: 4 },
+  ],
+  steps: [
+    {
+      title: 'One prompt, one shaky answer',
+      text: [
+        'An insurer\'s adjusters review 340 water-damage claims a week. The first prototype sends the whole claim file to the model and asks: "Is this covered? Answer yes or no."',
+        'Against 150 past claims with known outcomes, it agrees with the adjusters 78% of the time, and nobody can see <em>why</em> it said what it said.',
+      ],
+      focus: ['claim', 'llm1', 'out', 'c-l', 'l-o'],
+      flows: [{ edge: 'c-l', label: 'file' }, { edge: 'l-o', label: 'yes', tone: 'warn', delay: 0.8 }],
+      states: { out: 'warn' },
+      metrics: [{ label: 'Agreement', value: '78%', tone: 'warn' }, { label: 'Calls per claim', value: '1' }],
+    },
+    {
+      title: 'Chain-of-thought: reason before answering',
+      text: [
+        'Change the instruction: first list the facts (date, cause, how long the leak ran), then quote the policy clause that applies, then give the decision.',
+        'Writing the steps out lets the model build on its own intermediate results instead of jumping to a verdict. Agreement rises to 86%, and the adjuster can now read the reasoning and spot where it went wrong.',
+      ],
+      focus: ['claim', 'llm1', 'out', 'c-l', 'l-o'],
+      flows: [{ edge: 'c-l', label: 'file' }, { edge: 'l-o', label: 'reasons + no', tone: 'good', delay: 0.8 }],
+      subs: { llm1: 'facts → clause → decision' },
+      states: { out: 'good' },
+      callout: { node: 'llm1', text: 'Leak ran ~3 weeks. Clause 7.3 excludes gradual seepage. → Not covered.', below: true },
+      metrics: [{ label: 'Agreement', value: '86%', tone: 'good' }],
+    },
+    {
+      title: 'Self-consistency: ask five times, take the majority',
+      text: [
+        'For borderline claims, run the same reasoning prompt five times with some randomness (temperature 0.7) and keep the most common decision. A single unlucky reasoning path gets outvoted.',
+        'It costs five times as much per claim, so use it where a wrong answer is expensive, not everywhere.',
+      ],
+      focus: ['llm1', 'vote', 'out', 'l-v', 'v-o'],
+      flows: [
+        { edge: 'l-v', label: 'no', tone: 'good', delay: 0 },
+        { edge: 'l-v', label: 'no', tone: 'good', delay: 0.3 },
+        { edge: 'l-v', label: 'yes', tone: 'bad', delay: 0.6 },
+        { edge: 'l-v', label: 'no', tone: 'good', delay: 0.9 },
+        { edge: 'l-v', label: 'no', tone: 'good', delay: 1.2 },
+        { edge: 'v-o', label: 'no', tone: 'good', delay: 1.6 },
+      ],
+      metrics: [{ label: 'Agreement', value: '89%', tone: 'good' }, { label: 'Cost per claim', value: '5×', tone: 'warn' }],
+      takeaway: 'Self-consistency buys accuracy with money: use it on the decisions that matter.',
+    },
+    {
+      title: 'Prompt chaining: split the job',
+      text: [
+        'The big prompt is still doing three jobs at once: read 14 pages, judge coverage, write a letter to the customer. When it fails you cannot tell which part broke.',
+        'So you split it into a <b>chain</b> of three small calls. Each one has a narrow prompt and a structured output that becomes the next one\'s input.',
+      ],
+      focus: ['claim', 'ex', 'gate', 'cov', 'letter', 'out', 'c-ex', 'ex-g', 'g-c', 'c-le', 'le-o'],
+      flows: [
+        { edge: 'c-ex', label: 'file' },
+        { edge: 'ex-g', label: 'facts', delay: 0.5 },
+        { edge: 'g-c', label: 'ok', tone: 'good', delay: 1.0 },
+        { edge: 'c-le', label: 'not cov.', delay: 1.5 },
+        { edge: 'le-o', label: 'letter', tone: 'good', delay: 2.0 },
+      ],
+      metrics: [{ label: 'Calls per claim', value: '3', tone: 'info' }],
+    },
+    {
+      title: 'Plain code between the links',
+      text: [
+        'Between steps you can run ordinary code. After extraction, check that the date of loss and policy number exist and that the policy was active that day.',
+        'If a check fails, the claim goes to an adjuster instead of reaching the coverage step with bad input. This is the biggest practical win of chaining: errors stop where they happen.',
+      ],
+      focus: ['ex', 'gate', 'adj', 'ex-g', 'g-a'],
+      flows: [{ edge: 'ex-g', label: 'facts' }, { edge: 'g-a', label: 'no date', tone: 'warn', delay: 0.7 }],
+      states: { gate: 'pulse', adj: 'warn' },
+      metrics: [{ label: 'Sent to humans', value: '6%', tone: 'warn' }],
+    },
+    {
+      title: 'Each link is testable on its own',
+      text: [
+        'Now you can measure each step separately: extraction is 98% correct, coverage 95%, and the letter always cites the clause the decision used. Overall agreement reaches 94%.',
+        'Fancier methods exist, like <b>Tree of Thoughts</b>, which explores several reasoning branches and prunes the weak ones. They help on planning puzzles, but a clear chain with checks covers most customer workflows.',
+      ],
+      focus: ['ex', 'cov', 'letter', 'out', 'c-le', 'le-o'],
+      states: { ex: 'good', cov: 'good', letter: 'good', out: 'good' },
+      metrics: [{ label: 'Agreement', value: '94%', tone: 'good' }, { label: 'Latency', value: '6.5 s', tone: 'warn' }],
+      takeaway: 'Small prompts with checks in between beat one clever prompt that does everything.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Your chained pipeline gives a wrong decision. Why is that easier to debug than with one big prompt?',
+      options: ['Chains always use a stronger model', 'You can inspect the output of each link and see which step went wrong', 'Chains never make mistakes in extraction', 'Chains run faster, so you can retry more'],
+      answer: 1,
+      why: 'Each link has its own input and output, so you can find the step that broke and fix or test it on its own.',
+    },
+    {
+      q: 'When is self-consistency (sample several times, majority vote) worth it?',
+      options: ['For every request, always', 'For high-stakes decisions where 5× the cost is acceptable', 'Only when temperature is 0', 'Only for creative writing tasks'],
+      answer: 1,
+      why: 'Voting over several reasoning paths raises accuracy but multiplies cost and latency; it pays off when mistakes are expensive. At temperature 0 all samples would be the same.',
+    },
+  ],
+  readMore: [
+    { title: 'How does Chain-of-Thought (CoT) Prompting work?', url: 'https://outcomeschool.com/blog/how-does-chain-of-thought-prompting-work' },
+    { title: 'How does Self-Consistency Prompting work?', url: 'https://outcomeschool.com/blog/self-consistency-prompting' },
+    { title: 'How does Prompt Chaining work?', url: 'https://outcomeschool.com/blog/how-does-prompt-chaining-work' },
+    { title: 'How does Tree of Thoughts work?', url: 'https://outcomeschool.com/blog/how-does-tree-of-thoughts-work' },
+  ],
+});
+
