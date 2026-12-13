@@ -234,3 +234,124 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'distill-and-align',
+  step: 11,
+  title: 'Distillation, RLHF and DPO in one picture',
+  summary: 'Make a small model copy a big one, then tune it toward what humans actually prefer.',
+  groups: [
+    { id: 'g-dist', label: 'Distillation · copy the teacher', x: 20, y: 20, w: 920, h: 190 },
+    { id: 'g-pref', label: 'Preference tuning · learn what people prefer', x: 20, y: 330, w: 920, h: 190, appear: 3 },
+  ],
+  nodes: [
+    { id: 'prompts', label: 'Real customer emails', sub: '50,000 from last quarter', kind: 'data', x: 130, y: 120, w: 180 },
+    { id: 'teacher', label: 'Teacher model', sub: 'large, ~$0.02 per reply', kind: 'model', x: 380, y: 120, w: 180 },
+    { id: 'set', label: 'Teacher answers', sub: '50,000 example replies', kind: 'data', x: 620, y: 120, w: 180, appear: 1 },
+    { id: 'student', label: 'Student model', sub: '8B, ~$0.001 per reply', kind: 'model', x: 840, y: 270, w: 170, appear: 2 },
+    { id: 'agents', label: 'Support agents', sub: 'pick the better reply', kind: 'human', x: 130, y: 430, w: 180, appear: 3 },
+    { id: 'pairs', label: 'Preference pairs', sub: '5,000 chosen vs rejected', kind: 'data', x: 380, y: 430, w: 190, appear: 3 },
+    { id: 'rm', label: 'Reward model', sub: 'scores any reply', kind: 'model', x: 660, y: 430, w: 170, appear: 4 },
+  ],
+  edges: [
+    { id: 'p-t', from: 'prompts', to: 'teacher', label: 'ask' },
+    { id: 't-s', from: 'teacher', to: 'set', label: 'record', appear: 1 },
+    { id: 's-st', from: 'set', to: 'student', label: 'imitate', appear: 2 },
+    { id: 'a-p', from: 'agents', to: 'pairs', label: 'label', appear: 3 },
+    { id: 'p-rm', from: 'pairs', to: 'rm', label: 'train', appear: 4 },
+    { id: 'rm-st', from: 'rm', to: 'student', label: 'reward (RL)', appear: 4 },
+    { id: 'p-st', from: 'pairs', to: 'student', label: 'DPO: direct', dashed: true, bend: -60, appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'The big model works but costs too much',
+      text: [
+        'An online retailer drafts replies to customer emails with a large frontier model. Quality is great. But at 2 million emails a month, the bill is about $40,000 and each reply takes 2.5 seconds.',
+        'The task is narrow: orders, returns, delivery. A small model could do it, if it learned from the big one.',
+      ],
+      focus: ['prompts', 'teacher', 'p-t'],
+      flows: [{ edge: 'p-t', label: 'email' }],
+      metrics: [{ label: 'Monthly cost', value: '$40,000', tone: 'bad' }, { label: 'Latency', value: '2.5 s', tone: 'warn' }],
+    },
+    {
+      title: 'The teacher writes the textbook',
+      text: [
+        'Run 50,000 real emails through the large <b>teacher</b> and save every reply. If the API exposes token probabilities, keep those too: they show how confident the teacher was in each alternative, which teaches more than the final text alone.',
+      ],
+      focus: ['prompts', 'teacher', 'set', 'p-t', 't-s'],
+      flows: [{ edge: 'p-t', label: 'email', count: 2 }, { edge: 't-s', label: 'reply', tone: 'good', delay: 0.8, count: 2 }],
+      metrics: [{ label: 'One-off labeling cost', value: '≈ $1,000', tone: 'info' }],
+    },
+    {
+      title: 'The student learns to imitate',
+      text: [
+        'Fine-tune an 8B open model (the <b>student</b>) on those replies, using LoRA from the previous lesson. This is knowledge distillation: the student copies the teacher\'s behavior on <em>this</em> task, not its general knowledge.',
+        'On 500 held-out emails, the student scores 94% of the teacher\'s quality at a twentieth of the cost.',
+      ],
+      focus: ['set', 'student', 's-st'],
+      flows: [{ edge: 's-st', label: 'learn', tone: 'good', count: 2 }],
+      states: { student: 'good' },
+      metrics: [{ label: 'Quality vs teacher', value: '94%', tone: 'good' }, { label: 'Monthly cost', value: '≈ $2,000', tone: 'good' }],
+    },
+    {
+      title: 'Imitation is not the same as preferred',
+      text: [
+        'The agents who send the drafts still edit them: too many apologies, too long, offers refunds too early. The teacher had those habits too, so the student copied them.',
+        'Collect preferences: show agents two drafts for the same email and ask which is better. 5,000 such <em>chosen vs rejected</em> pairs capture their taste.',
+      ],
+      focus: ['agents', 'pairs', 'a-p', 'student'],
+      flows: [{ edge: 'a-p', label: 'A > B', count: 2 }],
+      states: { student: 'warn' },
+      metrics: [{ label: 'Drafts edited', value: '41%', tone: 'warn' }],
+    },
+    {
+      title: 'RLHF: a reward model as the judge',
+      text: [
+        'Classic <b>RLHF</b> trains a separate reward model on the pairs, so it can score any reply. Then reinforcement learning nudges the student to produce replies the reward model rates highly.',
+        'It works, and it shaped today\'s chat models, but it is heavy: several models in memory at once, and training can drift into gaming the reward.',
+      ],
+      focus: ['pairs', 'rm', 'student', 'p-rm', 'rm-st'],
+      flows: [{ edge: 'p-rm', label: 'pairs' }, { edge: 'rm-st', label: 'score', tone: 'warn', delay: 0.8 }],
+      states: { rm: 'warn' },
+    },
+    {
+      title: 'DPO: learn straight from the pairs',
+      text: [
+        '<b>DPO</b> (Direct Preference Optimization) skips the reward model. It trains the student directly to make chosen replies more likely and rejected ones less likely, compared with a frozen copy of itself so it does not drift too far.',
+        'One ordinary training loop, one GPU, no RL. For a customer project this is usually the practical choice.',
+      ],
+      focus: ['pairs', 'student', 'p-st'],
+      flows: [{ edge: 'p-st', label: 'chosen ↑ rejected ↓', tone: 'good' }],
+      states: { student: 'good' },
+    },
+    {
+      title: 'Copy for cost, align for taste',
+      text: [
+        'After DPO, agents edit 12% of drafts instead of 41%, and the system costs a twentieth of what it did. Keep the teacher around: it is useful for labeling new data and as an eval judge.',
+      ],
+      focus: ['teacher', 'student', 'pairs', 's-st', 'p-st'],
+      flows: [{ edge: 's-st', label: 'skills', tone: 'good' }, { edge: 'p-st', label: 'taste', tone: 'good', delay: 0.7 }],
+      states: { student: 'good' },
+      metrics: [{ label: 'Drafts edited', value: '41% → 12%', tone: 'good' }, { label: 'Monthly cost', value: '$40k → $2k', tone: 'good' }, { label: 'Latency', value: '0.6 s', tone: 'good' }],
+      takeaway: 'Distillation copies what a big model can do; RLHF and DPO steer it toward what people prefer.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'What is the main practical advantage of DPO over classic RLHF?',
+      options: ['It needs no human preference data', 'It skips the separate reward model and RL loop, training directly on chosen vs rejected pairs', 'It makes the model larger', 'It works without a base model'],
+      answer: 1,
+      why: 'DPO still uses preference pairs, but turns them into a simple training objective, so there is no reward model or reinforcement learning to manage.',
+    },
+    {
+      q: 'The distilled student copied the teacher\'s habit of over-apologizing. Why?',
+      options: ['The student is too small to learn', 'Distillation imitates the teacher\'s outputs, including its flaws', 'LoRA adds apologies', 'The temperature was too low'],
+      answer: 1,
+      why: 'A student learns from the teacher\'s answers. To go beyond the teacher\'s habits you need a different signal, such as human preferences.',
+    },
+  ],
+  readMore: [
+    { title: 'How does Knowledge Distillation work?', url: 'https://outcomeschool.com/blog/how-does-knowledge-distillation-work' },
+    { title: 'What is RLHF? Reinforcement Learning from Human Feedback Explained', url: 'https://outcomeschool.com/blog/reinforcement-learning-from-human-feedback-rlhf' },
+    { title: 'What is Direct Preference Optimization (DPO)?', url: 'https://outcomeschool.com/blog/direct-preference-optimization-dpo' },
+  ],
+});
