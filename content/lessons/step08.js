@@ -116,3 +116,119 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'judge-and-rag-eval',
+  step: 8,
+  title: 'LLM-as-a-judge and grading RAG in two halves',
+  summary: 'Score retrieval and generation separately, and use a calibrated LLM judge so you can grade hundreds of answers per run.',
+  nodes: [
+    { id: 'q', label: 'Test question', sub: '1 of 300', kind: 'note', x: 100, y: 95, w: 150 },
+    { id: 'retr', label: 'Retriever', sub: 'top 5 chunks', kind: 'service', x: 330, y: 95, w: 150 },
+    { id: 'gen', label: 'Generator LLM', sub: 'writes the answer', kind: 'model', x: 570, y: 95, w: 170 },
+    { id: 'ans', label: 'Answer', sub: '"Notice period is 30 days"', kind: 'note', x: 820, y: 95, w: 180 },
+    { id: 'rcheck', label: 'Retrieval check', sub: 'is the right clause in the top 5?', kind: 'metric', x: 330, y: 300, w: 180, appear: 2 },
+    { id: 'judge', label: 'Judge LLM', sub: 'faithful? relevant?', kind: 'model', tag: 'judge', x: 700, y: 300, w: 180, appear: 3 },
+    { id: 'human', label: 'Lawyer labels', sub: '50 answers graded by hand', kind: 'human', x: 700, y: 465, w: 180, appear: 4 },
+    { id: 'card', label: 'Scorecard', sub: 'retrieval vs. generation', kind: 'metric', x: 330, y: 465, w: 180, appear: 5 },
+  ],
+  edges: [
+    { id: 'q-r', from: 'q', to: 'retr', label: 'query' },
+    { id: 'r-g', from: 'retr', to: 'gen', label: '5 chunks' },
+    { id: 'g-a', from: 'gen', to: 'ans', label: 'text' },
+    { id: 'r-rc', from: 'retr', to: 'rcheck', label: 'chunk ids', appear: 2 },
+    { id: 'a-j', from: 'ans', to: 'judge', label: 'answer', appear: 3 },
+    { id: 'r-j', from: 'retr', to: 'judge', label: 'chunks', dashed: true, appear: 3 },
+    { id: 'h-j', from: 'human', to: 'judge', label: 'calibrate', appear: 4 },
+    { id: 'rc-c', from: 'rcheck', to: 'card', label: 'recall@5', appear: 5 },
+    { id: 'j-c', from: 'judge', to: 'card', label: 'faithfulness', appear: 5 },
+  ],
+  steps: [
+    {
+      title: '300 questions, nobody has time to grade them',
+      text: [
+        'A law firm\'s contract assistant answers questions from 40,000 contracts. The eval set has 300 questions, and grading one run by hand takes two lawyer-days.',
+        'You want to rerun it after every change. That needs automatic grading you can trust.',
+      ],
+      focus: ['q', 'retr', 'gen', 'ans', 'q-r', 'r-g', 'g-a'],
+      flows: [{ edge: 'q-r', label: 'Q' }, { edge: 'r-g', label: 'ctx', delay: 0.6 }, { edge: 'g-a', label: 'A', delay: 1.2 }],
+      metrics: [{ label: 'Hand grading', value: '2 days / run', tone: 'bad' }],
+    },
+    {
+      title: 'A wrong answer has two possible causes',
+      text: [
+        'The answer says the notice period is 30 days; the contract says 60. Either the retriever never found the notice clause, or it did and the generator misread it.',
+        'Those need different fixes, so a single "accuracy" number is not enough. Grade the two halves separately.',
+      ],
+      focus: ['retr', 'gen', 'ans'],
+      states: { ans: 'bad', retr: 'warn', gen: 'warn' },
+      callout: { node: 'ans', text: 'Contract §12.3 says 60 days', below: true },
+    },
+    {
+      title: 'Retrieval: compare ids, no LLM needed',
+      text: [
+        'For each test question, the lawyers marked which clause holds the answer. The check is simple: did that clause\'s id appear in the top 5 results? That rate is <b>recall@5</b>.',
+        'It is cheap, exact and fast. Here it is only 71%: for 87 of 300 questions the generator never saw the right text.',
+      ],
+      focus: ['retr', 'rcheck', 'r-rc'],
+      flows: [{ edge: 'r-rc', label: 'ids', count: 2 }],
+      states: { rcheck: 'warn' },
+      subs: { rcheck: 'recall@5 = 71%' },
+    },
+    {
+      title: 'Generation: let a second LLM grade it',
+      text: [
+        'A judge LLM gets the question, the retrieved chunks and the answer, plus a strict rubric: is every claim supported by the chunks (<b>faithfulness</b>)? Does it answer what was asked (<b>relevance</b>)?',
+        'Ask for a short reason before the pass/fail verdict, and use a different model from the generator so it does not favor its own style.',
+      ],
+      focus: ['ans', 'retr', 'judge', 'a-j', 'r-j'],
+      flows: [{ edge: 'a-j', label: 'A' }, { edge: 'r-j', label: 'ctx', tone: 'info', delay: 0.5 }],
+      states: { judge: 'pulse' },
+      metrics: [{ label: 'Judge cost', value: '$1.80 / run', tone: 'good' }, { label: 'Time', value: '4 min', tone: 'good' }],
+    },
+    {
+      title: 'Trust the judge only after checking it',
+      text: [
+        'Lawyers grade 50 answers by hand, and you compare. The first rubric agreed 78% of the time: the judge liked long, confident answers. A tighter rubric with examples reached 92%.',
+        'Repeat the spot check every few weeks. A judge is a model too and can drift when you change its prompt or version.',
+      ],
+      focus: ['human', 'judge', 'h-j'],
+      flows: [{ edge: 'h-j', label: '50', tone: 'info' }],
+      states: { judge: 'good' },
+      subs: { judge: 'agrees with lawyers 92%' },
+      metrics: [{ label: 'Agreement v1', value: '78%', tone: 'warn' }, { label: 'Agreement v2', value: '92%', tone: 'good' }],
+    },
+    {
+      title: 'The scorecard tells you where to work',
+      text: [
+        'Put both halves side by side. When the right clause was retrieved, answers were faithful 94% of the time. Most failures come from retrieval.',
+        'So the next sprint goes to chunking and reranking, not a bigger generator. That is the conversation to have with the customer, backed by numbers.',
+      ],
+      focus: ['rcheck', 'judge', 'card', 'rc-c', 'j-c'],
+      flows: [{ edge: 'rc-c', label: '71%', tone: 'warn' }, { edge: 'j-c', label: '94%', tone: 'good', delay: 0.6 }],
+      states: { card: 'good', rcheck: 'bad' },
+      subs: { card: 'fix retrieval first' },
+      metrics: [{ label: 'Recall@5', value: '71%', tone: 'bad' }, { label: 'Faithfulness', value: '94%', tone: 'good' }],
+      takeaway: 'Grade retrieval and generation separately, and calibrate the judge against humans.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Recall@5 is 71% and faithfulness is 94%. Which change is most likely to raise end-to-end accuracy?',
+      options: ['Swap in a larger generator model', 'Improve chunking and add a reranker', 'Make the judge rubric stricter', 'Raise the generator temperature'],
+      answer: 1,
+      why: 'The generator is already faithful when it gets the right text. The bottleneck is that the right text often never reaches it.',
+    },
+    {
+      q: 'Why compare the judge LLM with human labels before relying on it?',
+      options: ['Judges are always wrong', 'To measure whether its verdicts agree with experts, and fix the rubric if not', 'Because the API requires it', 'To train the generator'],
+      answer: 1,
+      why: 'An uncalibrated judge can be confidently biased (for example toward long answers). Agreement with experts is what earns it trust.',
+    },
+  ],
+  readMore: [
+    { title: 'What is LLM as a Judge?', url: 'https://outcomeschool.com/blog/llm-as-a-judge' },
+    { title: 'How do you evaluate a RAG system?', url: 'https://outcomeschool.com/blog/rag-evaluation' },
+    { title: 'What is LLM Evaluation? Metrics, Benchmarks, and Methods Explained', url: 'https://outcomeschool.com/blog/llm-evaluation' },
+  ],
+});
+
