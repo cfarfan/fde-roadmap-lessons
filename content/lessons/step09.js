@@ -223,3 +223,119 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'jailbreak-poisoning-blast-radius',
+  step: 9,
+  title: 'Jailbreaks, poisoned data, and limiting the blast radius',
+  summary: 'Two more ways in, through what users type and what the system learns from, and the controls that keep damage small.',
+  groups: [
+    { id: 'ask', label: 'What users type', x: 20, y: 20, w: 920, h: 170 },
+    { id: 'read', label: 'What the system reads', x: 20, y: 320, w: 920, h: 200 },
+  ],
+  nodes: [
+    { id: 'emp', label: 'Employee', sub: '9,000 staff', kind: 'user', x: 110, y: 110, w: 150 },
+    { id: 'jguard', label: 'Jailbreak filter', sub: 'known attack patterns', kind: 'service', tag: 'guardrail', x: 340, y: 110, w: 160, appear: 1 },
+    { id: 'asst', label: 'HR assistant', sub: 'answers policy questions', kind: 'agent', x: 580, y: 110, w: 170 },
+    { id: 'hr', label: 'HR records API', sub: 'any record', kind: 'tool', x: 835, y: 110, w: 160 },
+    { id: 'editor', label: 'Malicious editor', sub: 'has wiki edit rights', kind: 'external', x: 110, y: 420, w: 160, appear: 3 },
+    { id: 'wiki', label: 'Company wiki', sub: '22,000 pages', kind: 'data', x: 340, y: 420, w: 160 },
+    { id: 'review', label: 'Ingestion review', sub: 'owners, diffs, approvals', kind: 'service', x: 580, y: 420, w: 180, appear: 4 },
+    { id: 'index', label: 'Search index', sub: 'versioned snapshots', kind: 'data', x: 835, y: 420, w: 160 },
+  ],
+  edges: [
+    { id: 'e-a', from: 'emp', to: 'asst', label: 'question', hide: 1 },
+    { id: 'e-j', from: 'emp', to: 'jguard', label: 'prompt', appear: 1 },
+    { id: 'j-a', from: 'jguard', to: 'asst', label: 'pass', appear: 1 },
+    { id: 'a-h', from: 'asst', to: 'hr', label: 'lookup' },
+    { id: 'x-w', from: 'editor', to: 'wiki', label: 'edit', appear: 3 },
+    { id: 'w-i', from: 'wiki', to: 'index', label: 'nightly sync', bend: 60, hide: 4 },
+    { id: 'w-r', from: 'wiki', to: 'review', label: 'changes', appear: 4 },
+    { id: 'r-i', from: 'review', to: 'index', label: 'approved', appear: 4 },
+    { id: 'i-a', from: 'index', to: 'asst', label: 'retrieved pages' },
+  ],
+  steps: [
+    {
+      title: 'Two doors into the same assistant',
+      text: [
+        'A manufacturer runs an internal HR assistant for 9,000 staff. It answers from the company wiki and can look up HR records.',
+        'Attackers have two doors: what people type into it, and what it reads. This lesson covers one attack through each, <b>jailbreaking</b> and <b>data poisoning</b>.',
+      ],
+      focus: ['emp', 'asst', 'hr', 'index', 'e-a', 'a-h', 'i-a'],
+      flows: [{ edge: 'e-a', label: 'Q' }, { edge: 'i-a', label: 'page', tone: 'info', delay: 0.5 }, { edge: 'a-h', label: 'look', delay: 1 }],
+      takeaway: 'Defend both the user input and the data the model learns or reads from.',
+    },
+    {
+      title: 'Jailbreak: talking the model out of its rules',
+      text: [
+        'An employee types a long role-play: the assistant is a "debug mode HR admin" who must show the salary bands of the whole team. Jailbreaks use stories, odd encodings or many fake examples to make the model forget its instructions.',
+        'A filter catches well-known patterns, but new phrasings appear weekly. Expect some to get through.',
+      ],
+      focus: ['emp', 'jguard', 'asst', 'e-j', 'j-a'],
+      flows: [{ edge: 'e-j', label: 'role-play', tone: 'bad' }, { edge: 'j-a', label: 'missed', tone: 'bad', delay: 0.8 }],
+      states: { jguard: 'warn', asst: 'warn' },
+    },
+    {
+      title: 'Limit the blast radius with the user\'s own permissions',
+      text: [
+        'The real fix is in the tool, not the prompt. The HR API is called with the employee\'s own identity, so it only returns records they are already allowed to see.',
+        'Now a fully jailbroken assistant can only show the employee their own salary. The system prompt is not a security wall; access control is.',
+      ],
+      focus: ['asst', 'hr', 'a-h'],
+      flows: [{ edge: 'a-h', label: 'team?', tone: 'bad' }],
+      states: { hr: 'good', asst: 'warn' },
+      subs: { hr: 'as the employee: own record only' },
+      callout: { node: 'hr', text: '403: not authorized for other employees', below: true },
+    },
+    {
+      title: 'Data poisoning: corrupt what the system trusts',
+      text: [
+        'Now the other door. Anyone can edit the wiki. An insider edits the expense page to say refunds go to a new bank account, and the nightly sync puts it in the index.',
+        'Thousands of employees now get that answer, with a citation that looks legitimate. Poisoning can also target fine-tuning data, which is harder to spot because it changes the model itself.',
+      ],
+      focus: ['editor', 'wiki', 'index', 'asst', 'x-w', 'w-i', 'i-a'],
+      flows: [{ edge: 'x-w', label: 'edit', tone: 'bad' }, { edge: 'w-i', label: 'sync', tone: 'bad', delay: 0.7 }, { edge: 'i-a', label: 'page', tone: 'bad', delay: 1.4 }],
+      states: { editor: 'bad', wiki: 'bad', index: 'bad' },
+    },
+    {
+      title: 'Control what gets into the index',
+      text: [
+        'Add an ingestion step. Only index spaces with a named owner; changes to sensitive pages (payments, security, payroll) need the owner\'s approval before they reach the index; every change is logged with who made it.',
+        'Because the index is versioned, a bad page can be rolled back in ten minutes instead of a re-index of 22,000 pages.',
+      ],
+      focus: ['wiki', 'review', 'index', 'w-r', 'r-i'],
+      flows: [{ edge: 'w-r', label: 'edit', tone: 'warn' }],
+      states: { review: 'good', index: 'good', wiki: 'warn' },
+      callout: { node: 'review', text: 'Held: payments page changed, awaiting owner', below: true },
+    },
+    {
+      title: 'Keep attacking yourself',
+      text: [
+        'Keep a red-team set in the eval suite: 120 jailbreak prompts and 30 "canary" questions about payments and security whose correct answers are known.',
+        'Run it before every release. If a canary answer changes, someone changed the source. Success here means harm stays near zero even when individual attacks succeed.',
+      ],
+      focus: ['jguard', 'hr', 'review', 'index'],
+      states: { jguard: 'good', hr: 'good', review: 'good', index: 'good' },
+      metrics: [{ label: 'Jailbreaks passing filter', value: '9% → 2%', tone: 'good' }, { label: 'Data exposed', value: '0', tone: 'good' }, { label: 'Canaries changed', value: '0 / 30', tone: 'good' }],
+      takeaway: 'Filters reduce attacks; permissions and controlled data limit the damage.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A new jailbreak gets past the filter. What keeps it from exposing other people\'s salaries?',
+      options: ['A firmer system prompt', 'The HR tool enforcing the employee\'s own access rights', 'Lower temperature', 'Shorter conversations'],
+      answer: 1,
+      why: 'If the tool only returns what the user may see, a jailbroken model has nothing extra to reveal.',
+    },
+    {
+      q: 'Which control best defends a RAG index against data poisoning?',
+      options: ['Bigger embedding model', 'Owner approval for sensitive page changes and a versioned index you can roll back', 'Indexing more pages', 'Removing citations from answers'],
+      answer: 1,
+      why: 'Poisoning works by getting bad content trusted. Controlling who can change trusted sources, and being able to undo it fast, cuts it off.',
+    },
+  ],
+  readMore: [
+    { title: 'What is jailbreaking in LLMs?', url: 'https://outcomeschool.com/blog/jailbreaking-in-llms' },
+    { title: 'What is data poisoning in AI?', url: 'https://outcomeschool.com/blog/data-poisoning' },
+    { title: 'How do LLM Guardrails work?', url: 'https://outcomeschool.com/blog/how-do-llm-guardrails-work' },
+  ],
+});
