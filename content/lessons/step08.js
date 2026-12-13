@@ -232,3 +232,117 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'agent-traces-drift',
+  step: 8,
+  title: 'Seeing inside a live agent: traces, spans and drift',
+  summary: 'Use a trace to find where one slow, wrong answer went bad, then watch for inputs and rules that shift over time.',
+  groups: [
+    { id: 'trace', label: 'Trace 7f3a · one request', x: 225, y: 20, w: 715, h: 225, appear: 1 },
+    { id: 'weeks', label: 'Production · over weeks', x: 20, y: 335, w: 920, h: 185, appear: 4 },
+  ],
+  nodes: [
+    { id: 'user', label: 'Cardholder', sub: '"Dispute a $640 charge"', kind: 'user', x: 110, y: 130, w: 160 },
+    { id: 'root', label: 'agent.run', sub: '6.9 s · 9.4k tokens · $0.04', kind: 'agent', tag: 'root span', x: 585, y: 85, w: 690, appear: 1 },
+    { id: 'plan', label: 'llm.plan', sub: '0.9 s', kind: 'model', tag: 'span', x: 330, y: 190, w: 150, appear: 1 },
+    { id: 'tool', label: 'tool.get_transactions', sub: '4.2 s', kind: 'tool', tag: 'span', x: 575, y: 190, w: 280, appear: 1 },
+    { id: 'answer', label: 'llm.answer', sub: '1.6 s', kind: 'model', tag: 'span', x: 830, y: 190, w: 170, appear: 1 },
+    { id: 'inputs', label: 'Live questions', sub: 'topic mix per week', kind: 'data', x: 120, y: 435, w: 170, appear: 4 },
+    { id: 'monitor', label: 'Drift monitor', sub: 'compares to launch week', kind: 'metric', x: 370, y: 435, w: 170, appear: 4 },
+    { id: 'oncall', label: 'On-call FDE', sub: 'gets the alert', kind: 'human', x: 615, y: 435, w: 160, appear: 5 },
+    { id: 'evals', label: 'Eval set', sub: '220 cases', kind: 'data', x: 850, y: 435, w: 140, appear: 5 },
+  ],
+  edges: [
+    { id: 'u-r', from: 'user', to: 'root', appear: 1 },
+    { id: 'p-t', from: 'plan', to: 'tool', appear: 1 },
+    { id: 't-a', from: 'tool', to: 'answer', appear: 1 },
+    { id: 'i-m', from: 'inputs', to: 'monitor', label: 'topics', appear: 4 },
+    { id: 'm-o', from: 'monitor', to: 'oncall', label: 'alert', appear: 5 },
+    { id: 'o-e', from: 'oncall', to: 'evals', label: '+40', appear: 5 },
+  ],
+  steps: [
+    {
+      title: '"It was slow and wrong yesterday"',
+      text: [
+        'A bank\'s dispute agent has been live for a month. A branch manager reports that a customer waited seven seconds and then got a wrong answer.',
+        'If all you logged was the final answer, you can only guess. Observability means recording what happened inside each request.',
+      ],
+      focus: ['user'],
+      states: { user: 'bad' },
+      takeaway: 'You cannot fix what you cannot see inside.',
+    },
+    {
+      title: 'A trace is one request; spans are its steps',
+      text: [
+        'Each request produces a <b>trace</b>. Every step inside it (a model call, a tool call, a retrieval) is a <b>span</b> with a start time, a duration and attributes like model name, tokens and cost.',
+        'Spans nest: the root span covers the whole run, and child spans show the order and length of each step, like a timeline.',
+      ],
+      focus: ['user', 'root', 'plan', 'tool', 'answer', 'u-r', 'trace'],
+      flows: [{ edge: 'u-r', label: 'req' }, { edge: 'p-t', delay: 0.6 }, { edge: 't-a', delay: 1.2 }],
+      metrics: [{ label: 'Total', value: '6.9 s', tone: 'warn' }, { label: 'Cost', value: '$0.04', tone: 'info' }],
+    },
+    {
+      title: 'Where did the time go?',
+      text: [
+        'One span is 4.2 of the 6.9 seconds: the call to the core-banking transactions API. The model calls are fine.',
+        'So the fix is not a faster model. You ask the bank\'s API team for an indexed query and cache the last 90 days per card for the session.',
+      ],
+      focus: ['tool'],
+      states: { tool: 'bad' },
+      metrics: [{ label: 'Tool share', value: '61%', tone: 'bad' }, { label: 'LLM share', value: '36%', tone: 'good' }],
+    },
+    {
+      title: 'Why was it wrong?',
+      text: [
+        'Open the <code>llm.answer</code> span and read its input. The tool returned only the last 30 days of transactions, and the disputed charge was 45 days old. The model said "no such charge found".',
+        'The model behaved sensibly on bad input. The trace points straight to the tool\'s default date range.',
+      ],
+      focus: ['tool', 'answer', 't-a'],
+      flows: [{ edge: 't-a', label: '30 days', tone: 'warn' }],
+      states: { answer: 'warn' },
+      callout: { node: 'answer', text: 'input: 112 txns, none older than 30 days', below: true },
+    },
+    {
+      title: 'Data drift: the questions change',
+      text: [
+        'Traces also add up to trends. A drift monitor tracks the topic mix of live questions against launch week.',
+        'After the bank launched a "Flex Pay" card, Flex Pay questions went from 3% to 22% of traffic. The agent was never tested on them. That is <b>data drift</b>: the inputs moved away from what you evaluated.',
+      ],
+      focus: ['inputs', 'monitor', 'i-m'],
+      flows: [{ edge: 'i-m', label: 'mix', count: 3 }],
+      states: { monitor: 'warn' },
+      subs: { monitor: 'Flex Pay: 3% → 22%' },
+    },
+    {
+      title: 'Concept drift: the right answer changes',
+      text: [
+        'Then the bank extends the dispute window from 60 to 120 days. The questions look the same, but the correct answer is now different. That is <b>concept drift</b>, and old eval cases become wrong.',
+        'Either kind of drift alerts the on-call FDE, who updates the documents and adds 40 new cases to the eval set.',
+      ],
+      focus: ['monitor', 'oncall', 'evals', 'm-o', 'o-e'],
+      flows: [{ edge: 'm-o', label: '!', tone: 'bad' }, { edge: 'o-e', label: '+40', tone: 'good', delay: 0.8 }],
+      states: { oncall: 'pulse', evals: 'good' },
+      subs: { evals: '260 cases, new 120-day rule' },
+      takeaway: 'Traces explain single failures; drift monitoring catches slow change across all of them.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A trace shows 4.2 s in a tool span and 1.6 s in the final LLM span. What should you optimize first?',
+      options: ['Switch to a smaller LLM', 'The slow tool call', 'Shorten the system prompt', 'Add more spans'],
+      answer: 1,
+      why: 'The tool span is most of the latency. Speeding up the model would save at most a fraction of the 1.6 s.',
+    },
+    {
+      q: 'The dispute window changed from 60 to 120 days, and the old answers are now wrong. What kind of drift is this?',
+      options: ['Data drift', 'Concept drift', 'Latency drift', 'Not drift, a bug in the model'],
+      answer: 1,
+      why: 'The inputs look the same but the correct output changed. That is concept drift.',
+    },
+  ],
+  readMore: [
+    { title: 'What is AI Agent Observability? Traces, Spans, and Metrics Explained', url: 'https://outcomeschool.com/blog/ai-agent-observability' },
+    { title: 'How do data drift and concept drift differ?', url: 'https://outcomeschool.com/blog/data-drift-vs-concept-drift' },
+    { title: 'How to Evaluate AI Agents? Metrics, Methods, and Best Practices', url: 'https://outcomeschool.com/blog/ai-agent-evaluation' },
+  ],
+});
