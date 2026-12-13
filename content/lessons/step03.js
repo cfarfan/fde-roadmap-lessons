@@ -113,3 +113,114 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'mixture-of-experts',
+  step: 3,
+  title: 'Mixture of Experts: big model, small bill',
+  summary: 'Why a 400B-parameter MoE model can run per token like a 17B one, and what it still costs to host.',
+  nodes: [
+    { id: 'tok', label: 'Token', sub: '"invoice"', kind: 'data', tag: 'input', x: 105, y: 270, w: 130 },
+    { id: 'router', label: 'Router', sub: 'scores all 64 experts', kind: 'service', tag: 'gate', x: 330, y: 270, w: 160, appear: 1 },
+    { id: 'dense', label: 'Dense layer', sub: 'every weight, every token', kind: 'model', x: 590, y: 270, w: 170, hide: 1 },
+    { id: 'e1', label: 'Expert 1', sub: 'idle', kind: 'model', x: 590, y: 75, w: 150, appear: 1 },
+    { id: 'e2', label: 'Expert 2', sub: 'idle', kind: 'model', x: 590, y: 195, w: 150, appear: 1 },
+    { id: 'e3', label: 'Expert 3', sub: 'idle', kind: 'model', x: 590, y: 315, w: 150, appear: 1 },
+    { id: 'e4', label: 'Expert 64', sub: 'idle', kind: 'model', x: 590, y: 445, w: 150, appear: 1 },
+    { id: 'mix', label: 'Weighted sum', sub: 'to the next layer', kind: 'service', x: 845, y: 270, w: 150 },
+  ],
+  edges: [
+    { id: 't-d', from: 'tok', to: 'dense', hide: 1 },
+    { id: 'd-m', from: 'dense', to: 'mix', hide: 1 },
+    { id: 't-r', from: 'tok', to: 'router', appear: 1 },
+    { id: 'r-1', from: 'router', to: 'e1', appear: 1 },
+    { id: 'r-2', from: 'router', to: 'e2', appear: 1 },
+    { id: 'r-3', from: 'router', to: 'e3', appear: 1 },
+    { id: 'r-4', from: 'router', to: 'e4', appear: 1 },
+    { id: '1-m', from: 'e1', to: 'mix', appear: 1 },
+    { id: '2-m', from: 'e2', to: 'mix', appear: 1 },
+    { id: '3-m', from: 'e3', to: 'mix', appear: 1 },
+    { id: '4-m', from: 'e4', to: 'mix', appear: 1 },
+  ],
+  steps: [
+    {
+      title: 'The customer\'s puzzle',
+      text: [
+        'A logistics company compares open models for self-hosting. One is listed as "400B total, 17B active", and it is priced per token like a mid-size model. The CTO asks: "How can a 400B model be that cheap?"',
+        'Start with a normal <b>dense</b> model: every token passes through every weight in every layer. A 70B dense model does about 70B multiply-adds per token.',
+      ],
+      focus: ['tok', 'dense', 'mix', 't-d', 'd-m'],
+      flows: [{ edge: 't-d', label: 'token' }, { edge: 'd-m', delay: 0.7 }],
+      states: { dense: 'warn' },
+      metrics: [{ label: 'Dense 70B', value: '70B used / token', tone: 'warn' }],
+      takeaway: 'In a dense model, compute per token = all the parameters.',
+    },
+    {
+      title: 'Split the layer into experts',
+      text: [
+        'A <b>Mixture of Experts</b> (MoE) model replaces the big feed-forward block in each layer with many smaller blocks called experts, here 64, plus a small <b>router</b>.',
+        'Adding experts adds knowledge capacity: the total parameter count grows to 400B. The question is how many of them each token actually uses.',
+      ],
+      focus: ['router', 'e1', 'e2', 'e3', 'e4'],
+      states: { router: 'pulse' },
+      metrics: [{ label: 'Experts / layer', value: '64' }, { label: 'Total params', value: '400B' }],
+    },
+    {
+      title: 'The router picks two',
+      text: [
+        'For the token "invoice", the router scores all 64 experts and keeps only the top 2: Expert 2 (weight 0.7) and Expert 3 (weight 0.3). The other 62 do no work for this token.',
+        'This is called sparse activation. Only about 17B of the 400B parameters are used per token.',
+      ],
+      focus: ['tok', 'router', 'e2', 'e3', 't-r', 'r-2', 'r-3'],
+      flows: [{ edge: 't-r', label: 'invoice' }, { edge: 'r-2', label: '0.7', tone: 'good', delay: 0.6 }, { edge: 'r-3', label: '0.3', tone: 'good', delay: 0.6 }],
+      subs: { e2: 'active · 0.7', e3: 'active · 0.3' },
+      states: { e2: 'good', e3: 'good' },
+      metrics: [{ label: 'Active params', value: '≈ 17B / token', tone: 'good' }],
+      takeaway: 'Top-k routing: each token visits only a few experts.',
+    },
+    {
+      title: 'Blend the outputs, move on',
+      text: [
+        'The two experts\' outputs are mixed by their router weights, 0.7 and 0.3, and passed to the next layer. Every layer has its own router and its own experts, so a token takes a different path at each depth.',
+      ],
+      focus: ['e2', 'e3', 'mix', '2-m', '3-m'],
+      flows: [{ edge: '2-m', label: '×0.7', tone: 'good' }, { edge: '3-m', label: '×0.3', tone: 'good', delay: 0.2 }],
+      states: { e2: 'good', e3: 'good', mix: 'good' },
+    },
+    {
+      title: 'A different token, different experts',
+      text: [
+        'The next token in a German shipping note, "Rechnung", is routed to Expert 1 and Expert 64. Experts tend to specialize in patterns the model discovered during training (a language, code syntax, numbers), not in topics you assign.',
+        'During training a balancing rule keeps the router from sending everything to a few favorite experts.',
+      ],
+      focus: ['tok', 'router', 'e1', 'e4', 't-r', 'r-1', 'r-4', '1-m', '4-m'],
+      flows: [{ edge: 't-r', label: 'Rechnung' }, { edge: 'r-1', label: '0.6', tone: 'good', delay: 0.6 }, { edge: 'r-4', label: '0.4', tone: 'good', delay: 0.6 }],
+      subs: { tok: '"Rechnung"', e1: 'active · 0.6', e2: 'idle', e3: 'idle', e4: 'active · 0.4' },
+      states: { e1: 'good', e4: 'good' },
+    },
+    {
+      title: 'What it means for the customer',
+      text: [
+        'Speed and price per token track the <em>active</em> parameters, so the model generates about as fast as a 17B dense model while knowing much more.',
+        'But memory tracks the <em>total</em>: all 400B weights must be loaded, roughly 400 GB at 8-bit, which means a multi-GPU server. Via an API that is the provider\'s problem; on-premises it is the customer\'s.',
+      ],
+      focus: ['router', 'e1', 'e2', 'e3', 'e4'],
+      subs: { e1: 'in GPU memory', e2: 'in GPU memory', e3: 'in GPU memory', e4: 'in GPU memory' },
+      states: { e1: 'warn', e2: 'warn', e3: 'warn', e4: 'warn' },
+      metrics: [{ label: 'Compute', value: '≈ 17B model', tone: 'good' }, { label: 'Memory', value: '≈ 400 GB', tone: 'bad' }, { label: 'Hardware', value: '8 × 80 GB GPUs', tone: 'warn' }],
+      takeaway: 'MoE: pay compute for the active experts, pay memory for all of them.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'The customer wants to self-host a "400B total / 17B active" MoE model on one 48 GB GPU because "it only uses 17B". What do you say?',
+      options: ['That works, 17B fits in 48 GB', 'All 400B weights must be in memory, so it needs far more GPU memory', 'MoE models cannot be self-hosted', 'Only the router needs a GPU'],
+      answer: 1,
+      why: 'Any expert might be chosen for the next token, so all of them must stay loaded. Active parameters set compute, total parameters set memory.',
+    },
+  ],
+  readMore: [
+    { title: 'What is Mixture of Experts (MoE)?', url: 'https://outcomeschool.com/blog/mixture-of-experts' },
+    { title: 'What are Small Language Models (SLMs)?', url: 'https://outcomeschool.com/blog/small-language-models-slms' },
+  ],
+});
+
