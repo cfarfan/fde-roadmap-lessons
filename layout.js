@@ -6,12 +6,39 @@
   const TILE = 38, PAD = 10;                 // icon tile size and inner padding
   const KIND_TAG = { user: 'user', client: 'client', customer: 'customer', human: 'human', app: 'app', service: 'service', agent: 'agent',
     model: 'model', tool: 'tool', data: 'data', infra: 'infra', external: 'external', metric: 'metric', note: '' };
-  function wrap(text, max) {                  // naive word wrap by character count
-    const words = String(text).split(/\s+/), lines = []; let cur = '';
-    for (const w of words) { if ((cur + ' ' + w).trim().length > max && cur) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }
+  // Width in "mono characters": CJK and full-width characters take about two.
+  const WIDE = /[ᄀ-ᅟ⺀-〾ぁ-㏿㐀-䶿一-鿿ꥠ-꥿가-힣豈-﫿︰-﹏＀-｠￠-￦]/;
+  const NO_START = /^[、。，．・：；！？）」』】〕〉》ーぁぃぅぇぉっゃゅょァィゥェォッャュョ,.;:!?)\]}]/;   // never begins a line
+  const width = s => { let n = 0; for (const ch of String(s)) n += WIDE.test(ch) ? 1.8 : 1; return n; };
+  // Break text into pieces a line may end after: words for spaced scripts, single characters for CJK.
+  function pieces(text) {
+    const out = [];
+    String(text).split(/\s+/).filter(Boolean).forEach((word, wi) => {
+      let buf = '', first = true;
+      const push = t => { out.push({ t, space: first && wi > 0 }); first = false; };
+      for (const ch of word) { if (WIDE.test(ch)) { if (buf) { push(buf); buf = ''; } push(ch); } else buf += ch; }
+      if (buf) push(buf);
+    });
+    return out;
+  }
+  function wrap(text, max) {                  // word wrap by width; splits words longer than a line with a hyphen
+    const lines = []; let cur = '';
+    for (let { t, space } of pieces(text)) {
+      while (width(t) > max && !WIDE.test(t)) {             // a word too long for any line: hyphenate it
+        if (cur) { lines.push(cur); cur = ''; }
+        const cut = Math.max(2, Math.floor(max) - 1);
+        lines.push(t.slice(0, cut) + '-'); t = t.slice(cut); space = false;
+      }
+      const joined = cur + (cur && space ? ' ' : '') + t;
+      if (cur && width(joined) > max && !NO_START.test(t)) { lines.push(cur); cur = t; } else cur = joined;
+    }
     if (cur) lines.push(cur);
     return lines;
   }
+  const tagOf = k => {                        // default tag for a kind, in the current language
+    const I = root.FR_I18N, v = I && I.ui && I.ui[I.lang] && I.ui[I.lang]['kind.' + k];
+    return v || KIND_TAG[k];
+  };
   function frame(n) {                         // where the text column sits inside the box
     const w = n.w || 150, icon = n.kind !== 'note';
     const x0 = icon ? PAD + TILE + 10 : 0, tw = icon ? w - x0 - PAD : w;
@@ -20,7 +47,7 @@
       subChars: Math.max(8, Math.floor(tw / 6.5)) };
   }
   function lines(n, sub) {                    // the text lines a node shows for a given sub text
-    const f = frame(n), tag = n.kind === 'note' ? '' : (n.tag ?? KIND_TAG[n.kind] ?? 'app');
+    const f = frame(n), tag = n.kind === 'note' ? '' : (n.tag ?? tagOf(n.kind) ?? tagOf('app'));
     return { f, tag: tag ? wrap(tag, f.tagChars) : [], label: wrap(n.label, f.labelChars), sub: sub ? wrap(sub, f.subChars) : [] };
   }
   const blockH = t => t.tag.length * 12 + (t.tag.length ? 2 : 0) + t.label.length * 17 + t.sub.length * 15;
@@ -29,5 +56,5 @@
     const need = Math.max(...(subs.length ? subs : ['']).map(s => blockH(lines(n, s)))) + 18;
     return Math.max(n.h || 58, need, f.icon ? TILE + 2 * PAD : 0);
   }
-  root.FRLayout = { TILE, PAD, wrap, frame, lines, blockH, height };
+  root.FRLayout = { TILE, PAD, wrap, width, frame, lines, blockH, height };
 })(typeof window !== 'undefined' ? window : globalThis);

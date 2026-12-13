@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Field Ready · The FDE Roadmap in Animated Lessons</title>
 <link rel="stylesheet" href="styles.css">
+<script src="i18n/core.js"></script>
+<script src="i18n/ui.js"></script>
 <script>
   // apply saved theme before first paint
   (function(){var t=localStorage.getItem('fr.theme');if(t)document.documentElement.dataset.theme=t;})();
@@ -15,20 +17,21 @@
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="#/">
       <span class="brand-mark" aria-hidden="true">◆</span>
-      <span><strong>Field Ready</strong><small>FDE roadmap, animated</small></span>
+      <span><strong>Field Ready</strong><small data-i18n="brand.sub">FDE roadmap, animated</small></span>
     </a>
     <label class="search">
-      <span class="sr-only">Search lessons</span>
-      <input id="search" type="search" placeholder="Search lessons  ( / )" autocomplete="off">
+      <span class="sr-only" data-i18n="search.label">Search lessons</span>
+      <input id="search" type="search" placeholder="Search lessons  ( / )" data-i18n-attr="placeholder:search.placeholder" autocomplete="off">
     </label>
     <div class="overall" id="overall"></div>
-    <nav id="nav" aria-label="Lessons"></nav>
+    <nav id="nav" aria-label="Lessons" data-i18n-attr="aria-label:nav.label"></nav>
     <div class="sidebar-foot">
-      <button class="ghost" id="themeBtn" type="button">Toggle theme</button>
-      <button class="ghost" id="resetBtn" type="button">Reset progress</button>
+      <label class="lang"><span class="sr-only" data-i18n="language">Language</span><select id="langSel" class="ghost"></select></label>
+      <button class="ghost" id="themeBtn" type="button" data-i18n="theme">Toggle theme</button>
+      <button class="ghost" id="resetBtn" type="button" data-i18n="reset">Reset progress</button>
     </div>
   </aside>
-  <button class="nav-toggle" id="navToggle" type="button" aria-label="Show lessons">☰</button>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Show lessons" data-i18n-attr="aria-label:nav.show">☰</button>
   <main id="main" tabindex="-1"></main>
 </div>
 

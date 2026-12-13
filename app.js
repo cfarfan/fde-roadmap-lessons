@@ -4,7 +4,9 @@
  */
 (() => {
   'use strict';
-  const R = window.ROADMAP, L = window.LESSONS || [];
+  const I = window.FR_I18N, t = I.t;
+  const R = I.applyRoadmap(window.ROADMAP, I.lang === 'en' ? null : I.roadmap);
+  const L = (window.LESSONS || []).map(l => I.lang === 'en' ? l : I.applyLesson(l, I.lessons[l.id]));
   const $ = (s, el = document) => el.querySelector(s);
   const main = $('#main'), nav = $('#nav'), search = $('#search');
   const SVGNS = 'http://www.w3.org/2000/svg';
@@ -51,7 +53,7 @@
     if (parent) parent.appendChild(n);
     return n;
   };
-  const stepLabel = s => `Step ${s.number}`;
+  const stepLabel = s => t('step', { n: s.number });
 
   // ---------- sidebar ----------
   function renderNav(route) {
@@ -76,9 +78,9 @@
       }
       html += '</div>';
     }
-    nav.innerHTML = html || '<p class="empty">No lessons match.</p>';
+    nav.innerHTML = html || `<p class="empty">${esc(t('nav.empty'))}</p>`;
     const total = ordered.length, done = ordered.filter(l => lessonState(l.id).done).length;
-    $('#overall').innerHTML = `${done} of ${total} lessons complete<div class="bar"><i style="width:${total ? done / total * 100 : 0}%"></i></div>`;
+    $('#overall').innerHTML = `${esc(t('overall', { done, total }))}<div class="bar"><i style="width:${total ? done / total * 100 : 0}%"></i></div>`;
     const on = nav.querySelector('.nav-les a.on');
     if (on && !q) on.scrollIntoView({ block: 'nearest' });
   }
@@ -91,46 +93,44 @@
     steps.forEach(s => { const p = phases.find(x => x.name === s.phase); p ? p.steps.push(s.number) : phases.push({ name: s.phase, steps: [s.number] }); });
     main.innerHTML = `
       <section class="hero">
-        <h1>The Forward Deployed Engineer roadmap, one animated step at a time</h1>
-        <p class="lede">A Forward Deployed Engineer takes an AI product from demo to production inside one customer's real systems, data, and workflows.
-        These ${ordered.length} lessons follow the 15 steps of the <a href="${R.source}" target="_blank" rel="noopener">FDE Roadmap</a>.
-        Each lesson is a diagram you step through: watch requests, tokens, and documents move, then check yourself with a quick question.
-        The roadmap's ${steps.reduce((a, s) => a + s.links.length, 0)} blog posts and videos are listed on every step page for deeper reading.</p>
+        <h1>${esc(t('home.title'))}</h1>
+        <p class="lede">${esc(t('home.lede', { n: ordered.length, links: steps.reduce((a, s) => a + s.links.length, 0), roadmap: '\u0000' }))
+          .replace('\u0000', `<a href="${R.source}" target="_blank" rel="noopener">${esc(t('roadmap.name'))}</a>`)}</p>
         <div class="cta">
-          ${last ? `<a class="btn primary" href="#/l/${last.id}/${Math.max(1, lessonState(last.id).seen + 1)}">Continue: ${esc(last.title)} →</a>` : ''}
-          ${first ? `<a class="btn ${last ? '' : 'primary'}" href="#/l/${first.id}/1">Start from the beginning</a>` : ''}
+          ${last ? `<a class="btn primary" href="#/l/${last.id}/${Math.max(1, lessonState(last.id).seen + 1)}">${esc(t('home.continue', { title: last.title }))}</a>` : ''}
+          ${first ? `<a class="btn ${last ? '' : 'primary'}" href="#/l/${first.id}/1">${esc(t('home.start'))}</a>` : ''}
         </div>
-        <div class="lifecycle">${phases.map(p => `<div><b>${esc(p.name)}</b>Step ${p.steps.join(', ')}</div>`).join('')}</div>
+        <div class="lifecycle">${phases.map(p => `<div><b>${esc(p.name)}</b>${esc(t('steps.list', { n: p.steps.length, list: p.steps.join(', ') }))}</div>`).join('')}</div>
       </section>
-      <h2>Modules</h2>
+      <h2>${esc(t('home.modules'))}</h2>
       <div class="grid">${steps.map(s => {
         const ls = byStep.get(s.number), d = stepDone(s);
         return `<a class="card" href="#/m/${s.id}"><span class="num">${stepLabel(s)} · ${esc(s.phase)}</span><h3>${esc(s.title)}</h3>
-          <p>${ls.length} lesson${ls.length === 1 ? '' : 's'} · ${s.links.length} readings</p>
+          <p>${esc(t('n.lessons', { n: ls.length }))} · ${esc(t('n.readings', { n: s.links.length }))}</p>
           <div class="bar"><i style="width:${ls.length ? d / ls.length * 100 : 0}%"></i></div></a>`;
       }).join('')}</div>
-      <p class="lede" style="margin-top:24px;font-size:13px">Keyboard: <span class="kbd">←</span> / <span class="kbd">→</span> move through a lesson,
-      <span class="kbd">/</span> searches. Progress is saved in this browser only.</p>`;
+      <p class="lede" style="margin-top:24px;font-size:13px">${esc(t('home.keys', { left: '\u0001', right: '\u0002', slash: '\u0003' }))
+        .replace('\u0001', '<span class="kbd">←</span>').replace('\u0002', '<span class="kbd">→</span>').replace('\u0003', '<span class="kbd">/</span>')}</p>`;
   }
 
   function viewStep(s) {
     const ls = byStep.get(s.number);
     main.innerHTML = `
-      <div class="crumbs"><a href="#/">Home</a> / ${stepLabel(s)}</div>
+      <div class="crumbs"><a href="#/">${esc(t('crumbs.home'))}</a> / ${stepLabel(s)}</div>
       <h1>${stepLabel(s)}: ${esc(s.title)}</h1>
-      <p><span class="chip phase">${esc(s.phase)}</span><span class="chip">${ls.length} lessons</span><span class="chip">${s.links.length} readings</span></p>
+      <p><span class="chip phase">${esc(s.phase)}</span><span class="chip">${esc(t('n.lessons', { n: ls.length }))}</span><span class="chip">${esc(t('n.readings', { n: s.links.length }))}</span></p>
       <div class="intro">${s.intro.filter(x => !x.startsWith('•')).map(x => `<p>${md(x)}</p>`).join('')}
         ${s.intro.some(x => x.startsWith('•')) ? '<ul>' + s.intro.filter(x => x.startsWith('•')).map(x => `<li>${md(x.slice(2))}</li>`).join('') + '</ul>' : ''}</div>
-      <h2>Lessons</h2>
+      <h2>${esc(t('step.lessons'))}</h2>
       ${ls.length ? `<ol class="lesson-list">${ls.map((l, i) => {
         const p = lessonState(l.id), cls = p.done ? 'done' : p.seen >= 0 ? 'part' : '';
         return `<li><a href="#/l/${l.id}/1"><span class="dot ${cls}"></span><span><b>${i + 1}. ${esc(l.title)}</b>
-          <small>${esc(l.summary || '')} · ${l.steps.length} steps</small></span></a></li>`;
-      }).join('')}</ol>` : '<p class="empty">No lessons yet.</p>'}
-      ${s.links.length ? `<h2>Reading list from the roadmap</h2>
-      <p class="lede" style="font-size:13px">Tick what you've read. Links open the original posts and videos online.</p>
-      <ul class="reading">${s.links.map(k => `<li class="${read[k.url] ? 'read' : ''}"><input type="checkbox" data-url="${esc(k.url)}" ${read[k.url] ? 'checked' : ''} aria-label="Mark read">
-        <span><a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.title)}</a>${k.video ? '<span class="vid">VIDEO</span>' : ''}</span></li>`).join('')}</ul>` : ''}`;
+          <small>${esc(l.summary || '')} · ${esc(t('n.steps', { n: l.steps.length }))}</small></span></a></li>`;
+      }).join('')}</ol>` : `<p class="empty">${esc(t('step.noLessons'))}</p>`}
+      ${s.links.length ? `<h2>${esc(t('step.reading'))}</h2>
+      <p class="lede" style="font-size:13px">${esc(t('step.readingNote'))}</p>
+      <ul class="reading">${s.links.map(k => `<li class="${read[k.url] ? 'read' : ''}"><input type="checkbox" data-url="${esc(k.url)}" ${read[k.url] ? 'checked' : ''} aria-label="${esc(t('step.markRead'))}">
+        <span><a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.title)}</a>${k.video ? `<span class="vid">${esc(t('video'))}</span>` : ''}</span></li>`).join('')}</ul>` : ''}`;
     main.querySelectorAll('.reading input').forEach(cb => cb.addEventListener('change', () => {
       if (cb.checked) read[cb.dataset.url] = true; else delete read[cb.dataset.url];
       store.set('fr.read', read); cb.closest('li').classList.toggle('read', cb.checked);
@@ -156,7 +156,7 @@
     return g;
   }
   function setPill(g, text) {
-    const t = g.querySelector('text'), w = String(text).length * 6.7 + 20;
+    const t = g.querySelector('text'), w = FRLayout.width(text || '') * 6.7 + 20;
     t.textContent = text || '';
     g.dataset.w = w;
     g.style.display = text ? '' : 'none';
@@ -194,7 +194,7 @@
 
   function buildDiagram(l) {
     const W = l.width || 960, H = l.height || 540, P = 22;   // padding leaves room for slab depth and icon tiles
-    const svg = el('svg', { viewBox: `${-P} ${-P} ${W + 2 * P} ${H + 2 * P}`, role: 'img', 'aria-label': `Diagram: ${l.title}` });
+    const svg = el('svg', { viewBox: `${-P} ${-P} ${W + 2 * P} ${H + 2 * P}`, role: 'img', 'aria-label': t('diagram.aria', { title: l.title }) });
     const defs = el('defs', {}, svg);
     for (const id of ['arrow', 'arrow-on']) {
       const m = el('marker', { id: `${id}-${l.id}`, viewBox: '0 0 10 10', refX: 8.5, refY: 5, markerWidth: 6.5, markerHeight: 6.5, orient: 'auto-start-reverse' }, defs);
@@ -295,7 +295,7 @@
     D.gCall.innerHTML = '';
     [].concat(st.callout || []).forEach(c => {
       const n = D.nodes.get(c.node); if (!n) return;
-      const lines = wrap(c.text, 34), w = Math.min(260, Math.max(...lines.map(s => s.length)) * 6.6 + 20), h = lines.length * 16 + 12;
+      const lines = wrap(c.text, 34), w = Math.min(260, Math.max(...lines.map(s => FRLayout.width(s))) * 6.6 + 20), h = lines.length * 16 + 12;
       const W = l.width || 960;
       let x = n.x - w / 2, y = c.below ? n.y + n.h / 2 + DEPTH + 12 : n.y - n.h / 2 - h - 16;
       x = Math.max(6, Math.min(W - w - 6, x)); if (y < -12) y = n.y + n.h / 2 + DEPTH + 12;
@@ -393,7 +393,7 @@
       if (v && anim.pausedAt == null) anim.pausedAt = performance.now();
       if (!v && anim.pausedAt != null) { anim.t0 += performance.now() - anim.pausedAt; anim.pausedAt = null; }
     }
-    const b = $('#pause'); if (b) { b.innerHTML = svgIcon(v ? UI.play : UI.pause); b.title = v ? 'Play' : 'Pause'; b.setAttribute('aria-label', b.title); }
+    const b = $('#pause'); if (b) { b.innerHTML = svgIcon(v ? UI.play : UI.pause); b.title = t(v ? 'stage.play' : 'stage.pause'); b.setAttribute('aria-label', b.title); }
   }
   function renderLegend(flows) {                 // one entry per labeled token in this step
     const box = $('#legend'); if (!box) return;
@@ -409,7 +409,7 @@
     const idx = ordered.indexOf(l), prev = ordered[idx - 1], next = ordered[idx + 1];
     if (!current || current.l !== l) {
       main.innerHTML = `
-        <div class="crumbs"><a href="#/">Home</a> / <a href="#/m/${s.id}">${stepLabel(s)}: ${esc(s.title)}</a></div>
+        <div class="crumbs"><a href="#/">${esc(t('crumbs.home'))}</a> / <a href="#/m/${s.id}">${stepLabel(s)}: ${esc(s.title)}</a></div>
         <h1>${esc(l.title)}</h1>
         <p class="lede">${esc(l.summary || '')}</p>
         <div class="player">
@@ -419,9 +419,9 @@
             <div class="stage-foot">
               <div class="legend" id="legend"></div>
               <div class="stage-ctl">
-                <button type="button" id="replay" title="Replay this step" aria-label="Replay this step">${svgIcon(UI.replay)}</button>
-                <button type="button" id="pause" title="Pause" aria-label="Pause">${svgIcon(UI.pause)}</button>
-                <button type="button" id="full" title="Full screen" aria-label="Full screen">${svgIcon(UI.full)}</button>
+                <button type="button" id="replay" title="${esc(t('stage.replay'))}" aria-label="${esc(t('stage.replay'))}">${svgIcon(UI.replay)}</button>
+                <button type="button" id="pause" title="${esc(t('stage.pause'))}" aria-label="${esc(t('stage.pause'))}">${svgIcon(UI.pause)}</button>
+                <button type="button" id="full" title="${esc(t('stage.full'))}" aria-label="${esc(t('stage.full'))}">${svgIcon(UI.full)}</button>
               </div>
             </div>
           </div>
@@ -432,9 +432,9 @@
             <div id="stake"></div>
             <div class="pips" id="pips"></div>
             <div class="controls">
-              <button class="btn" id="back" type="button">← Back</button>
+              <button class="btn" id="back" type="button">${esc(t('lesson.back'))}</button>
               <span class="spacer"></span>
-              <button class="btn primary" id="next" type="button">Next →</button>
+              <button class="btn primary" id="next" type="button">${esc(t('lesson.next'))}</button>
             </div>
           </div>
         </div>
@@ -451,17 +451,17 @@
     current.i = i;
     const st = l.steps[i];
     markSeen(l, i);
-    $('#count').textContent = `Step ${i + 1} of ${l.steps.length}`;
+    $('#count').textContent = t('lesson.stepOf', { i: i + 1, n: l.steps.length });
     $('#stitle').textContent = st.title;
     $('#stext').innerHTML = para(st.text || '');
     $('#hud').innerHTML = (st.metrics || []).map(m => `<div class="chip-m ${m.tone || ''}"><span>${esc(m.label)}</span><b>${esc(m.value)}</b></div>`).join('');
     setPaused(false);
     $('#stake').innerHTML = st.takeaway ? `<div class="takeaway">${st.takeaway}</div>` : '';
-    $('#pips').innerHTML = l.steps.map((_, k) => `<button type="button" class="${k === i ? 'on' : k <= lessonState(l.id).seen ? 'seen' : ''}" aria-label="Go to step ${k + 1}" data-k="${k}"></button>`).join('');
+    $('#pips').innerHTML = l.steps.map((_, k) => `<button type="button" class="${k === i ? 'on' : k <= lessonState(l.id).seen ? 'seen' : ''}" aria-label="${esc(t('pips.go', { n: k + 1 }))}" data-k="${k}"></button>`).join('');
     $('#pips').querySelectorAll('button').forEach(b => b.onclick = () => go(l, +b.dataset.k));
     $('#back').disabled = i === 0;
     const last = i === l.steps.length - 1;
-    $('#next').textContent = last ? (next ? 'Next lesson →' : 'Finish') : 'Next →';
+    $('#next').textContent = t(last ? (next ? 'lesson.nextLesson' : 'lesson.finish') : 'lesson.next');
     $('#next').onclick = last ? () => { location.hash = next ? `#/l/${next.id}/1` : `#/m/${s.id}`; } : () => go(l, current.i + 1);
     applyStep(current.D, l, i);
     $('#after').innerHTML = last ? afterLesson(l, prev, next) : '';
@@ -471,14 +471,14 @@
   function go(l, i) { if (i >= 0 && i < l.steps.length) location.hash = `#/l/${l.id}/${i + 1}`; }
 
   function afterLesson(l, prev, next) {
-    const q = (l.quiz || []).map((qq, n) => `<div class="quiz" data-n="${n}"><h3>Check yourself: ${esc(qq.q)}</h3>
+    const q = (l.quiz || []).map((qq, n) => `<div class="quiz" data-n="${n}"><h3>${esc(t('quiz.check', { q: qq.q }))}</h3>
       <ol>${qq.options.map((o, k) => `<li><button class="opt" type="button" data-k="${k}">${esc(o)}</button></li>`).join('')}</ol>
       <div class="why" hidden></div></div>`).join('');
-    const more = (l.readMore || []).length ? `<div class="more"><h2>Go deeper</h2><ul>${l.readMore.map(r =>
+    const more = (l.readMore || []).length ? `<div class="more"><h2>${esc(t('more.title'))}</h2>${t('more.note') ? `<p class="lede" style="font-size:13px">${esc(t('more.note'))}</p>` : ''}<ul>${l.readMore.map(r =>
       `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></li>`).join('')}</ul></div>` : '';
     return q + more + `<div class="next-lesson">
       ${prev ? `<a class="btn" href="#/l/${prev.id}/1">← ${esc(prev.title)}</a>` : '<span></span>'}
-      ${next ? `<a class="btn primary" href="#/l/${next.id}/1">${esc(next.title)} →</a>` : '<a class="btn primary" href="#/">Back to all modules</a>'}</div>`;
+      ${next ? `<a class="btn primary" href="#/l/${next.id}/1">${esc(next.title)} →</a>` : `<a class="btn primary" href="#/">${esc(t('nav.backAll'))}</a>`}</div>`;
   }
   function wireQuiz(l) {
     main.querySelectorAll('.quiz').forEach(box => {
@@ -488,7 +488,7 @@
         b.classList.add(ok ? 'right' : 'wrong');
         if (ok) box.querySelectorAll('button.opt').forEach(x => x.disabled = true);
         const why = box.querySelector('.why'); why.hidden = false;
-        why.innerHTML = ok ? `<b>Right.</b> ${esc(qq.why || '')}` : 'Not quite. Try another answer.';
+        why.innerHTML = ok ? `<b>${esc(t('quiz.right'))}</b> ${esc(qq.why || '')}` : esc(t('quiz.wrong'));
       });
     });
   }
@@ -507,7 +507,7 @@
     current = null; if (anim) cancelAnimationFrame(anim.raf);
     const s = h[0] === 'm' && steps.find(x => x.id === h[1]);
     if (s) { viewStep(s); renderNav({ step: s }); document.title = `${stepLabel(s)}: ${s.title} · Field Ready`; }
-    else { viewHome(); renderNav({}); document.title = 'Field Ready · The FDE Roadmap in Animated Lessons'; }
+    else { viewHome(); renderNav({}); document.title = t('site.title'); }
     window.scrollTo(0, 0);
     $('#sidebar').classList.remove('open');
   }
@@ -531,10 +531,18 @@
   let resetArmed = null;                     // two clicks to reset, no blocking dialog
   $('#resetBtn').onclick = e => {
     const b = e.currentTarget;
-    if (!resetArmed) { b.textContent = 'Click again to reset'; resetArmed = setTimeout(() => { resetArmed = null; b.textContent = 'Reset progress'; }, 3000); return; }
-    clearTimeout(resetArmed); resetArmed = null; b.textContent = 'Reset progress';
+    if (!resetArmed) { b.textContent = t('reset.confirm'); resetArmed = setTimeout(() => { resetArmed = null; b.textContent = t('reset'); }, 3000); return; }
+    clearTimeout(resetArmed); resetArmed = null; b.textContent = t('reset');
     progress = {}; read = {}; store.set('fr.progress', progress); store.set('fr.read', read); localStorage.removeItem('fr.last'); route();
   };
   $('#navToggle').onclick = () => $('#sidebar').classList.toggle('open');
+  // static text in index.html: data-i18n="key" sets the text, data-i18n-attr="attr:key;attr:key" sets attributes
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-attr]').forEach(e => e.dataset.i18nAttr.split(';').forEach(pair => {
+    const [attr, key] = pair.split(':'); e.setAttribute(attr, t(key));
+  }));
+  const langSel = $('#langSel');
+  langSel.innerHTML = I.LANGS.map(x => `<option value="${x.code}" ${x.code === I.lang ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
+  langSel.onchange = () => { localStorage.setItem('fr.lang', langSel.value); location.reload(); };
   route();
 })();

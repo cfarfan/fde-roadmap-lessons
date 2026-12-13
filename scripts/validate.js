@@ -3,9 +3,10 @@
 // Checks ids, references, canvas bounds, box overlaps, quiz answers and readMore URLs.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..');
-const ctx = { window: {} }; vm.createContext(ctx);
+const ctx = {}; ctx.window = ctx; vm.createContext(ctx);   // lesson files and i18n files use window.* and bare globals
 vm.runInContext(fs.readFileSync(path.join(root, 'content/roadmap.js'), 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(path.join(root, 'layout.js'), 'utf8'), ctx);
+for (const f of ['i18n/core.js', 'i18n/ui.js']) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx);
 ctx.window.LESSONS = [];
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const files = [...html.matchAll(/src="(content\/lessons\/[^"]+)"/g)].map(m => m[1]);
@@ -24,8 +25,9 @@ const steps = ctx.window.ROADMAP.steps;
 const urls = new Set([...steps.flatMap(s => s.links.map(k => k.url)),
   ...steps.flatMap(s => s.intro.flatMap(t => [...t.matchAll(/\((https?:[^)]+)\)/g)].map(m => m[1])))]);
 const ids = new Set();
-for (const l of ctx.window.LESSONS) {
-  const id = l.id || '(no id)';
+function check(lessons, lang) {
+for (const l of lessons) {
+  const id = (lang === 'en' ? '' : `[${lang}] `) + (l.id || '(no id)');
   if (!/^[a-z0-9-]+$/.test(id)) err(id, 'id must be kebab-case');
   if (ids.has(id)) err(id, 'duplicate id'); ids.add(id);
   for (const k of ['title', 'summary', 'steps', 'nodes']) if (!l[k]) err(id, `missing ${k}`);
@@ -72,6 +74,21 @@ for (const l of ctx.window.LESSONS) {
   if (!(l.quiz || []).length) warn(id, 'no quiz');
   for (const r of l.readMore || []) if (!urls.has(r.url)) warn(id, `readMore URL not in the roadmap: ${r.url}`);
 }
+}
+check(ctx.window.LESSONS, 'en');
+// every translation: same checks on the translated text (box sizes and overlaps change with longer or wider text)
+const I = ctx.window.FR_I18N;
+for (const { code } of I.LANGS) {
+  const dir = path.join(root, 'content/i18n', code);
+  if (code === 'en' || !fs.existsSync(dir)) continue;
+  I.lessons = {}; I.lang = code;
+  for (const f of fs.readdirSync(dir).filter(f => /^step\d+\.js$/.test(f))) {
+    try { vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: `${code}/${f}` }); }
+    catch (e) { err(`${code}/${f}`, 'does not load: ' + e.message); }
+  }
+  check(ctx.window.LESSONS.map(l => I.applyLesson(JSON.parse(JSON.stringify(l)), I.lessons[l.id])), code);
+}
+I.lang = 'en';
 const per = steps.map(s => `${s.number}:${ctx.window.LESSONS.filter(l => l.step === s.number).length}`).join(' ');
 console.log(`\n${ctx.window.LESSONS.length} lessons (${per}) · ${errors} errors · ${warnings} warnings`);
 process.exit(errors ? 1 : 0);
