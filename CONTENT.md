@@ -41,8 +41,12 @@ window.LESSONS.push({
 });
 ```
 
-**Node kinds** set the slab color, the icon tile on its top-left corner and the small tag above the label:
+**Node kinds** set the slab color and the small tag above the label:
 `user, client, customer, human, app, service, agent, model, tool, data, infra, external, metric, note`.
+
+**Icons.** Every node except a `note` gets an icon tile on its left. `icons.js` picks the icon from the node's label
+(then its tag, then its kind). To choose one yourself, add `icon: 'database'` to the node; the names are the keys of
+`window.ICONS` in `icons.js`. Arrow labels place themselves where they cover no box, arrowhead or other label.
 Override the tag text with `tag: 'vector db'` (or `tag: ''` to hide it).
 
 **Appearing over time:** give a node, edge or group `appear: N` to show it from step index N

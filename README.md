@@ -23,6 +23,8 @@ xdg-open index.html            # or: python3 -m http.server and visit http://loc
 
 ```
 index.html, app.js, styles.css   the player (vanilla JS, SVG diagrams, hash routing)
+layout.js                        node text layout, shared by the app and the validator
+icons.js                         the icon set and the rules that pick an icon for each node
 content/roadmap.js               generated from the roadmap README: steps, intros, 206 reading links
 content/lessons/stepNN.js        lessons for roadmap step NN (schema in CONTENT.md)
 scripts/gen_roadmap.py           regenerate roadmap.js when the upstream roadmap changes

@@ -140,22 +140,7 @@
   // ---------- diagram ----------
   let anim = null, paused = false;
   const DEPTH = 9;                               // slab thickness of a node, in diagram units
-  // 24×24 line icons, one per node kind (drawn for this app)
-  const ICON = {
-    user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6z',
-    human: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6z',
-    customer: 'M4 20.5V6.5l8-3 8 3v14M4 20.5h16M8 9h2M14 9h2M8 13h2M14 13h2M10.5 20.5v-4h3v4',
-    client: 'M5 5.5h14v9.5H5zM2.5 18.5h19l-1.5-3.5h-16z',
-    app: 'M3.5 5h17v14h-17zM3.5 9h17M6 7h.01M8.5 7h.01',
-    service: 'M4 4.5h16v6H4zM4 13.5h16v6H4zM7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6',
-    agent: 'M5.5 8.5h13v11h-13zM12 8.5V5M12 4.5h.01M9.5 13h.01M14.5 13h.01M9.5 16.5h5M3 12.5v3M21 12.5v3',
-    model: 'M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2zM18.5 16.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z',
-    tool: 'M14.7 6.3a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.9-5.9a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z',
-    data: 'M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3',
-    infra: 'M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5',
-    external: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z',
-    metric: 'M3.5 17a8.5 8.5 0 0 1 17 0M12 17l4-5.5M12 17h.01M6.5 17h-1M18.5 17h-1M12 9.5v-1',
-  };
+
   const UI = {
     replay: 'M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5',
     pause: 'M8 5v14M16 5v14',
@@ -173,19 +158,15 @@
   function setPill(g, text) {
     const t = g.querySelector('text'), w = String(text).length * 6.7 + 20;
     t.textContent = text || '';
+    g.dataset.w = w;
     g.style.display = text ? '' : 'none';
     g.querySelectorAll('rect').forEach((r, k) => { r.setAttribute('width', w); r.setAttribute('x', -w / 2 + (k ? 0 : 2)); r.setAttribute('y', k ? -11 : -8); });
   }
   function geometry(l) {
     const nodes = new Map();
     (l.nodes || []).forEach(n => {
-      const g = { w: 150, h: 58, ...n };
-      // grow the box so the tag, label and widest sub text that this node ever shows all fit
-      const subs = [g.sub || '', ...(l.steps || []).map(s => (s.subs || {})[n.id]).filter(Boolean)];
-      const subLines = Math.max(...subs.map(t => t ? wrap(t, Math.max(14, Math.floor(g.w / 6.6))).length : 0));
-      const need = (n.kind !== 'note' ? 13 : 0) + wrap(g.label, Math.max(10, Math.floor(g.w / 8.2))).length * 17 + subLines * 15 + 16;
-      g.h = Math.max(g.h, need);
-      nodes.set(n.id, g);
+      const subs = [n.sub || '', ...(l.steps || []).map(s => (s.subs || {})[n.id]).filter(Boolean)];
+      nodes.set(n.id, { w: 150, ...n, h: FRLayout.height(n, subs) });
     });
     return nodes;
   }
@@ -209,12 +190,7 @@
     const lx = bend ? (x1 + 2 * cx + x2) / 4 : (x1 + x2) / 2, ly = bend ? (y1 + 2 * cy + y2) / 4 : (y1 + y2) / 2;
     return { d, lx, ly };
   }
-  function wrap(text, max) {                  // naive word wrap for SVG text
-    const words = String(text).split(/\s+/), lines = []; let cur = '';
-    for (const w of words) { if ((cur + ' ' + w).trim().length > max && cur) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }
-    if (cur) lines.push(cur);
-    return lines;
-  }
+  const wrap = FRLayout.wrap;
 
   function buildDiagram(l) {
     const W = l.width || 960, H = l.height || 540, P = 22;   // padding leaves room for slab depth and icon tiles
@@ -249,7 +225,7 @@
       parts.paths.set(e.id, path);
     });
     nodes.forEach(n => {
-      const [color, tag] = KIND[n.kind] || KIND.app;
+      const [color] = KIND[n.kind] || KIND.app;
       const g = el('g', { class: `d-node k-${n.kind || 'app'}`, style: `--k: var(${color})`, transform: `translate(${n.x - n.w / 2},${n.y - n.h / 2})` }, gNodes);
       if (n.kind !== 'note') {
         el('rect', { class: 'shadow', x: 6, y: DEPTH + 8, width: n.w - 12, height: n.h - 4, rx: 14, filter: `url(#soft-${l.id})` }, g);
@@ -258,37 +234,32 @@
       const top = el('g', { class: 'top' }, g);
       el('rect', { class: 'box', width: n.w, height: n.h, rx: 12 }, top);
       if (n.kind !== 'note') el('rect', { class: 'sheen', x: 1, y: 1, width: n.w - 2, height: n.h - 2, rx: 11, fill: `url(#sheen-${l.id})` }, top);
-      if (ICON[n.kind]) {                       // a small raised tile with the kind's icon, sitting on the top-left edge
-        const ic = el('g', { class: 'icon', transform: 'translate(10,-13)' }, top);
-        el('rect', { class: 'icon-side', y: 3, width: 26, height: 26, rx: 7 }, ic);
-        el('rect', { class: 'icon-box', width: 26, height: 26, rx: 7 }, ic);
-        el('path', { d: ICON[n.kind], transform: 'translate(4,4) scale(.75)' }, ic);
+      const icon = window.pickIcon(n);
+      if (icon) {                                 // a raised, glossy app-style tile with the entity's icon
+        const T = FRLayout.TILE, ic = el('g', { class: 'icon', transform: `translate(${FRLayout.PAD},${(n.h - T) / 2 - 1})` }, top);
+        el('rect', { class: 'icon-side', y: 3, width: T, height: T, rx: 10 }, ic);
+        el('rect', { class: 'icon-box', width: T, height: T, rx: 10 }, ic);
+        el('rect', { class: 'icon-gloss', x: 2, y: 2, width: T - 4, height: T / 2 - 2, rx: 8, fill: `url(#sheen-${l.id})` }, ic);
+        const glyph = el('g', { class: 'glyph', transform: `translate(${(T - 22) / 2},${(T - 22) / 2}) scale(${22 / 24})` }, ic);
+        glyph.innerHTML = window.ICONS[icon];
       }
-      const hasTag = n.kind !== 'note' && (n.tag ?? tag);
-      const sub = n.sub ? wrap(n.sub, Math.max(14, Math.floor(n.w / 6.6))) : [];
-      const lines = wrap(n.label, Math.max(10, Math.floor(n.w / 8.2)));
-      const blockH = (hasTag ? 13 : 0) + lines.length * 17 + sub.length * 15;
-      let y = n.h / 2 - blockH / 2 + 11;
-      if (hasTag) { const t = el('text', { class: 'tag', x: n.w / 2, y, 'text-anchor': 'middle' }, top); t.textContent = n.tag ?? tag; y += 15; }
-      lines.forEach(line => { const t = el('text', { x: n.w / 2, y: y + 1, 'text-anchor': 'middle' }, top); t.textContent = line; y += 17; });
-      const subEls = sub.map(line => { const t = el('text', { class: 'sub', x: n.w / 2, y, 'text-anchor': 'middle' }, top); t.textContent = line; y += 15; return t; });
-      parts.nodes.set(n.id, { el: g, top, def: n, subEls });
+      const textG = el('g', { class: 'txt' }, top);
+      const part = { el: g, top, textG, def: n, cur: null };
+      drawText(part, n.sub || '');
+      part.cur = n.sub || '';
+      parts.nodes.set(n.id, part);
     });
     return { svg, parts, nodes, gTokens, gCall };
   }
 
-  function setSub(part, text) {                // replace a node's sub text for one step
-    part.subEls.forEach(t => t.remove());
-    const n = part.def, lines = text ? wrap(text, Math.max(14, Math.floor(n.w / 6.6))) : [];
-    const [, tag] = KIND[n.kind] || KIND.app;
-    const hasTag = n.kind !== 'note' && (n.tag ?? tag);
-    const nameLines = wrap(n.label, Math.max(10, Math.floor(n.w / 8.2)));
-    const blockH = (hasTag ? 13 : 0) + nameLines.length * 17 + lines.length * 15;
-    // re-layout every text line so the block stays centered
-    const texts = [...part.top.querySelectorAll('text')];
-    let y = n.h / 2 - blockH / 2 + 11;
-    texts.forEach(t => { t.setAttribute('y', t.classList.contains('tag') ? y : y + 1); y += t.classList.contains('tag') ? 15 : 17; });
-    part.subEls = lines.map(line => { const t = el('text', { class: 'sub', x: n.w / 2, y, 'text-anchor': 'middle' }, part.top); t.textContent = line; y += 15; return t; });
+  function drawText(part, sub) {               // (re)draw a node's tag, label and sub text, centered vertically
+    const n = part.def, t = FRLayout.lines(n, sub), f = t.f;
+    part.textG.innerHTML = '';
+    let y = n.h / 2 - FRLayout.blockH(t) / 2 + 10;
+    const line = (cls, s) => { const e = el('text', { class: cls, x: f.tx, y, 'text-anchor': f.anchor }, part.textG); e.textContent = s; };
+    t.tag.forEach(s => { line('tag', s); y += 12; }); if (t.tag.length) y += 2;
+    y += 1; t.label.forEach(s => { line('', s); y += 17; }); y -= 1;
+    t.sub.forEach(s => { line('sub', s); y += 15; });
   }
 
   function applyStep(D, l, i) {
@@ -307,7 +278,7 @@
       c.toggle('dim', focus.size > 0 && !focus.has(id) && !states[id]);
       ['good', 'bad', 'warn', 'pulse'].forEach(s => c.toggle(s, states[id] === s || (Array.isArray(states[id]) && states[id].includes(s))));
       const want = id in subs ? subs[id] : p.def.sub || '';
-      if (p.cur !== want) { setSub(p, want); p.cur = want; }
+      if (p.cur !== want) { drawText(p, want); p.cur = want; }
     });
     D.parts.edges.forEach((p, id) => {
       const from = D.parts.nodes.get(p.def.from), to = D.parts.nodes.get(p.def.to);
@@ -319,6 +290,7 @@
       if (p.def.both) p.path.setAttribute('marker-start', `url(#${on ? 'arrow-on' : 'arrow'}-${l.id})`);
       setPill(p.label, id in labels ? labels[id] : p.def.label || '');
     });
+    placeLabels(D, l);
     // callouts
     D.gCall.innerHTML = '';
     [].concat(st.callout || []).forEach(c => {
@@ -333,6 +305,48 @@
       lines.forEach((s, k) => { const t = el('text', { x: x + 10, y: y + 19 + k * 16 }, g); t.textContent = s; });
     });
     startFlows(D, st.flows || []);
+  }
+
+  // Put each visible arrow label where it covers no box, arrowhead or other label:
+  // try points along the arrow, on the line or just beside it, and keep the cheapest.
+  function placeLabels(D, l) {
+    const W = l.width || 960, H = l.height || 540, P = 18;
+    const shown = e => !e.classList.contains('hidden');
+    const ov = (A, B) => Math.max(0, Math.min(A[2], B[2]) - Math.max(A[0], B[0])) * Math.max(0, Math.min(A[3], B[3]) - Math.max(A[1], B[1]));
+    const boxes = [], heads = [], placed = [];
+    D.parts.nodes.forEach((p, id) => {
+      if (!shown(p.el)) return;
+      const n = D.nodes.get(id), pad = n.kind === 'note' ? 3 : 5;
+      boxes.push([n.x - n.w / 2 - pad, n.y - n.h / 2 - 8, n.x + n.w / 2 + pad, n.y + n.h / 2 + (n.kind === 'note' ? 3 : DEPTH + 4)]);
+    });
+    const edges = [...D.parts.edges.values()].filter(p => shown(p.el));
+    edges.forEach(p => {
+      const L = p.path.getTotalLength(), ends = [L];
+      if (p.def.both) ends.push(0);
+      ends.forEach(at => { const a = p.path.getPointAtLength(at); heads.push([a.x - 11, a.y - 11, a.x + 11, a.y + 11]); });
+    });
+    const todo = edges.filter(p => p.label.style.display !== 'none')
+      .sort((a, b) => b.el.classList.contains('active') - a.el.classList.contains('active'));   // focused arrows pick first
+    for (const p of todo) {
+      const w = +p.label.dataset.w, h = 22, L = p.path.getTotalLength();
+      let best = null;
+      for (const t of [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74]) {
+        const c = p.path.getPointAtLength(t * L), a = p.path.getPointAtLength(Math.max(0, t * L - 3)), b = p.path.getPointAtLength(Math.min(L, t * L + 3));
+        const len = Math.hypot(b.x - a.x, b.y - a.y) || 1, nx = -(b.y - a.y) / len, ny = (b.x - a.x) / len;
+        const d = Math.abs(nx) * w / 2 + Math.abs(ny) * h / 2 + 5;    // clears the line when moved off it
+        for (const off of [0, -d, d, -d - 14, d + 14]) {
+          const x = c.x + nx * off, y = c.y + ny * off, R = [x - w / 2 - 2, y - h / 2 - 2, x + w / 2 + 2, y + h / 2 + 2];
+          let cost = Math.abs(t - 0.5) * 60 + (off ? 25 : 0) + Math.abs(off) * 0.4;
+          for (const B of boxes) cost += ov(R, B) * 20;
+          for (const B of heads) cost += ov(R, B) * 20;
+          for (const B of placed) cost += ov(R, B) * 20;
+          if (R[0] < -P || R[1] < -P || R[2] > W + P || R[3] > H + P) cost += 1e5;
+          if (!best || cost < best.cost) best = { cost, x, y, R };
+        }
+      }
+      p.lg.setAttribute('transform', `translate(${best.x},${best.y})`);
+      placed.push(best.R);
+    }
   }
 
   function startFlows(D, flows) {

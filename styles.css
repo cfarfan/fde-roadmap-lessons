@@ -187,9 +187,13 @@ h2 { font-size: 19px; margin: 28px 0 10px; letter-spacing: -.01em; }
 .d-node .top { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
 .d-node.active .top { transform: translateY(-5px); }
 .d-node.active .box { stroke: var(--accent); stroke-width: 2.6; }
-.d-node .icon-box { fill: var(--panel); stroke: var(--wire); stroke-width: 1.6; }
-.d-node .icon-side { fill: var(--wire); }
-.d-node .icon path { fill: color-mix(in srgb, var(--k) 25%, transparent); stroke: var(--wire); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.d-node .icon-box { fill: var(--k); stroke: var(--wire); stroke-width: 1.8; }
+.d-node .icon-side { fill: color-mix(in srgb, var(--k) 55%, #000); stroke: var(--wire); stroke-width: 1.8; }
+.d-node .icon-gloss { opacity: .55; }
+.d-node .glyph * { fill: none; stroke: #1c1a17; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.d-node .glyph .d { fill: rgb(255 255 255 / .6); }
+.d-node .icon { transition: transform .35s; }
+.d-node.active .icon-box { stroke-width: 2.2; }
 .d-node.k-note .box { fill: var(--panel); stroke: var(--ink-3); stroke-dasharray: 5 4; stroke-width: 1.5; }
 .d-node.k-note text { font-weight: 500; fill: var(--ink-2); }
 .d-node.dim { opacity: .3; }
