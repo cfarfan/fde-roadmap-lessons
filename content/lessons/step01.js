@@ -226,3 +226,122 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'neural-net-gradient-descent',
+  step: 1,
+  title: 'How a neural network learns',
+  summary: 'Forward pass, loss, gradient, update: the loop behind every trained model, LLMs included.',
+  nodes: [
+    { id: 'x', label: 'Customer features', sub: '18 months · $72 bill · 4 support calls', kind: 'data', x: 115, y: 270, w: 170 },
+    { id: 'net', label: 'Neural network', sub: '3 layers · 12,000 weights', kind: 'model', x: 345, y: 270, w: 170 },
+    { id: 'out', label: 'Prediction', sub: 'P(churn)', kind: 'metric', x: 590, y: 270, w: 160 },
+    { id: 'truth', label: 'True label', sub: 'customer did churn (1)', kind: 'data', x: 830, y: 100, w: 170, appear: 1 },
+    { id: 'loss', label: 'Loss', sub: 'how wrong were we?', kind: 'metric', x: 830, y: 270, w: 150, appear: 1 },
+    { id: 'gd', label: 'Gradient descent', sub: 'step size (learning rate) 0.01', kind: 'service', tag: 'optimizer', x: 590, y: 450, w: 190, appear: 2 },
+  ],
+  edges: [
+    { id: 'x-n', from: 'x', to: 'net', label: 'inputs' },
+    { id: 'n-o', from: 'net', to: 'out', label: 'sigmoid' },
+    { id: 'o-l', from: 'out', to: 'loss', label: 'compare', appear: 1 },
+    { id: 't-l', from: 'truth', to: 'loss', appear: 1 },
+    { id: 'l-g', from: 'loss', to: 'gd', label: 'gradients', appear: 2 },
+    { id: 'g-n', from: 'gd', to: 'net', label: 'nudge weights', appear: 3 },
+  ],
+  steps: [
+    {
+      title: 'Forward pass: features in, a guess out',
+      text: [
+        'A telecom wants to predict which customers will cancel. For one customer the network takes in features (tenure, bill, support calls), multiplies them by its weights layer by layer, and ends with one raw score, a <b>logit</b>.',
+        'A sigmoid squashes the logit into a probability. With random starting weights, the guess is 0.31: "probably stays".',
+      ],
+      focus: ['x', 'net', 'out', 'x-n', 'n-o'],
+      flows: [{ edge: 'x-n', label: 'x' }, { edge: 'n-o', label: '0.31', delay: 0.7 }],
+      subs: { out: 'P(churn) = 0.31' },
+      takeaway: 'A neural network is weights times inputs, many layers deep.',
+    },
+    {
+      title: 'Loss: put a number on the mistake',
+      text: [
+        'This customer did cancel, so the right answer was 1. The <b>loss</b> function turns the gap into one number. For yes/no problems, log loss is common: −log(0.31) ≈ 1.17.',
+        'A perfect, confident guess scores close to 0. A confident wrong guess is punished hard.',
+      ],
+      focus: ['out', 'truth', 'loss', 'o-l', 't-l'],
+      flows: [{ edge: 'o-l', label: '0.31' }, { edge: 't-l', label: '1', tone: 'good', delay: 0.3 }],
+      subs: { loss: '−log(0.31) = 1.17' },
+      states: { loss: 'bad' },
+      metrics: [{ label: 'Loss', value: '1.17', tone: 'bad' }],
+      takeaway: 'Training means making this number smaller.',
+    },
+    {
+      title: 'Gradient: which way is downhill?',
+      text: [
+        'For each of the 12,000 weights, calculus (backpropagation) answers one question: if I nudge this weight up a little, does the loss go up or down, and how fast? That list of slopes is the <b>gradient</b>.',
+        'Think of standing on a foggy hillside: you cannot see the valley, but you can feel which way the ground slopes under your feet.',
+      ],
+      focus: ['loss', 'gd', 'l-g'],
+      flows: [{ edge: 'l-g', label: '∇', tone: 'info' }],
+      states: { gd: 'pulse' },
+      takeaway: 'The gradient points uphill; we step the other way.',
+    },
+    {
+      title: 'Update: take a small step',
+      text: [
+        'Each weight moves a little against its slope: <code>w = w − 0.01 × gradient</code>. The 0.01 is the <b>learning rate</b>.',
+        'Too large and the model overshoots and the loss bounces around; too small and training takes forever. Run the same customer again and the prediction rises to 0.38.',
+      ],
+      focus: ['gd', 'net', 'out', 'g-n', 'n-o'],
+      flows: [{ edge: 'g-n', label: 'Δw', tone: 'good' }, { edge: 'n-o', label: '0.38', delay: 0.8 }],
+      subs: { net: 'weights updated', out: 'P(churn) = 0.38', loss: '−log(0.38) = 0.97' },
+      states: { loss: 'warn' },
+      metrics: [{ label: 'Loss', value: '1.17 → 0.97', tone: 'warn' }],
+    },
+    {
+      title: 'Repeat: batches, iterations, epochs',
+      text: [
+        'You do not update after every single customer. You average the gradient over a <b>batch</b> of 500 customers, then update: that is one <b>iteration</b>. With 50,000 customers, 100 iterations make one <b>epoch</b>, a full pass over the data.',
+        'After 20 epochs (2,000 updates) the average loss falls from 0.69 to 0.31.',
+      ],
+      focus: ['x', 'net', 'out', 'loss', 'gd', 'x-n', 'n-o', 'o-l', 'l-g', 'g-n'],
+      flows: [
+        { edge: 'x-n', label: 'batch' }, { edge: 'n-o', delay: 0.4 }, { edge: 'o-l', delay: 0.8 },
+        { edge: 'l-g', tone: 'info', delay: 1.2 }, { edge: 'g-n', tone: 'good', delay: 1.6 },
+      ],
+      subs: { x: '50,000 customers · batches of 500', net: 'epoch 20 of 20', out: 'P(churn) for each customer', loss: 'avg 0.31' },
+      states: { loss: 'good' },
+      metrics: [{ label: 'Batch size', value: '500' }, { label: 'Iterations / epoch', value: '100' }, { label: 'Avg loss', value: '0.69 → 0.31', tone: 'good' }],
+      takeaway: 'Learning = forward, loss, gradient, update, millions of times.',
+    },
+    {
+      title: 'Know when to stop',
+      text: [
+        'Training loss keeps falling, but after epoch 14 the loss on the <em>validation</em> set starts rising: the network is memorizing customers instead of learning patterns. Keep the epoch-14 weights.',
+        'An LLM is trained with this same loop, only its loss is "how surprised was I by the next token?" and it runs over trillions of tokens.',
+      ],
+      focus: ['net', 'loss'],
+      subs: { net: 'keep epoch 14 weights', loss: 'val loss rising after epoch 14' },
+      states: { net: 'good', loss: 'warn' },
+      metrics: [{ label: 'Best epoch', value: '14', tone: 'good' }, { label: 'Val loss', value: '0.34 → 0.39', tone: 'bad' }],
+      takeaway: 'Stop when validation loss turns up, not when training loss stops falling.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Training loss jumps up and down wildly and never settles. What is the most likely cause?',
+      options: ['Too few epochs', 'The learning rate is too high', 'The batch size is too large', 'The test set is too small'],
+      answer: 1,
+      why: 'A step size that is too large overshoots the valley on every update, so the loss bounces instead of descending.',
+    },
+    {
+      q: '80,000 examples, batch size 400, 5 epochs. How many weight updates happen?',
+      options: ['400', '200', '1,000', '80,000'],
+      answer: 2,
+      why: '80,000 ÷ 400 = 200 iterations per epoch, times 5 epochs = 1,000 updates.',
+    },
+  ],
+  readMore: [
+    { title: 'What is a Neural Network and How Does It Work?', url: 'https://outcomeschool.com/blog/neural-network' },
+    { title: 'How Does Gradient Descent Work?', url: 'https://outcomeschool.com/blog/math-behind-gradient-descent' },
+    { title: 'What are Epoch, Batch, Batch Size, and Iteration in Machine Learning?', url: 'https://outcomeschool.com/blog/epoch-batch-and-iteration' },
+    { title: 'What are Logits in Machine Learning?', url: 'https://outcomeschool.com/blog/logits-in-machine-learning' },
+  ],
+});
