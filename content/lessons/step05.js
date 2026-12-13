@@ -341,3 +341,126 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'query-rewriting-agentic-rag',
+  step: 5,
+  title: 'Query rewriting and agentic RAG',
+  summary: 'When one search is not enough: rewrite the question, split it, and let an agent search until it has the evidence.',
+  nodes: [
+    { id: 'emp', label: 'Employee', sub: '"Moving to Berlin in March. What about my parental leave and commuter benefit?"', kind: 'user', x: 115, y: 270, w: 170 },
+    { id: 'plan', label: 'RAG service', sub: 'embeds the whole question', kind: 'app', x: 350, y: 270, w: 170 },
+    { id: 'q1', label: 'Sub-query 1', sub: 'parental leave policy Germany', kind: 'note', x: 590, y: 110, w: 190, appear: 1 },
+    { id: 'q2', label: 'Sub-query 2', sub: 'parental leave when transferring countries', kind: 'note', x: 590, y: 270, w: 190, appear: 1 },
+    { id: 'q3', label: 'Sub-query 3', sub: 'commuter benefit Berlin office', kind: 'note', x: 590, y: 430, w: 190, appear: 1 },
+    { id: 'wiki', label: 'HR policy wiki', sub: '2,400 pages', kind: 'data', x: 840, y: 190, w: 170 },
+    { id: 'ben', label: 'Benefits table', sub: 'SQL · per office', kind: 'data', x: 840, y: 430, w: 170, appear: 3 },
+  ],
+  edges: [
+    { id: 'e-p', from: 'emp', to: 'plan', label: 'question' },
+    { id: 'p-w', from: 'plan', to: 'wiki', label: 'one search', hide: 1 },
+    { id: 'p-1', from: 'plan', to: 'q1', appear: 1 },
+    { id: 'p-2', from: 'plan', to: 'q2', appear: 1 },
+    { id: 'p-3', from: 'plan', to: 'q3', appear: 1 },
+    { id: '1-w', from: 'q1', to: 'wiki', appear: 1 },
+    { id: '2-w', from: 'q2', to: 'wiki', appear: 1 },
+    { id: '3-w', from: 'q3', to: 'wiki', appear: 1, hide: 3 },
+    { id: '3-b', from: 'q3', to: 'ben', label: 'SQL', appear: 3 },
+    { id: 'b-3', from: 'ben', to: 'q3', label: 'US only', bend: 45, appear: 4 },
+    { id: '3-w2', from: 'q3', to: 'wiki', label: 'retry', appear: 4 },
+    { id: 'p-e', from: 'plan', to: 'emp', label: 'answer + 4 sources', bend: 40, appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'One question, one search, half an answer',
+      text: [
+        'A 9,000-person company deploys an HR assistant. An employee asks one message that holds two questions: what happens to parental leave after a move to Berlin, and whether the commuter benefit still applies.',
+        'The basic pipeline embeds the whole message and runs a single search. All four results are about relocation logistics. Parental leave and commuting never show up.',
+      ],
+      focus: ['emp', 'plan', 'wiki', 'e-p', 'p-w'],
+      flows: [{ edge: 'e-p', label: 'Q' }, { edge: 'p-w', label: '1 query', delay: 0.6 }],
+      states: { wiki: 'warn' },
+      callout: { node: 'wiki', text: 'Top 4: relocation checklist, moving allowance, visa FAQ, shipping', below: false },
+      metrics: [{ label: 'Sub-questions answered', value: '0 of 2', tone: 'bad' }],
+    },
+    {
+      title: 'Rewrite into focused queries',
+      text: [
+        'Add a <b>query rewriting</b> step: an LLM turns the message into standalone, specific search queries. It resolves "my" and "there" using what it knows (the employee is in the London office), and splits one message into several queries.',
+        'This is <b>multi-query retrieval</b>: run each query, then merge and de-duplicate the results.',
+      ],
+      focus: ['plan', 'q1', 'q2', 'q3', 'p-1', 'p-2', 'p-3', '1-w', '2-w', '3-w'],
+      flows: [
+        { edge: 'p-1', delay: 0 }, { edge: 'p-2', delay: 0.15 }, { edge: 'p-3', delay: 0.3 },
+        { edge: '1-w', tone: 'good', delay: 0.8 }, { edge: '2-w', tone: 'good', delay: 0.95 }, { edge: '3-w', tone: 'good', delay: 1.1 },
+      ],
+      subs: { plan: 'LLM rewrites into 3 queries' },
+      metrics: [{ label: 'Sub-questions answered', value: '1 of 2', tone: 'warn' }],
+    },
+    {
+      title: 'HyDE: search with a draft answer',
+      text: [
+        'Questions and policy pages are written differently. <b>HyDE</b> asks the LLM to draft a plausible answer first, then searches with the embedding of that draft, which reads like a policy page.',
+        'The draft may contain made-up details. That is fine: it is only used to find real documents and is never shown to the employee.',
+      ],
+      focus: ['q1', '1-w', 'wiki'],
+      flows: [{ edge: '1-w', label: 'draft', tone: 'good' }],
+      subs: { q1: 'draft: "Employees transferring to Germany keep their leave entitlement and..."' },
+      states: { q1: 'pulse' },
+    },
+    {
+      title: 'Agentic RAG: let the model drive the search',
+      text: [
+        'Some answers are not in the wiki at all. Commuter benefits live in a per-office benefits table that needs a SQL query, not a vector search.',
+        'In <b>agentic RAG</b> the LLM gets search tools instead of a fixed pipeline: <code>search_wiki</code>, <code>query_benefits</code>. It decides which source to use for each sub-question.',
+      ],
+      focus: ['plan', 'q3', 'ben', 'p-3', '3-b'],
+      flows: [{ edge: 'p-3', delay: 0 }, { edge: '3-b', label: 'SQL', delay: 0.6 }],
+      subs: { plan: 'agent: plan → search → check', q3: 'query_benefits(office="Berlin")' },
+      metrics: [{ label: 'Tools', value: '2', tone: 'info' }],
+    },
+    {
+      title: 'Check the evidence, search again',
+      text: [
+        'The agent reads what came back. The commuter benefit row says "US offices only", so it does not stop there; it rewrites the query to "Germany mobility allowance" and finds the Berlin equivalent: a €49 monthly transit ticket.',
+        'It stops when every sub-question has a source, or after a fixed budget of 6 searches, whichever comes first.',
+      ],
+      focus: ['ben', 'q3', 'wiki', 'b-3', '3-w2'],
+      flows: [{ edge: 'b-3', label: 'not it', tone: 'warn' }, { edge: '3-w2', label: 'retry', tone: 'good', delay: 1.0 }],
+      states: { ben: 'warn', wiki: 'good' },
+      subs: { q3: 'retry: "Germany mobility allowance"' },
+      metrics: [{ label: 'Searches used', value: '4 of 6', tone: 'info' }],
+      takeaway: 'Agentic RAG is a loop: search, read, decide whether to search again.',
+    },
+    {
+      title: 'Better answers, at a price',
+      text: [
+        'The employee gets both answers with four cited sources. The cost: 5 LLM calls instead of 1, and about 7 seconds instead of 2.',
+        'In practice the FDE routes: simple one-topic questions go through the plain pipeline, and only complex ones go to the agent.',
+      ],
+      focus: ['plan', 'emp', 'p-e'],
+      flows: [{ edge: 'p-e', label: '✓', tone: 'good' }],
+      states: { emp: 'good' },
+      metrics: [{ label: 'Sub-questions answered', value: '2 of 2', tone: 'good' }, { label: 'Latency', value: '2 s → 7 s', tone: 'warn' }, { label: 'LLM calls', value: '5', tone: 'warn' }],
+      takeaway: 'Route by question difficulty: plain RAG for simple questions, agentic RAG for hard ones.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A user message contains two unrelated questions and retrieval only finds documents for one. What helps most?',
+      options: ['Increase top-k from 4 to 40', 'Rewrite the message into separate focused queries and retrieve for each', 'Use a longer context window', 'Lower the similarity threshold'],
+      answer: 1,
+      why: 'One embedding of a two-topic message lands between both topics. Separate queries each land on their own topic.',
+    },
+    {
+      q: 'What is the main cost of agentic RAG compared with a fixed pipeline?',
+      options: ['It cannot cite sources', 'More LLM calls, so higher latency and cost per question', 'It only works with SQL data', 'It needs fine-tuning'],
+      answer: 1,
+      why: 'Each plan, search decision and check is another model call, which is why simple questions should take the cheaper path.',
+    },
+  ],
+  readMore: [
+    { title: 'How do Query Rewriting and Multi-Query Retrieval work?', url: 'https://outcomeschool.com/blog/how-do-query-rewriting-and-multi-query-retrieval-work' },
+    { title: 'How does HyDE work in RAG?', url: 'https://outcomeschool.com/blog/how-does-hyde-work' },
+    { title: 'What is Agentic RAG?', url: 'https://outcomeschool.com/blog/agentic-rag' },
+  ],
+});
