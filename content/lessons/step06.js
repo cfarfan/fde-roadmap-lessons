@@ -224,3 +224,137 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'mcp-many-systems',
+  step: 6,
+  title: 'MCP: one agent, many customer systems',
+  summary: 'Wrap each system once as an MCP server, and any agent or chat app can discover and use its tools.',
+  nodes: [
+    { id: 'user', label: 'Ops lead', sub: 'retailer', kind: 'user', x: 95, y: 270, w: 130 },
+    { id: 'agent', label: 'Ops agent', sub: 'MCP client', kind: 'agent', x: 305, y: 270, w: 190 },
+    { id: 'sCrm', label: 'CRM server', sub: '3 tools', kind: 'tool', tag: 'MCP server', x: 570, y: 90, w: 170, appear: 1 },
+    { id: 'sTix', label: 'Tickets server', sub: '4 tools', kind: 'tool', tag: 'MCP server', x: 570, y: 210, w: 170, appear: 1 },
+    { id: 'sOrd', label: 'Orders server', sub: '4 tools', kind: 'tool', tag: 'MCP server', x: 570, y: 330, w: 170, appear: 1 },
+    { id: 'sDoc', label: 'Docs server', sub: '3 tools', kind: 'tool', tag: 'MCP server', x: 570, y: 450, w: 170, appear: 1 },
+    { id: 'crm', label: 'Salesforce', sub: 'accounts', kind: 'external', x: 840, y: 90, w: 160 },
+    { id: 'tix', label: 'Zendesk', sub: 'support tickets', kind: 'external', x: 840, y: 210, w: 160 },
+    { id: 'ord', label: 'Orders DB', sub: 'Postgres', kind: 'data', x: 840, y: 330, w: 160 },
+    { id: 'docs', label: 'SharePoint', sub: 'SOPs, contracts', kind: 'external', x: 840, y: 450, w: 160 },
+    { id: 'desk', label: 'Desktop chat app', sub: 'used by analysts', kind: 'client', x: 305, y: 450, w: 170, appear: 5 },
+  ],
+  edges: [
+    { id: 'u-a', from: 'user', to: 'agent', label: 'ask' },
+    { id: 'g1', from: 'agent', to: 'crm', dashed: true, hide: 1 },
+    { id: 'g2', from: 'agent', to: 'tix', label: 'custom glue', dashed: true, hide: 1 },
+    { id: 'g3', from: 'agent', to: 'ord', dashed: true, hide: 1 },
+    { id: 'g4', from: 'agent', to: 'docs', dashed: true, hide: 1 },
+    { id: 'a1', from: 'agent', to: 'sCrm', appear: 1 },
+    { id: 'a2', from: 'agent', to: 'sTix', appear: 1 },
+    { id: 'a3', from: 'agent', to: 'sOrd', appear: 1 },
+    { id: 'a4', from: 'agent', to: 'sDoc', appear: 1 },
+    { id: 's1', from: 'sCrm', to: 'crm', label: 'API', appear: 1 },
+    { id: 's2', from: 'sTix', to: 'tix', label: 'API', appear: 1 },
+    { id: 's3', from: 'sOrd', to: 'ord', label: 'SQL', appear: 1 },
+    { id: 's4', from: 'sDoc', to: 'docs', label: 'API', appear: 1 },
+    { id: 'd1', from: 'desk', to: 'sCrm', dashed: true, bend: -40, appear: 5 },
+    { id: 'd2', from: 'desk', to: 'sTix', dashed: true, appear: 5 },
+    { id: 'd3', from: 'desk', to: 'sOrd', dashed: true, appear: 5 },
+    { id: 'd4', from: 'desk', to: 'sDoc', dashed: true, appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'Four systems, four sets of glue code',
+      text: [
+        'An online retailer\'s operations team wants an agent that can answer "what happened with this order?" The facts are spread across Salesforce, Zendesk, a Postgres orders database and SharePoint.',
+        'Without a standard, the FDE writes custom integration code for each system, inside this one agent. A second app that needs the same data means writing it all again.',
+      ],
+      focus: ['agent', 'crm', 'tix', 'ord', 'docs', 'g1', 'g2', 'g3', 'g4'],
+      states: { agent: 'warn' },
+      metrics: [{ label: 'Integrations', value: '4 systems × 3 apps = 12', tone: 'bad' }],
+    },
+    {
+      title: 'Wrap each system once as an MCP server',
+      text: [
+        'The <b>Model Context Protocol</b> (MCP) is an open standard for connecting AI apps to tools and data. Each system gets a small MCP server that exposes its operations as tools, in one common format.',
+        'The agent becomes an MCP client. It talks to every server the same way, locally or over HTTP.',
+      ],
+      focus: ['sCrm', 'sTix', 'sOrd', 'sDoc', 's1', 's2', 's3', 's4'],
+      states: { sCrm: 'pulse', sTix: 'pulse', sOrd: 'pulse', sDoc: 'pulse' },
+      metrics: [{ label: 'Integrations', value: '4 servers, written once', tone: 'good' }],
+      takeaway: 'MCP turns N apps × M systems into N + M.',
+    },
+    {
+      title: 'Discovery: the client asks what is available',
+      text: [
+        'When the agent connects, it asks each server for its tool list. Each tool comes back with a name, a description and an input schema, ready to hand to the model, just like the function-calling lesson.',
+        'Servers can also offer <em>resources</em> (readable data such as a contract file) and <em>prompts</em> (reusable templates).',
+      ],
+      focus: ['agent', 'sCrm', 'sTix', 'sOrd', 'sDoc', 'a1', 'a2', 'a3', 'a4'],
+      flows: [
+        { edge: 'a1', label: 'tools', reverse: true, delay: 0 },
+        { edge: 'a2', label: 'tools', reverse: true, delay: 0.15 },
+        { edge: 'a3', label: 'tools', reverse: true, delay: 0.3 },
+        { edge: 'a4', label: 'tools', reverse: true, delay: 0.45 },
+      ],
+      subs: { agent: 'MCP client · 14 tools found' },
+      callout: { node: 'sOrd', text: 'get_order · list_shipments · refund_status · query_orders', below: false },
+    },
+    {
+      title: 'Calling tools across systems',
+      text: [
+        'The ops lead asks: "Why did Acme\'s order 58213 ship late, and has anyone told them?" The model calls <code>get_order</code> on the orders server, then <code>search_tickets</code> on the tickets server.',
+        'Answer: the order waited 3 days for a backordered part, and ticket #9921 told the customer on Tuesday.',
+      ],
+      focus: ['user', 'agent', 'sOrd', 'ord', 'sTix', 'tix', 'u-a', 'a3', 's3', 'a2', 's2'],
+      flows: [
+        { edge: 'u-a', label: 'Q' },
+        { edge: 'a3', label: 'get_order', delay: 0.5 }, { edge: 's3', label: 'SQL', delay: 1.0 },
+        { edge: 'a2', label: 'search', delay: 1.4 }, { edge: 's2', label: 'API', delay: 1.9 },
+      ],
+      states: { sOrd: 'good', sTix: 'good' },
+      metrics: [{ label: 'Tool calls', value: '2' }, { label: 'Time', value: '3.4 s', tone: 'good' }],
+    },
+    {
+      title: 'The server is where you put the guardrails',
+      text: [
+        'Each MCP server is code the FDE controls, so it is the natural place for security. The orders server uses a read-only database role and returns at most 200 rows; the tickets server acts with the signed-in user\'s own permissions; every call is logged.',
+        'The model can only do what the server exposes. If there is no <code>delete_order</code> tool, there is no way to delete an order.',
+      ],
+      focus: ['sCrm', 'sTix', 'sOrd', 'sDoc'],
+      states: { sCrm: 'good', sTix: 'good', sOrd: 'good', sDoc: 'good' },
+      subs: { sOrd: 'read-only role · max 200 rows', sTix: 'acts as the signed-in user' },
+      takeaway: 'Expose the smallest set of tools that does the job, with the narrowest permissions.',
+    },
+    {
+      title: 'Reuse: a second app plugs in for free',
+      text: [
+        'Months later, the analysts want the same data in their desktop chat app. It is an MCP client too, so it connects to the same four servers with zero new integration code.',
+        'Teams often pair this with <b>agent skills</b>: packaged instructions (and scripts) that teach an agent <em>how</em> to use those tools for a recurring task, such as "investigate a late order".',
+      ],
+      focus: ['desk', 'd1', 'd2', 'd3', 'd4', 'sCrm', 'sTix', 'sOrd', 'sDoc'],
+      flows: [{ edge: 'd3', label: 'same tools', tone: 'good' }],
+      states: { desk: 'good' },
+      metrics: [{ label: 'New integration code', value: '0 lines', tone: 'good' }],
+    },
+  ],
+  quiz: [
+    {
+      q: 'What does an MCP client learn when it connects to an MCP server?',
+      options: ['The database password', 'The list of tools the server offers, with descriptions and input schemas', 'The model weights', 'The full contents of the underlying system'],
+      answer: 1,
+      why: 'Discovery returns tool names, descriptions and schemas. Credentials stay inside the server.',
+    },
+    {
+      q: 'Where should a read-only restriction on the orders database live?',
+      options: ['In the system prompt ("never modify orders")', 'In the MCP server: a read-only DB role and only read tools exposed', 'In the user\'s question', 'In the LLM provider settings'],
+      answer: 1,
+      why: 'Prompts can be ignored or bypassed. The server decides what is possible at all, so it is where enforcement belongs.',
+    },
+  ],
+  readMore: [
+    { title: 'What is MCP (Model Context Protocol)?', url: 'https://outcomeschool.com/blog/what-is-mcp-model-context-protocol' },
+    { title: 'What are Agent Skills?', url: 'https://outcomeschool.com/blog/what-are-agent-skills' },
+    { title: 'How does Function Calling work in LLMs?', url: 'https://outcomeschool.com/blog/how-does-function-calling-work-in-llms' },
+  ],
+});
+
