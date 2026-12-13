@@ -116,3 +116,114 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'where-models-run',
+  step: 12,
+  title: 'Cloud, customer GPUs, or on-device?',
+  summary: 'Weigh the three places a model can run, and see what a model server does on the GPU.',
+  nodes: [
+    { id: 'app', label: 'Visit-notes app', sub: '3,000 clinicians, 40,000 notes a day', kind: 'client', x: 480, y: 90, w: 240 },
+    { id: 'cloud', label: 'Cloud API', sub: 'hosted frontier model', kind: 'external', tag: 'option 1', x: 160, y: 265, w: 220, appear: 1 },
+    { id: 'onprem', label: 'Hospital GPUs', sub: '4 GPUs in their data center', kind: 'infra', tag: 'option 2', x: 480, y: 265, w: 220, appear: 2 },
+    { id: 'device', label: 'On the device', sub: 'small 3B model on laptops', kind: 'client', tag: 'option 3', x: 800, y: 265, w: 220, appear: 3 },
+    { id: 'chips', label: 'GPU · TPU · LPU', sub: 'provider\'s accelerators', kind: 'infra', tag: 'hardware', x: 160, y: 440, w: 220, appear: 1 },
+    { id: 'srv', label: 'Model server', sub: 'you run and patch it', kind: 'service', x: 480, y: 440, w: 220, appear: 2 },
+    { id: 'npu', label: 'NPU', sub: 'low-power AI chip in the laptop', kind: 'infra', tag: 'hardware', x: 800, y: 440, w: 220, appear: 3 },
+  ],
+  edges: [
+    { id: 'a-c', from: 'app', to: 'cloud', appear: 1 },
+    { id: 'a-o', from: 'app', to: 'onprem', appear: 2 },
+    { id: 'a-d', from: 'app', to: 'device', appear: 3 },
+    { id: 'c-h', from: 'cloud', to: 'chips', label: 'runs on', appear: 1 },
+    { id: 'o-s', from: 'onprem', to: 'srv', label: 'runs', appear: 2 },
+    { id: 'd-n', from: 'device', to: 'npu', label: 'runs on', appear: 3 },
+  ],
+  steps: [
+    {
+      title: 'Where should the model live?',
+      text: [
+        'A hospital network wants an AI that turns each visit transcript into a clinical note. 3,000 clinicians, 40,000 notes a day, most of them between 9 and 11 am. The data is patient health information.',
+        'The architects ask the FDE: should this run in the cloud, on our own hardware, or on the clinicians\' laptops?',
+      ],
+      focus: ['app'],
+      metrics: [{ label: 'Notes / day', value: '40,000' }, { label: 'Peak', value: '≈ 8 / s', tone: 'warn' }, { label: 'Target', value: '< 5 s', tone: 'info' }],
+    },
+    {
+      title: 'Option 1: a cloud API',
+      text: [
+        'Best model quality, no hardware, scales to any peak, live in a week. The provider runs it on GPUs (general parallel math), TPUs (Google\'s matrix chips) or LPUs (chips built for very fast token generation).',
+        'The cost: patient data leaves the building, which needs a signed data agreement and an approved region, and you pay per token forever.',
+      ],
+      focus: ['app', 'cloud', 'chips', 'a-c', 'c-h'],
+      flows: [{ edge: 'a-c', label: 'note' }, { edge: 'c-h', label: 'run', delay: 0.7 }],
+      states: { cloud: 'warn' },
+      metrics: [{ label: 'Quality', value: 'best', tone: 'good' }, { label: 'Cost', value: '≈ $6k / mo', tone: 'warn' }, { label: 'Data leaves', value: 'yes', tone: 'bad' }],
+    },
+    {
+      title: 'Option 2: the customer\'s own GPUs',
+      text: [
+        'An open-weight 70B model, quantized, on four GPUs in the hospital\'s data center. Patient data never leaves, and the cost is mostly fixed hardware.',
+        'But now the hospital owns a serving system: someone must size it for the 9 am peak, patch it, upgrade models and carry a pager.',
+      ],
+      focus: ['app', 'onprem', 'srv', 'a-o', 'o-s'],
+      flows: [{ edge: 'a-o', label: 'note' }, { edge: 'o-s', label: 'run', delay: 0.7 }],
+      states: { onprem: 'good', srv: 'warn' },
+      metrics: [{ label: 'Quality', value: 'good', tone: 'info' }, { label: 'Hardware', value: '≈ $45k once', tone: 'warn' }, { label: 'Data leaves', value: 'no', tone: 'good' }],
+    },
+    {
+      title: 'Option 3: on the device',
+      text: [
+        'New laptops include an NPU, a low-power chip for neural networks. A 3B model can run there: works offline, fully private, no per-note cost.',
+        'But a small model writes weaker notes, drains battery on long transcripts, and the IT team must ship model updates to 3,000 machines.',
+      ],
+      focus: ['app', 'device', 'npu', 'a-d', 'd-n'],
+      flows: [{ edge: 'a-d', label: 'note' }, { edge: 'd-n', label: 'run', delay: 0.7 }],
+      states: { device: 'warn' },
+      metrics: [{ label: 'Quality', value: 'fair', tone: 'warn' }, { label: 'Cost per note', value: '$0', tone: 'good' }, { label: 'Works offline', value: 'yes', tone: 'good' }],
+    },
+    {
+      title: 'Inside the model server',
+      text: [
+        'If they host it, the model server is what turns GPUs into throughput. It loads the weights into GPU memory once, then uses <b>continuous batching</b>: new requests join the batch at every step, so the GPU does many notes at once.',
+        'It keeps each request\'s attention state in a <b>KV cache</b> so earlier tokens are not recomputed, and streams tokens back. Underneath, CUDA kernels do the actual matrix math on thousands of GPU cores.',
+      ],
+      focus: ['onprem', 'srv', 'o-s'],
+      flows: [{ edge: 'o-s', label: 'batch of 32', tone: 'good', count: 3 }],
+      states: { srv: 'good' },
+      subs: { srv: 'continuous batching + KV cache' },
+      metrics: [{ label: 'Notes in flight', value: '1 → 32', tone: 'good' }, { label: 'GPU busy', value: '15% → 70%', tone: 'good' }],
+    },
+    {
+      title: 'The recommendation: mix by data and task',
+      text: [
+        'The FDE proposes: note-writing with patient data on the hospital GPUs; de-identified analytics on a cloud API where quality matters most; on-device only for offline dictation cleanup in rural clinics.',
+        'Decide by data sensitivity, quality needed, volume and who will operate it, not by which option sounds most modern.',
+      ],
+      focus: ['cloud', 'onprem', 'device', 'srv', 'a-c', 'a-o', 'a-d'],
+      flows: [{ edge: 'a-o', label: 'PHI', tone: 'good' }, { edge: 'a-c', label: 'de-ID', delay: 0.4 }, { edge: 'a-d', label: 'offline', delay: 0.8 }],
+      states: { onprem: 'good', cloud: 'good', device: 'good', srv: 'good' },
+      takeaway: 'Where a model runs is a trade between data control, quality, cost and who carries the pager.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'What does continuous batching in a model server improve most?',
+      options: ['The accuracy of each answer', 'GPU utilization and total throughput, by processing many requests together', 'Data privacy', 'The size of the context window'],
+      answer: 1,
+      why: 'Batching keeps the GPU busy with many requests at once instead of one at a time, which multiplies throughput on the same hardware.',
+    },
+    {
+      q: 'Which is the strongest reason to pick on-device deployment?',
+      options: ['It gives the best answer quality', 'It must work offline and keep data on the device, and a small model is good enough', 'It is easiest to update', 'The customer has a big GPU cluster'],
+      answer: 1,
+      why: 'On-device wins on privacy, offline use and zero per-call cost, and loses on model size and fleet management.',
+    },
+  ],
+  readMore: [
+    { title: 'Cloud vs On-device Model Deployment', url: 'https://outcomeschool.com/blog/cloud-vs-on-device-model-deployment' },
+    { title: 'How does Model Serving work?', url: 'https://outcomeschool.com/blog/model-serving' },
+    { title: 'How does a GPU work for Deep Learning?', url: 'https://outcomeschool.com/blog/how-does-a-gpu-work-for-deep-learning' },
+    { title: 'How does an NPU work?', url: 'https://outcomeschool.com/blog/neural-processing-unit-npu' },
+  ],
+});
+
