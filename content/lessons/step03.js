@@ -224,3 +224,128 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'llm-routing',
+  step: 3,
+  title: 'LLM routing: send each question to the right model',
+  summary: 'A telecom cuts its daily model bill roughly in half by routing easy questions to a small model.',
+  nodes: [
+    { id: 'users', label: 'Customers', sub: '100k questions/day', kind: 'customer', x: 110, y: 270, w: 150 },
+    { id: 'router', label: 'Router', sub: 'classifier · 20 ms', kind: 'service', x: 335, y: 270, w: 160, appear: 2 },
+    { id: 'small', label: 'Small model', sub: '$0.20 / M tokens · 0.4 s', kind: 'model', x: 600, y: 100, w: 190, appear: 1 },
+    { id: 'front', label: 'Frontier model', sub: '$5 / M tokens · 2.5 s', kind: 'model', x: 600, y: 270, w: 190 },
+    { id: 'reason', label: 'Reasoning model', sub: '$8 / M tokens · 20 s', kind: 'model', x: 600, y: 440, w: 190, appear: 1 },
+    { id: 'check', label: 'Confidence check', sub: 'valid format? sure enough?', kind: 'service', tag: 'fallback', x: 850, y: 100, w: 160, appear: 5 },
+  ],
+  edges: [
+    { id: 'u-f', from: 'users', to: 'front', label: 'everything', hide: 2 },
+    { id: 'u-r', from: 'users', to: 'router', label: 'question', appear: 2 },
+    { id: 'r-s', from: 'router', to: 'small', label: 'simple', appear: 3 },
+    { id: 'r-f', from: 'router', to: 'front', label: 'medium', appear: 4 },
+    { id: 'r-x', from: 'router', to: 'reason', label: 'complex', appear: 4 },
+    { id: 's-c', from: 'small', to: 'check', appear: 5 },
+    { id: 'c-f', from: 'check', to: 'front', label: 'escalate', appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'Every question goes to the big model',
+      text: [
+        'A telecom\'s support assistant sends all 100,000 daily questions to a frontier model. Answers are good, but the bill is $750 a day and a typical reply takes 2.5 seconds.',
+        '"What does the Unlimited plan cost?" gets the same expensive treatment as a three-month billing dispute.',
+      ],
+      focus: ['users', 'front', 'u-f'],
+      flows: [{ edge: 'u-f', label: 'Q', count: 3 }],
+      states: { front: 'warn' },
+      metrics: [{ label: 'Cost', value: '$750 / day', tone: 'bad' }, { label: 'Typical latency', value: '2.5 s', tone: 'warn' }],
+    },
+    {
+      title: 'Look at the traffic first',
+      text: [
+        'You label a sample of 1,000 real questions. 70% are simple (plan prices, reset a PIN), 25% are medium (compare plans, troubleshoot a router), 5% are complex (disputes across several bills).',
+        'One model cannot be the cheapest and the smartest at once. Different questions deserve different models.',
+      ],
+      focus: ['small', 'front', 'reason'],
+      subs: { small: 'fits 70% · $0.20 / M · 0.4 s', front: 'fits 25% · $5 / M · 2.5 s', reason: 'fits 5% · $8 / M · 20 s' },
+      metrics: [{ label: 'Simple', value: '70%', tone: 'good' }, { label: 'Medium', value: '25%' }, { label: 'Complex', value: '5%', tone: 'warn' }],
+      takeaway: 'Routing starts with a labeled sample of real traffic.',
+    },
+    {
+      title: 'Put a router in front',
+      text: [
+        'A <b>router</b> decides, per question, which model should answer. It can be a small classifier trained on your 1,000 labels, an embedding similarity match against example questions, or a cheap LLM call.',
+        'It has to be fast and cheap, or it eats the savings: here 20 ms and a fraction of a cent.',
+      ],
+      focus: ['users', 'router', 'u-r'],
+      flows: [{ edge: 'u-r', label: 'Q', count: 2 }],
+      states: { router: 'pulse' },
+      metrics: [{ label: 'Router time', value: '20 ms', tone: 'good' }],
+    },
+    {
+      title: 'Simple questions go small',
+      text: [
+        '"What does Unlimited cost?" goes to the small model, which answers in 0.4 s for a tiny fraction of the price.',
+        'On your eval set of simple questions it scores 96% against the frontier model\'s 97%. That one-point gap is worth 25× lower cost here; you would not accept it for billing disputes.',
+      ],
+      focus: ['router', 'small', 'r-s'],
+      flows: [{ edge: 'r-s', label: 'simple', tone: 'good', count: 3 }],
+      states: { small: 'good' },
+      metrics: [{ label: 'Share', value: '70k / day' }, { label: 'Eval (simple)', value: '96% vs 97%', tone: 'good' }],
+    },
+    {
+      title: 'Medium to frontier, complex to reasoning',
+      text: [
+        'Troubleshooting goes to the frontier model as before. Billing disputes go to a reasoning model that works through several invoices step by step; it is slow and costly, but only 5,000 questions a day need it.',
+        'Quality on hard questions actually <em>rises</em>, because they now get a stronger model than before.',
+      ],
+      focus: ['router', 'front', 'reason', 'r-f', 'r-x'],
+      flows: [{ edge: 'r-f', label: 'medium' }, { edge: 'r-x', label: 'complex', tone: 'info', delay: 0.5, duration: 2.4 }],
+      states: { front: 'good', reason: 'good' },
+    },
+    {
+      title: 'A safety net: escalate when unsure',
+      text: [
+        'Routers make mistakes. After the small model answers, a quick check looks for warning signs: low confidence, an invalid format, or a topic the small model should not handle. If it fails, the question goes to the frontier model.',
+        'About 4% of simple questions escalate. The user waits a little longer, but never gets the weak answer.',
+      ],
+      focus: ['small', 'check', 'front', 's-c', 'c-f'],
+      flows: [{ edge: 's-c', label: 'answer' }, { edge: 'c-f', label: 'retry', tone: 'warn', delay: 0.7 }],
+      states: { check: 'good' },
+      metrics: [{ label: 'Escalated', value: '4% of simple', tone: 'warn' }],
+      takeaway: 'Route cheap first, escalate on doubt.',
+    },
+    {
+      title: 'The result, measured',
+      text: [
+        'Same assistant, same eval set. The daily bill falls from $750 to about $390, typical latency from 2.5 s to 0.6 s, and overall quality goes from 92% to 93%.',
+        'Traffic changes over time (a new phone launch, a price change), so re-check the router\'s decisions against the eval every month.',
+      ],
+      focus: ['users', 'router', 'small', 'front', 'reason', 'u-r', 'r-s', 'r-f', 'r-x'],
+      flows: [
+        { edge: 'u-r', label: 'Q' }, { edge: 'r-s', tone: 'good', delay: 0.5 },
+        { edge: 'r-f', delay: 0.8 }, { edge: 'r-x', tone: 'info', delay: 1.1 },
+      ],
+      states: { small: 'good', front: 'good', reason: 'good' },
+      metrics: [{ label: 'Cost', value: '$750 → $390 / day', tone: 'good' }, { label: 'Typical latency', value: '2.5 → 0.6 s', tone: 'good' }, { label: 'Quality', value: '92% → 93%', tone: 'good' }],
+      takeaway: 'Routing buys cost and speed; the eval proves you did not pay with quality.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'The router itself is a frontier-model call that takes 2 seconds. What is the problem?',
+      options: ['None, accuracy matters most', 'It adds latency and cost to every request, eating the savings', 'Routers must be rule-based', 'It will send everything to the reasoning model'],
+      answer: 1,
+      why: 'The router runs on every request, so it must be much cheaper and faster than the models it chooses between.',
+    },
+    {
+      q: 'After routing, simple-question quality drops from 97% to 89%. What is the best fix?',
+      options: ['Remove the small model entirely', 'Add a confidence check that escalates doubtful answers, and retrain the router on misrouted examples', 'Raise temperature on the small model', 'Route by message length instead'],
+      answer: 1,
+      why: 'Keep the savings where the small model is good, catch its doubtful cases with a fallback, and fix the router with the questions it got wrong.',
+    },
+  ],
+  readMore: [
+    { title: 'What is LLM Routing? How to Send Each Query to the Right LLM', url: 'https://outcomeschool.com/blog/llm-routing' },
+    { title: 'What are Small Language Models (SLMs)?', url: 'https://outcomeschool.com/blog/small-language-models-slms' },
+    { title: 'What are Large Reasoning Models (LRMs)?', url: 'https://outcomeschool.com/blog/large-reasoning-models' },
+  ],
+});
