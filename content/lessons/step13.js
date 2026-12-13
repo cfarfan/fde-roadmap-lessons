@@ -222,3 +222,119 @@ window.LESSONS.push({
   ],
 });
 
+window.LESSONS.push({
+  id: 'voice-hide-latency',
+  step: 13,
+  title: 'Hiding latency: chunking, streaming TTS, fillers',
+  summary: 'Make the agent sound fast by starting to speak early and never leaving dead air.',
+  nodes: [
+    { id: 'caller', label: 'Caller', sub: '"Is my refill ready?"', kind: 'user', x: 120, y: 430, w: 170 },
+    { id: 'llm', label: 'LLM', sub: 'writes the reply', kind: 'model', x: 360, y: 270, w: 170 },
+    { id: 'chunk', label: 'Sentence chunker', sub: 'sends each sentence on', kind: 'service', x: 620, y: 270, w: 180, appear: 1 },
+    { id: 'tts', label: 'TTS', sub: 'whole reply at once', kind: 'model', x: 840, y: 430, w: 170 },
+    { id: 'api', label: 'Pharmacy system', sub: 'refill lookup ≈ 2.5 s', kind: 'tool', x: 360, y: 95, w: 180, appear: 3 },
+    { id: 'filler', label: 'Filler audio', sub: '"Let me check that…"', kind: 'note', x: 120, y: 105, w: 190, appear: 4 },
+  ],
+  edges: [
+    { id: 'c-l', from: 'caller', to: 'llm', label: 'transcript' },
+    { id: 'l-t', from: 'llm', to: 'tts', label: 'full reply', hide: 1 },
+    { id: 'l-ch', from: 'llm', to: 'chunk', label: 'tokens', appear: 1 },
+    { id: 'ch-t', from: 'chunk', to: 'tts', label: 'sentence', appear: 1 },
+    { id: 't-c', from: 'tts', to: 'caller', label: 'audio' },
+    { id: 'l-api', from: 'llm', to: 'api', label: 'check_refill()', appear: 3 },
+    { id: 'f-c', from: 'filler', to: 'caller', label: 'plays now', appear: 4 },
+  ],
+  steps: [
+    {
+      title: 'Waiting for the whole answer is slow',
+      text: [
+        'A pharmacy chain\'s refill line. The first version waits for the LLM\'s full reply (1.6 s), then turns all of it into speech (0.6 s). The caller hears nothing for 2.4 seconds after they stop talking.',
+        'Callers judge speed by the <b>time to first audio</b>, not by when the last word ends.',
+      ],
+      focus: ['llm', 'tts', 'caller', 'l-t', 't-c'],
+      flows: [{ edge: 'l-t', label: 'all text', tone: 'warn' }, { edge: 't-c', label: 'audio', delay: 1.2 }],
+      states: { caller: 'bad' },
+      metrics: [{ label: 'Time to first audio', value: '2.4 s', tone: 'bad' }],
+    },
+    {
+      title: 'Send the first sentence as soon as it exists',
+      text: [
+        'A <b>sentence chunker</b> sits between the LLM and TTS. It collects tokens and passes each sentence on as soon as it ends, at a period or question mark, or at a comma after about a dozen words.',
+        'It must not split "Dr. Patel" or "$12.50" in the middle. The first sentence is ready after about 350 ms.',
+      ],
+      focus: ['llm', 'chunk', 'tts', 'l-ch', 'ch-t'],
+      flows: [{ edge: 'l-ch', label: 'tokens', count: 3 }, { edge: 'ch-t', label: 'sentence 1', tone: 'good', delay: 0.8 }],
+      subs: { tts: 'one sentence at a time' },
+      metrics: [{ label: 'First sentence ready', value: '350 ms', tone: 'good' }],
+    },
+    {
+      title: 'Streaming TTS speaks while it synthesizes',
+      text: [
+        'A streaming TTS model starts sending audio from the first words of the sentence, in small frames, instead of rendering the whole sentence first. Audio begins about 120 ms after the text arrives.',
+        'Now the reply starts in about half a second, while the rest of the answer is still being written.',
+      ],
+      focus: ['chunk', 'tts', 'caller', 'ch-t', 't-c'],
+      flows: [{ edge: 'ch-t', label: 'text' }, { edge: 't-c', label: 'audio', tone: 'good', delay: 0.4, count: 3 }],
+      states: { caller: 'good', tts: 'good' },
+      subs: { tts: 'streaming audio frames', caller: 'hears the reply start' },
+      metrics: [{ label: 'Time to first audio', value: '2.4 s → 0.55 s', tone: 'good' }],
+    },
+    {
+      title: 'A slow tool call means dead air',
+      text: [
+        '"Is my refill ready?" needs a lookup in the pharmacy system, which takes about 2.5 seconds. The LLM cannot answer until it returns.',
+        'On a phone, 2.5 seconds of silence sounds like a dropped call. Callers say "Hello?", which then confuses the turn detector.',
+      ],
+      focus: ['llm', 'api', 'l-api', 'caller'],
+      flows: [{ edge: 'l-api', label: 'lookup' }, { edge: 'l-api', label: 'result', reverse: true, delay: 1.6 }],
+      states: { api: 'warn', caller: 'bad' },
+      subs: { caller: '"…Hello?"' },
+      metrics: [{ label: 'Silence', value: '2.5 s', tone: 'bad' }],
+    },
+    {
+      title: 'Fill the gap with a natural phrase',
+      text: [
+        'When a tool call starts and is expected to take more than about a second, play a short pre-recorded phrase: "Let me check that for you." It costs no LLM time and fills the wait honestly.',
+        'Rotate a few phrases so it does not sound canned, and if the lookup runs long, add a progress line like "Still pulling that up."',
+      ],
+      focus: ['filler', 'caller', 'f-c', 'api', 'l-api'],
+      flows: [{ edge: 'f-c', label: 'filler', tone: 'good' }, { edge: 'l-api', label: 'lookup', delay: 0.3 }],
+      states: { caller: 'good', filler: 'good' },
+      subs: { caller: 'hears "Let me check…"' },
+      metrics: [{ label: 'Dead air', value: '2.5 s → 0.3 s', tone: 'good' }],
+    },
+    {
+      title: 'Start thinking before the caller finishes',
+      text: [
+        '<b>Speculative generation</b> starts the LLM on the partial transcript while endpointing is still deciding whether the caller is done. If they keep talking, the draft is thrown away.',
+        'It saves another 200 ms or so, at the price of some wasted tokens. Together these tricks get the cascade under the 800 ms target.',
+      ],
+      focus: ['caller', 'llm', 'c-l', 'chunk', 'tts'],
+      flows: [{ edge: 'c-l', label: 'partial', tone: 'info' }, { edge: 'l-ch', label: 'draft', delay: 0.6 }, { edge: 'ch-t', label: 'go', tone: 'good', delay: 1.1 }],
+      states: { llm: 'pulse' },
+      metrics: [{ label: 'Voice-to-voice', value: '≈ 750 ms', tone: 'good' }, { label: 'Extra tokens', value: '+8%', tone: 'warn' }],
+      takeaway: 'You cannot always make the system faster, but you can always make it start talking sooner.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A voice agent produces correct answers, but callers complain it feels slow. The full reply takes 3 seconds to generate. What helps most?',
+      options: ['A bigger model', 'Chunk the reply by sentence and stream it into a streaming TTS', 'Lower the audio quality', 'Wait for the full reply, then speak faster'],
+      answer: 1,
+      why: 'Perceived speed is the time to first audio. Streaming the first sentence lets the agent start talking in about half a second.',
+    },
+    {
+      q: 'When is a filler phrase the right move?',
+      options: ['Before every reply', 'When a tool call is expected to take more than about a second', 'Only when the caller is angry', 'Instead of answering the question'],
+      answer: 1,
+      why: 'Fillers hide real waits. Used on every turn they sound robotic and add delay.',
+    },
+  ],
+  readMore: [
+    { title: 'Why does the time-to-first-audio matter more than total response time?', url: 'https://outcomeschool.com/blog/time-to-first-audio' },
+    { title: 'How does sentence chunking feed LLM output into TTS faster?', url: 'https://outcomeschool.com/blog/sentence-chunking-for-tts' },
+    { title: 'How does a TTS model start speaking before the full sentence arrives?', url: 'https://outcomeschool.com/blog/streaming-tts' },
+    { title: 'How do filler phrases hide latency in a voice agent?', url: 'https://outcomeschool.com/blog/filler-phrases-in-voice-agents' },
+  ],
+});
+
