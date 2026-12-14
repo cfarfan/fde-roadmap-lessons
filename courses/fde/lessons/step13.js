@@ -467,6 +467,125 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'voice-interruptions',
+  step: 13,
+  title: 'Handling interruptions: detect, stop, trim, recover',
+  summary: 'The billing agent is cut off mid-refund: tell real speech from a cough, go silent fast, remember only what was heard, and resume after a false alarm.',
+  nodes: [
+    { id: 'caller', label: 'Caller', sub: 'billing line, on speaker', kind: 'user', icon: 'phone', x: 130, y: 410, w: 180 },
+    { id: 'gate', label: 'Interruption gate', sub: 'real speech or noise?', kind: 'service', icon: 'filter', x: 350, y: 110, w: 190, appear: 1 },
+    { id: 'llm', label: 'LLM', sub: 'wrote 3 sentences', kind: 'model', icon: 'sparkles', x: 690, y: 110, w: 180 },
+    { id: 'tts', label: 'TTS player', sub: 'speaking sentence 1 of 3', kind: 'service', icon: 'speaker', x: 690, y: 430, w: 180 },
+    { id: 'mem', label: 'Memory', sub: 'chat history', kind: 'data', icon: 'memory', x: 865, y: 270, w: 150 },
+  ],
+  edges: [
+    { id: 'l-t', from: 'llm', to: 'tts', label: 'reply text' },
+    { id: 't-c', from: 'tts', to: 'caller', label: 'audio' },
+    { id: 'c-g', from: 'caller', to: 'gate', label: 'mic audio', appear: 1 },
+    { id: 'g-t', from: 'gate', to: 'tts', label: 'stop + flush', dashed: true, appear: 2 },
+    { id: 'g-l', from: 'gate', to: 'llm', label: 'cancel stream', dashed: true, appear: 2 },
+    { id: 'l-m', from: 'llm', to: 'mem', label: 'full reply', appear: 3, hide: 4 },
+    { id: 't-m', from: 'tts', to: 'mem', label: 'heard part', appear: 4 },
+  ],
+  steps: [
+    {
+      title: 'The text is far ahead of the voice',
+      text: [
+        'Back on the utility billing line. The agent explains a refund in 3 sentences: "We found an overpayment on your account. To fix that, we\'ll refund $84.20 to your card. It should arrive within 5 business days."',
+        'The LLM wrote all of it in 0.6 s, but saying it takes about 7.5 s. <b>Generated is not heard</b>, and that gap matters.',
+      ],
+      focus: ['llm', 'tts', 'caller', 'l-t', 't-c'],
+      flows: [{ edge: 'l-t', label: 'sentence', count: 3 }, { edge: 't-c', label: 'audio', delay: 0.8 }],
+      metrics: [{ label: 'Written', value: '0.6 s' }, { label: 'Spoken', value: '≈ 7.5 s', tone: 'info' }],
+    },
+    {
+      title: 'Detect: a cough is not a turn',
+      text: [
+        'The caller\'s mic stays open while the agent talks. First a cough: 120 ms, no words. The <b>interruption gate</b> ignores it, as it ignores a "mm-hmm".',
+        'Then "Wait, which card?": about 450 ms of speech and 3 words from the ASR. Both rules pass (at least ≈ 300 ms of speech, plus real words), so it is a real interruption.',
+      ],
+      focus: ['caller', 'gate', 'c-g'],
+      flows: [{ edge: 'c-g', label: 'cough', tone: 'info' }, { edge: 'c-g', label: '"which card?"', tone: 'warn', delay: 1.0 }],
+      states: { gate: 'pulse' },
+      subs: { caller: '"Wait, which card?"' },
+      metrics: [{ label: 'Cough', value: '120 ms · ignore', tone: 'info' }, { label: 'Speech', value: '450 ms · 3 words', tone: 'warn' }],
+    },
+    {
+      title: 'Stop: silence in under 200 ms',
+      text: [
+        'Pausing synthesis is not enough: the player already holds about 2 s of rendered audio. The gate tells it to stop and <b>flush</b> that buffer, and cancels the LLM stream so no more tokens are spent.',
+        'The caller hears the agent go quiet in about 180 ms, which feels like a polite person stopping.',
+      ],
+      focus: ['gate', 'tts', 'llm', 'g-t', 'g-l'],
+      flows: [{ edge: 'g-t', label: 'stop', tone: 'bad' }, { edge: 'g-l', label: 'cancel', tone: 'bad', delay: 0.3 }],
+      states: { tts: 'warn' },
+      subs: { tts: 'stopped at 3.4 s' },
+      metrics: [{ label: 'Time to silence', value: '≈ 180 ms', tone: 'good' }, { label: 'Audio dropped', value: '≈ 2 s', tone: 'info' }],
+    },
+    {
+      title: 'The trap: memory keeps all 3 sentences',
+      text: [
+        'By default the whole LLM reply is saved to the <b>chat history</b>. But the caller heard only 1.5 sentences, and the amount was in the half they missed.',
+        'Next turn, the agent answers "the card ending 1142, for the $84.20 I mentioned". The caller never heard $84.20, and now distrusts the call.',
+      ],
+      focus: ['llm', 'mem', 'l-m'],
+      flows: [{ edge: 'l-m', label: 'all 3 sentences', tone: 'bad' }],
+      states: { mem: 'bad' },
+      subs: { mem: 'has all 3 sentences' },
+      callout: { node: 'mem', text: '"…refund $84.20 to your card" (never heard)', below: false },
+      metrics: [{ label: 'Stored', value: '3 sentences', tone: 'bad' }, { label: 'Heard', value: '1.5', tone: 'warn' }],
+    },
+    {
+      title: 'Trim: store only what was played',
+      text: [
+        'The player reports its <b>playback position</b>: stopped at 3.4 s. Word timestamps map that to "To fix that, we\'ll refund—". Memory keeps sentence 1 plus that fragment, marked as interrupted.',
+        'Now the LLM knows the amount was never said, and answers with it: "Your Visa ending 1142. The refund is $84.20."',
+      ],
+      focus: ['tts', 'mem', 't-m'],
+      flows: [{ edge: 't-m', label: '1.5 sentences', tone: 'good' }],
+      states: { mem: 'good' },
+      subs: { mem: 'trimmed at 3.4 s' },
+      callout: { node: 'mem', text: '"…we\'ll refund—" [interrupted at 3.4 s]', below: false },
+      metrics: [{ label: 'Stored', value: '1.5 sentences', tone: 'good' }, { label: 'Heard', value: '1.5', tone: 'good' }],
+      takeaway: 'Memory holds what the caller heard, not what the model wrote.',
+    },
+    {
+      title: 'Recover: it was only a cough',
+      text: [
+        'Another call: a throat-clear with an "uh" gets through the gate and the agent stops. Then 1 s of silence and no new words. That was a <b>false interruption</b>.',
+        'Do not wait in silence or restart the whole reply. Pick up at the cut sentence: "Sorry, as I was saying, we\'ll refund $84.20 to your card."',
+      ],
+      focus: ['caller', 'gate', 'llm', 'tts', 'c-g', 'l-t', 't-c'],
+      flows: [{ edge: 'c-g', label: '"uh—"', tone: 'warn' }, { edge: 'l-t', label: 'as I was saying…', tone: 'good', delay: 0.9 }, { edge: 't-c', label: 'resume', tone: 'good', delay: 1.5 }],
+      states: { tts: 'good', mem: 'good' },
+      subs: { caller: '"uh—", then silence', tts: 'picks up again' },
+      metrics: [{ label: 'Silence after stop', value: '1 s', tone: 'info' }, { label: 'Resumed', value: 'sentence 2', tone: 'good' }],
+      takeaway: 'Detect carefully, stop instantly, remember only what was heard, and resume after a false alarm.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A bank\'s voice agent was saying "Your balance is $2,310. Your next payment of $95 is due on the 3rd." The caller cut in after the balance. Later the agent says "as I said, $95 is due on the 3rd". What is the bug?',
+      options: ['The interruption gate is too strict', 'The ASR misheard the caller', 'Memory stored the full generated reply instead of the part that was played', 'The TTS voice is too slow'],
+      answer: 2,
+      why: 'After a barge-in, the history must be cut at the playback position. Otherwise the agent believes it said things the caller never heard.',
+    },
+    {
+      q: 'The agent stops because a door slammed with a short "oh". Then 1.5 s pass with no words from the caller. What should it do?',
+      options: ['Stay silent until the caller speaks', 'Restart the whole reply from the first sentence', 'Hang up: the line is probably noisy', 'Resume from the cut sentence, e.g. "As I was saying…"'],
+      answer: 3,
+      why: 'No real turn followed, so it was a false interruption. Picking up at the cut sentence is the least disruptive way back.',
+    },
+  ],
+  readMore: [
+    { title: 'How does a voice agent tell a real interruption from a cough or background noise?', url: 'https://outcomeschool.com/blog/interruption-vs-background-noise' },
+    { title: 'How does a voice agent stop speaking instantly when interrupted?', url: 'https://outcomeschool.com/blog/stopping-speech-on-interruption' },
+    { title: 'How does a voice agent truncate its memory to only what the user actually heard?', url: 'https://outcomeschool.com/blog/truncating-context-on-interruption' },
+    { title: 'How does a voice agent recover from a false interruption?', url: 'https://outcomeschool.com/blog/false-interruption-recovery' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'voice-hide-latency',
   step: 13,
   title: 'Hiding latency: chunking, streaming TTS, fillers',
