@@ -114,7 +114,7 @@
 [data-theme="8bit"] .d-node.k-note .box { fill: var(--panel); stroke: var(--ink-3); stroke-dasharray: 8 8; }
 [data-theme="8bit"] .d-node.k-note text { fill: var(--ink); }
 [data-theme="8bit"] .d-node .top { transition: transform .3s steps(3); }
-[data-theme="8bit"] .d-node.pulse .box { animation: pulse 1.2s steps(2) infinite; }
+[data-theme="8bit"] .d-node.pulse .box { animation: pulse 1.2s steps(2) 4; }
 [data-theme="8bit"] .d-edge path { stroke: #f4f4e8; stroke-width: 3; stroke-linecap: square; }
 [data-theme="8bit"] .d-edge.dashed path { stroke: var(--ink-3); stroke-dasharray: 8 8; }
 [data-theme="8bit"] .d-edge.active path { stroke: var(--warn); }

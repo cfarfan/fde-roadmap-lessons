@@ -133,6 +133,9 @@ h2 { font-size: 19px; margin: 28px 0 10px; letter-spacing: -.01em; }
 .stage svg { display: block; width: 100%; height: auto; max-height: 60vh; margin: 0 auto; }
 .stage:fullscreen { border-radius: 0; }
 .stage:fullscreen svg { max-height: calc(100vh - 120px); }
+/* the token overlay (app.js buildDiagram): same box and viewBox as the diagram, its own compositor layer */
+.stage .diagram { position: relative; width: 100%; }
+.stage .diagram > svg.d-over { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; margin: 0; pointer-events: none; will-change: transform; }
 .hud { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 12px 0; min-height: 12px; }
 .chip-m { background: var(--panel); border: 1.6px solid var(--wire); border-radius: 10px; padding: 5px 12px 6px; box-shadow: 2px 2px 0 var(--wire);
   min-width: 96px; position: relative; overflow: hidden; }
@@ -211,7 +214,7 @@ h2 { font-size: 19px; margin: 28px 0 10px; letter-spacing: -.01em; }
 .d-node.k-note text { font-weight: 500; fill: var(--ink-2); }
 .d-node.dim { opacity: .3; }
 .d-node, .d-edge, .d-group, .d-edge-label { transition: opacity .45s; }
-.d-node.pulse .box { animation: pulse 1.6s ease-in-out infinite; }
+.d-node.pulse .box { animation: pulse 1.6s ease-in-out 3; }     /* a few beats, then still: an endless stroke animation repaints forever */
 @keyframes pulse { 50% { stroke-width: 5; } }
 .d-node.good.good { --k: var(--good) !important; } .d-node.bad.bad { --k: var(--bad) !important; } .d-node.warn.warn { --k: var(--warn) !important; }
 .d-node.good .box, .d-node.bad .box, .d-node.warn .box { fill: color-mix(in srgb, var(--k) 30%, var(--panel)); stroke: var(--k); stroke-width: 2.6; }

@@ -206,8 +206,48 @@
       </div></footer></div>`;
     main.querySelectorAll('[data-scroll]').forEach(b => b.onclick = () =>
       document.getElementById(b.dataset.scroll).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('.land-art', main).pauseAnimations();
+    heroIO?.disconnect(); heroSeen = true;     // the hero animates only while it is on screen
+    heroIO = new IntersectionObserver(es => { heroSeen = es[es.length - 1].isIntersecting; syncHero(); });
+    heroIO.observe($('.land-hero', main));
+    syncHero();
   }
+  // The hero art moves SVG elements (CSS animations and SMIL tokens), which the browser repaints on the main thread every
+  // display frame. So the art's clock is stepped here at 30 fps instead, and stopped while the hero is off screen, the
+  // tab is hidden, or the user prefers reduced motion. Class "still" pauses the remaining CSS animation (the kicker dot).
+  let heroIO = null, heroSeen = true, heroStop = null;
+  function syncHero() {
+    heroStop?.(); heroStop = null;
+    const hero = $('.land-hero', main), art = hero && $('.land-art', hero);
+    if (!art) return;
+    const run = heroSeen && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    hero.classList.toggle('still', !run);
+    art.pauseAnimations();
+    art.getAnimations({ subtree: true }).forEach(a => a.pause());
+    if (!run) return;
+    let last = performance.now();
+    heroStop = throttledLoop(30, now => {
+      const dt = now - last; last = now;
+      art.setCurrentTime(art.getCurrentTime() + dt / 1000);
+      art.getAnimations({ subtree: true }).forEach(a => { if (a.playState !== 'paused') a.pause(); a.currentTime += dt; });
+    });
+  }
+  // Calls fn(now) about fps times a second, lined up with display frames, and asks for no frames in between: a
+  // requestAnimationFrame loop that skips frames still wakes the page at the display's full rate. Returns a stop function.
+  function throttledLoop(fps, fn) {
+    const gap = 1000 / fps;
+    let last = 0, early = 0, timer = 0, raf = 0, live = true;
+    const frame = () => {
+      raf = 0;
+      const now = performance.now();
+      if (last) early = Math.min(gap / 2, Math.max(0, early + (now - last - gap) / 2));   // frames came late: ask earlier
+      last = now;
+      fn(now);
+      if (live) timer = setTimeout(() => { timer = 0; raf = requestAnimationFrame(frame); }, gap - 1 - early);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => { live = false; cancelAnimationFrame(raf); clearTimeout(timer); };
+  }
+  document.addEventListener('visibilitychange', () => { syncFlows(); syncHero(); });
 
   // course, language and theme pickers: the landing nav and the top bar of every other page share them
   function pickers() {
@@ -249,7 +289,7 @@
   }
 
   // ---------- diagram ----------
-  let anim = null, paused = false;
+  let anim = null, paused = false, stageSeen = true, stageIO = null;
   const DEPTH = 9;                               // slab thickness of a node, in diagram units
 
   const UI = {
@@ -317,7 +357,12 @@
     el('feGaussianBlur', { stdDeviation: 7 }, blur);
     const nodes = geometry(l), parts = { nodes: new Map(), edges: new Map(), groups: new Map(), paths: new Map() };
     const gGroups = el('g', {}, svg), gEdges = el('g', {}, svg), gNodes = el('g', {}, svg), gLabels = el('g', {}, svg);
-    const gTokens = el('g', {}, svg), gCall = el('g', {}, svg);
+    // Moving tokens and the callouts above them live in a second, transparent SVG laid exactly over the first and kept
+    // in its own compositor layer (styles.css: .d-over). A token step then repaints only that layer, not the page
+    // and the whole diagram with its blurred shadows and gradients under it.
+    const over = el('svg', { class: 'd-over', viewBox: svg.getAttribute('viewBox'), 'aria-hidden': 'true' });
+    const gTokens = el('g', {}, over), gCall = el('g', {}, over);
+    const box = document.createElement('div'); box.className = 'diagram'; box.append(svg, over);
     (l.groups || []).forEach(g => {
       const gg = el('g', { class: 'd-group' }, gGroups);
       el('rect', { class: 'side', x: g.x, y: g.y + 6, width: g.w, height: g.h, rx: 16 }, gg);
@@ -360,7 +405,7 @@
       part.cur = n.sub || '';
       parts.nodes.set(n.id, part);
     });
-    return { svg, parts, nodes, gTokens, gCall };
+    return { svg, box, parts, nodes, gTokens, gCall };
   }
 
   function drawText(part, sub) {               // (re)draw a node's tag, label and sub text, centered vertically
@@ -460,8 +505,30 @@
     }
   }
 
+  // Flowing tokens. The loop runs only while someone can see it: not when paused, not in a hidden tab, not when the
+  // diagram is scrolled off screen (an IntersectionObserver sets stageSeen), and never with reduced motion. Time freezes
+  // while it is stopped, so tokens continue where they were. Frames are capped (30 fps, 20 fps for the 8bit grid) and
+  // token positions come from a lookup table per path instead of getPointAtLength every frame.
+  const LUT_N = 160, luts = new WeakMap();
+  function pathLUT(path, len) {                  // LUT_N + 1 evenly spaced points along the path, as x,y pairs
+    let t = luts.get(path); if (t) return t;
+    t = new Float32Array((LUT_N + 1) * 2);
+    for (let k = 0; k <= LUT_N; k++) { const p = path.getPointAtLength(len * k / LUT_N); t[2 * k] = p.x; t[2 * k + 1] = p.y; }
+    luts.set(path, t); return t;
+  }
+  function stopFlows() {
+    if (anim && anim.stop) { anim.stop(); anim.stop = null; }
+  }
+  function syncFlows() {                         // start or stop the loop to match pause, tab visibility and scroll
+    if (!anim) return;
+    const run = !anim.reduce && !paused && !document.hidden && stageSeen, now = performance.now();
+    if (run && anim.pausedAt != null) { anim.t0 += now - anim.pausedAt; anim.pausedAt = null; }
+    if (!run && anim.pausedAt == null) anim.pausedAt = now;
+    if (!run) stopFlows();
+    else if (!anim.stop) { const a = anim; a.stop = throttledLoop(a.fps, now => a.draw((now - a.t0) / 1000)); }
+  }
   function startFlows(D, flows) {
-    if (anim) cancelAnimationFrame(anim.raf);
+    stopFlows(); anim = null;
     D.gTokens.innerHTML = '';
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pixel = document.documentElement.dataset.theme === '8bit';   // square tokens that hop on a 6px grid
@@ -476,37 +543,35 @@
         if (f.label && k === 0) { const lp = pill(g, 'tok'); lp.setAttribute('transform', 'translate(0,-20)'); setPill(lp, f.label); }
         if (pixel) el('rect', { x: -6, y: -6, width: 12, height: 12, fill: color }, g);
         else el('circle', { r: f.size || 6.5, fill: color }, g);
-        toks.push({ g, path, len, f, offset: (f.delay ?? idx * 0.35) + k * ((f.duration || 1.6) / count) });
+        toks.push({ g, lut: pathLUT(path, len), f, offset: (f.delay ?? idx * 0.35) + k * ((f.duration || 1.6) / count), x: null, y: null, o: null });
       }
     });
     renderLegend(flows);
     if (!toks.length) return;
-    anim = { t0: performance.now(), pausedAt: null, raf: 0 };
-    const frame = now => {
-      if (anim.pausedAt != null) { anim.raf = requestAnimationFrame(frame); return; }
-      const s = (now - anim.t0) / 1000;
+    const draw = s => {
       for (const tk of toks) {
         const dur = tk.f.duration || 1.6, cycle = dur + (tk.f.pause ?? 0.6);
         let u = reduce ? 0.5 : ((s - tk.offset) % cycle + cycle) % cycle / dur;
         const before = !reduce && s < tk.offset;
-        if (u > 1 || before) { tk.g.style.opacity = 0; continue; }
-        if (tk.f.reverse) u = 1 - u;
-        const p = tk.path.getPointAtLength(u * tk.len);
-        const x = pixel ? Math.round(p.x / 6) * 6 : p.x, y = pixel ? Math.round(p.y / 6) * 6 : p.y;
-        tk.g.setAttribute('transform', `translate(${x},${y})`);
-        tk.g.style.opacity = tk.f.once && s - tk.offset > dur ? 0 : 1;
+        let o = 0;
+        if (!(u > 1 || before)) {
+          if (tk.f.reverse) u = 1 - u;
+          const q = u * LUT_N, k = Math.min(LUT_N - 1, q | 0), r = q - k, t = tk.lut;
+          let x = t[2 * k] + (t[2 * k + 2] - t[2 * k]) * r, y = t[2 * k + 1] + (t[2 * k + 3] - t[2 * k + 1]) * r;
+          x = pixel ? Math.round(x / 6) * 6 : Math.round(x * 10) / 10; y = pixel ? Math.round(y / 6) * 6 : Math.round(y * 10) / 10;
+          if (x !== tk.x || y !== tk.y) { tk.g.setAttribute('transform', `translate(${x},${y})`); tk.x = x; tk.y = y; }
+          o = tk.f.once && s - tk.offset > dur ? 0 : 1;
+        }
+        if (o !== tk.o) { tk.g.style.opacity = o; tk.o = o; }
       }
-      anim.raf = requestAnimationFrame(frame);
     };
-    anim.raf = requestAnimationFrame(frame);
-    if (paused) anim.pausedAt = performance.now();
+    anim = { t0: performance.now(), pausedAt: null, stop: null, reduce, draw, fps: pixel ? 20 : 30 };   // 8bit hops on a grid anyway
+    draw(0);                                     // first frame right away, also when the loop will not run
+    syncFlows();
   }
   function setPaused(v) {
     paused = v;
-    if (anim) {
-      if (v && anim.pausedAt == null) anim.pausedAt = performance.now();
-      if (!v && anim.pausedAt != null) { anim.t0 += performance.now() - anim.pausedAt; anim.pausedAt = null; }
-    }
+    syncFlows();
     const b = $('#pause'); if (b) { b.innerHTML = svgIcon(v ? UI.play : UI.pause); b.title = t(v ? 'stage.play' : 'stage.pause'); b.setAttribute('aria-label', b.title); }
   }
   function renderLegend(flows) {                 // one entry per labeled token in this step
@@ -554,8 +619,11 @@
         </div>
         <div id="after"></div>`;
       const D = buildDiagram(l);
-      $('#canvas').appendChild(D.svg);
+      $('#canvas').appendChild(D.box);
       current = { l, D, i: -1 };
+      stageIO?.disconnect(); stageSeen = true;   // pause the tokens while the diagram is scrolled off screen
+      stageIO = new IntersectionObserver(es => { stageSeen = es[es.length - 1].isIntersecting; syncFlows(); });
+      stageIO.observe($('#stage'));
       $('#back').onclick = () => go(l, current.i - 1);
       $('#next').onclick = () => go(l, current.i + 1);
       $('#replay').onclick = () => { setPaused(false); applyStep(current.D, l, current.i); };
@@ -609,6 +677,7 @@
 
   // ---------- router ----------
   function route() {
+    heroIO?.disconnect(); heroIO = null; heroStop?.(); heroStop = null;
     const h = location.hash.replace(/^#\/?/, '').split('/');
     if (h[0] === 'l' && lessonById.has(h[1])) {
       const l = lessonById.get(h[1]);
@@ -619,7 +688,7 @@
       if (!same) { document.title = `${l.title} · ${SITE.name}`; main.focus({ preventScroll: true }); window.scrollTo(0, 0); }
       return;
     }
-    current = null; if (anim) cancelAnimationFrame(anim.raf);
+    current = null; stopFlows(); anim = null; stageIO?.disconnect(); stageIO = null;
     const s = h[0] === 'm' && steps.find(x => x.id === h[1]);
     if (s) { viewStep(s); renderNav({ step: s }); document.title = `${stepLabel(s)}: ${s.title} · ${SITE.name}`; }
     else { viewHome(); renderNav({}); document.title = t('site.title', { site: SITE.name }); }
