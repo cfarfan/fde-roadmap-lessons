@@ -1,5 +1,213 @@
 // Deutsch: lessons for roadmap step 7. Translated from lessons/step07.js; see scripts/i18n.js (course fde).
 Object.assign(FR_I18N.lessons, {
+  "chains-and-graphs": {
+    "title": "Chains vs. Graphen: eine LLM-App verdrahten",
+    "summary": "Die Schadens-E-Mail-Pipeline eines Versicherers beginnt als feste Chain und wird dann ein Graph mit Retry-Schleife, Verzweigung und Pause für menschliche Freigabe.",
+    "nodes": {
+      "email": {
+        "label": "Schadens-E-Mail",
+        "sub": "1.200 am Tag"
+      },
+      "tpl": {
+        "label": "Prompt-Template",
+        "sub": "füllt {email} ein"
+      },
+      "llm": {
+        "label": "LLM",
+        "sub": "liest, extrahiert"
+      },
+      "parser": {
+        "label": "Output-Parser",
+        "sub": "Text → JSON-Felder"
+      },
+      "claims": {
+        "label": "Schadenssystem",
+        "sub": "neuer Schaden angelegt"
+      },
+      "retr": {
+        "label": "Retriever",
+        "sub": "Policenklauseln"
+      },
+      "check": {
+        "label": "Prüfung",
+        "sub": "alle Felder da?"
+      },
+      "state": {
+        "label": "Gemeinsamer State",
+        "sub": "claim_id · amount · fields · tries"
+      },
+      "adj": {
+        "label": "Sachbearbeiterin",
+        "sub": "gibt große Schäden frei"
+      }
+    },
+    "edges": {
+      "e-t": "E-Mail",
+      "t-m": "Prompt",
+      "m-p": "Text",
+      "p-cl": "Felder",
+      "r-t": "Klauseln",
+      "p-c": "Felder",
+      "c-m": "Retry",
+      "c-cl": "≤ 10.000 €",
+      "c-a": "> 10.000 €",
+      "a-cl": "freigegeben"
+    },
+    "steps": [
+      {
+        "title": "Ein Versicherer will Schadens-E-Mails sortieren",
+        "text": [
+          "Ein Hausratversicherer bekommt etwa 1.200 Schadens-E-Mails am Tag und will aus jeder einen angelegten Schaden machen. Das erste Stück ist ein <b>Prompt-Template</b>: feste Anweisungen mit einem Platzhalter, in den jede E-Mail eingesetzt wird.",
+          "Der ausgefüllte Prompt geht an das Modell. Frameworks wie LangChain liefern dir das als fertigen Baustein."
+        ],
+        "metrics": [
+          {
+            "label": "E-Mails / Tag",
+            "value": "≈ 1.200"
+          }
+        ],
+        "flows": [
+          "E-Mail",
+          "Prompt"
+        ]
+      },
+      {
+        "title": "Die Antwort parsen und weitergeben",
+        "text": [
+          "Das Modell antwortet mit Text. Ein <b>Output-Parser</b> macht daraus Felder, die der nächste Schritt nutzen kann: Art, Datum, Betrag. Mit diesen Feldern wird der Schaden angelegt.",
+          "Template, Modell, Parser, nächster Schritt, immer in dieser Reihenfolge. Diese feste Linie ist eine Chain: Die Ausgabe jedes Teils ist die Eingabe des nächsten."
+        ],
+        "takeaway": "Eine Chain ist eine feste Linie von Schritten: Ausgabe des einen, Eingabe des nächsten.",
+        "flows": [
+          "Text",
+          "JSON"
+        ],
+        "callout": "{\"type\": \"Wasserschaden\", \"amount\": 4200}"
+      },
+      {
+        "title": "Wiederverwendbare Teile einstecken",
+        "text": [
+          "Das Modell braucht die Police des Kunden, um die Deckung zu beurteilen, also steckst du einen <b>Retriever</b> vor das Template: Er findet die 3 relevantesten Policenklauseln und fügt sie in den Prompt ein.",
+          "Tools und Gesprächsgedächtnis sind weitere Teile von der Stange. Du tauschst sie ein, ohne die Linie neu zu schreiben."
+        ],
+        "metrics": [
+          {
+            "label": "Chain-Schritte",
+            "value": "5, fest"
+          }
+        ],
+        "flows": [
+          "3 Klauseln",
+          "Prompt"
+        ]
+      },
+      {
+        "title": "„5 % kommen kaputt zurück. Kann es nochmal versuchen?“",
+        "text": [
+          "Etwa 5 % der Antworten fehlt der Betrag, und eine Chain kann nur vorwärts. Also verdrahtest du sie als <b>Graph</b> neu: Jeder Schritt ist ein Knoten, jeder Übergang eine Kante, und eine Kante darf zurückzeigen.",
+          "Ein Prüfknoten schickt eine kaputte Antwort jetzt zurück an das Modell, bis zu 2 Retries, bis alle Felder da sind."
+        ],
+        "takeaway": "Brauchst du eine Schleife? Eine Chain kann das nicht, ein Graph schon.",
+        "metrics": [
+          {
+            "label": "Kaputte Antworten",
+            "value": "≈ 5 % → 0,3 %"
+          },
+          {
+            "label": "Max. Retries",
+            "value": "2"
+          }
+        ],
+        "flows": [
+          "kein Betrag",
+          "Retry",
+          "Text"
+        ]
+      },
+      {
+        "title": "Verzweigung: Große Schäden gehen an einen Menschen",
+        "text": [
+          "Jeder Knoten liest und schreibt einen <b>gemeinsamen State</b>: die Schadens-ID, den Betrag, die Felder, die Zahl der Retries. Die Prüfung liest den Betrag und wählt eine Kante.",
+          "Bis 10.000 € wird der Schaden sofort angelegt. Darüber, bei etwa 8 % der Schäden, geht er an eine Sachbearbeiterin."
+        ],
+        "subs": {
+          "state": "Schaden #4471 · 18.500 € · Versuch 1"
+        },
+        "metrics": [
+          {
+            "label": "Automatisch",
+            "value": "≈ 92 %"
+          },
+          {
+            "label": "An Sachbearb.",
+            "value": "≈ 8 %"
+          }
+        ],
+        "flows": [
+          "4.200 €",
+          "18.500 €"
+        ]
+      },
+      {
+        "title": "Über Nacht pausieren, morgens weitermachen",
+        "text": [
+          "Die Sachbearbeiterin ist schon nach Hause gegangen. Der Graph speichert einen <b>Checkpoint</b>, einen Schnappschuss des States, und der Lauf hält einfach an. Kein Prozess wartet die ganze Nacht.",
+          "Um 09:10 gibt sie Schaden #4471 frei. Der Lauf lädt den Checkpoint und macht an der nächsten Kante weiter, legt den Schaden an, ohne etwas neu zu berechnen."
+        ],
+        "subs": {
+          "state": "gespeichert 17:40 · weiter 09:10"
+        },
+        "flows": [
+          "freigegeben"
+        ],
+        "callout": "Checkpoint: Schaden #4471, 18.500 €, wartet seit 17:40"
+      },
+      {
+        "title": "Chain, Graph oder 100 Zeilen Code?",
+        "text": [
+          "Gerade Linie, keine Retries, keine Pausen: Eine Chain reicht. Schleifen, Verzweigungen oder menschliche Freigabe: Nimm einen Graphen.",
+          "Ein <b>Framework</b> bringt Checkpoints, Tracing und fertige Teile, fügt aber eine Abhängigkeit und Schichten zum Debuggen hinzu. Für einen Flow dieser Größe sind etwa 100 Zeilen einfacher Code mit einer Datenbankzeile als State für das Team des Kunden vielleicht leichter zu warten."
+        ],
+        "takeaway": "Wähle die Form, die der Flow braucht, dann Framework oder einfachen Code danach, wer ihn warten wird.",
+        "metrics": [
+          {
+            "label": "Chain",
+            "value": "feste Linie"
+          },
+          {
+            "label": "Graph",
+            "value": "Schleife · Zweig · Pause"
+          }
+        ],
+        "flows": [
+          "Schleife",
+          "weiter"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Die Pipeline einer Bank fasst jedes Support-Ticket zusammen und übersetzt die Zusammenfassung dann ins Spanische. Keine Retries, keine Freigaben. Wie verdrahtest du das?",
+        "options": [
+          "Ein Graph mit Checkpoints, falls er pausieren muss",
+          "Eine einfache Chain oder ein paar normale Funktionsaufrufe",
+          "Ein autonomer Agent, der die Schritte selbst bestimmt",
+          "Zwei getrennte Graphen, einer pro Schritt"
+        ],
+        "why": "Eine feste Abfolge, die nur vorwärts geht, ist genau wofür eine Chain da ist. Graph-Mechanik lohnt sich erst, wenn du Schleifen, Verzweigungen oder Pausen brauchst."
+      },
+      {
+        "q": "Der Vertragsprüfungs-Flow eines Rechtsteams muss auf die Freigabe einer Anwältin warten, manchmal zwei Tage, bevor er eine Änderungsfassung verschickt. Was macht das möglich, ohne einen Prozess laufen zu lassen?",
+        "options": [
+          "Ein längeres Timeout beim Modellaufruf",
+          "Ein größeres Kontextfenster",
+          "Eine Retry-Schleife am Prüfknoten",
+          "Ein Checkpoint, der den State speichert, damit der Lauf nach der Freigabe weitermachen kann"
+        ],
+        "why": "Ein Checkpoint speichert den State des Laufs an der Pause. Kommt die Freigabe, lädt der Lauf ihn neu und macht an der nächsten Kante weiter."
+      }
+    ]
+  },
   "agent-harness": {
     "title": "Der Harness: alles rund um das Modell",
     "summary": "Bau Schleife, Kontext, Tools, Berechtigungen und Prüfungen auf, die aus einem LLM einen zuverlässigen Agenten machen.",

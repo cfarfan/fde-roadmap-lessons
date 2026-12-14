@@ -4,13 +4,36 @@ Object.assign(FR_I18N.lessons, {
     "title": "Prefill, Decode und Time to First Token",
     "summary": "Zerlege eine langsame Antwort in ihre zwei Phasen und sieh, welcher Hebel welche beschleunigt.",
     "nodes": {
-      "rep": { "label": "Callcenter-MA", "sub": "wartet auf einen Vorschlag" },
-      "app": { "label": "Assistent", "sub": "baut den Prompt" },
-      "prompt": { "label": "Prompt", "sub": "6.000 Tokens: Regeln + Transkript + Docs" },
-      "prefill": { "label": "Prefill", "sub": "liest alle 6.000 Tokens auf einmal", "tag": "Phase 1" },
-      "kv": { "label": "KV cache", "sub": "Keys + Values pro Token" },
-      "decode": { "label": "Decode", "sub": "ein Token pro Schritt", "tag": "Phase 2" },
-      "draft": { "label": "Draft", "sub": "kleines Modell, rät 4 Tokens voraus" }
+      "rep": {
+        "label": "Callcenter-MA",
+        "sub": "wartet auf einen Vorschlag"
+      },
+      "app": {
+        "label": "Assistent",
+        "sub": "baut den Prompt"
+      },
+      "prompt": {
+        "label": "Prompt",
+        "sub": "6.000 Tokens: Regeln + Transkript + Docs"
+      },
+      "prefill": {
+        "label": "Prefill",
+        "sub": "liest alle 6.000 Tokens auf einmal",
+        "tag": "Phase 1"
+      },
+      "kv": {
+        "label": "KV cache",
+        "sub": "Keys + Values pro Token"
+      },
+      "decode": {
+        "label": "Decode",
+        "sub": "ein Token pro Schritt",
+        "tag": "Phase 2"
+      },
+      "draft": {
+        "label": "Draft",
+        "sub": "kleines Modell, rät 4 Tokens voraus"
+      }
     },
     "edges": {
       "r-a": "Anruf endet",
@@ -32,9 +55,15 @@ Object.assign(FR_I18N.lessons, {
         ],
         "takeaway": "Langsam ist nicht ein Problem. Finde heraus, welche Phase langsam ist.",
         "metrics": [
-          { "label": "Gesamtzeit", "value": "8,4 s" }
+          {
+            "label": "Gesamtzeit",
+            "value": "8,4 s"
+          }
         ],
-        "flows": ["los", "6k"]
+        "flows": [
+          "los",
+          "6k"
+        ]
       },
       {
         "title": "Phase 1, Prefill: den ganzen Prompt auf einmal lesen",
@@ -43,9 +72,14 @@ Object.assign(FR_I18N.lessons, {
           "Es endet mit dem ersten Output-Token. Die Zeit bis dahin ist die <b>Time to First Token (TTFT)</b>, und sie wächst mit der Prompt-Länge."
         ],
         "metrics": [
-          { "label": "TTFT", "value": "0,9 s" }
+          {
+            "label": "TTFT",
+            "value": "0,9 s"
+          }
         ],
-        "flows": ["6k"]
+        "flows": [
+          "6k"
+        ]
       },
       {
         "title": "Prefill füllt auch den KV cache",
@@ -54,9 +88,14 @@ Object.assign(FR_I18N.lessons, {
           "Ohne den Cache würde jedes neue Output-Token bedeuten, alle 6.000 Input-Tokens erneut zu lesen."
         ],
         "metrics": [
-          { "label": "Cache-Größe", "value": "≈ 0,8 GB" }
+          {
+            "label": "Cache-Größe",
+            "value": "≈ 0,8 GB"
+          }
         ],
-        "flows": ["K,V"]
+        "flows": [
+          "K,V"
+        ]
       },
       {
         "title": "Phase 2, Decode: ein Token nach dem anderen",
@@ -65,10 +104,20 @@ Object.assign(FR_I18N.lessons, {
           "Bei 33 ms pro Token dauern 250 Tokens etwa 7,5 Sekunden. Hier macht Decode, nicht Prefill, den Großteil der Wartezeit aus."
         ],
         "metrics": [
-          { "label": "TTFT", "value": "0,9 s" },
-          { "label": "Decode", "value": "250 × 33 ms ≈ 7,5 s" }
+          {
+            "label": "TTFT",
+            "value": "0,9 s"
+          },
+          {
+            "label": "Decode",
+            "value": "250 × 33 ms ≈ 7,5 s"
+          }
         ],
-        "flows": ["1.", "K,V", "Tok"]
+        "flows": [
+          "1.",
+          "K,V",
+          "Tok"
+        ]
       },
       {
         "title": "Jede Phase mit dem richtigen Hebel fixen",
@@ -76,12 +125,23 @@ Object.assign(FR_I18N.lessons, {
           "Decode: Fordere 3 kurze Stichpunkt-Vorschläge statt eines Absatzes an (250 → 80 Tokens), und <b>streame</b> die Tokens, damit der Mitarbeiter schon liest, sobald das erste ankommt.",
           "Prefill: Die ersten 4.000 Tokens (Regeln und Beispiele) sind jedes Mal identisch, also nutzt <b>Prompt Caching</b> ihren KV cache wieder, und die TTFT sinkt."
         ],
-        "subs": { "prompt": "4.000 gecacht + 2.000 neue Tokens" },
+        "subs": {
+          "prompt": "4.000 gecacht + 2.000 neue Tokens"
+        },
         "metrics": [
-          { "label": "TTFT", "value": "0,35 s" },
-          { "label": "Gesamt", "value": "≈ 3 s" }
+          {
+            "label": "TTFT",
+            "value": "0,35 s"
+          },
+          {
+            "label": "Gesamt",
+            "value": "≈ 3 s"
+          }
         ],
-        "flows": ["Tok", "Tok"]
+        "flows": [
+          "Tok",
+          "Tok"
+        ]
       },
       {
         "title": "Weiter gedacht: Speculative Decoding und getrennte Phasen",
@@ -91,9 +151,14 @@ Object.assign(FR_I18N.lessons, {
         ],
         "takeaway": "Die Prompt-Länge treibt die TTFT; die Output-Länge treibt die Gesamtzeit.",
         "metrics": [
-          { "label": "Decode-Speed-up", "value": "≈ 2×" }
+          {
+            "label": "Decode-Speed-up",
+            "value": "≈ 2×"
+          }
         ],
-        "flows": ["4 Tok"]
+        "flows": [
+          "4 Tok"
+        ]
       }
     ],
     "quiz": [
@@ -123,12 +188,30 @@ Object.assign(FR_I18N.lessons, {
     "title": "Viele Nutzer bedienen: KV-cache-Speicher, Paged Attention und Continuous Batching",
     "summary": "Sieh, warum GPU-Speicher, nicht Rechenleistung, begrenzt, wie viele Nutzer eine GPU bedienen kann, und wie Server im Stil von vLLM diese Grenze anheben.",
     "nodes": {
-      "queue": { "label": "Queue", "sub": "400 MA, Chat + Suche" },
-      "sched": { "label": "Scheduler", "sub": "wählt, wer läuft" },
-      "weights": { "label": "Modellgewichte", "sub": "8B Param. × 2 Bytes = 16 GB" },
-      "kv": { "label": "KV cache", "sub": "~60 GB frei" },
-      "batch": { "label": "Laufender Batch", "sub": "Requests im gemeinsamen Decode" },
-      "out": { "label": "Nutzer", "sub": "Tokens als Stream" }
+      "queue": {
+        "label": "Queue",
+        "sub": "400 MA, Chat + Suche"
+      },
+      "sched": {
+        "label": "Scheduler",
+        "sub": "wählt, wer läuft"
+      },
+      "weights": {
+        "label": "Modellgewichte",
+        "sub": "8B Param. × 2 Bytes = 16 GB"
+      },
+      "kv": {
+        "label": "KV cache",
+        "sub": "~60 GB frei"
+      },
+      "batch": {
+        "label": "Laufender Batch",
+        "sub": "Requests im gemeinsamen Decode"
+      },
+      "out": {
+        "label": "Nutzer",
+        "sub": "Tokens als Stream"
+      }
     },
     "edges": {
       "q-s": "wartend",
@@ -147,8 +230,14 @@ Object.assign(FR_I18N.lessons, {
         ],
         "takeaway": "Nach den Gewichten entscheidet der KV cache, wie viele Nutzer reinpassen.",
         "metrics": [
-          { "label": "Gewichte", "value": "16 GB" },
-          { "label": "Frei für KV", "value": "~60 GB" }
+          {
+            "label": "Gewichte",
+            "value": "16 GB"
+          },
+          {
+            "label": "Frei für KV",
+            "value": "~60 GB"
+          }
         ]
       },
       {
@@ -157,11 +246,18 @@ Object.assign(FR_I18N.lessons, {
           "Bei diesem Modell hält jedes Token etwa 128 KB an Keys und Values (32 Schichten × 8 Heads × 128 Dims × 2 × 2 Bytes). Ein Gespräch mit 4.000 Tokens belegt 0,5 GB, solange es läuft.",
           "Die Zahl gleichzeitiger Nutzer ist also grob freier Speicher geteilt durch Tokens in Bearbeitung. Lange Prompts verringern direkt, wie viele Nutzer reinpassen."
         ],
-        "subs": { "kv": "128 KB pro Token" },
+        "subs": {
+          "kv": "128 KB pro Token"
+        },
         "metrics": [
-          { "label": "Chat, 4k Tokens", "value": "0,5 GB" }
+          {
+            "label": "Chat, 4k Tokens",
+            "value": "0,5 GB"
+          }
         ],
-        "flows": ["K,V"]
+        "flows": [
+          "K,V"
+        ]
       },
       {
         "title": "Naive Allokation verschwendet das meiste davon",
@@ -174,8 +270,14 @@ Object.assign(FR_I18N.lessons, {
           "queue": "140 wartend"
         },
         "metrics": [
-          { "label": "Gleichzeitig", "value": "60" },
-          { "label": "Verschwendet", "value": "~80%" }
+          {
+            "label": "Gleichzeitig",
+            "value": "60"
+          },
+          {
+            "label": "Verschwendet",
+            "value": "~80%"
+          }
         ]
       },
       {
@@ -189,8 +291,14 @@ Object.assign(FR_I18N.lessons, {
           "queue": "0 wartend"
         },
         "metrics": [
-          { "label": "Gleichzeitig", "value": "~300" },
-          { "label": "Verschwendet", "value": "< 4%" }
+          {
+            "label": "Gleichzeitig",
+            "value": "~300"
+          },
+          {
+            "label": "Verschwendet",
+            "value": "< 4%"
+          }
         ]
       },
       {
@@ -199,11 +307,19 @@ Object.assign(FR_I18N.lessons, {
           "GPUs sind effizient, wenn sie viele Anfragen in einem Batch decodieren. Ein statischer Batch mit 32 Anfragen startet gemeinsam und endet gemeinsam.",
           "Wenn eine Anfrage 900 Tokens schreibt und die meisten 40, stehen die fertigen Slots leer, bis die lange endet, und neue Anfragen können nicht dazukommen."
         ],
-        "subs": { "batch": "29 von 32 Slots leer, warten auf 1" },
+        "subs": {
+          "batch": "29 von 32 Slots leer, warten auf 1"
+        },
         "metrics": [
-          { "label": "Durchsatz", "value": "1.100 Tok/s" }
+          {
+            "label": "Durchsatz",
+            "value": "1.100 Tok/s"
+          }
         ],
-        "flows": ["32", "Tok"]
+        "flows": [
+          "32",
+          "Tok"
+        ]
       },
       {
         "title": "Continuous Batching: bei jedem Schritt rein und raus",
@@ -212,12 +328,24 @@ Object.assign(FR_I18N.lessons, {
           "Server wie vLLM kombinieren das standardmäßig mit Paged Attention. Auf derselben GPU stieg der Durchsatz von 1.100 auf etwa 3.900 Tokens pro Sekunde."
         ],
         "takeaway": "Paged Attention bringt mehr Nutzer unter; Continuous Batching hält die GPU mit ihnen beschäftigt.",
-        "subs": { "batch": "Slots jeden Schritt neu belegt" },
+        "subs": {
+          "batch": "Slots jeden Schritt neu belegt"
+        },
         "metrics": [
-          { "label": "Durchsatz", "value": "3.900 Tok/s" },
-          { "label": "Median-Wartezeit", "value": "< 0,3 s" }
+          {
+            "label": "Durchsatz",
+            "value": "3.900 Tok/s"
+          },
+          {
+            "label": "Median-Wartezeit",
+            "value": "< 0,3 s"
+          }
         ],
-        "flows": ["Anfr.", "rein", "Tok"]
+        "flows": [
+          "Anfr.",
+          "rein",
+          "Tok"
+        ]
       }
     ],
     "quiz": [
@@ -243,16 +371,499 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "inference-optimization-tricks": {
+    "title": "Vier Hebel für schnellere, günstigere Inference",
+    "summary": "Das selbst gehostete Modell eines Reisebüros ist langsam und teuer; zieh vier Hebel nacheinander und sieh, welche Zahl jeder bewegt.",
+    "nodes": {
+      "app": {
+        "label": "Support-App",
+        "sub": "8k rein, 300 raus"
+      },
+      "model": {
+        "label": "70B-Modell",
+        "sub": "16 Bit auf 2 GPUs"
+      },
+      "lat": {
+        "label": "Latenz",
+        "sub": "TTFT 1,5 s, gesamt 10,5 s"
+      },
+      "cost": {
+        "label": "Kosten",
+        "sub": "2 GPUs ≈ 3.600 $/Mon."
+      },
+      "quant": {
+        "label": "Quantisierung",
+        "sub": "16 → 4 Bit",
+        "tag": "Hebel 1"
+      },
+      "spec": {
+        "label": "Draft-Modell",
+        "sub": "Speculative Decoding",
+        "tag": "Hebel 2"
+      },
+      "flash": {
+        "label": "FlashAttention",
+        "sub": "Kacheln im On-Chip-Speicher",
+        "tag": "Hebel 3"
+      },
+      "prefix": {
+        "label": "Prefix-Cache",
+        "sub": "3.000-Token-Prompt wiederverwendet",
+        "tag": "Hebel 4"
+      }
+    },
+    "edges": {
+      "a-m": "Anfrage",
+      "m-l": "Tempo",
+      "m-c": "Rechnung",
+      "q-m": "4-Bit-Gewichte",
+      "s-m": "Vermutungen",
+      "f-m": "Attention in Kacheln",
+      "p-m": "KV wiederverwendet"
+    },
+    "steps": [
+      {
+        "title": "„Zu langsam und zu teuer“",
+        "text": [
+          "Ein Reisebüro betreibt ein offenes 70B-Modell auf zwei eigenen GPUs. Jede Anfrage schickt einen Prompt mit 8.000 Tokens und bekommt eine Antwort mit 300 Tokens. Die Mitarbeiter warten 10,5 Sekunden; die Buchhaltung sieht 3.600 $ im Monat.",
+          "Du hast vier <b>Hebel</b>, und jeder bewegt eine andere Zahl. Frag zuerst, welche Zahl wehtut."
+        ],
+        "takeaway": "Benenne die Zahl, die wehtut: erster Token, Gesamtzeit oder Kosten.",
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "1,5 s"
+          },
+          {
+            "label": "Gesamt",
+            "value": "10,5 s"
+          },
+          {
+            "label": "Kosten",
+            "value": "3.600 $/Mon."
+          }
+        ],
+        "flows": [
+          "Anfr.",
+          "10,5 s",
+          "$"
+        ]
+      },
+      {
+        "title": "Hebel 1: Quantisierung senkt die Rechnung",
+        "text": [
+          "<b>Quantisierung</b> kennst du aus der Lektion zum Self-Hosting: Aus 16-Bit-Gewichten werden 4-Bit-Gewichte, 140 GB schrumpfen auf etwa 35 GB, und eine GPU fasst das Modell. Die Rechnung halbiert sich.",
+          "Auch das Decoding wird schneller (30 → 20 ms pro Token), weil jeder Token weniger Bytes liest. Lass die Evals erneut laufen: Die Qualität sinkt ein wenig."
+        ],
+        "subs": {
+          "model": "4 Bit auf 1 GPU",
+          "cost": "1 GPU ≈ 1.800 $/Mon.",
+          "lat": "TTFT 1,5 s, gesamt 7,5 s"
+        },
+        "metrics": [
+          {
+            "label": "Gewichte",
+            "value": "140 → ≈ 35 GB"
+          },
+          {
+            "label": "Gesamt",
+            "value": "7,5 s"
+          },
+          {
+            "label": "Kosten",
+            "value": "1.800 $/Mon."
+          }
+        ],
+        "flows": [
+          "4 Bit",
+          "$"
+        ]
+      },
+      {
+        "title": "Hebel 2: Ein kleines Modell rät, das große prüft",
+        "text": [
+          "Beim <b>Speculative Decoding</b> rät ein kleines Draft-Modell die nächsten 4 Tokens. Das 70B-Modell prüft alle 4 in einem Durchlauf, behält den korrekten Anfang und korrigiert den ersten Fehlgriff selbst.",
+          "Hier treffen etwa 3 von 4 Vermutungen, also läuft das Decoding ≈ 2× schneller. Der Text ist identisch mit dem, was das große Modell allein schreibt."
+        ],
+        "subs": {
+          "lat": "TTFT 1,5 s, gesamt 4,5 s"
+        },
+        "metrics": [
+          {
+            "label": "Pro Token",
+            "value": "20 → 10 ms"
+          },
+          {
+            "label": "Gesamt",
+            "value": "4,5 s"
+          }
+        ],
+        "flows": [
+          "4 Vermutungen",
+          "3 + 1 behalten"
+        ],
+        "callout": "„dein Flug nach Lissabon“ ✓✓✓ ✗ → 3 behalten, 1 korrigieren"
+      },
+      {
+        "title": "Hebel 3: FlashAttention hält Attention auf dem Chip",
+        "text": [
+          "Attention vergleicht jeden Prompt-Token mit jedem anderen: 8.000 Tokens heißen 64 Millionen Werte pro Head. Einfacher Code schreibt sie alle in den GPU-Speicher und liest sie zurück.",
+          "<b>FlashAttention</b> berechnet sie in kleinen Kacheln im schnellen On-Chip-Speicher und speichert nie die ganze Tabelle. Gleiche Mathematik, viel weniger Speicherverkehr, also wird Prefill schneller."
+        ],
+        "subs": {
+          "lat": "TTFT 1,0 s, gesamt 4,0 s"
+        },
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "1,5 → 1,0 s"
+          },
+          {
+            "label": "Gesamt",
+            "value": "4,0 s"
+          }
+        ],
+        "flows": [
+          "Kachel",
+          "1,0 s"
+        ]
+      },
+      {
+        "title": "Hebel 4: den gemeinsamen Prompt nie neu lesen",
+        "text": [
+          "Die ersten 3.000 Tokens jedes Prompts sind dieselben Buchungsrichtlinien. Mit <b>Prefix Caching</b> behält der Server ihren KV-Cache nach der ersten Anfrage, und spätere Anfragen verarbeiten nur die 5.000 neuen Tokens.",
+          "Auf deinem eigenen Server bedient eine gecachte Kopie jeden Mitarbeiter, den ganzen Tag."
+        ],
+        "takeaway": "Gleicher Präfix bei jeder Anfrage? Einmal cachen.",
+        "subs": {
+          "lat": "TTFT 0,6 s, gesamt 3,6 s"
+        },
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "0,6 s"
+          },
+          {
+            "label": "Gesamt",
+            "value": "3,6 s"
+          }
+        ],
+        "flows": [
+          "Anfr.",
+          "KV 3k"
+        ]
+      },
+      {
+        "title": "Welcher Hebel für welche Beschwerde",
+        "text": [
+          "„Die Rechnung ist zu hoch“ oder „es passt nicht drauf“: Quantisierung. „Antworten tippen sich langsam“: Speculative Decoding. „Lange Dokumente sind langsam“: FlashAttention. „Das erste Wort dauert ewig“ bei gemeinsamem Prompt: Prefix Caching.",
+          "Engines wie vLLM bieten alle vier. Deine Aufgabe: <b>erst messen</b>, dann den richtigen ziehen."
+        ],
+        "takeaway": "Miss TTFT, Gesamtzeit und Kosten, dann zieh den Hebel, der die schmerzende Zahl bewegt.",
+        "metrics": [
+          {
+            "label": "Gesamt",
+            "value": "10,5 → 3,6 s"
+          },
+          {
+            "label": "TTFT",
+            "value": "1,5 → 0,6 s"
+          },
+          {
+            "label": "Kosten",
+            "value": "3.600 → 1.800 $/Mon."
+          }
+        ],
+        "flows": [
+          "4 Bit",
+          "4 Vermutungen",
+          "Kachel",
+          "KV 3k"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Das selbst gehostete Modell einer Kanzlei zeigt das erste Wort nach 0,3 s, aber Vertragszusammenfassungen mit 600 Tokens brauchen 15 s bis zum Ende. Das GPU-Budget passt. Welcher Hebel zuerst?",
+        "options": [
+          "Prefix Caching",
+          "FlashAttention",
+          "Speculative Decoding",
+          "Ein längerer System-Prompt"
+        ],
+        "why": "Die Zeit steckt im Decoding, ein Token pro Durchlauf. Speculative Decoding holt mehrere Tokens pro Durchlauf des großen Modells, mit derselben Ausgabe."
+      },
+      {
+        "q": "Die 50 internen Bots einer Bank beginnen alle mit demselben Compliance-Prompt von 5.000 Tokens, und der erste Token dauert 2 s. Was hilft am meisten?",
+        "options": [
+          "Prefix Caching",
+          "Auf 4 Bit quantisieren",
+          "Speculative Decoding",
+          "Um kürzere Antworten bitten"
+        ],
+        "why": "Langsamer erster Token plus ein identischer langer Präfix heißt wiederholte Prefill-Arbeit. Den KV des Präfixes zu cachen spart sie bei jeder Anfrage."
+      }
+    ]
+  },
+  "inference-engines": {
+    "title": "Die Inference-Engine danach wählen, wo sie läuft",
+    "summary": "Ein Energieversorger betreibt ein 8B-Modell auf drei Arten: llama.cpp auf einem Offline-Laptop, SGLang für Agenten mit gemeinsamem Prompt, TensorRT-LLM für Sturmnächte.",
+    "nodes": {
+      "rule": {
+        "label": "Zuerst fragen",
+        "sub": "Hardware? Traffic? Team?"
+      },
+      "model": {
+        "label": "Grid-Assist 8B",
+        "sub": "fine-getunt · 16 GB bei 16 Bit"
+      },
+      "build": {
+        "label": "Engine-Build",
+        "sub": "fusioniert Kernels, FP8",
+        "tag": "Kompilierschritt"
+      },
+      "llama": {
+        "label": "llama.cpp",
+        "sub": "4-Bit-GGUF · 4,9 GB",
+        "tag": "Engine"
+      },
+      "sglang": {
+        "label": "SGLang",
+        "sub": "RadixAttention-Prefix-Cache",
+        "tag": "Engine"
+      },
+      "trt": {
+        "label": "TensorRT-LLM",
+        "sub": "für H100 gebaut · FP8",
+        "tag": "Engine"
+      },
+      "tech": {
+        "label": "Techniker vor Ort",
+        "sub": "Laptop, kein Internet",
+        "tag": "offline"
+      },
+      "agents": {
+        "label": "Agenten-Plattform",
+        "sub": "40 Agenten, gleicher 3k-Prompt",
+        "tag": "intern"
+      },
+      "pub": {
+        "label": "Störungs-Chat",
+        "sub": "Sturmspitzen: 2.000 Nutzer",
+        "tag": "öffentlich"
+      }
+    },
+    "edges": {
+      "d-tech": "offline",
+      "d-ag": "viele Agenten",
+      "d-pub": "Spitzen",
+      "m-l": "GGUF, 4,9 GB",
+      "m-s": "Gewichte",
+      "b-t": "Engine"
+    },
+    "steps": [
+      {
+        "title": "Ein Modell, drei Einsatzorte",
+        "text": [
+          "Ein Energieversorger hat ein 8B-Modell auf seine Reparaturhandbücher fine-getunt. Er will es an drei Orten: auf Techniker-Laptops in Umspannwerken ohne Empfang, für 40 interne Agenten und in einem öffentlichen Störungs-Chat, der bei Stürmen hochschnellt.",
+          "Die <b>Inference-Engine</b> ist die Software, die die Gewichte lädt und Tokens ausliefert. Keine einzelne Engine passt zu allen drei."
+        ],
+        "takeaway": "Gleiche Gewichte, verschiedene Engines: wähle danach, wo es läuft.",
+        "metrics": [
+          {
+            "label": "Modell",
+            "value": "8B · 16 GB"
+          },
+          {
+            "label": "Deployments",
+            "value": "3"
+          }
+        ],
+        "flows": [
+          "?",
+          "?",
+          "?"
+        ]
+      },
+      {
+        "title": "Laptop, kein Internet: llama.cpp",
+        "text": [
+          "Im Umspannwerk gibt es keine Cloud. llama.cpp läuft auf der CPU oder Apple Silicon des Laptops aus einer einzigen <b>GGUF</b>-Datei: die Gewichte auf 4 Bit quantisiert, 16 GB runter auf etwa 4,9 GB.",
+          "Ein Techniker bekommt etwa 25 Tokens pro Sekunde, komplett offline. Perfekt für einen Nutzer, nicht für Hunderte gebaut."
+        ],
+        "subs": {
+          "tech": "≈ 25 Tok./s · 1 Nutzer"
+        },
+        "metrics": [
+          {
+            "label": "Tempo",
+            "value": "≈ 25 Tok./s"
+          },
+          {
+            "label": "Nutzer",
+            "value": "1"
+          },
+          {
+            "label": "Netzwerk",
+            "value": "nicht nötig"
+          }
+        ],
+        "flows": [
+          null,
+          "Tok."
+        ],
+        "callout": "„Hier ist kein Empfang, und es antwortet trotzdem.“"
+      },
+      {
+        "title": "40 Agenten, ein gemeinsamer Prompt: SGLang",
+        "text": [
+          "Jeder Agenten-Aufruf beginnt mit denselben 3.000 Tokens aus Regeln und Tool-Schemas, plus etwa 200 neuen. SGLangs <b>RadixAttention</b> hält Präfixe in einem Baum aus KV-Cache, sodass jeder Aufruf die gemeinsamen 3.000 wiederverwendet und nur seine 200 per Prefill verarbeitet.",
+          "Sein schnelles Constrained Decoding hält außerdem das JSON der Agenten gültig."
+        ],
+        "takeaway": "Viele Aufrufe mit gemeinsamem Präfix? Nimm eine Engine, die ihn wiederverwendet.",
+        "subs": {
+          "agents": "≈ 4.000 Tok./s · 40 Agenten"
+        },
+        "metrics": [
+          {
+            "label": "Prefill pro Aufruf",
+            "value": "3.200 → 200 Tok."
+          },
+          {
+            "label": "Durchsatz",
+            "value": "≈ 4.000 Tok./s"
+          }
+        ],
+        "flows": [
+          "Anfr.",
+          "JSON"
+        ],
+        "callout": "3.000 von 3.200 Tokens schon gecacht"
+      },
+      {
+        "title": "Sturmnacht: mit TensorRT-LLM kompilieren",
+        "text": [
+          "Wenn ein Sturm kommt, springt der öffentliche Chat auf 2.000 Nutzer, auf einer festen Flotte von 4 H100-GPUs. TensorRT-LLM, NVIDIAs Compiler, macht einen <b>Engine-Build</b> für genau diese GPU.",
+          "Er fusioniert viele kleine GPU-Operationen zu weniger Kernels und speichert die Gewichte in FP8, halbiert sie also auf etwa 8 GB."
+        ],
+        "metrics": [
+          {
+            "label": "GPUs",
+            "value": "4 × H100"
+          },
+          {
+            "label": "Gewichte",
+            "value": "16 → 8 GB (FP8)"
+          }
+        ],
+        "flows": [
+          "Gewichte",
+          "H100-Engine"
+        ]
+      },
+      {
+        "title": "Höchster Durchsatz, mehr Betriebsaufwand",
+        "text": [
+          "Die kompilierte Engine streamt etwa 24.000 Tokens pro Sekunde an 2.000 Nutzer, rund 30 % mehr als ein Standard-Setup auf denselben Karten.",
+          "Der Preis: Ein neues Fine-Tuning, ein neuer GPU-Typ oder ein Engine-Upgrade bedeutet jeweils einen <b>Rebuild</b> und einen neuen Test. Sag dem Kunden, dass er ein Team braucht, das sich mit NVIDIA-Tools wohlfühlt."
+        ],
+        "subs": {
+          "pub": "≈ 24.000 Tok./s · 2.000 Nutzer"
+        },
+        "metrics": [
+          {
+            "label": "Durchsatz",
+            "value": "≈ 24.000 Tok./s"
+          },
+          {
+            "label": "Betriebsaufwand",
+            "value": "hoch"
+          }
+        ],
+        "flows": [
+          "Tok.",
+          "v2"
+        ],
+        "callout": "Neue Gewichte oder neue GPU = Rebuild"
+      },
+      {
+        "title": "Nach Hardware, Traffic und Team wählen",
+        "text": [
+          "Gleiches 8B-Modell, drei Engines. Bevor du eine nennst, frag den Kunden nach <b>Hardware, Traffic und Team</b>: worauf es läuft, wie viele Nutzer und wie viel gemeinsamer Prompt, und wer es betreiben wird.",
+          "Spricht nichts für etwas Besonderes, ist vLLM der übliche Standard. Dann benchmarke mit ihren eigenen Prompts."
+        ],
+        "takeaway": "Wähle die Engine nach der Hardware, dem Traffic und dem Team, das sie betreiben wird.",
+        "metrics": [
+          {
+            "label": "Laptop",
+            "value": "25 Tok./s · 1"
+          },
+          {
+            "label": "Agenten",
+            "value": "4k Tok./s · 40"
+          },
+          {
+            "label": "Öffentlich",
+            "value": "24k Tok./s · 2.000"
+          }
+        ],
+        "flows": [
+          "25",
+          "4k",
+          "24k"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Ein Bergbauunternehmen will sein 8B-Modell auf robusten Laptops tief in einer Mine ohne Netz, ein Prüfer pro Laptop. Welche Engine passt?",
+        "options": [
+          "TensorRT-LLM auf einer H100-Flotte",
+          "SGLang, wegen Präfix-Wiederverwendung",
+          "llama.cpp mit einer 4-Bit-GGUF-Datei",
+          "Jede Engine, solange sie streamt"
+        ],
+        "why": "Offline, ein Nutzer, bescheidene Hardware: llama.cpp führt ein quantisiertes GGUF-Modell lokal auf CPU oder Apple Silicon aus. Server-Engines setzen eine GPU-Maschine und viele Nutzer voraus."
+      },
+      {
+        "q": "Eine Kanzlei betreibt 200 Prüf-Agenten, die alle mit denselben Anweisungen von 5.000 Tokens beginnen, auf gemieteten GPUs, deren Typ alle paar Monate wechselt. Beste erste Wahl?",
+        "options": [
+          "SGLang, damit der gemeinsame Präfix von 5.000 Tokens wiederverwendet wird",
+          "TensorRT-LLM, für den höchsten Durchsatz",
+          "llama.cpp auf dem Laptop jedes Anwalts"
+        ],
+        "why": "Der gemeinsame Präfix ist der große Gewinn, und SGLang nutzt ihn ohne Build pro GPU wieder. Häufig wechselnde GPU-Typen würden häufige TensorRT-LLM-Rebuilds bedeuten."
+      }
+    ]
+  },
   "api-vs-self-host-cost": {
     "title": "API oder selbst gehostet? Quantisierung und Kosten pro Anfrage",
     "summary": "Rechne die Kosten einer Anfrage aus und entscheide dann, wann es sich lohnt, ein offenes Modell zu quantisieren und selbst zu betreiben.",
     "nodes": {
-      "app": { "label": "Schaden-App", "sub": "2 Mio. Anfragen / Monat" },
-      "api": { "label": "Gehostete API", "sub": "3 $ in / 15 $ out pro 1 Mio. Tokens" },
-      "vllm": { "label": "vLLM-Server", "sub": "offenes 70B-Modell, deine GPUs" },
-      "weights": { "label": "Modellgewichte", "sub": "70B × 16 Bit = 140 GB" },
-      "evals": { "label": "Eval-Set", "sub": "Baseline 86,0%" },
-      "laptop": { "label": "Ollama auf Laptop", "sub": "GGUF über llama.cpp" }
+      "app": {
+        "label": "Schaden-App",
+        "sub": "2 Mio. Anfragen / Monat"
+      },
+      "api": {
+        "label": "Gehostete API",
+        "sub": "3 $ in / 15 $ out pro 1 Mio. Tokens"
+      },
+      "vllm": {
+        "label": "vLLM-Server",
+        "sub": "offenes 70B-Modell, deine GPUs"
+      },
+      "weights": {
+        "label": "Modellgewichte",
+        "sub": "70B × 16 Bit = 140 GB"
+      },
+      "evals": {
+        "label": "Eval-Set",
+        "sub": "Baseline 86,0%"
+      },
+      "laptop": {
+        "label": "Ollama auf Laptop",
+        "sub": "GGUF über llama.cpp"
+      }
     },
     "edges": {
       "a-api": "3.000 in + 300 out",
@@ -270,10 +881,18 @@ Object.assign(FR_I18N.lessons, {
         ],
         "takeaway": "Kosten pro Anfrage × Volumen ist die Zahl, nach der das Finanzteam des Kunden fragen wird.",
         "metrics": [
-          { "label": "Pro Anfrage", "value": "0,0135 $" },
-          { "label": "Pro Monat", "value": "27.000 $" }
+          {
+            "label": "Pro Anfrage",
+            "value": "0,0135 $"
+          },
+          {
+            "label": "Pro Monat",
+            "value": "27.000 $"
+          }
         ],
-        "flows": ["Anfr."]
+        "flows": [
+          "Anfr."
+        ]
       },
       {
         "title": "Der billigste Hebel: weniger Tokens senden",
@@ -281,12 +900,22 @@ Object.assign(FR_I18N.lessons, {
           "Zwei Drittel der Kosten sind Input. Doppelten Policy-Text zu streichen kürzt den Prompt von 3.000 auf 1.800 Tokens, und Prompt Caching rechnet den festen Präfix von 1.200 Tokens mit Rabatt ab.",
           "Noch bevor über GPUs gesprochen wird, sinkt die Rechnung um rund 40%, ohne Qualitätsverlust auf dem Eval-Set."
         ],
-        "labels": { "a-api": "1.800 in (1.200 gecacht) + 300 out" },
+        "labels": {
+          "a-api": "1.800 in (1.200 gecacht) + 300 out"
+        },
         "metrics": [
-          { "label": "Pro Anfrage", "value": "≈ 0,008 $" },
-          { "label": "Pro Monat", "value": "≈ 16.000 $" }
+          {
+            "label": "Pro Anfrage",
+            "value": "≈ 0,008 $"
+          },
+          {
+            "label": "Pro Monat",
+            "value": "≈ 16.000 $"
+          }
         ],
-        "flows": ["Anfr."]
+        "flows": [
+          "Anfr."
+        ]
       },
       {
         "title": "Self-Hosting: Das Modell muss reinpassen",
@@ -294,7 +923,10 @@ Object.assign(FR_I18N.lessons, {
           "Manche Schadensfälle enthalten Krankenakten, die im Rechenzentrum des Versicherers bleiben müssen, also erwägst du, ein offenes 70B-Modell auf vLLM zu betreiben.",
           "Bei 16 Bit pro Gewicht brauchen 70B Parameter allein zum Laden 140 GB, noch ohne KV cache. Das sind zwei 80-GB-GPUs pro Modellkopie."
         ],
-        "flows": ["Anfr.", "laden"],
+        "flows": [
+          "Anfr.",
+          "laden"
+        ],
         "callout": "140 GB > eine 80-GB-GPU"
       },
       {
@@ -308,10 +940,18 @@ Object.assign(FR_I18N.lessons, {
           "evals": "86,0% → 84,9%"
         },
         "metrics": [
-          { "label": "Größe", "value": "140 → 38 GB" },
-          { "label": "Qualität", "value": "−1,1 Pkt." }
+          {
+            "label": "Größe",
+            "value": "140 → 38 GB"
+          },
+          {
+            "label": "Qualität",
+            "value": "−1,1 Pkt."
+          }
         ],
-        "flows": ["läuft"]
+        "flows": [
+          "läuft"
+        ]
       },
       {
         "title": "Die vollen Monatskosten vergleichen",
@@ -319,20 +959,31 @@ Object.assign(FR_I18N.lessons, {
           "Zwei GPUs (je ein Modell, für Redundanz und Lastspitzen) zu etwa 2,50 $ pro Stunde kosten rund 3.600 $ im Monat, plus einen Anteil eines Engineers für den Betrieb.",
           "Bei diesem gleichmäßigen Volumen gewinnt Self-Hosting und hält die Daten vor Ort. Bei 50.000 Anfragen im Monat würde die API etwa 400 $ kosten, und die GPUs stünden meist still. Volumen und Datenregeln entscheiden, nicht Geschmack."
         ],
-        "subs": { "vllm": "2 GPUs, ≈ 3.600 $ / Monat" },
+        "subs": {
+          "vllm": "2 GPUs, ≈ 3.600 $ / Monat"
+        },
         "metrics": [
-          { "label": "API (gekürzt)", "value": "≈ 16.000 $/Mon." },
-          { "label": "Self-Host", "value": "≈ 3.600 $/Mon. + Ops" }
+          {
+            "label": "API (gekürzt)",
+            "value": "≈ 16.000 $/Mon."
+          },
+          {
+            "label": "Self-Host",
+            "value": "≈ 3.600 $/Mon. + Ops"
+          }
         ]
       },
       {
         "title": "Die passende Engine wählen",
         "text": [
-          "Für viele gleichzeitige Nutzer nimm eine Serving-Engine, die auf Durchsatz ausgelegt ist: vLLM, SGLang oder TensorRT-LLM, mit Paged Attention und Continuous Batching.",
+          "Für viele gleichzeitige Nutzer nimm eine der Durchsatz-Engines aus der vorigen Lektion, etwa vLLM.",
           "Für eine Laptop-Demo im Kundentermin ohne Internet führt Ollama eine quantisierte GGUF-Datei über llama.cpp auf einer CPU oder kleinen GPU aus. Super für eine Person, nicht für 2 Millionen Anfragen."
         ],
         "takeaway": "Erst Tokens kürzen; selbst hosten, wenn Volumen oder Datenregeln es rechtfertigen; Qualität immer neu prüfen.",
-        "flows": ["Prod", "Demo"]
+        "flows": [
+          "Prod",
+          "Demo"
+        ]
       }
     ],
     "quiz": [

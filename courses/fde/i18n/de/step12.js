@@ -4,14 +4,39 @@ Object.assign(FR_I18N.lessons, {
     "title": "Ein LLM-Gateway vor jedem Provider",
     "summary": "Eine Eingangstür für alle Modellaufrufe: Routing, Fallbacks, Rate Limits und ein einziges Log.",
     "nodes": {
-      "a1": { "label": "Chatbot", "sub": "Filial-MA, live" },
-      "a2": { "label": "Summarizer", "sub": "nächtlicher Batch" },
-      "a3": { "label": "KYC-Prüfer", "sub": "liest Ausweise" },
-      "gw": { "label": "LLM-Gateway", "sub": "eine API, Keys liegen hier", "tag": "Gateway" },
-      "pa": { "label": "Provider A", "sub": "Frontier-Modell, $$$" },
-      "pb": { "label": "Provider B", "sub": "schnelles mittleres Modell, $" },
-      "ps": { "label": "Eigenes Modell", "sub": "in der VPC der Bank" },
-      "logs": { "label": "Logs + Kostenbuch", "sub": "jeder Call, jedes Team" }
+      "a1": {
+        "label": "Chatbot",
+        "sub": "Filial-MA, live"
+      },
+      "a2": {
+        "label": "Summarizer",
+        "sub": "nächtlicher Batch"
+      },
+      "a3": {
+        "label": "KYC-Prüfer",
+        "sub": "liest Ausweise"
+      },
+      "gw": {
+        "label": "LLM-Gateway",
+        "sub": "eine API, Keys liegen hier",
+        "tag": "Gateway"
+      },
+      "pa": {
+        "label": "Provider A",
+        "sub": "Frontier-Modell, $$$"
+      },
+      "pb": {
+        "label": "Provider B",
+        "sub": "schnelles mittleres Modell, $"
+      },
+      "ps": {
+        "label": "Eigenes Modell",
+        "sub": "in der VPC der Bank"
+      },
+      "logs": {
+        "label": "Logs + Kostenbuch",
+        "sub": "jeder Call, jedes Team"
+      }
     },
     "edges": {
       "d1": "eigener API-Key",
@@ -27,10 +52,20 @@ Object.assign(FR_I18N.lessons, {
           "Niemand kann einfache Fragen beantworten: Was haben wir letzten Monat ausgegeben, welches Team hat es ausgegeben, und was passiert, wenn Provider A ausfällt?"
         ],
         "metrics": [
-          { "label": "API-Keys in App-Configs", "value": "14" },
-          { "label": "Kostenübersicht", "value": "keine" }
+          {
+            "label": "API-Keys in App-Configs",
+            "value": "14"
+          },
+          {
+            "label": "Kostenübersicht",
+            "value": "keine"
+          }
         ],
-        "flows": ["Call", "Call", "Call"]
+        "flows": [
+          "Call",
+          "Call",
+          "Call"
+        ]
       },
       {
         "title": "Eine Eingangstür in die Mitte setzen",
@@ -39,9 +74,16 @@ Object.assign(FR_I18N.lessons, {
           "Eine App von Provider A auf Provider B umzustellen wird zu einer Config-Änderung im Gateway, nicht zu einer Code-Änderung in der App."
         ],
         "metrics": [
-          { "label": "API-Keys in App-Configs", "value": "0" }
+          {
+            "label": "API-Keys in App-Configs",
+            "value": "0"
+          }
         ],
-        "flows": ["Req", "Req", "Req"]
+        "flows": [
+          "Req",
+          "Req",
+          "Req"
+        ]
       },
       {
         "title": "Jede Anfrage zum richtigen Modell routen",
@@ -55,9 +97,16 @@ Object.assign(FR_I18N.lessons, {
           "gw-ps": "enthält PII"
         },
         "metrics": [
-          { "label": "Ø Kosten pro Call", "value": "0,011 $ → 0,004 $" }
+          {
+            "label": "Ø Kosten pro Call",
+            "value": "0,011 $ → 0,004 $"
+          }
         ],
-        "flows": ["schwer", "Masse", "PII"]
+        "flows": [
+          "schwer",
+          "Masse",
+          "PII"
+        ]
       },
       {
         "title": "Fallback, wenn ein Provider ausfällt",
@@ -65,11 +114,20 @@ Object.assign(FR_I18N.lessons, {
           "Um 10:40 beginnt Provider A mit Timeouts. Das Gateway gibt jedem Call 3 Sekunden und versucht ihn dann bei Provider B erneut. Die Filialmitarbeiter sehen eine etwas einfachere Antwort statt eines Fehlers.",
           "Nach 5 Fehlern in einer Minute stoppt ein Circuit Breaker den Traffic zu A für 60 Sekunden und testet ihn dann erneut."
         ],
-        "subs": { "pa": "Timeouts seit 10:40" },
+        "subs": {
+          "pa": "Timeouts seit 10:40"
+        },
         "metrics": [
-          { "label": "Chat-Fehler bei MA", "value": "0,2%" }
+          {
+            "label": "Chat-Fehler bei MA",
+            "value": "0,2%"
+          }
         ],
-        "flows": ["Req", "✕", "Retry"]
+        "flows": [
+          "Req",
+          "✕",
+          "Retry"
+        ]
       },
       {
         "title": "Rate Limits und Budgets pro Team",
@@ -82,10 +140,19 @@ Object.assign(FR_I18N.lessons, {
           "pa": "Frontier-Modell, $$$"
         },
         "metrics": [
-          { "label": "Batch-Limit", "value": "300 / Min." },
-          { "label": "Chat-Verfügbarkeit", "value": "99,9%" }
+          {
+            "label": "Batch-Limit",
+            "value": "300 / Min."
+          },
+          {
+            "label": "Chat-Verfügbarkeit",
+            "value": "99,9%"
+          }
         ],
-        "flows": ["429", "ok"]
+        "flows": [
+          "429",
+          "ok"
+        ]
       },
       {
         "title": "Ein Log für Kosten, Latenz und Audit",
@@ -95,11 +162,22 @@ Object.assign(FR_I18N.lessons, {
         ],
         "takeaway": "Ein Gateway macht aus vielen fragilen Punkt-zu-Punkt-Calls einen Ort für Routing, Failover, Limits und Logs.",
         "metrics": [
-          { "label": "Chat", "value": "3,1k $ / Mon." },
-          { "label": "Zusammenf.", "value": "1,4k $ / Mon." },
-          { "label": "Cache-Treffer", "value": "12%" }
+          {
+            "label": "Chat",
+            "value": "3,1k $ / Mon."
+          },
+          {
+            "label": "Zusammenf.",
+            "value": "1,4k $ / Mon."
+          },
+          {
+            "label": "Cache-Treffer",
+            "value": "12%"
+          }
         ],
-        "flows": ["Eintrag"]
+        "flows": [
+          "Eintrag"
+        ]
       }
     ],
     "quiz": [
@@ -129,13 +207,39 @@ Object.assign(FR_I18N.lessons, {
     "title": "Cloud, Kunden-GPUs oder auf dem Gerät?",
     "summary": "Wäge die drei Orte ab, an denen ein Modell laufen kann, und sieh, was ein Model-Server auf der GPU tut.",
     "nodes": {
-      "app": { "label": "Arztbrief-App", "sub": "3.000 Ärzte, 40.000 Notizen am Tag" },
-      "cloud": { "label": "Cloud-API", "sub": "gehostetes Frontier-Modell", "tag": "Option 1" },
-      "onprem": { "label": "Klinik-GPUs", "sub": "4 GPUs im eigenen RZ", "tag": "Option 2" },
-      "device": { "label": "Auf dem Gerät", "sub": "kleines 3B-Modell auf Laptops", "tag": "Option 3" },
-      "chips": { "label": "GPU · TPU · LPU", "sub": "Beschleuniger des Providers", "tag": "Hardware" },
-      "srv": { "label": "Model-Server", "sub": "du betreibst und patchst ihn" },
-      "npu": { "label": "NPU", "sub": "sparsamer KI-Chip im Laptop", "tag": "Hardware" }
+      "app": {
+        "label": "Arztbrief-App",
+        "sub": "3.000 Ärzte, 40.000 Notizen am Tag"
+      },
+      "cloud": {
+        "label": "Cloud-API",
+        "sub": "gehostetes Frontier-Modell",
+        "tag": "Option 1"
+      },
+      "onprem": {
+        "label": "Klinik-GPUs",
+        "sub": "4 GPUs im eigenen RZ",
+        "tag": "Option 2"
+      },
+      "device": {
+        "label": "Auf dem Gerät",
+        "sub": "kleines 3B-Modell auf Laptops",
+        "tag": "Option 3"
+      },
+      "chips": {
+        "label": "GPU · TPU · LPU",
+        "sub": "Beschleuniger des Providers",
+        "tag": "Hardware"
+      },
+      "srv": {
+        "label": "Model-Server",
+        "sub": "du betreibst und patchst ihn"
+      },
+      "npu": {
+        "label": "NPU",
+        "sub": "sparsamer KI-Chip im Laptop",
+        "tag": "Hardware"
+      }
     },
     "edges": {
       "c-h": "läuft auf",
@@ -150,9 +254,18 @@ Object.assign(FR_I18N.lessons, {
           "Die Architekten fragen den FDE: Soll das in der Cloud laufen, auf unserer eigenen Hardware oder auf den Laptops der Ärzte?"
         ],
         "metrics": [
-          { "label": "Notizen / Tag", "value": "40.000" },
-          { "label": "Spitze", "value": "≈ 8 / s" },
-          { "label": "Ziel", "value": "< 5 s" }
+          {
+            "label": "Notizen / Tag",
+            "value": "40.000"
+          },
+          {
+            "label": "Spitze",
+            "value": "≈ 8 / s"
+          },
+          {
+            "label": "Ziel",
+            "value": "< 5 s"
+          }
         ]
       },
       {
@@ -162,11 +275,23 @@ Object.assign(FR_I18N.lessons, {
           "Der Preis: Patientendaten verlassen das Haus, was eine unterschriebene Datenvereinbarung und eine freigegebene Region braucht, und du zahlst für immer pro Token."
         ],
         "metrics": [
-          { "label": "Qualität", "value": "beste" },
-          { "label": "Kosten", "value": "≈ 6k $ / Mon." },
-          { "label": "Daten raus", "value": "ja" }
+          {
+            "label": "Qualität",
+            "value": "beste"
+          },
+          {
+            "label": "Kosten",
+            "value": "≈ 6k $ / Mon."
+          },
+          {
+            "label": "Daten raus",
+            "value": "ja"
+          }
         ],
-        "flows": ["Notiz", "Lauf"]
+        "flows": [
+          "Notiz",
+          "Lauf"
+        ]
       },
       {
         "title": "Option 2: die eigenen GPUs des Kunden",
@@ -175,11 +300,23 @@ Object.assign(FR_I18N.lessons, {
           "Aber jetzt besitzt die Klinik ein Serving-System: Jemand muss es für die 9-Uhr-Spitze dimensionieren, patchen, Modelle aktualisieren und Rufbereitschaft haben."
         ],
         "metrics": [
-          { "label": "Qualität", "value": "gut" },
-          { "label": "Hardware", "value": "≈ 45k $ einmalig" },
-          { "label": "Daten raus", "value": "nein" }
+          {
+            "label": "Qualität",
+            "value": "gut"
+          },
+          {
+            "label": "Hardware",
+            "value": "≈ 45k $ einmalig"
+          },
+          {
+            "label": "Daten raus",
+            "value": "nein"
+          }
         ],
-        "flows": ["Notiz", "Lauf"]
+        "flows": [
+          "Notiz",
+          "Lauf"
+        ]
       },
       {
         "title": "Option 3: auf dem Gerät",
@@ -188,11 +325,23 @@ Object.assign(FR_I18N.lessons, {
           "Aber ein kleines Modell schreibt schwächere Notizen, leert bei langen Transkripten den Akku, und die IT muss Modell-Updates auf 3.000 Geräte ausrollen."
         ],
         "metrics": [
-          { "label": "Qualität", "value": "mittel" },
-          { "label": "Kosten / Notiz", "value": "0 $" },
-          { "label": "Offline", "value": "ja" }
+          {
+            "label": "Qualität",
+            "value": "mittel"
+          },
+          {
+            "label": "Kosten / Notiz",
+            "value": "0 $"
+          },
+          {
+            "label": "Offline",
+            "value": "ja"
+          }
         ],
-        "flows": ["Notiz", "Lauf"]
+        "flows": [
+          "Notiz",
+          "Lauf"
+        ]
       },
       {
         "title": "Im Inneren des Model-Servers",
@@ -200,12 +349,22 @@ Object.assign(FR_I18N.lessons, {
           "Wenn sie selbst hosten, ist der Model-Server das, was aus GPUs Durchsatz macht. Er lädt die Gewichte einmal in den GPU-Speicher und nutzt dann <b>Continuous Batching</b>: Neue Anfragen kommen bei jedem Schritt in den Batch, also bearbeitet die GPU viele Notizen gleichzeitig.",
           "Er hält den Attention-Zustand jeder Anfrage in einem <b>KV cache</b>, damit frühere Tokens nicht neu berechnet werden, und streamt die Tokens zurück. Darunter erledigen CUDA-Kernels die eigentliche Matrix-Mathematik auf Tausenden GPU-Kernen."
         ],
-        "subs": { "srv": "Continuous Batching + KV cache" },
+        "subs": {
+          "srv": "Continuous Batching + KV cache"
+        },
         "metrics": [
-          { "label": "Notizen parallel", "value": "1 → 32" },
-          { "label": "GPU-Auslastung", "value": "15% → 70%" }
+          {
+            "label": "Notizen parallel",
+            "value": "1 → 32"
+          },
+          {
+            "label": "GPU-Auslastung",
+            "value": "15% → 70%"
+          }
         ],
-        "flows": ["Batch à 32"]
+        "flows": [
+          "Batch à 32"
+        ]
       },
       {
         "title": "Die Empfehlung: nach Daten und Aufgabe mischen",
@@ -214,7 +373,11 @@ Object.assign(FR_I18N.lessons, {
           "Entscheide nach Datensensibilität, benötigter Qualität, Volumen und danach, wer es betreiben wird, nicht danach, welche Option am modernsten klingt."
         ],
         "takeaway": "Wo ein Modell läuft, ist ein Abwägen zwischen Datenkontrolle, Qualität, Kosten und der Frage, wer Rufbereitschaft hat.",
-        "flows": ["PHI", "anonym", "offline"]
+        "flows": [
+          "PHI",
+          "anonym",
+          "offline"
+        ]
       }
     ],
     "quiz": [
@@ -240,16 +403,266 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "ai-accelerators": {
+    "title": "GPU, TPU, LPU: warum dasselbe Modell unterschiedlich schnell läuft",
+    "summary": "Der Voice-Agent eines Versicherers wirkt bei einem Anbieter langsam und bei einem anderen flott, mit demselben 70B-Modell. Die Chips erklären, warum.",
+    "nodes": {
+      "cust": {
+        "label": "Schadens-Voice-Agent",
+        "sub": "Anrufer warten auf jede Antwort"
+      },
+      "w": {
+        "label": "Gleiches 70B-Modell",
+        "sub": "70 GB Gewichte (8 Bit)"
+      },
+      "ask": {
+        "label": "Vor dem Chipkauf fragen",
+        "sub": "erster Token oder Tok./s? · live oder Batch? · wie viele Anrufer?"
+      },
+      "gpu": {
+        "label": "GPU-Speicher",
+        "sub": "80 GB, ≈ 3,35 TB/s",
+        "tag": "Anbieter A"
+      },
+      "cores": {
+        "label": "CUDA-Kerne",
+        "sub": "≈ 17.000 kleine Kerne",
+        "tag": "GPU"
+      },
+      "tpu": {
+        "label": "TPU-Pod",
+        "sub": "Googles Matrix-Chips",
+        "tag": "Anbieter B"
+      },
+      "sys": {
+        "label": "Systolisches Array",
+        "sub": "128 × 128 Multiplizierer",
+        "tag": "TPU"
+      },
+      "lpu": {
+        "label": "LPU-Chips",
+        "sub": "je ≈ 230 MB SRAM",
+        "tag": "Anbieter C"
+      },
+      "pipe": {
+        "label": "Kompilierte Pipeline",
+        "sub": "jeder Takt vorab geplant",
+        "tag": "LPU"
+      }
+    },
+    "edges": {
+      "w-g": "laden",
+      "w-t": "laden",
+      "w-l": "aufteilen"
+    },
+    "steps": [
+      {
+        "title": "„Es muss schneller werden“",
+        "text": [
+          "Die Schadens-Hotline eines Versicherers nutzt einen Voice-Agenten. Jede Antwort hat etwa 120 Tokens und streamt heute mit etwa 40 Tokens pro Sekunde: 3 Sekunden Pause bei jedem Wechsel. Anrufer legen auf.",
+          "Ein konkurrierender Anbieter liefert <b>dasselbe offene 70B-Modell</b> mit etwa 250 Tokens pro Sekunde. Gleiche Gewichte, warum also der Unterschied? Die Antwort sind die Chips darunter."
+        ],
+        "metrics": [
+          {
+            "label": "Heute",
+            "value": "≈ 40 Tok./s"
+          },
+          {
+            "label": "Pause pro Antwort",
+            "value": "≈ 3 s"
+          },
+          {
+            "label": "Ziel",
+            "value": "< 1 s"
+          }
+        ],
+        "flows": [
+          "120 Tokens"
+        ]
+      },
+      {
+        "title": "Eine GPU: Tausende winzige Arbeiter",
+        "text": [
+          "Anbieter A lädt die Gewichte in den GPU-Speicher. Eine GPU hat etwa 17.000 kleine Kerne, die Tausende Threads gleichzeitig ausführen.",
+          "Ein <b>CUDA-Kernel</b> ist die Funktion, die über sie gestartet wird: Eine große Matrixmultiplikation wird in Kacheln geschnitten, und jeder Thread-Block berechnet parallel eine Kachel."
+        ],
+        "subs": {
+          "cores": "1 Matmul → 64 Kacheln parallel"
+        },
+        "metrics": [
+          {
+            "label": "Kerne",
+            "value": "≈ 17.000"
+          },
+          {
+            "label": "Parallele Kacheln",
+            "value": "64"
+          }
+        ],
+        "flows": [
+          "70 GB",
+          "Kacheln"
+        ]
+      },
+      {
+        "title": "Der echte Engpass: Gewichte bewegen",
+        "text": [
+          "Um einen Token zu schreiben, muss die GPU alle 70 GB Gewichte aus dem Speicher lesen. Bei etwa 3,35 TB/s dauert das ≈ 21 ms, also bekommt ein Anrufer nie mehr als ≈ 48 Tokens/s.",
+          "Die Kerne sind mit der Mathematik schnell fertig und warten dann. Die Grenze ist die <b>Speicherbandbreite</b>, nicht die Rechenleistung."
+        ],
+        "takeaway": "Für einen Nutzer bestimmt das Tempo, mit dem Gewichte fließen, die Token-Geschwindigkeit, nicht wie schnell Chips multiplizieren.",
+        "subs": {
+          "cores": "meist untätig, warten auf Daten"
+        },
+        "metrics": [
+          {
+            "label": "Pro Token",
+            "value": "≈ 21 ms"
+          },
+          {
+            "label": "Obergrenze",
+            "value": "≈ 48 Tok./s"
+          },
+          {
+            "label": "Kernauslastung",
+            "value": "niedrig"
+          }
+        ],
+        "flows": [
+          "70 GB / Token"
+        ]
+      },
+      {
+        "title": "Eine TPU: Daten pulsieren durch ein Gitter",
+        "text": [
+          "Anbieter B nutzt Google-TPUs. Ihr Kern ist ein <b>systolisches Array</b>: ein Gitter aus 128 × 128 Multiplizierern. Die Gewichte sitzen im Gitter; die Eingaben pulsieren von Zelle zu Zelle hindurch, wie ein Herzschlag.",
+          "Jedes einmal geladene Gewicht wird von vielen Anfragen gleichzeitig genutzt. Super für große Batches und niedrige Kosten pro Token; ein einzelner Anrufer wartet trotzdem auf den Speicher."
+        ],
+        "subs": {
+          "sys": "Gewichte 64× pro Ladevorgang genutzt"
+        },
+        "metrics": [
+          {
+            "label": "Kosten pro Token",
+            "value": "niedrig"
+          },
+          {
+            "label": "Tempo pro Anrufer",
+            "value": "wie GPU"
+          }
+        ],
+        "flows": [
+          "70 GB",
+          "Batch von 64"
+        ]
+      },
+      {
+        "title": "Eine LPU: jedes Gewicht auf dem Chip halten",
+        "text": [
+          "Anbieter C nutzt LPUs (im Stil von Groq). Jeder Chip hält nur ≈ 230 MB im On-Chip-<b>SRAM</b>, also wird das 70-GB-Modell auf etwa 300 Chips verteilt. Keine Wege zu externem Speicher.",
+          "Ein Compiler plant jeden Takt vorab, sodass Tokens wie am Fließband durchlaufen: ≈ 250 Tokens/s pro Anrufer. Der Preis: Hunderte Chips für ein Modell."
+        ],
+        "takeaway": "Eine LPU erkauft Tempo pro Nutzer mit vielen Chips. Darum unterscheidet sich ihr Preis pro Token.",
+        "subs": {
+          "lpu": "≈ 300 Chips für 70 GB"
+        },
+        "metrics": [
+          {
+            "label": "Pro Anrufer",
+            "value": "≈ 250 Tok./s"
+          },
+          {
+            "label": "Pause pro Antwort",
+            "value": "≈ 0,5 s"
+          },
+          {
+            "label": "Chips",
+            "value": "≈ 300"
+          }
+        ],
+        "flows": [
+          "300 Teile",
+          "Token"
+        ]
+      },
+      {
+        "title": "Was der FDE zuerst fragt",
+        "text": [
+          "„Schneller“ hat drei Bedeutungen. <b>Time to First Token</b> (einen langen Prompt lesen, rechengebunden), Tokens pro Sekunde für einen Anrufer (speichergebunden) oder mehr Anrufer gleichzeitig (Batching).",
+          "Für diese Hotline gewinnt das Tempo pro Anrufer: ein Anbieter im LPU-Stil für Live-Anrufe, günstige GPU- oder TPU-Batches für nächtliche Schadenszusammenfassungen."
+        ],
+        "takeaway": "Gleiches Modell, andere Chips: Frag, welches „schnell“ der Kunde meint, bevor du einen Anbieter wählst.",
+        "metrics": [
+          {
+            "label": "Live-Anrufe",
+            "value": "≈ 250 Tok./s"
+          },
+          {
+            "label": "Batch-Arbeit",
+            "value": "geringste Kosten"
+          }
+        ],
+        "flows": [
+          "live",
+          "Anrufe",
+          "Nacht-Batch",
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Ein Startup betreibt ein 13B-Modell in 16 Bit (26 GB Gewichte) für einen einzigen Nutzer auf einer GPU mit 2 TB/s Speicherbandbreite. Wie viele Tokens/s können sie bestenfalls ungefähr erwarten?",
+        "options": [
+          "Etwa 2.000 Tokens/s, eines pro GB/s",
+          "Etwa 7 Tokens/s",
+          "Etwa 75 Tokens/s",
+          "Es hängt nur davon ab, wie viele Kerne die GPU hat"
+        ],
+        "why": "Jeder Token liest alle Gewichte einmal: 26 GB ÷ 2 TB/s ≈ 13 ms, also höchstens etwa 75 Tokens/s. Die Speicherbandbreite setzt die Obergrenze, nicht die Zahl der Kerne."
+      },
+      {
+        "q": "Eine Kanzlei will 2 Millionen archivierte Verträge an einem Wochenende so günstig wie möglich zusammenfassen. Niemand schaut live zu. Was empfiehlst du zuerst?",
+        "options": [
+          "Einen Anbieter im LPU-Stil für die meisten Tokens/s pro Anfrage",
+          "Große Batches auf GPUs oder TPUs, bei denen jeder Ladevorgang der Gewichte viele Dokumente bedient",
+          "Ein größeres Modell, damit jede Zusammenfassung weniger Tokens braucht",
+          "Es auf den Laptops der Anwälte laufen lassen, um Cloud-Kosten zu sparen"
+        ],
+        "why": "Batch-Jobs geht es um Gesamtdurchsatz und Preis, nicht um Tempo pro Nutzer. Batching nutzt jeden Ladevorgang der Gewichte für viele Anfragen, und genau das machen GPUs und TPUs günstig."
+      }
+    ]
+  },
   "shadow-rollout-llmops": {
     "title": "Ein neues Modell ausliefern: Shadow, Canary, LLMOps",
     "summary": "Teste ein billigeres Modell auf echtem Traffic, ohne dass ein Kunde es sieht, und roll es dann sicher aus.",
     "nodes": {
-      "users": { "label": "Kunden", "sub": "120k Chats pro Woche" },
-      "router": { "label": "Router", "sub": "entscheidet, wer antwortet" },
-      "v1": { "label": "Modell v1", "sub": "live · 100%", "tag": "aktuell" },
-      "v2": { "label": "Modell v2", "sub": "feingetunt, 60% billiger", "tag": "Kandidat" },
-      "cmp": { "label": "Vergleich", "sub": "Judge + Regel-Checks" },
-      "bundle": { "label": "Release-Bundle", "sub": "Prompt · Modell · Index · Tools" }
+      "users": {
+        "label": "Kunden",
+        "sub": "120k Chats pro Woche"
+      },
+      "router": {
+        "label": "Router",
+        "sub": "entscheidet, wer antwortet"
+      },
+      "v1": {
+        "label": "Modell v1",
+        "sub": "live · 100%",
+        "tag": "aktuell"
+      },
+      "v2": {
+        "label": "Modell v2",
+        "sub": "feingetunt, 60% billiger",
+        "tag": "Kandidat"
+      },
+      "cmp": {
+        "label": "Vergleich",
+        "sub": "Judge + Regel-Checks"
+      },
+      "bundle": {
+        "label": "Release-Bundle",
+        "sub": "Prompt · Modell · Index · Tools"
+      }
     },
     "edges": {
       "u-r": "Chat",
@@ -266,10 +679,19 @@ Object.assign(FR_I18N.lessons, {
           "Das Offline-Set hat 400 Fragen. Echte Kunden fragen Dinge, die niemand aufgeschrieben hat. Einfach umzuschalten wäre eine Wette, kein Release."
         ],
         "metrics": [
-          { "label": "Kosten v1", "value": "9,2k $ / Wo." },
-          { "label": "Offline-Eval", "value": "v1 = v2" }
+          {
+            "label": "Kosten v1",
+            "value": "9,2k $ / Wo."
+          },
+          {
+            "label": "Offline-Eval",
+            "value": "v1 = v2"
+          }
         ],
-        "flows": ["Chat", "Chat"]
+        "flows": [
+          "Chat",
+          "Chat"
+        ]
       },
       {
         "title": "Shadow: v2 antwortet, niemand sieht es",
@@ -277,8 +699,13 @@ Object.assign(FR_I18N.lessons, {
           "Bei einem <b>Shadow Deployment</b> kopiert der Router jede echte Anfrage zusätzlich an v2. Die Antwort von v1 geht wie gewohnt an den Kunden; die Antwort von v2 wird nur gespeichert.",
           "Kunden bekommen v2 nie zu sehen, und trotzdem wird v2 auf 100% des echten Traffics getestet. Die einzigen Kosten sind die zusätzliche Inferenz."
         ],
-        "subs": { "v2": "Shadow · Antworten gespeichert" },
-        "flows": ["Chat", "Kopie"]
+        "subs": {
+          "v2": "Shadow · Antworten gespeichert"
+        },
+        "flows": [
+          "Chat",
+          "Kopie"
+        ]
       },
       {
         "title": "Die Paare vergleichen, die Lücke finden",
@@ -287,10 +714,19 @@ Object.assign(FR_I18N.lessons, {
           "Aber bei Rechnungsreklamationen nennt es in 23% der Fälle falsche Erstattungsbeträge. Das Team ergänzt 800 Abrechnungsbeispiele, trainiert neu und lässt erneut im Shadow laufen. Kein einziger Kunde war betroffen."
         ],
         "metrics": [
-          { "label": "Gleich oder besser", "value": "96%" },
-          { "label": "Rechnungsreklam.", "value": "23% falsch" }
+          {
+            "label": "Gleich oder besser",
+            "value": "96%"
+          },
+          {
+            "label": "Rechnungsreklam.",
+            "value": "23% falsch"
+          }
         ],
-        "flows": ["A", "B"]
+        "flows": [
+          "A",
+          "B"
+        ]
       },
       {
         "title": "Canary: 5% echte Kunden",
@@ -303,10 +739,19 @@ Object.assign(FR_I18N.lessons, {
           "v1": "live · 95%"
         },
         "metrics": [
-          { "label": "Eskalationen", "value": "11,8% vs. 12,1%" },
-          { "label": "Auto-Rollback", "value": "+2 Pkt." }
+          {
+            "label": "Eskalationen",
+            "value": "11,8% vs. 12,1%"
+          },
+          {
+            "label": "Auto-Rollback",
+            "value": "+2 Pkt."
+          }
         ],
-        "flows": ["95%", "5%"]
+        "flows": [
+          "95%",
+          "5%"
+        ]
       },
       {
         "title": "Hochfahren, das alte Modell warm halten",
@@ -322,9 +767,14 @@ Object.assign(FR_I18N.lessons, {
           "r-v1": "Standby"
         },
         "metrics": [
-          { "label": "Wochenkosten", "value": "9,2k $ → 3,7k $" }
+          {
+            "label": "Wochenkosten",
+            "value": "9,2k $ → 3,7k $"
+          }
         ],
-        "flows": ["100%"]
+        "flows": [
+          "100%"
+        ]
       },
       {
         "title": "LLMOps: Alles ist ein Release",
@@ -333,7 +783,9 @@ Object.assign(FR_I18N.lessons, {
           "Jede Änderung an einem davon kann Antworten verändern, also werden sie zusammen als ein versioniertes Bundle über denselben Weg Shadow → Canary → Hochfahren ausgeliefert. Selbst eine einzeilige Prompt-Änderung."
         ],
         "takeaway": "Teste neue Modelle zuerst im Schatten auf echtem Traffic; behandle auch Prompts und Indizes als Releases.",
-        "flows": ["v2.3"]
+        "flows": [
+          "v2.3"
+        ]
       }
     ],
     "quiz": [
