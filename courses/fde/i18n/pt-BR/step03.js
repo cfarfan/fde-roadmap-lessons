@@ -4,12 +4,33 @@ Object.assign(FR_I18N.lessons, {
     "title": "Modelo pequeno, de fronteira ou de raciocínio?",
     "summary": "Um varejista, três cargas de trabalho, três respostas certas diferentes em custo, velocidade e qualidade.",
     "nodes": {
-      "tag": { "label": "Tags de avaliações", "sub": "2M avaliações/dia · sentimento + tema", "tag": "workload" },
-      "chat": { "label": "Assistente de compras", "sub": "40k chats abertos/dia", "tag": "workload" },
-      "con": { "label": "Risco em contratos", "sub": "300 contratos de fornecedor/mês", "tag": "workload" },
-      "slm": { "label": "Modelo pequeno (SLM)", "sub": "8B params · roda em 2 GPUs" },
-      "fr": { "label": "Modelo de fronteira", "sub": "maior modelo geral · via API" },
-      "rs": { "label": "Modelo de raciocínio", "sub": "pensa passo a passo antes de responder" }
+      "tag": {
+        "label": "Tags de avaliações",
+        "sub": "2M avaliações/dia · sentimento + tema",
+        "tag": "workload"
+      },
+      "chat": {
+        "label": "Assistente de compras",
+        "sub": "40k chats abertos/dia",
+        "tag": "workload"
+      },
+      "con": {
+        "label": "Risco em contratos",
+        "sub": "300 contratos de fornecedor/mês",
+        "tag": "workload"
+      },
+      "slm": {
+        "label": "Modelo pequeno (SLM)",
+        "sub": "8B params · roda em 2 GPUs"
+      },
+      "fr": {
+        "label": "Modelo de fronteira",
+        "sub": "maior modelo geral · via API"
+      },
+      "rs": {
+        "label": "Modelo de raciocínio",
+        "sub": "pensa passo a passo antes de responder"
+      }
     },
     "edges": {
       "tag-slm": "SLM com fine-tuning",
@@ -24,9 +45,18 @@ Object.assign(FR_I18N.lessons, {
         ],
         "takeaway": "Escolha um modelo por workload, não por empresa.",
         "metrics": [
-          { "label": "Avaliações", "value": "2M / dia" },
-          { "label": "Chats", "value": "40k / dia" },
-          { "label": "Contratos", "value": "300 / mês" }
+          {
+            "label": "Avaliações",
+            "value": "2M / dia"
+          },
+          {
+            "label": "Chats",
+            "value": "40k / dia"
+          },
+          {
+            "label": "Contratos",
+            "value": "300 / mês"
+          }
         ]
       },
       {
@@ -36,10 +66,20 @@ Object.assign(FR_I18N.lessons, {
           "Aí você faz as contas. 2 milhões de avaliações × 300 tokens são 600 milhões de tokens por dia. A $3 por milhão de tokens, só as avaliações custam cerca de $54.000 por mês, para uma tarefa com rótulos fixos."
         ],
         "metrics": [
-          { "label": "Conta mensal", "value": "≈ $65k" },
-          { "label": "Só avaliações", "value": "$54k" }
+          {
+            "label": "Conta mensal",
+            "value": "≈ $65k"
+          },
+          {
+            "label": "Só avaliações",
+            "value": "$54k"
+          }
         ],
-        "flows": ["2M", "40k", "300"]
+        "flows": [
+          "2M",
+          "40k",
+          "300"
+        ]
       },
       {
         "title": "Alto volume, tarefa restrita: um modelo pequeno",
@@ -48,12 +88,22 @@ Object.assign(FR_I18N.lessons, {
           "Ele roda em duas GPUs do próprio varejista em 30 ms por avaliação, e os dados nunca saem da nuvem deles."
         ],
         "takeaway": "Tarefas restritas e de alto volume são onde os modelos pequenos brilham.",
-        "subs": { "slm": "8B params · 94% na eval · 30 ms" },
+        "subs": {
+          "slm": "8B params · 94% na eval · 30 ms"
+        },
         "metrics": [
-          { "label": "Custo avaliações", "value": "$54k → $3k / mês" },
-          { "label": "Acurácia", "value": "95% → 94%" }
+          {
+            "label": "Custo avaliações",
+            "value": "$54k → $3k / mês"
+          },
+          {
+            "label": "Acurácia",
+            "value": "95% → 94%"
+          }
         ],
-        "flows": ["avaliação"]
+        "flows": [
+          "avaliação"
+        ]
       },
       {
         "title": "Conversa aberta: fronteira",
@@ -62,12 +112,22 @@ Object.assign(FR_I18N.lessons, {
           "Com 40k chats por dia, custa cerca de $11.000 por mês, e uma resposta em 1,5 s é ok para chat."
         ],
         "takeaway": "Entradas imprevisíveis justificam um modelo maior e mais geral.",
-        "subs": { "fr": "habilidades amplas · tools · 1,5 s" },
+        "subs": {
+          "fr": "habilidades amplas · tools · 1,5 s"
+        },
         "metrics": [
-          { "label": "Custo do chat", "value": "≈ $11k / mês" },
-          { "label": "Latência", "value": "1,5 s" }
+          {
+            "label": "Custo do chat",
+            "value": "≈ $11k / mês"
+          },
+          {
+            "label": "Latência",
+            "value": "1,5 s"
+          }
         ],
-        "flows": ["chat"]
+        "flows": [
+          "chat"
+        ]
       },
       {
         "title": "Erros raros, difíceis e caros: um modelo de raciocínio",
@@ -76,13 +136,26 @@ Object.assign(FR_I18N.lessons, {
           "Cada análise leva cerca de um minuto e custa 5× mais, mas são só 300 por mês. Em 12 contratos sabidamente arriscados, ele pega 11; o modelo de fronteira pegou 7."
         ],
         "takeaway": "Pague por raciocínio só onde erros de raciocínio são caros.",
-        "subs": { "rs": "pensa antes · ~60 s · pega 11 de 12" },
+        "subs": {
+          "rs": "pensa antes · ~60 s · pega 11 de 12"
+        },
         "metrics": [
-          { "label": "Custo contratos", "value": "≈ $250 / mês" },
-          { "label": "Latência", "value": "≈ 60 s" },
-          { "label": "Riscos pegos", "value": "11 / 12" }
+          {
+            "label": "Custo contratos",
+            "value": "≈ $250 / mês"
+          },
+          {
+            "label": "Latência",
+            "value": "≈ 60 s"
+          },
+          {
+            "label": "Riscos pegos",
+            "value": "11 / 12"
+          }
         ],
-        "flows": ["contrato"]
+        "flows": [
+          "contrato"
+        ]
       },
       {
         "title": "O padrão para levar a todo cliente",
@@ -92,8 +165,14 @@ Object.assign(FR_I18N.lessons, {
         ],
         "takeaway": "O menor modelo que passa na eval, por workload.",
         "metrics": [
-          { "label": "Conta mensal", "value": "$65k → $14k" },
-          { "label": "Riscos pegos", "value": "7 → 11" }
+          {
+            "label": "Conta mensal",
+            "value": "$65k → $14k"
+          },
+          {
+            "label": "Riscos pegos",
+            "value": "7 → 11"
+          }
         ]
       }
     ],
@@ -124,14 +203,40 @@ Object.assign(FR_I18N.lessons, {
     "title": "Mixture of Experts: modelo grande, conta pequena",
     "summary": "Por que um modelo MoE de 400B parâmetros pode rodar por token como um de 17B, e quanto ainda custa hospedá-lo.",
     "nodes": {
-      "tok": { "label": "Token", "sub": "\"invoice\"", "tag": "entrada" },
-      "router": { "label": "Router", "sub": "pontua os 64 experts", "tag": "gate" },
-      "dense": { "label": "Camada densa", "sub": "todo peso, todo token" },
-      "e1": { "label": "Expert 1", "sub": "ocioso" },
-      "e2": { "label": "Expert 2", "sub": "ocioso" },
-      "e3": { "label": "Expert 3", "sub": "ocioso" },
-      "e4": { "label": "Expert 64", "sub": "ocioso" },
-      "mix": { "label": "Soma ponderada", "sub": "para a próxima camada" }
+      "tok": {
+        "label": "Token",
+        "sub": "\"invoice\"",
+        "tag": "entrada"
+      },
+      "router": {
+        "label": "Router",
+        "sub": "pontua os 64 experts",
+        "tag": "gate"
+      },
+      "dense": {
+        "label": "Camada densa",
+        "sub": "todo peso, todo token"
+      },
+      "e1": {
+        "label": "Expert 1",
+        "sub": "ocioso"
+      },
+      "e2": {
+        "label": "Expert 2",
+        "sub": "ocioso"
+      },
+      "e3": {
+        "label": "Expert 3",
+        "sub": "ocioso"
+      },
+      "e4": {
+        "label": "Expert 64",
+        "sub": "ocioso"
+      },
+      "mix": {
+        "label": "Soma ponderada",
+        "sub": "para a próxima camada"
+      }
     },
     "edges": {},
     "steps": [
@@ -143,9 +248,15 @@ Object.assign(FR_I18N.lessons, {
         ],
         "takeaway": "Em um modelo denso, computação por token = todos os parâmetros.",
         "metrics": [
-          { "label": "Denso 70B", "value": "70B usados / token" }
+          {
+            "label": "Denso 70B",
+            "value": "70B usados / token"
+          }
         ],
-        "flows": ["token", null]
+        "flows": [
+          "token",
+          null
+        ]
       },
       {
         "title": "Divida a camada em experts",
@@ -154,8 +265,14 @@ Object.assign(FR_I18N.lessons, {
           "Adicionar experts adiciona capacidade de conhecimento: o total de parâmetros cresce para 400B. A questão é quantos deles cada token realmente usa."
         ],
         "metrics": [
-          { "label": "Experts / camada", "value": "64" },
-          { "label": "Params totais", "value": "400B" }
+          {
+            "label": "Experts / camada",
+            "value": "64"
+          },
+          {
+            "label": "Params totais",
+            "value": "400B"
+          }
         ]
       },
       {
@@ -170,16 +287,26 @@ Object.assign(FR_I18N.lessons, {
           "e3": "ativo · 0,3"
         },
         "metrics": [
-          { "label": "Params ativos", "value": "≈ 17B / token" }
+          {
+            "label": "Params ativos",
+            "value": "≈ 17B / token"
+          }
         ],
-        "flows": ["invoice", "0,7", "0,3"]
+        "flows": [
+          "invoice",
+          "0,7",
+          "0,3"
+        ]
       },
       {
         "title": "Misture as saídas e siga em frente",
         "text": [
           "As saídas dos dois experts são combinadas pelos pesos do router, 0,7 e 0,3, e passadas para a próxima camada. Cada camada tem seu próprio router e seus próprios experts, então um token segue um caminho diferente em cada profundidade."
         ],
-        "flows": ["×0,7", "×0,3"]
+        "flows": [
+          "×0,7",
+          "×0,3"
+        ]
       },
       {
         "title": "Outro token, outros experts",
@@ -194,7 +321,11 @@ Object.assign(FR_I18N.lessons, {
           "e3": "ocioso",
           "e4": "ativo · 0,4"
         },
-        "flows": ["Rechnung", "0,6", "0,4"]
+        "flows": [
+          "Rechnung",
+          "0,6",
+          "0,4"
+        ]
       },
       {
         "title": "O que isso significa para o cliente",
@@ -210,9 +341,18 @@ Object.assign(FR_I18N.lessons, {
           "e4": "na memória da GPU"
         },
         "metrics": [
-          { "label": "Computação", "value": "≈ modelo 17B" },
-          { "label": "Memória", "value": "≈ 400 GB" },
-          { "label": "Hardware", "value": "8 GPUs × 80 GB" }
+          {
+            "label": "Computação",
+            "value": "≈ modelo 17B"
+          },
+          {
+            "label": "Memória",
+            "value": "≈ 400 GB"
+          },
+          {
+            "label": "Hardware",
+            "value": "8 GPUs × 80 GB"
+          }
         ]
       }
     ],
@@ -233,12 +373,31 @@ Object.assign(FR_I18N.lessons, {
     "title": "Roteamento de LLMs: cada pergunta para o modelo certo",
     "summary": "Uma operadora de telecom corta a conta diária de modelos mais ou menos pela metade mandando perguntas fáceis para um modelo pequeno.",
     "nodes": {
-      "users": { "label": "Clientes", "sub": "100k perguntas/dia" },
-      "router": { "label": "Router", "sub": "classificador · 20 ms" },
-      "small": { "label": "Modelo pequeno", "sub": "$0,20 / M tokens · 0,4 s" },
-      "front": { "label": "Modelo de fronteira", "sub": "$5 / M tokens · 2,5 s" },
-      "reason": { "label": "Modelo de raciocínio", "sub": "$8 / M tokens · 20 s" },
-      "check": { "label": "Checagem de confiança", "sub": "formato válido? seguro?", "tag": "fallback" }
+      "users": {
+        "label": "Clientes",
+        "sub": "100k perguntas/dia"
+      },
+      "router": {
+        "label": "Router",
+        "sub": "classificador · 20 ms"
+      },
+      "small": {
+        "label": "Modelo pequeno",
+        "sub": "$0,20 / M tokens · 0,4 s"
+      },
+      "front": {
+        "label": "Modelo de fronteira",
+        "sub": "$5 / M tokens · 2,5 s"
+      },
+      "reason": {
+        "label": "Modelo de raciocínio",
+        "sub": "$8 / M tokens · 20 s"
+      },
+      "check": {
+        "label": "Checagem de confiança",
+        "sub": "formato válido? seguro?",
+        "tag": "fallback"
+      }
     },
     "edges": {
       "u-f": "tudo",
@@ -256,10 +415,18 @@ Object.assign(FR_I18N.lessons, {
           "\"Quanto custa o plano Ilimitado?\" recebe o mesmo tratamento caro que uma disputa de cobrança de três meses."
         ],
         "metrics": [
-          { "label": "Custo", "value": "$750 / dia" },
-          { "label": "Latência típica", "value": "2,5 s" }
+          {
+            "label": "Custo",
+            "value": "$750 / dia"
+          },
+          {
+            "label": "Latência típica",
+            "value": "2,5 s"
+          }
         ],
-        "flows": ["P"]
+        "flows": [
+          "P"
+        ]
       },
       {
         "title": "Olhe o tráfego primeiro",
@@ -274,9 +441,18 @@ Object.assign(FR_I18N.lessons, {
           "reason": "serve p/ 5% · $8 / M · 20 s"
         },
         "metrics": [
-          { "label": "Simples", "value": "70%" },
-          { "label": "Médias", "value": "25%" },
-          { "label": "Complexas", "value": "5%" }
+          {
+            "label": "Simples",
+            "value": "70%"
+          },
+          {
+            "label": "Médias",
+            "value": "25%"
+          },
+          {
+            "label": "Complexas",
+            "value": "5%"
+          }
         ]
       },
       {
@@ -286,9 +462,14 @@ Object.assign(FR_I18N.lessons, {
           "Ele precisa ser rápido e barato, senão come a economia: aqui, 20 ms e uma fração de centavo."
         ],
         "metrics": [
-          { "label": "Tempo do router", "value": "20 ms" }
+          {
+            "label": "Tempo do router",
+            "value": "20 ms"
+          }
         ],
-        "flows": ["P"]
+        "flows": [
+          "P"
+        ]
       },
       {
         "title": "Perguntas simples vão para o pequeno",
@@ -297,10 +478,18 @@ Object.assign(FR_I18N.lessons, {
           "No seu conjunto de eval de perguntas simples, ele atinge 96% contra 97% do modelo de fronteira. Essa diferença de um ponto vale um custo 25× menor aqui; você não a aceitaria para disputas de cobrança."
         ],
         "metrics": [
-          { "label": "Volume", "value": "70k / dia" },
-          { "label": "Eval (simples)", "value": "96% vs 97%" }
+          {
+            "label": "Volume",
+            "value": "70k / dia"
+          },
+          {
+            "label": "Eval (simples)",
+            "value": "96% vs 97%"
+          }
         ],
-        "flows": ["simples"]
+        "flows": [
+          "simples"
+        ]
       },
       {
         "title": "Médias para fronteira, complexas para raciocínio",
@@ -308,7 +497,10 @@ Object.assign(FR_I18N.lessons, {
           "Troubleshooting vai para o modelo de fronteira, como antes. Disputas de cobrança vão para um modelo de raciocínio que analisa várias faturas passo a passo; é lento e caro, mas só 5.000 perguntas por dia precisam dele.",
           "A qualidade nas perguntas difíceis na verdade <em>sobe</em>, porque agora elas recebem um modelo mais forte que antes."
         ],
-        "flows": ["média", "complexa"]
+        "flows": [
+          "média",
+          "complexa"
+        ]
       },
       {
         "title": "Uma rede de segurança: escale na dúvida",
@@ -318,9 +510,15 @@ Object.assign(FR_I18N.lessons, {
         ],
         "takeaway": "Roteie primeiro para o barato, escale na dúvida.",
         "metrics": [
-          { "label": "Escaladas", "value": "4% das simples" }
+          {
+            "label": "Escaladas",
+            "value": "4% das simples"
+          }
         ],
-        "flows": ["resposta", "retentar"]
+        "flows": [
+          "resposta",
+          "retentar"
+        ]
       },
       {
         "title": "O resultado, medido",
@@ -330,11 +528,25 @@ Object.assign(FR_I18N.lessons, {
         ],
         "takeaway": "O roteamento compra custo e velocidade; a eval prova que você não pagou com qualidade.",
         "metrics": [
-          { "label": "Custo", "value": "$750 → $390 / dia" },
-          { "label": "Latência típica", "value": "2,5 → 0,6 s" },
-          { "label": "Qualidade", "value": "92% → 93%" }
+          {
+            "label": "Custo",
+            "value": "$750 → $390 / dia"
+          },
+          {
+            "label": "Latência típica",
+            "value": "2,5 → 0,6 s"
+          },
+          {
+            "label": "Qualidade",
+            "value": "92% → 93%"
+          }
         ],
-        "flows": ["P", null, null, null]
+        "flows": [
+          "P",
+          null,
+          null,
+          null
+        ]
       }
     ],
     "quiz": [
@@ -357,6 +569,245 @@ Object.assign(FR_I18N.lessons, {
           "Rotear pelo tamanho da mensagem"
         ],
         "why": "Mantenha a economia onde o modelo pequeno é bom, pegue os casos duvidosos dele com um fallback e corrija o router com as perguntas que ele errou."
+      }
+    ]
+  },
+  "multimodal-vlm": {
+    "title": "Como um modelo lê uma foto: vision-language models",
+    "summary": "Uma seguradora quer que a IA olhe fotos de danos em carros e notas fiscais escaneadas: acompanhe uma foto de pixels a tokens, calcule o custo e aprenda quando o OCR simples é a melhor escolha.",
+    "nodes": {
+      "photo": {
+        "label": "Foto do sinistro",
+        "sub": "carro amassado · 448×448 px",
+        "tag": "imagem"
+      },
+      "prompt": {
+        "label": "Pergunta do perito",
+        "sub": "\"O que está danificado?\" · 15 tokens",
+        "tag": "texto"
+      },
+      "patches": {
+        "label": "Patches",
+        "sub": "grade 28 × 28 de quadrados 16×16 px"
+      },
+      "enc": {
+        "label": "Vision encoder",
+        "sub": "cada patch → 1.024 números"
+      },
+      "proj": {
+        "label": "Projetor",
+        "sub": "1.024 → 4.096 números"
+      },
+      "llm": {
+        "label": "Modelo de linguagem",
+        "sub": "só lê tokens de texto"
+      },
+      "ans": {
+        "label": "Resposta",
+        "sub": "aguardando",
+        "tag": "sai texto"
+      },
+      "inv": {
+        "label": "Nota escaneada",
+        "sub": "conta da oficina · 1 página",
+        "tag": "documento"
+      },
+      "ocr": {
+        "label": "OCR",
+        "sub": "imagem → texto puro · ≈ 400 tokens"
+      },
+      "rule": {
+        "label": "Escolha por documento",
+        "sub": "texto digitado: OCR · fotos, tabelas, manuscrito: VLM"
+      }
+    },
+    "edges": {
+      "p-l": "pixels?",
+      "q-l": "tokens de texto",
+      "j-l": "tokens de imagem",
+      "o-l": "texto"
+    },
+    "steps": [
+      {
+        "title": "\"A IA consegue olhar as fotos?\"",
+        "text": [
+          "Uma seguradora de carros recebe 8.000 sinistros por dia, cada um com umas 6 fotos do dano. Os peritos querem uma primeira leitura: o que está quebrado, e isso bate com o relato?",
+          "Um modelo só de texto não consegue receber a foto. Ele só lê <b>tokens de texto</b>, então os pixels não têm para onde ir."
+        ],
+        "metrics": [
+          {
+            "label": "Sinistros",
+            "value": "8.000 / dia"
+          },
+          {
+            "label": "Fotos",
+            "value": "≈ 6 por sinistro"
+          }
+        ],
+        "flows": [
+          "pergunta",
+          "foto"
+        ],
+        "callout": "Entrada não suportada: imagem"
+      },
+      {
+        "title": "Passo 1: corte a foto em patches",
+        "text": [
+          "Um vision-language model (VLM) adiciona uma entrada para imagens. Primeiro ele redimensiona a foto, aqui para 448×448 pixels, e a corta numa grade de quadradinhos chamados <b>patches</b>, de 16×16 pixels cada.",
+          "448 ÷ 16 = 28, então a foto vira 28 × 28 = 784 patches."
+        ],
+        "metrics": [
+          {
+            "label": "Grade",
+            "value": "28 × 28"
+          },
+          {
+            "label": "Patches",
+            "value": "784"
+          }
+        ],
+        "flows": [
+          "448×448 px"
+        ]
+      },
+      {
+        "title": "Passo 2: transforme cada patch em números",
+        "text": [
+          "O <b>vision encoder</b> é um transformer treinado com milhões de imagens com legenda. Ele transforma cada patch num vetor de cerca de 1.024 números.",
+          "Como os patches olham uns para os outros, o vetor de um patch de metal amassado \"sabe\" que está ao lado de um farol. Bordas, cores e formas viram significado."
+        ],
+        "subs": {
+          "enc": "784 vetores × 1.024 números"
+        },
+        "metrics": [
+          {
+            "label": "Vetores",
+            "value": "784"
+          },
+          {
+            "label": "Tamanho de cada",
+            "value": "≈ 1.024"
+          }
+        ],
+        "flows": [
+          "patch"
+        ]
+      },
+      {
+        "title": "Passo 3: traduza para a língua do modelo",
+        "text": [
+          "Esses vetores estão na \"língua\" do encoder, não na do LLM. Um pequeno <b>projetor</b> mapeia cada um para o mesmo espaço dos word embeddings do LLM, aqui 4.096 números.",
+          "Agora cada patch parece, para o LLM, só mais um token: um token de imagem."
+        ],
+        "takeaway": "Para o LLM, uma imagem é só uma longa sequência de tokens extras.",
+        "subs": {
+          "llm": "lê tokens de imagem + texto"
+        },
+        "flows": [
+          "vetores",
+          "784 tokens"
+        ]
+      },
+      {
+        "title": "Passo 4: leia os dois, responda em texto",
+        "text": [
+          "O LLM lê os 784 tokens de imagem e os 15 tokens da pergunta como uma sequência só, com a mesma attention que usa para palavras. Depois escreve a resposta como texto comum.",
+          "Essa pilha toda é um <b>vision-language model</b>. Não há um novo tipo de modelo no fim: a parte de \"visão\" é só a entrada que você acabou de montar."
+        ],
+        "takeaway": "Imagem → patches → encoder → projetor → LLM → texto.",
+        "subs": {
+          "ans": "para-choque dianteiro trincado, farol esquerdo quebrado"
+        },
+        "flows": [
+          null,
+          null,
+          null,
+          null,
+          "pergunta",
+          null
+        ],
+        "callout": "O dano bate com uma batida traseira em baixa velocidade."
+      },
+      {
+        "title": "Fotos são a parte cara do prompt",
+        "text": [
+          "<b>Tokens de imagem</b> são cobrados como tokens de texto. Uma foto ≈ 784 tokens; 6 fotos ≈ 4.700 por sinistro, contra 15 da pergunta. Imagens maiores ou o modo de alto detalhe podem levar uma foto a passar de 1.500.",
+          "8.000 sinistros × 4.700 ≈ 38M tokens por dia. Diga ao cliente: redimensione ou recorte as fotos para o que a tarefa precisa."
+        ],
+        "takeaway": "Tokens de imagem dominam a conta: dimensione as imagens de propósito.",
+        "subs": {
+          "photo": "6 fotos por sinistro"
+        },
+        "labels": {
+          "j-l": "≈ 4.700 tokens"
+        },
+        "metrics": [
+          {
+            "label": "Por foto",
+            "value": "≈ 784 tokens"
+          },
+          {
+            "label": "Por sinistro",
+            "value": "≈ 4.700"
+          },
+          {
+            "label": "Por dia",
+            "value": "≈ 38M tokens"
+          }
+        ],
+        "flows": [
+          null,
+          "pergunta"
+        ]
+      },
+      {
+        "title": "Notas fiscais: VLM ou OCR + LLM de texto?",
+        "text": [
+          "Para notas de oficina digitadas, um <b>OCR</b> simples extrai o texto, ≈ 400 tokens em vez de ≈ 1.500 da página como imagem, e um LLM de texto o lê bem e barato.",
+          "Mas o OCR embaralha colunas de tabelas e lê errado anotações à mão; um VLM enxerga o layout. Teste os dois em 100 documentos reais e escolha por tipo de documento."
+        ],
+        "takeaway": "OCR para texto digitado limpo; VLM para fotos, tabelas complexas e letra à mão. Deixe um conjunto de teste decidir.",
+        "subs": {
+          "llm": "um LLM de texto basta aqui",
+          "ans": "peças €1.240 · mão de obra €380"
+        },
+        "metrics": [
+          {
+            "label": "OCR + LLM",
+            "value": "≈ 400 tokens"
+          },
+          {
+            "label": "VLM",
+            "value": "≈ 1.500 tokens"
+          }
+        ],
+        "flows": [
+          "página",
+          "400 tokens",
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Uma transportadora quer ler 50.000 etiquetas de envio limpas e digitadas por dia e extrair o código de rastreio. Qual é a melhor abordagem inicial?",
+        "options": [
+          "Enviar cada imagem de etiqueta para o maior VLM",
+          "Fazer OCR da etiqueta e depois usar um modelo de texto pequeno ou uma regex",
+          "Treinar um novo vision encoder",
+          "Um modelo de raciocínio com a imagem"
+        ],
+        "why": "Texto digitado limpo é o que o OCR faz bem e barato. Pague por tokens de imagem só quando layout, fotos ou letra à mão exigirem compreensão visual de verdade."
+      },
+      {
+        "q": "Uma chamada de VLM com 10 fotos em alta resolução é lenta e cara. Qual é a correção mais direta?",
+        "options": [
+          "Encurtar o prompt de texto",
+          "Baixar a temperatura",
+          "Trocar para um modelo só de texto",
+          "Redimensionar ou recortar as fotos para que cada uma vire menos patches e tokens"
+        ],
+        "why": "Os tokens de imagem crescem com o número de patches, então imagens menores ou recortadas cortam tokens, custo e latência. O prompt de texto é uma fração mínima."
       }
     ]
   }
