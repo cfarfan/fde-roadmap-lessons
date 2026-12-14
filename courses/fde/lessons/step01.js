@@ -1,5 +1,128 @@
 // Step 1: AI and Machine Learning Essentials
 window.LESSONS.push({
+  id: 'machine-learning-three-ways',
+  step: 1,
+  title: 'Machine learning, and the three ways machines learn',
+  summary: 'An insurer swaps a hand-written fraud rule for one learned from examples, then meets supervised, unsupervised and reinforcement learning.',
+  nodes: [
+    { id: 'claims', label: 'New claims', sub: 'one for $14,200', kind: 'data', icon: 'receipt', x: 120, y: 100, w: 180, hide: 3 },
+    { id: 'rule', label: 'Hand-written rule', sub: 'amount > $10,000', kind: 'service', tag: 'your code', icon: 'code', x: 450, y: 100, w: 200, hide: 3 },
+    { id: 'labeled', label: 'Labeled claims', sub: '100,000 past claims', kind: 'data', tag: 'examples', icon: 'tag', x: 120, y: 270, w: 180, appear: 1 },
+    { id: 'model', label: 'Fraud model', sub: 'finds its own rule', kind: 'model', icon: 'brain', x: 450, y: 270, w: 200, appear: 1 },
+    { id: 'queue', label: 'Review queue', sub: 'claims to investigate', kind: 'metric', icon: 'alert', x: 790, y: 270, w: 180 },
+    { id: 'unlabeled', label: 'Unlabeled claims', sub: '2 million, no answers', kind: 'data', icon: 'database', x: 120, y: 100, w: 180, appear: 3 },
+    { id: 'cluster', label: 'Clustering', sub: 'groups similar claims', kind: 'model', tag: 'unsupervised', icon: 'scatter', x: 450, y: 100, w: 200, appear: 3 },
+    { id: 'groups', label: 'Groups found', sub: '4 groups', kind: 'metric', icon: 'layers', x: 790, y: 100, w: 180, appear: 3 },
+    { id: 'bot', label: 'Claims chatbot', sub: 'writes 2 answers', kind: 'agent', tag: 'reinforcement', icon: 'bot', x: 450, y: 440, w: 200, appear: 4 },
+    { id: 'raters', label: 'Human raters', sub: 'pick the better one', kind: 'human', icon: 'users', x: 790, y: 440, w: 180, appear: 4 },
+    { id: 'ask', label: 'Do they have labels?', sub: 'yes → supervised · none → unsupervised · a score → reinforcement', kind: 'note', x: 140, y: 440, w: 230, appear: 5 },
+  ],
+  edges: [
+    { id: 'c-r', from: 'claims', to: 'rule', label: 'check' },
+    { id: 'r-q', from: 'rule', to: 'queue', label: 'flag' },
+    { id: 'l-m', from: 'labeled', to: 'model', label: 'learn', appear: 1 },
+    { id: 'm-q', from: 'model', to: 'queue', label: 'flag', appear: 1 },
+    { id: 'u-c', from: 'unlabeled', to: 'cluster', label: 'no labels', appear: 3 },
+    { id: 'c-g', from: 'cluster', to: 'groups', label: 'groups', appear: 3 },
+    { id: 'b-h', from: 'bot', to: 'raters', label: 'answers', bend: -30, appear: 4 },
+    { id: 'h-b', from: 'raters', to: 'bot', label: 'reward', bend: -30, appear: 4 },
+  ],
+  steps: [
+    {
+      title: 'The old way: you write the rule',
+      text: [
+        'An insurer\'s fraud team wrote a <b>hand-written rule</b>: flag every claim over $10,000. Watch a claim go through it.',
+        'It is easy to explain, but fraudsters learned to stay at $9,800. The rule catches about 35% of fraud, and every new trick needs someone to write another rule.',
+      ],
+      focus: ['claims', 'rule', 'queue', 'c-r', 'r-q'],
+      flows: [{ edge: 'c-r', label: '$14,200' }, { edge: 'r-q', label: 'flag', tone: 'warn', delay: 0.9 }],
+      states: { rule: 'warn' },
+      callout: { node: 'rule', text: 'if amount > 10000: flag()', below: true },
+      metrics: [{ label: 'Fraud caught', value: '≈35%', tone: 'bad' }],
+    },
+    {
+      title: 'The ML way: show examples, get the rule',
+      text: [
+        'Now hand a model 100,000 past claims, each marked fraud or legit by investigators. Nobody writes the rule: the model works it out from the examples. That is <b>machine learning</b>.',
+        'It picks up patterns no one thought to code, like a new policy plus a weekend accident plus one body shop. It now catches about 70%.',
+      ],
+      focus: ['labeled', 'model', 'queue', 'l-m', 'm-q'],
+      flows: [{ edge: 'l-m', label: 'examples', count: 3 }, { edge: 'm-q', label: 'flag', tone: 'good', delay: 1.2 }],
+      states: { model: 'good', rule: 'bad' },
+      metrics: [{ label: 'Rule', value: '≈35%', tone: 'bad' }, { label: 'Learned', value: '≈70%', tone: 'good' }],
+      takeaway: 'Rules come from people; ML learns the rule from examples.',
+    },
+    {
+      title: 'Way 1: supervised, every example has the answer',
+      text: [
+        'Each of those claims came with the right answer attached: fraud or legit. Learning from examples that carry answers is <b>supervised learning</b>.',
+        'It is the most common kind you will deploy: routing support tickets to the right team, scoring loans, spotting spam. The catch: someone had to produce those answers first.',
+      ],
+      focus: ['labeled', 'model', 'l-m'],
+      flows: [{ edge: 'l-m', label: 'claim + answer', count: 2 }],
+      subs: { model: 'supervised · fraud or legit' },
+      states: { model: 'good' },
+      callout: { node: 'labeled', text: 'claim #8812 → "fraud"', below: true },
+      takeaway: 'Supervised = examples with labels in, a predictor out.',
+    },
+    {
+      title: 'Way 2: unsupervised, find groups without answers',
+      text: [
+        'The insurer also has 2 million claims nobody ever reviewed. No labels, so there is nothing to predict. <b>Unsupervised learning</b> looks for structure instead: it puts similar claims together.',
+        'It finds 4 groups. One small group of 300 claims shares a phone number and a body shop. The model cannot say "fraud", but investigators now know where to look.',
+      ],
+      focus: ['unlabeled', 'cluster', 'groups', 'u-c', 'c-g'],
+      flows: [{ edge: 'u-c', label: '2M claims' }, { edge: 'c-g', label: '4 groups', tone: 'info', delay: 0.9 }],
+      subs: { groups: '4 groups · 1 odd: 300 claims' },
+      states: { groups: 'warn' },
+      metrics: [{ label: 'Labels', value: 'none', tone: 'info' }, { label: 'Odd group', value: '300 claims', tone: 'warn' }],
+    },
+    {
+      title: 'Way 3: reinforcement, act, get a reward, improve',
+      text: [
+        'The insurer\'s chatbot writes two answers to a customer question. A human rater picks the better one, and that choice becomes a reward that nudges the bot. That loop is <b>reinforcement learning</b>.',
+        'Chatbots are tuned this way (RLHF), and so are robots and game players: nobody gives the right move, only a score for what they did.',
+      ],
+      focus: ['bot', 'raters', 'b-h', 'h-b'],
+      flows: [{ edge: 'b-h', label: 'A · B' }, { edge: 'h-b', label: '+1 for B', tone: 'good', delay: 1.0 }],
+      states: { bot: 'pulse' },
+      subs: { bot: 'learns from rewards' },
+      takeaway: 'Reinforcement = try, get a score, do more of what scored well.',
+    },
+    {
+      title: 'Your first question: "Do you have labels?"',
+      text: [
+        'The customer\'s data picks the method, and the deciding fact is <b>labels</b>. Past tickets already tagged by team? Supervised. Piles of records nobody labeled? Start unsupervised to find groups worth labeling. An agent that acts and can be scored? Reinforcement.',
+        'Ask this in the first meeting: it decides the plan and the cost.',
+      ],
+      focus: ['ask', 'labeled', 'model', 'unlabeled', 'cluster', 'bot', 'raters'],
+      flows: [{ edge: 'l-m', label: 'labels', tone: 'good' }, { edge: 'u-c', label: 'raw claims', tone: 'info', delay: 0.4 }, { edge: 'h-b', label: 'reward', tone: 'warn', delay: 0.8 }],
+      states: { model: 'good', cluster: 'good', bot: 'good' },
+      metrics: [{ label: 'Labels', value: 'supervised', tone: 'good' }, { label: 'No labels', value: 'unsupervised', tone: 'info' }, { label: 'Rewards', value: 'reinforcement', tone: 'warn' }],
+      takeaway: 'Check the data before the algorithm: labels, no labels, or rewards.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A logistics company has 50,000 past support tickets, each tagged with the team that solved it. They want new tickets routed automatically. Which fits?',
+      options: ['Unsupervised learning, to group the tickets', 'Reinforcement learning, rewarding correct routes', 'Supervised learning on the tagged tickets', 'A hand-written keyword rule per team'],
+      answer: 2,
+      why: 'The past tags are labels: examples with the right answer. That is exactly what supervised learning needs.',
+    },
+    {
+      q: 'A retailer has 3 million transactions and no record of which were fraud. What is a sensible first step?',
+      options: ['Train a supervised fraud model on all 3 million', 'Cluster the transactions and have analysts review the odd groups', 'Use reinforcement learning, rewarding the model for every fraud it finds', 'Wait until fraud is labeled before doing anything'],
+      answer: 1,
+      why: 'Without labels there is nothing to predict yet. Unsupervised grouping finds suspicious pockets, and the reviewed ones become labels for a supervised model later.',
+    },
+  ],
+  readMore: [
+    { title: 'What is Machine Learning?', url: 'https://outcomeschool.com/blog/machine-learning' },
+    { title: 'What is Reinforcement Learning?', url: 'https://outcomeschool.com/blog/reinforcement-learning' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'train-validation-test-split',
   step: 1,
   title: 'Why we split data three ways',
