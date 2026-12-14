@@ -25,6 +25,7 @@
     { code: 'id', name: 'Bahasa Indonesia' },
     { code: 'vi', name: 'Tiếng Việt' },
     { code: 'el', name: 'Ελληνικά' },
+    { code: 'uk', name: 'Українська' },
     { code: 'ja', name: '日本語' },
   ];
 
