@@ -63,8 +63,11 @@ Override the tag text with `tag: 'vector db'` (or `tag: ''` to hide it).
 
 ## Translations
 
-English is the source. The app ships Spanish (`es`), Brazilian Portuguese (`pt-BR`), German (`de`) and Japanese (`ja`);
-the language comes from the picker at the bottom of the sidebar, else from the browser's languages.
+English is the source. The app ships Spanish (`es`), Brazilian Portuguese (`pt-BR`), German (`de`), French (`fr`),
+Italian (`it`), Dutch (`nl`), Polish (`pl`), Turkish (`tr`), Indonesian (`id`), Vietnamese (`vi`), Greek (`el`),
+Ukrainian (`uk`), Russian (`ru`) and Japanese (`ja`); the language comes from the picker at the top of every page, else
+from the browser's languages. Plural strings may use every form `Intl.PluralRules` gives for the language
+(`one`/`few`/`many`/`other` in Polish, Ukrainian and Russian).
 
 - `i18n/core.js` picks the language, loads its files and overlays translated text on the English lessons and roadmap.
 - `i18n/ui.js` holds the interface strings shared by every course, including the default node tags (`kind.*`).
