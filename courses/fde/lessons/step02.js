@@ -695,6 +695,143 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'streaming-and-stop-tokens',
+  step: 2,
+  title: 'Streaming tokens, and how an answer ends',
+  summary: 'The same 6-second reply feels instant when streamed, and the three ways generation stops, including the one that cuts answers off.',
+  nodes: [
+    { id: 'llm', label: 'LLM', sub: '50 tokens/s', kind: 'model', icon: 'sparkles', x: 95, y: 200, w: 140 },
+    { id: 'api', label: 'API server', sub: 'waits for the full reply', kind: 'service', icon: 'server', x: 405, y: 200, w: 160 },
+    { id: 'app', label: 'Support chat', sub: '⏳ loading…', kind: 'app', tag: 'airline app', icon: 'mobile', x: 790, y: 200, w: 240 },
+    { id: 'rules', label: 'Stop rules', sub: 'end token · stop: "\\nUser:" · max_tokens 300', kind: 'note', x: 405, y: 410, w: 250, appear: 3 },
+    { id: 'user', label: 'Traveler', sub: 'reading the reply', kind: 'user', icon: 'user', x: 790, y: 450, w: 170, appear: 6 },
+  ],
+  edges: [
+    { id: 'l-a', from: 'llm', to: 'api' },
+    { id: 's-a', from: 'api', to: 'app' },
+    { id: 'r-a', from: 'rules', to: 'api', label: 'checks', dashed: true, appear: 3 },
+    { id: 'u-a', from: 'user', to: 'app', appear: 6 },
+  ],
+  steps: [
+    {
+      title: '"The bot just spins for 6 seconds"',
+      text: [
+        'The airline\'s support chat asks the model about a delayed flight. The answer is 300 tokens; at 50 tokens per second that takes 6 seconds.',
+        'Today the server waits for the <b>full response</b>, then sends it in one piece. The traveler stares at a spinner for 6 s and starts tapping "refresh".',
+      ],
+      focus: ['llm', 'api', 'app', 'l-a', 's-a'],
+      flows: [{ edge: 'l-a', label: 'tok', count: 4 }, { edge: 's-a', label: '300 tokens', tone: 'warn', delay: 2.2, duration: 1.2 }],
+      states: { app: 'warn' },
+      metrics: [{ label: 'Full answer', value: '6 s', tone: 'warn' }, { label: 'First word on screen', value: '6 s', tone: 'bad' }],
+      takeaway: 'Without streaming, the user waits for the last token to see the first.',
+    },
+    {
+      title: 'Send each token as soon as it exists',
+      text: [
+        'The model makes one token at a time anyway, so there is no reason to hold them. With <b>streaming</b>, the server forwards each token the moment it is generated.',
+        '"Your" appears after 0.4 s (the time to first token), and the rest types itself out. The full answer still takes 6 s, but nobody is staring at a spinner.',
+      ],
+      focus: ['llm', 'api', 'app', 'l-a', 's-a'],
+      flows: [
+        { edge: 'l-a', label: 'Your', duration: 1 }, { edge: 's-a', label: 'Your', duration: 1, delay: 0.5 },
+        { edge: 'l-a', label: 'flight', duration: 1, delay: 0.7 }, { edge: 's-a', label: 'flight', duration: 1, delay: 1.2 },
+        { edge: 'l-a', label: 'to', duration: 1, delay: 1.4 }, { edge: 's-a', label: 'to', duration: 1, delay: 1.9 },
+      ],
+      subs: { api: 'forwards each token', app: 'Your flight to Denver has been…' },
+      states: { app: 'good' },
+      metrics: [{ label: 'Full answer', value: '6 s', tone: 'warn' }, { label: 'First word on screen', value: '0.4 s', tone: 'good' }],
+      takeaway: 'Streaming does not make the model faster. It makes the wait feel shorter.',
+    },
+    {
+      title: 'What travels on the wire',
+      text: [
+        'The connection stays open and the server writes small <b>chunks</b>, usually as server-sent events: one <code>data:</code> line per piece, often 1–3 tokens each.',
+        'Your app appends each chunk\'s text to the reply on screen. A final event says the stream is over.',
+      ],
+      focus: ['api', 'app', 's-a'],
+      flows: [
+        { edge: 's-a', label: '"Denver"', tone: 'info', duration: 1.2 },
+        { edge: 's-a', label: '"has"', tone: 'info', duration: 1.2, delay: 0.6 },
+        { edge: 's-a', label: '"been"', tone: 'info', duration: 1.2, delay: 1.2 },
+      ],
+      subs: { app: 'Your flight to Denver has been delayed…' },
+      callout: { node: 'api', text: 'data: {"delta": " Denver"}' },
+      metrics: [{ label: 'Chunks so far', value: '12', tone: 'info' }],
+    },
+    {
+      title: 'The model says when it is done',
+      text: [
+        'How does the loop know to stop? The model learned to emit a special <b>end-of-sequence token</b> when an answer is complete, the same way it learned to end a sentence with a period.',
+        'The server sees it, closes the stream and reports <code>finish_reason: "stop"</code>. The token itself never reaches the screen.',
+      ],
+      focus: ['llm', 'api', 'app', 'rules', 'l-a', 'r-a', 's-a'],
+      flows: [{ edge: 'l-a', label: '<EOS>', tone: 'good' }, { edge: 'r-a', label: 'end token?', tone: 'info', delay: 0.6 }, { edge: 's-a', label: 'done', tone: 'good', delay: 1.2 }],
+      subs: { app: 'Your flight to Denver has been delayed by 45 minutes. New departure: 7:40 pm.' },
+      states: { api: 'good', app: 'good' },
+      metrics: [{ label: 'Output', value: '300 tokens' }, { label: 'finish_reason', value: 'stop', tone: 'good' }],
+      takeaway: 'Normal ending: the model chooses to stop.',
+    },
+    {
+      title: 'Your own stop sequence',
+      text: [
+        'With a chat-log style prompt, the model sometimes keeps going and writes the traveler\'s next line itself: "\\nUser: thanks!".',
+        'A <b>stop sequence</b> is text you list in the request, here <code>"\\nUser:"</code>. The moment the model produces it, the server ends generation and drops those characters.',
+      ],
+      focus: ['llm', 'api', 'rules', 'l-a', 'r-a'],
+      flows: [{ edge: 'l-a', label: '\\nUser:', tone: 'bad' }, { edge: 'r-a', label: 'match!', tone: 'good', delay: 0.6 }],
+      states: { api: 'good', rules: 'pulse' },
+      callout: { node: 'llm', text: '…7:40 pm.\\nUser: thanks! ✂', below: true },
+      metrics: [{ label: 'finish_reason', value: 'stop', tone: 'good' }, { label: 'Fake user line', value: 'cut', tone: 'good' }],
+    },
+    {
+      title: 'max_tokens: the hard cap',
+      text: [
+        'A developer set <code>max_tokens: 40</code> to save money. The reply needs 300, so after 40 tokens the server simply stops, mid-sentence.',
+        'The response looks normal, but <b>finish_reason</b> says <code>"length"</code>: the answer was cut, not finished. Check it on every response, and raise the cap or ask for shorter answers.',
+      ],
+      focus: ['llm', 'api', 'app', 'rules', 'l-a', 's-a', 'r-a'],
+      flows: [{ edge: 'l-a', label: 'token 40', count: 2 }, { edge: 'r-a', label: '40/40', tone: 'bad', delay: 0.8 }, { edge: 's-a', label: '…at 7:4', tone: 'bad', delay: 1.4 }],
+      subs: { rules: 'end token · stop: "\\nUser:" · max_tokens 40', app: 'Your flight to Denver has been delayed by 45 minutes. New departure: 7:4' },
+      states: { app: 'bad', rules: 'warn' },
+      metrics: [{ label: 'Output', value: '40 tokens', tone: 'bad' }, { label: 'finish_reason', value: 'length', tone: 'bad' }],
+      takeaway: '"length" means truncated. Never show it as a complete answer.',
+    },
+    {
+      title: 'Handle the half-finished parts',
+      text: [
+        'Midway, a stream is <b>partial output</b>. If you asked for JSON, <code>{"status": "dela</code> will not parse: wait for the end before parsing.',
+        'If the traveler taps Stop after 2 s, close the stream. Most APIs stop generating, so you pay for about 100 tokens, not 300.',
+      ],
+      focus: ['user', 'app', 'api', 'llm', 'u-a', 's-a', 'l-a'],
+      flows: [{ edge: 'u-a', label: 'Stop', tone: 'warn' }, { edge: 's-a', label: 'close', tone: 'warn', reverse: true, delay: 0.6 }, { edge: 'l-a', label: 'halt', tone: 'warn', reverse: true, delay: 1.2 }],
+      subs: { rules: 'end token · stop: "\\nUser:" · max_tokens 300', app: 'Your flight to Denver has been delayed by 45 min… (stopped)' },
+      states: { user: 'good', llm: 'good' },
+      callout: { node: 'app', text: '{"status": "dela   ✗ not JSON yet' },
+      metrics: [{ label: 'Tokens billed', value: '≈ 100 of 300', tone: 'good' }, { label: 'JSON parsed', value: 'at stream end', tone: 'info' }],
+      takeaway: 'Stream for speed, check finish_reason, parse only when done, and stop paying when the user stops.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A summarizer returns JSON. About 1 in 50 responses fails to parse, always ending abruptly. What do you check first?',
+      options: ['Lower the temperature to 0', 'The finish_reason: it is probably "length", so max_tokens is too low', 'Switch to a model with a bigger context window', 'Turn off streaming'],
+      answer: 1,
+      why: 'Abrupt endings with finish_reason "length" mean the max_tokens cap cut the output. Raise the cap or shorten the output, and treat "length" as an error.',
+    },
+    {
+      q: 'A customer says: "Streaming made our answers faster." What is the accurate reply?',
+      options: ['Yes, streaming speeds up generation', 'Total time is the same; the first words just arrive in under a second instead of after the full answer', 'Streaming makes the model use fewer tokens', 'Streaming skips the end-of-sequence token'],
+      answer: 1,
+      why: 'The model generates at the same rate either way. Streaming changes when the user sees text, which is what perceived speed depends on.',
+    },
+  ],
+  readMore: [
+    { title: 'How does Token Streaming work?', url: 'https://outcomeschool.com/blog/how-does-token-streaming-work' },
+    { title: 'Stop Tokens in LLMs', url: 'https://outcomeschool.com/blog/stop-tokens-in-llms' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'context-window-lost-in-middle',
   step: 2,
   title: 'The context window and the lost middle',
