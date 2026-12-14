@@ -1,5 +1,213 @@
 // Français: lessons for roadmap step 7. Translated from lessons/step07.js; see scripts/i18n.js (course fde).
 Object.assign(FR_I18N.lessons, {
+  "chains-and-graphs": {
+    "title": "Chaînes ou graphes : câbler une application LLM",
+    "summary": "Le pipeline d'e-mails de sinistres d'un assureur commence comme une chaîne fixe, puis devient un graphe avec une boucle de retry, un embranchement et une pause pour validation humaine.",
+    "nodes": {
+      "email": {
+        "label": "E-mail de sinistre",
+        "sub": "1 200 par jour"
+      },
+      "tpl": {
+        "label": "Template de prompt",
+        "sub": "remplit {email}"
+      },
+      "llm": {
+        "label": "LLM",
+        "sub": "lit, extrait"
+      },
+      "parser": {
+        "label": "Parser de sortie",
+        "sub": "texte → champs JSON"
+      },
+      "claims": {
+        "label": "Outil sinistres",
+        "sub": "sinistre déclaré"
+      },
+      "retr": {
+        "label": "Retriever",
+        "sub": "clauses du contrat"
+      },
+      "check": {
+        "label": "Contrôle",
+        "sub": "tous les champs ?"
+      },
+      "state": {
+        "label": "État partagé",
+        "sub": "claim_id · montant · champs · essais"
+      },
+      "adj": {
+        "label": "Gestionnaire",
+        "sub": "valide les gros sinistres"
+      }
+    },
+    "edges": {
+      "e-t": "e-mail",
+      "t-m": "prompt",
+      "m-p": "texte",
+      "p-cl": "champs",
+      "r-t": "clauses",
+      "p-c": "champs",
+      "c-m": "retry",
+      "c-cl": "≤ 10 k€",
+      "c-a": "> 10 k€",
+      "a-cl": "validé"
+    },
+    "steps": [
+      {
+        "title": "Un assureur veut trier ses e-mails de sinistres",
+        "text": [
+          "Un assureur habitation reçoit environ 1 200 e-mails de sinistres par jour et veut que chacun devienne un sinistre déclaré. La première brique est un <b>template de prompt</b> : des instructions fixes avec un emplacement où l'on dépose chaque e-mail.",
+          "Le prompt rempli part au modèle. Des frameworks comme LangChain vous fournissent cette brique toute prête."
+        ],
+        "metrics": [
+          {
+            "label": "E-mails / jour",
+            "value": "≈ 1 200"
+          }
+        ],
+        "flows": [
+          "e-mail",
+          "prompt"
+        ]
+      },
+      {
+        "title": "Parser la réponse, la transmettre",
+        "text": [
+          "Le modèle répond en texte. Un <b>parser de sortie</b> transforme ce texte en champs utilisables par l'étape suivante : type, date, montant. Ces champs servent à déclarer le sinistre.",
+          "Template, modèle, parser, étape suivante, toujours dans cet ordre. Cette ligne fixe est une chaîne : la sortie de chaque pièce est l'entrée de la suivante."
+        ],
+        "takeaway": "Une chaîne est une ligne fixe d'étapes : la sortie de l'une est l'entrée de la suivante.",
+        "flows": [
+          "texte",
+          "JSON"
+        ],
+        "callout": "{\"type\": \"dégât des eaux\", \"amount\": 4200}"
+      },
+      {
+        "title": "Brancher des pièces réutilisables",
+        "text": [
+          "Le modèle a besoin du contrat du client pour juger de la couverture : vous branchez un <b>retriever</b> devant le template. Il trouve les 3 clauses du contrat les plus pertinentes et les ajoute au prompt.",
+          "Les outils et la mémoire de conversation sont d'autres pièces sur étagère. Vous les ajoutez sans réécrire la ligne."
+        ],
+        "metrics": [
+          {
+            "label": "Étapes de la chaîne",
+            "value": "5, fixes"
+          }
+        ],
+        "flows": [
+          "3 clauses",
+          "prompt"
+        ]
+      },
+      {
+        "title": "« 5 % reviennent cassées. Il peut réessayer ? »",
+        "text": [
+          "Environ 5 % des réponses oublient le montant, et une chaîne ne peut qu'avancer. Vous la recâblez donc en <b>graphe</b> : chaque étape est un nœud, chaque transition une arête, et une arête peut pointer en arrière.",
+          "Un nœud de contrôle renvoie désormais une réponse cassée au modèle, jusqu'à 2 retries, jusqu'à ce que tous les champs soient là."
+        ],
+        "takeaway": "Besoin d'une boucle ? Une chaîne ne sait pas ; un graphe, si.",
+        "metrics": [
+          {
+            "label": "Réponses cassées",
+            "value": "≈ 5 % → 0,3 %"
+          },
+          {
+            "label": "Retries max",
+            "value": "2"
+          }
+        ],
+        "flows": [
+          "sans montant",
+          "retry",
+          "texte"
+        ]
+      },
+      {
+        "title": "Embranchement : les gros sinistres vont à un humain",
+        "text": [
+          "Chaque nœud lit et écrit un même <b>état partagé</b> : l'ID du sinistre, le montant, les champs, le nombre d'essais. Le contrôle lit le montant et choisit une arête.",
+          "Jusqu'à 10 000 €, le sinistre est déclaré directement. Au-delà, environ 8 % des sinistres, il part chez un gestionnaire."
+        ],
+        "subs": {
+          "state": "sinistre n°4471 · 18 500 € · essais 1"
+        },
+        "metrics": [
+          {
+            "label": "Déclarés auto",
+            "value": "≈ 92 %"
+          },
+          {
+            "label": "Au gestionnaire",
+            "value": "≈ 8 %"
+          }
+        ],
+        "flows": [
+          "4 200 €",
+          "18 500 €"
+        ]
+      },
+      {
+        "title": "Pause la nuit, reprise le matin",
+        "text": [
+          "La gestionnaire est rentrée chez elle. Le graphe enregistre un <b>checkpoint</b>, un instantané de l'état, et l'exécution s'arrête simplement. Aucun processus n'attend toute la nuit.",
+          "À 09:10, elle valide le sinistre n°4471. L'exécution recharge le checkpoint et reprend à l'arête suivante, déclarant le sinistre sans rien recalculer."
+        ],
+        "subs": {
+          "state": "sauvé 17:40 · repris 09:10"
+        },
+        "flows": [
+          "validé"
+        ],
+        "callout": "Checkpoint : sinistre n°4471, 18 500 €, en attente depuis 17:40"
+      },
+      {
+        "title": "Chaîne, graphe, ou 100 lignes de code ?",
+        "text": [
+          "Ligne droite, sans retry ni pause : une chaîne suffit. Boucles, embranchements ou validation humaine : prenez un graphe.",
+          "Un <b>framework</b> vous donne checkpoints, traçage et pièces toutes prêtes, mais ajoute une dépendance et des couches à déboguer. Pour un flux de cette taille, une centaine de lignes de code simple avec une ligne de base de données comme état peut être plus facile à maintenir pour l'équipe du client."
+        ],
+        "takeaway": "Choisissez la forme dont le flux a besoin, puis framework ou code simple selon qui va le maintenir.",
+        "metrics": [
+          {
+            "label": "Chaîne",
+            "value": "ligne fixe"
+          },
+          {
+            "label": "Graphe",
+            "value": "boucle · branche · pause"
+          }
+        ],
+        "flows": [
+          "boucle",
+          "reprise"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Le pipeline d'une banque résume chaque ticket de support, puis traduit le résumé en espagnol. Pas de retry, pas de validation. Comment le câbleriez-vous ?",
+        "options": [
+          "Un graphe avec checkpoints, au cas où il faudrait une pause",
+          "Une simple chaîne, ou quelques appels de fonction ordinaires",
+          "Un agent autonome qui décide lui-même des étapes",
+          "Deux graphes séparés, un par étape"
+        ],
+        "why": "Une séquence fixe qui ne fait qu'avancer, c'est exactement le rôle d'une chaîne. La mécanique d'un graphe ne vaut le coup que si vous avez besoin de boucles, d'embranchements ou de pauses."
+      },
+      {
+        "q": "Le flux de revue de contrats d'une équipe juridique doit attendre la validation d'un avocat, parfois deux jours, avant d'envoyer une version annotée. Qu'est-ce qui le permet sans garder un processus actif ?",
+        "options": [
+          "Un timeout plus long sur l'appel au modèle",
+          "Une fenêtre de contexte plus grande",
+          "Une boucle de retry sur le nœud de contrôle",
+          "Un checkpoint qui sauvegarde l'état pour que l'exécution reprenne après validation"
+        ],
+        "why": "Un checkpoint stocke l'état de l'exécution au moment de la pause. Quand la validation arrive, l'exécution le recharge et continue à partir de l'arête suivante."
+      }
+    ]
+  },
   "agent-harness": {
     "title": "Le harness : tout ce qui entoure le modèle",
     "summary": "Construire la boucle, le contexte, les outils, les permissions et les contrôles qui font d'un LLM un agent fiable.",

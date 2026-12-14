@@ -403,6 +403,236 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "ai-accelerators": {
+    "title": "GPU, TPU, LPU : pourquoi un même modèle tourne à des vitesses différentes",
+    "summary": "L'agent vocal d'un assureur paraît lent chez un fournisseur et vif chez un autre, avec le même modèle 70B. Les puces expliquent pourquoi.",
+    "nodes": {
+      "cust": {
+        "label": "Agent vocal sinistres",
+        "sub": "l'appelant attend chaque réponse"
+      },
+      "w": {
+        "label": "Même modèle 70B",
+        "sub": "70 Go de poids (8 bits)"
+      },
+      "ask": {
+        "label": "Demander avant d'acheter",
+        "sub": "1er token ou tokens/s ? · live ou batch ? · combien d'appelants ?"
+      },
+      "gpu": {
+        "label": "Mémoire GPU",
+        "sub": "80 Go, ≈ 3,35 To/s",
+        "tag": "fournisseur A"
+      },
+      "cores": {
+        "label": "Cœurs CUDA",
+        "sub": "≈ 17 000 petits cœurs",
+        "tag": "GPU"
+      },
+      "tpu": {
+        "label": "Pod TPU",
+        "sub": "puces matricielles Google",
+        "tag": "fournisseur B"
+      },
+      "sys": {
+        "label": "Systolic array",
+        "sub": "128 × 128 multiplicateurs",
+        "tag": "TPU"
+      },
+      "lpu": {
+        "label": "Puces LPU",
+        "sub": "≈ 230 Mo de SRAM chacune",
+        "tag": "fournisseur C"
+      },
+      "pipe": {
+        "label": "Pipeline compilé",
+        "sub": "chaque cycle planifié",
+        "tag": "LPU"
+      }
+    },
+    "edges": {
+      "w-g": "charger",
+      "w-t": "charger",
+      "w-l": "répartir"
+    },
+    "steps": [
+      {
+        "title": "« Il nous faut plus rapide »",
+        "text": [
+          "La hotline sinistres d'un assureur utilise un agent vocal. Chaque réponse fait environ 120 tokens, et elle sort aujourd'hui à environ 40 tokens par seconde : une pause de 3 secondes à chaque tour. Les appelants raccrochent.",
+          "Un fournisseur concurrent sert le <b>même modèle open 70B</b> à environ 250 tokens par seconde. Mêmes poids, alors pourquoi cet écart ? La réponse se trouve dans les puces."
+        ],
+        "metrics": [
+          {
+            "label": "Aujourd'hui",
+            "value": "≈ 40 tok/s"
+          },
+          {
+            "label": "Pause par réponse",
+            "value": "≈ 3 s"
+          },
+          {
+            "label": "Cible",
+            "value": "< 1 s"
+          }
+        ],
+        "flows": [
+          "120 tokens"
+        ]
+      },
+      {
+        "title": "Un GPU : des milliers de petits ouvriers",
+        "text": [
+          "Le fournisseur A charge les poids dans la mémoire GPU. Un GPU a environ 17 000 petits cœurs qui font tourner des milliers de threads à la fois.",
+          "Un <b>kernel CUDA</b> est la fonction lancée sur eux : une grosse multiplication de matrices est découpée en tuiles, et chaque bloc de threads calcule une tuile en parallèle."
+        ],
+        "subs": {
+          "cores": "1 matmul → 64 tuiles à la fois"
+        },
+        "metrics": [
+          {
+            "label": "Cœurs",
+            "value": "≈ 17 000"
+          },
+          {
+            "label": "Tuiles en parallèle",
+            "value": "64"
+          }
+        ],
+        "flows": [
+          "70 Go",
+          "tuiles"
+        ]
+      },
+      {
+        "title": "Le vrai goulot : déplacer les poids",
+        "text": [
+          "Pour écrire un token, le GPU doit lire les 70 Go de poids en mémoire. À environ 3,35 To/s, cela prend ≈ 21 ms : un appelant ne peut jamais dépasser ≈ 48 tokens/s.",
+          "Les cœurs finissent vite le calcul, puis attendent. La limite est la <b>bande passante mémoire</b>, pas le calcul."
+        ],
+        "takeaway": "Pour un seul utilisateur, la vitesse en tokens dépend de la vitesse à laquelle les poids circulent, pas de celle des multiplications.",
+        "subs": {
+          "cores": "surtout inactifs, attendent les données"
+        },
+        "metrics": [
+          {
+            "label": "Par token",
+            "value": "≈ 21 ms"
+          },
+          {
+            "label": "Plafond",
+            "value": "≈ 48 tok/s"
+          },
+          {
+            "label": "Cœurs occupés",
+            "value": "peu"
+          }
+        ],
+        "flows": [
+          "70 Go / token"
+        ]
+      },
+      {
+        "title": "Un TPU : les données pulsent dans une grille",
+        "text": [
+          "Le fournisseur B utilise des TPU Google. Leur cœur est un <b>systolic array</b> : une grille de 128 × 128 multiplicateurs. Les poids restent dans la grille ; les entrées la traversent de cellule en cellule, comme un battement de cœur.",
+          "Chaque poids chargé une fois est réutilisé par de nombreuses requêtes en même temps. Idéal pour les gros batchs et un faible coût par token ; un appelant seul attend toujours la mémoire."
+        ],
+        "subs": {
+          "sys": "poids réutilisés 64× par chargement"
+        },
+        "metrics": [
+          {
+            "label": "Coût par token",
+            "value": "faible"
+          },
+          {
+            "label": "Vitesse par appelant",
+            "value": "comme un GPU"
+          }
+        ],
+        "flows": [
+          "70 Go",
+          "batch de 64"
+        ]
+      },
+      {
+        "title": "Un LPU : garder chaque poids sur la puce",
+        "text": [
+          "Le fournisseur C utilise des LPU (à la Groq). Chaque puce ne contient que ≈ 230 Mo de <b>SRAM</b> on-chip : le modèle de 70 Go est donc réparti sur environ 300 puces. Aucun aller-retour vers une mémoire externe.",
+          "Un compilateur planifie chaque cycle à l'avance, et les tokens défilent comme sur une chaîne de montage : ≈ 250 tokens/s par appelant. Le prix : des centaines de puces pour un seul modèle."
+        ],
+        "takeaway": "Un LPU achète la vitesse par utilisateur avec beaucoup de puces. C'est pour cela que son prix par token diffère.",
+        "subs": {
+          "lpu": "≈ 300 puces pour 70 Go"
+        },
+        "metrics": [
+          {
+            "label": "Par appelant",
+            "value": "≈ 250 tok/s"
+          },
+          {
+            "label": "Pause par réponse",
+            "value": "≈ 0,5 s"
+          },
+          {
+            "label": "Puces",
+            "value": "≈ 300"
+          }
+        ],
+        "flows": [
+          "300 parts",
+          "token"
+        ]
+      },
+      {
+        "title": "Ce que le FDE demande en premier",
+        "text": [
+          "« Plus rapide » a trois sens. Le <b>temps jusqu'au premier token</b> (lire un long prompt, limité par le calcul), les tokens par seconde pour un appelant (limités par la mémoire), ou plus d'appelants à la fois (le batching).",
+          "Pour cette hotline, la vitesse par appelant l'emporte : un fournisseur à la LPU pour les appels en direct, des batchs GPU ou TPU bon marché pour les résumés de sinistres de nuit."
+        ],
+        "takeaway": "Même modèle, puces différentes : demandez de quel « rapide » parle le client avant de choisir un fournisseur.",
+        "metrics": [
+          {
+            "label": "Appels en direct",
+            "value": "≈ 250 tok/s"
+          },
+          {
+            "label": "Travail en batch",
+            "value": "coût minimal"
+          }
+        ],
+        "flows": [
+          "direct",
+          "appels",
+          "batch de nuit",
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Une startup fait tourner un modèle 13B en 16 bits (26 Go de poids) pour un seul utilisateur sur un GPU avec 2 To/s de bande passante mémoire. Quel est à peu près le meilleur débit en tokens/s envisageable ?",
+        "options": [
+          "Environ 2 000 tokens/s, un par Go/s",
+          "Environ 7 tokens/s",
+          "Environ 75 tokens/s",
+          "Cela ne dépend que du nombre de cœurs du GPU"
+        ],
+        "why": "Chaque token lit tous les poids une fois : 26 Go ÷ 2 To/s ≈ 13 ms, donc environ 75 tokens/s au maximum. C'est la bande passante mémoire qui fixe le plafond, pas le nombre de cœurs."
+      },
+      {
+        "q": "Un cabinet d'avocats veut résumer 2 millions de contrats archivés en un week-end, au coût le plus bas. Personne ne regarde la sortie en direct. Que recommandez-vous d'abord ?",
+        "options": [
+          "Un fournisseur à la LPU pour le plus de tokens/s par requête",
+          "De gros batchs sur GPU ou TPU, où chaque chargement de poids sert de nombreux documents",
+          "Un modèle plus gros pour que chaque résumé demande moins de tokens",
+          "Le faire tourner sur les portables des avocats pour éviter les coûts cloud"
+        ],
+        "why": "Les jobs en batch visent le débit total et le prix, pas la vitesse par utilisateur. Le batching réutilise chaque chargement de poids pour de nombreuses requêtes, ce que GPU et TPU font à bas coût."
+      }
+    ]
+  },
   "shadow-rollout-llmops": {
     "title": "Livrer un nouveau modèle : shadow, canary, LLMOps",
     "summary": "Tester un modèle moins cher sur du trafic réel sans qu'aucun client ne le voie, puis le déployer en toute sécurité.",

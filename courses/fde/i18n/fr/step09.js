@@ -470,5 +470,249 @@ Object.assign(FR_I18N.lessons, {
         "why": "L'empoisonnement fonctionne en faisant accepter du mauvais contenu comme fiable. Contrôler qui peut modifier les sources de confiance, et pouvoir annuler vite, lui coupe l'herbe sous le pied."
       }
     ]
+  },
+  "llm-watermarking": {
+    "title": "Le watermarking du texte LLM : un signal caché de tokens verts",
+    "summary": "Une université demande si elle peut détecter les dissertations écrites par une IA : voyez comment une clé secrète oriente le choix des mots vers une « liste verte », comment un détecteur la compte, et où cela casse.",
+    "nodes": {
+      "prev": {
+        "label": "Dernier token",
+        "sub": "« monte »",
+        "tag": "contexte"
+      },
+      "key": {
+        "label": "Clé secrète",
+        "sub": "fournisseur seul",
+        "tag": "clé"
+      },
+      "split": {
+        "label": "Partage du vocab",
+        "sub": "clé + dernier token"
+      },
+      "green": {
+        "label": "Liste verte",
+        "sub": "« toujours »…",
+        "tag": "moitié"
+      },
+      "red": {
+        "label": "Liste rouge",
+        "sub": "« vite »…",
+        "tag": "autre moitié"
+      },
+      "model": {
+        "label": "LLM",
+        "sub": "choisit le token suivant"
+      },
+      "essay": {
+        "label": "Dissertation",
+        "sub": "300 tokens",
+        "tag": "sortie"
+      },
+      "para": {
+        "label": "Paraphraseur",
+        "sub": "reformule"
+      },
+      "det": {
+        "label": "Détecteur",
+        "sub": "même clé, compte le vert"
+      },
+      "score": {
+        "label": "Score",
+        "sub": "part verte · z"
+      }
+    },
+    "edges": {
+      "p-m": "contexte",
+      "m-e": "token"
+    },
+    "steps": [
+      {
+        "title": "« Peut-on savoir si une IA a écrit cette dissertation ? »",
+        "text": [
+          "Une université corrige environ 30 000 dissertations par semestre et vous pose cette question. Partez de la façon dont le texte est produit : le LLM écrit un token à la fois, chacun choisi d'après le contexte précédent.",
+          "Un <b>watermark</b> (filigrane) cache un signal dans ces choix pendant que le modèle écrit. Ce n'est pas un tampon visible : rien dans la dissertation ne paraît différent."
+        ],
+        "metrics": [
+          {
+            "label": "Dissertations / semestre",
+            "value": "≈30 000"
+          },
+          {
+            "label": "Marque visible",
+            "value": "aucune"
+          }
+        ],
+        "flows": [
+          "« monte »",
+          "suivant"
+        ]
+      },
+      {
+        "title": "Une clé secrète partage le vocabulaire",
+        "text": [
+          "Avant chaque token, le fournisseur mélange sa clé secrète avec le dernier token (« monte ») pour amorcer un partage aléatoire du vocabulaire : la moitié des mots va sur une <b>liste verte</b>, l'autre moitié sur une liste rouge.",
+          "Le token suivant reçoit un nouveau partage, amorcé par un autre dernier token. Sans la clé, personne ne peut savoir quels mots sont verts."
+        ],
+        "takeaway": "Clé + dernier token = une nouvelle liste verte secrète à chaque token.",
+        "flows": [
+          "« monte »",
+          "clé",
+          "vert",
+          "rouge"
+        ]
+      },
+      {
+        "title": "Un petit coup de pouce vers le vert",
+        "text": [
+          "Le modèle voulait « vite » (45 %) ou « toujours » (35 %). Le watermark ajoute un petit <b>bonus</b> à chaque mot vert : « toujours » monte à environ 65 %. Ça reste un tirage au sort, et la phrase se lit toujours naturellement.",
+          "Répété sur 300 tokens, environ 80 % de la dissertation finit en vert au lieu des 50 % que donnerait le hasard."
+        ],
+        "subs": {
+          "model": "« toujours » 35 % → ≈65 %",
+          "essay": "300 tokens · ≈80 % verts"
+        },
+        "metrics": [
+          {
+            "label": "Part verte",
+            "value": "≈80 %"
+          },
+          {
+            "label": "Par hasard",
+            "value": "50 %"
+          }
+        ],
+        "flows": [
+          "toujours +",
+          "vite",
+          "toujours"
+        ],
+        "callout": "« …le niveau des mers monte toujours… »"
+      },
+      {
+        "title": "Le détecteur compte les tokens verts",
+        "text": [
+          "Le <b>détecteur</b> possède la même clé. Il reconstruit la liste verte à chaque position à partir du token précédent, et compte combien de tokens sont tombés sur du vert. Il n'a besoin ni du modèle ni du prompt.",
+          "Cette dissertation : 240 tokens verts sur 300. Une dissertation humaine de même longueur en obtient environ 150, la moitié, car les gens ne connaissent pas la liste."
+        ],
+        "subs": {
+          "score": "240 / 300 verts (80 %)"
+        },
+        "metrics": [
+          {
+            "label": "Texte humain",
+            "value": "≈150 / 300"
+          },
+          {
+            "label": "Ce texte",
+            "value": "240 / 300"
+          }
+        ],
+        "flows": [
+          "300 tokens",
+          "clé",
+          "240 verts"
+        ]
+      },
+      {
+        "title": "Quelle certitude ? Le z-score",
+        "text": [
+          "Pour un texte humain, 300 tokens donnent 150 verts, à environ 9 près. Le <b>z-score</b> dit de combien de ces « à 9 près » on dépasse 150 : (240 − 150) / 8,7 ≈ 10.",
+          "Un seuil courant est z au-dessus de 4, ce qu'un texte humain atteint par hasard environ 1 fois sur 30 000. À z ≈ 10, il est watermarké."
+        ],
+        "takeaway": "La détection, c'est de la statistique : plus de vert que le hasard ne le permet, sur assez de tokens.",
+        "subs": {
+          "score": "80 % verts · z ≈ 10"
+        },
+        "metrics": [
+          {
+            "label": "Attendu (humain)",
+            "value": "150 ± 9"
+          },
+          {
+            "label": "z-score",
+            "value": "≈10"
+          },
+          {
+            "label": "Seuil",
+            "value": "z > 4"
+          }
+        ],
+        "flows": [
+          "z ≈ 10"
+        ]
+      },
+      {
+        "title": "Un texte court ou reformulé l'efface",
+        "text": [
+          "Un étudiant passe la dissertation dans un <b>paraphraseur</b>, ou la traduit dans une autre langue puis la retraduit. La plupart des tokens changent, et chaque nouveau n'est vert que par hasard : la part tombe à environ 58 %, z ≈ 2,8. Pas signalé.",
+          "Un texte court échoue aussi : un paragraphe de 40 tokens à 70 % de vert n'atteint que z ≈ 2,5. Trop peu d'indices, dans un sens comme dans l'autre."
+        ],
+        "subs": {
+          "score": "≈58 % verts · z ≈ 2,8",
+          "essay": "300 tokens"
+        },
+        "metrics": [
+          {
+            "label": "Après paraphrase",
+            "value": "z ≈ 2,8"
+          },
+          {
+            "label": "Texte de 40 tokens",
+            "value": "z ≈ 2,5"
+          }
+        ],
+        "flows": [
+          "texte",
+          "reformulé",
+          "z ≈ 2,8"
+        ]
+      },
+      {
+        "title": "Ce que vous promettez à l'université",
+        "text": [
+          "Vous pouvez promettre : un texte long et non retouché, venant d'un fournisseur qui pose un watermark et partage sa clé (ou une API de détection), sera repéré, avec très peu de fausses alertes.",
+          "Vous ne pouvez pas promettre l'inverse. Les autres modèles et les textes reformulés ne portent aucune marque : <b>pas de watermark ≠ humain</b>. Traitez le score comme un indice à côté des brouillons et d'une discussion, jamais comme un verdict."
+        ],
+        "takeaway": "Un watermark peut montrer « ce fournisseur l'a écrit », jamais « un humain l'a écrit ».",
+        "subs": {
+          "score": "un indice, pas un verdict"
+        },
+        "metrics": [
+          {
+            "label": "Promesse possible",
+            "value": "long, non retouché, avec clé"
+          },
+          {
+            "label": "Impossible",
+            "value": "preuve d'humain"
+          }
+        ],
+        "flows": [
+          "clé",
+          "indice"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Un éditeur passe un manuscrit de 2 000 mots dans le détecteur de watermark d'un fournisseur. Score : 51 % de vert, z ≈ 0,4. L'éditeur dit : « Parfait, c'est un humain qui l'a écrit. » Que lui répondez-vous ?",
+        "options": [
+          "Exact : un z-score proche de 0 prouve que le texte est humain",
+          "Le texte est trop long pour que le détecteur fonctionne",
+          "Cela montre seulement que le watermark de ce fournisseur est absent ; un autre modèle ou un brouillon reformulé obtiendrait le même score",
+          "Baissez le seuil à z > 0,3 et il sera signalé"
+        ],
+        "why": "Un détecteur ne peut confirmer que le signal de sa propre clé. Un signal absent veut dire « pas ce fournisseur, sans retouche », pas « écrit par une personne »."
+      },
+      {
+        "q": "Une banque veut signaler les réclamations clients écrites par une IA. Une réclamation fait en moyenne 35 tokens. Qu'attendre d'un détecteur de watermark ?",
+        "options": [
+          "Des scores surtout non concluants : 35 tokens, c'est trop peu d'indices, donc jugez des textes plus longs ou utilisez d'autres signaux",
+          "Des résultats clairs, puisque chaque token est vérifié contre la liste verte",
+          "Une meilleure précision si vous baissez le seuil à z > 1"
+        ],
+        "why": "Le z-score grandit avec le nombre de tokens. Un texte court ne peut pas s'éloigner de 50 % de vert avec assurance, et un seuil plus bas signale des humains par hasard."
+      }
+    ]
   }
 });

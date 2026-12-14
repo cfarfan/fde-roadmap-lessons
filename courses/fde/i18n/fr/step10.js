@@ -371,6 +371,471 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "inference-optimization-tricks": {
+    "title": "Quatre leviers pour une inférence plus rapide et moins chère",
+    "summary": "Le modèle auto-hébergé d'une agence de voyages est lent et coûteux ; actionnez quatre leviers un par un et regardez quelle aiguille chacun fait bouger.",
+    "nodes": {
+      "app": {
+        "label": "App support",
+        "sub": "8k en entrée, 300 en sortie"
+      },
+      "model": {
+        "label": "Modèle 70B",
+        "sub": "16 bits sur 2 GPU"
+      },
+      "lat": {
+        "label": "Latence",
+        "sub": "TTFT 1,5 s, total 10,5 s"
+      },
+      "cost": {
+        "label": "Coût",
+        "sub": "2 GPU ≈ 3 600 $/mois"
+      },
+      "quant": {
+        "label": "Quantification",
+        "sub": "16 → 4 bits",
+        "tag": "levier 1"
+      },
+      "spec": {
+        "label": "Modèle brouillon",
+        "sub": "speculative decoding",
+        "tag": "levier 2"
+      },
+      "flash": {
+        "label": "FlashAttention",
+        "sub": "tuiles en mémoire on-chip",
+        "tag": "levier 3"
+      },
+      "prefix": {
+        "label": "Cache de préfixe",
+        "sub": "prompt de 3 000 tokens réutilisé",
+        "tag": "levier 4"
+      }
+    },
+    "edges": {
+      "a-m": "requête",
+      "m-l": "vitesse",
+      "m-c": "facture",
+      "q-m": "poids 4 bits",
+      "s-m": "suppositions",
+      "f-m": "attention en tuiles",
+      "p-m": "KV réutilisé"
+    },
+    "steps": [
+      {
+        "title": "« Trop lent, et trop cher »",
+        "text": [
+          "Une agence de voyages fait tourner un modèle open 70B sur deux de ses GPU. Chaque requête envoie un prompt de 8 000 tokens et reçoit une réponse de 300 tokens. Les agents attendent 10,5 secondes ; la finance voit 3 600 $ par mois.",
+          "Vous avez quatre <b>leviers</b>, et chacun fait bouger une aiguille différente. Demandez d'abord quel chiffre fait mal."
+        ],
+        "takeaway": "Nommez le chiffre qui fait mal : premier token, temps total ou coût.",
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "1,5 s"
+          },
+          {
+            "label": "Total",
+            "value": "10,5 s"
+          },
+          {
+            "label": "Coût",
+            "value": "3 600 $/mois"
+          }
+        ],
+        "flows": [
+          "req",
+          "10,5 s",
+          "$"
+        ]
+      },
+      {
+        "title": "Levier 1 : la quantification réduit la facture",
+        "text": [
+          "Vous avez vu la <b>quantification</b> dans la leçon sur l'auto-hébergement : les poids 16 bits passent à 4 bits, 140 Go deviennent environ 35 Go et un seul GPU suffit pour le modèle. La facture est divisée par deux.",
+          "Le décodage accélère aussi (30 → 20 ms par token), puisque chaque token lit moins d'octets. Relancez les evals : la qualité baisse un peu."
+        ],
+        "subs": {
+          "model": "4 bits sur 1 GPU",
+          "cost": "1 GPU ≈ 1 800 $/mois",
+          "lat": "TTFT 1,5 s, total 7,5 s"
+        },
+        "metrics": [
+          {
+            "label": "Poids",
+            "value": "140 → ≈ 35 Go"
+          },
+          {
+            "label": "Total",
+            "value": "7,5 s"
+          },
+          {
+            "label": "Coût",
+            "value": "1 800 $/mois"
+          }
+        ],
+        "flows": [
+          "4 bits",
+          "$"
+        ]
+      },
+      {
+        "title": "Levier 2 : un petit modèle devine, le gros vérifie",
+        "text": [
+          "Avec le <b>speculative decoding</b>, un petit modèle brouillon devine les 4 tokens suivants. Le modèle 70B vérifie les 4 en une seule passe et garde le début correct, en corrigeant lui-même la première erreur.",
+          "Ici, environ 3 suppositions sur 4 sont justes, donc le décodage va ≈ 2× plus vite. Le texte est identique à ce que le gros modèle écrirait seul."
+        ],
+        "subs": {
+          "lat": "TTFT 1,5 s, total 4,5 s"
+        },
+        "metrics": [
+          {
+            "label": "Par token",
+            "value": "20 → 10 ms"
+          },
+          {
+            "label": "Total",
+            "value": "4,5 s"
+          }
+        ],
+        "flows": [
+          "4 essais",
+          "garder 3 + 1"
+        ],
+        "callout": "« votre vol pour Lisbonne » ✓✓✓ ✗ → garder 3, corriger 1"
+      },
+      {
+        "title": "Levier 3 : FlashAttention garde l'attention on-chip",
+        "text": [
+          "L'attention compare chaque token du prompt à tous les autres : 8 000 tokens, c'est 64 millions de scores par tête. Le code classique les écrit tous en mémoire GPU puis les relit.",
+          "<b>FlashAttention</b> les calcule par petites tuiles dans la mémoire rapide on-chip et ne stocke jamais la table entière. Même calcul, beaucoup moins de trafic mémoire : le prefill accélère."
+        ],
+        "subs": {
+          "lat": "TTFT 1,0 s, total 4,0 s"
+        },
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "1,5 → 1,0 s"
+          },
+          {
+            "label": "Total",
+            "value": "4,0 s"
+          }
+        ],
+        "flows": [
+          "tuile",
+          "1,0 s"
+        ]
+      },
+      {
+        "title": "Levier 4 : ne jamais relire le prompt commun",
+        "text": [
+          "Les 3 000 premiers tokens de chaque prompt sont les mêmes règles de réservation. Avec le <b>prefix caching</b>, le serveur garde leur KV cache après la première requête, et les suivantes ne traitent que les 5 000 nouveaux tokens.",
+          "Sur votre propre serveur, une seule copie en cache sert tous les agents, toute la journée."
+        ],
+        "takeaway": "Même préfixe à chaque requête ? Mettez-le en cache une fois.",
+        "subs": {
+          "lat": "TTFT 0,6 s, total 3,6 s"
+        },
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "0,6 s"
+          },
+          {
+            "label": "Total",
+            "value": "3,6 s"
+          }
+        ],
+        "flows": [
+          "req",
+          "KV 3k"
+        ]
+      },
+      {
+        "title": "Quel levier pour quelle plainte",
+        "text": [
+          "« La facture est trop élevée » ou « ça ne tient pas » : quantification. « Les réponses s'écrivent lentement » : speculative decoding. « Les longs documents sont lents » : FlashAttention. « Le premier mot met une éternité » avec un prompt commun : prefix caching.",
+          "Des moteurs comme vLLM proposent les quatre. Votre travail : <b>mesurer d'abord</b>, puis actionner le bon."
+        ],
+        "takeaway": "Mesurez TTFT, temps total et coût, puis actionnez le levier qui fait bouger le chiffre qui fait mal.",
+        "metrics": [
+          {
+            "label": "Total",
+            "value": "10,5 → 3,6 s"
+          },
+          {
+            "label": "TTFT",
+            "value": "1,5 → 0,6 s"
+          },
+          {
+            "label": "Coût",
+            "value": "3 600 → 1 800 $/mois"
+          }
+        ],
+        "flows": [
+          "4 bits",
+          "4 essais",
+          "tuile",
+          "KV 3k"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Le modèle auto-hébergé d'un cabinet d'avocats affiche le premier mot en 0,3 s, mais les résumés de contrat de 600 tokens mettent 15 s à se terminer. Le budget GPU va bien. Quel levier d'abord ?",
+        "options": [
+          "Prefix caching",
+          "FlashAttention",
+          "Speculative decoding",
+          "Un system prompt plus long"
+        ],
+        "why": "Le temps se passe au décodage, un token par passe. Le speculative decoding obtient plusieurs tokens par passe du gros modèle, avec la même sortie."
+      },
+      {
+        "q": "Les 50 bots internes d'une banque commencent tous par le même prompt conformité de 5 000 tokens, et le premier token prend 2 s. Qu'est-ce qui aide le plus ?",
+        "options": [
+          "Prefix caching",
+          "Quantifier en 4 bits",
+          "Speculative decoding",
+          "Demander des réponses plus courtes"
+        ],
+        "why": "Premier token lent plus long préfixe identique = travail de prefill répété. Mettre en cache le KV du préfixe l'évite à chaque requête."
+      }
+    ]
+  },
+  "inference-engines": {
+    "title": "Choisir le moteur d'inférence selon où il tourne",
+    "summary": "Un distributeur d'électricité sert un même modèle 8B de trois façons : llama.cpp sur un portable hors ligne, SGLang pour des agents qui partagent un prompt, TensorRT-LLM pour le trafic des nuits de tempête.",
+    "nodes": {
+      "rule": {
+        "label": "Demander d'abord",
+        "sub": "Matériel ? Trafic ? Équipe ?"
+      },
+      "model": {
+        "label": "Grid-assist 8B",
+        "sub": "fine-tuné · 16 Go en 16 bits"
+      },
+      "build": {
+        "label": "Build du moteur",
+        "sub": "fusionne les kernels, FP8",
+        "tag": "compilation"
+      },
+      "llama": {
+        "label": "llama.cpp",
+        "sub": "GGUF 4 bits · 4,9 Go",
+        "tag": "moteur"
+      },
+      "sglang": {
+        "label": "SGLang",
+        "sub": "cache de préfixe RadixAttention",
+        "tag": "moteur"
+      },
+      "trt": {
+        "label": "TensorRT-LLM",
+        "sub": "compilé pour H100 · FP8",
+        "tag": "moteur"
+      },
+      "tech": {
+        "label": "Technicien terrain",
+        "sub": "portable, sans internet",
+        "tag": "hors ligne"
+      },
+      "agents": {
+        "label": "Plateforme d'agents",
+        "sub": "40 agents, même prompt 3k",
+        "tag": "interne"
+      },
+      "pub": {
+        "label": "Chat pannes",
+        "sub": "pic de tempête : 2 000 users",
+        "tag": "public"
+      }
+    },
+    "edges": {
+      "d-tech": "hors ligne",
+      "d-ag": "nombreux agents",
+      "d-pub": "pics",
+      "m-l": "GGUF, 4,9 Go",
+      "m-s": "poids",
+      "b-t": "moteur"
+    },
+    "steps": [
+      {
+        "title": "Un modèle, trois endroits où le faire tourner",
+        "text": [
+          "Un distributeur d'électricité a fine-tuné un modèle 8B sur ses manuels de réparation. Il le veut à trois endroits : sur les portables des techniciens dans des postes électriques sans réseau, pour 40 agents internes, et dans un chat public sur les pannes qui s'emballe pendant les tempêtes.",
+          "Le <b>moteur d'inférence</b> est le logiciel qui charge les poids et sert les tokens. Aucun moteur ne convient aux trois."
+        ],
+        "takeaway": "Mêmes poids, moteurs différents : choisissez selon où il tourne.",
+        "metrics": [
+          {
+            "label": "Modèle",
+            "value": "8B · 16 Go"
+          },
+          {
+            "label": "Déploiements",
+            "value": "3"
+          }
+        ],
+        "flows": [
+          "?",
+          "?",
+          "?"
+        ]
+      },
+      {
+        "title": "Portable, sans internet : llama.cpp",
+        "text": [
+          "Au poste électrique, pas de cloud. llama.cpp tourne sur le CPU du portable ou sur une puce Apple à partir d'un seul fichier <b>GGUF</b> : les poids quantifiés en 4 bits, de 16 Go à environ 4,9 Go.",
+          "Un technicien obtient environ 25 tokens par seconde, entièrement hors ligne. Parfait pour un utilisateur, pas conçu pour des centaines."
+        ],
+        "subs": {
+          "tech": "≈ 25 tok/s · 1 user"
+        },
+        "metrics": [
+          {
+            "label": "Vitesse",
+            "value": "≈ 25 tok/s"
+          },
+          {
+            "label": "Utilisateurs",
+            "value": "1"
+          },
+          {
+            "label": "Réseau",
+            "value": "inutile"
+          }
+        ],
+        "flows": [
+          null,
+          "tok"
+        ],
+        "callout": "« Pas de réseau ici, et il répond quand même. »"
+      },
+      {
+        "title": "40 agents, un prompt commun : SGLang",
+        "text": [
+          "Chaque appel d'agent commence par les mêmes 3 000 tokens de règles et de schémas d'outils, plus environ 200 nouveaux. La <b>RadixAttention</b> de SGLang garde les préfixes dans un arbre de KV cache : chaque appel réutilise les 3 000 communs et ne fait le prefill que de ses 200.",
+          "Son décodage contraint rapide garde aussi le JSON des agents valide."
+        ],
+        "takeaway": "Beaucoup d'appels avec un préfixe commun ? Prenez un moteur qui le réutilise.",
+        "subs": {
+          "agents": "≈ 4 000 tok/s · 40 agents"
+        },
+        "metrics": [
+          {
+            "label": "Prefill par appel",
+            "value": "3 200 → 200 tok"
+          },
+          {
+            "label": "Débit",
+            "value": "≈ 4 000 tok/s"
+          }
+        ],
+        "flows": [
+          "req",
+          "JSON"
+        ],
+        "callout": "3 000 des 3 200 tokens déjà en cache"
+      },
+      {
+        "title": "Nuit de tempête : compiler avec TensorRT-LLM",
+        "text": [
+          "Quand une tempête frappe, le chat public grimpe à 2 000 utilisateurs sur un parc fixe de 4 GPU H100. TensorRT-LLM, le compilateur de NVIDIA, lance un <b>build du moteur</b> pour ce GPU précis.",
+          "Il fusionne de nombreuses petites opérations GPU en moins de kernels et stocke les poids en FP8, ce qui les divise par deux, à environ 8 Go."
+        ],
+        "metrics": [
+          {
+            "label": "GPU",
+            "value": "4 × H100"
+          },
+          {
+            "label": "Poids",
+            "value": "16 → 8 Go (FP8)"
+          }
+        ],
+        "flows": [
+          "poids",
+          "moteur H100"
+        ]
+      },
+      {
+        "title": "Débit maximal, plus de travail d'exploitation",
+        "text": [
+          "Le moteur compilé envoie environ 24 000 tokens par seconde à 2 000 utilisateurs, à peu près 30 % de plus qu'une config par défaut sur les mêmes cartes.",
+          "Le prix : un nouveau fine-tune, un nouveau type de GPU ou une mise à jour du moteur impose chaque fois un <b>rebuild</b> et de nouveaux tests. Dites au client qu'il lui faut une équipe à l'aise avec l'outillage NVIDIA."
+        ],
+        "subs": {
+          "pub": "≈ 24 000 tok/s · 2 000 users"
+        },
+        "metrics": [
+          {
+            "label": "Débit",
+            "value": "≈ 24 000 tok/s"
+          },
+          {
+            "label": "Effort d'exploitation",
+            "value": "élevé"
+          }
+        ],
+        "flows": [
+          "tok",
+          "v2"
+        ],
+        "callout": "Nouveaux poids ou nouveau GPU = rebuild"
+      },
+      {
+        "title": "Choisir selon le matériel, le trafic et l'équipe",
+        "text": [
+          "Même modèle 8B, trois moteurs. Avant d'en nommer un, interrogez le client sur le <b>matériel, le trafic et l'équipe</b> : sur quoi ça tourne, combien d'utilisateurs et combien de prompt commun, et qui va l'exploiter.",
+          "Si rien ne pointe vers un cas particulier, vLLM est le choix par défaut courant. Puis faites un benchmark sur ses propres prompts."
+        ],
+        "takeaway": "Choisissez le moteur selon le matériel, le trafic et l'équipe qui le fera tourner.",
+        "metrics": [
+          {
+            "label": "Portable",
+            "value": "25 tok/s · 1"
+          },
+          {
+            "label": "Agents",
+            "value": "4k tok/s · 40"
+          },
+          {
+            "label": "Public",
+            "value": "24k tok/s · 2 000"
+          }
+        ],
+        "flows": [
+          "25",
+          "4k",
+          "24k"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Une compagnie minière veut son modèle 8B sur des portables durcis au fond d'une mine sans réseau, un inspecteur par portable. Quel moteur convient ?",
+        "options": [
+          "TensorRT-LLM sur un parc de H100",
+          "SGLang, pour la réutilisation de préfixe",
+          "llama.cpp avec un fichier GGUF 4 bits",
+          "N'importe quel moteur, du moment qu'il fait du streaming"
+        ],
+        "why": "Hors ligne, un seul utilisateur, matériel modeste : llama.cpp fait tourner un modèle GGUF quantifié en local sur un CPU ou une puce Apple. Les moteurs serveur supposent une machine à GPU et de nombreux utilisateurs."
+      },
+      {
+        "q": "Un cabinet d'avocats fait tourner 200 agents de revue qui commencent tous par les mêmes 5 000 tokens d'instructions, sur des GPU loués dont le type change tous les quelques mois. Meilleur premier choix ?",
+        "options": [
+          "SGLang, pour réutiliser le préfixe commun de 5 000 tokens",
+          "TensorRT-LLM, pour le débit le plus élevé",
+          "llama.cpp sur le portable de chaque avocat"
+        ],
+        "why": "Le préfixe commun est le gros gain, et SGLang le réutilise sans build par GPU. Changer souvent de type de GPU imposerait des rebuilds TensorRT-LLM fréquents."
+      }
+    ]
+  },
   "api-vs-self-host-cost": {
     "title": "API ou auto-hébergement ? Quantification et coût par requête",
     "summary": "Calculer le coût d'une requête, puis décider quand quantifier et faire tourner soi-même un modèle open source en vaut la peine.",
@@ -511,7 +976,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Choisir le moteur adapté",
         "text": [
-          "Pour de nombreux utilisateurs simultanés, utilisez un moteur de serving pensé pour le débit : vLLM, SGLang ou TensorRT-LLM, avec paged attention et continuous batching.",
+          "Pour de nombreux utilisateurs simultanés, utilisez l'un des moteurs à haut débit de la leçon précédente, comme vLLM.",
           "Pour une démo sur portable en réunion client sans internet, Ollama fait tourner un fichier GGUF quantifié via llama.cpp sur un CPU ou un petit GPU. Parfait pour une personne, pas pour 2 millions de requêtes."
         ],
         "takeaway": "Réduisez d'abord les tokens ; auto-hébergez quand le volume ou les règles sur les données le justifient ; revérifiez toujours la qualité.",
