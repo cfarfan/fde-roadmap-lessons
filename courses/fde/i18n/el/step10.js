@@ -371,6 +371,471 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "inference-optimization-tricks": {
+    "title": "Τέσσερις μοχλοί για γρηγορότερο, φθηνότερο inference",
+    "summary": "Το self-hosted μοντέλο ενός ταξιδιωτικού γραφείου είναι αργό και ακριβό· τράβα τέσσερις μοχλούς έναν έναν και δες ποια βελόνα κινεί ο καθένας.",
+    "nodes": {
+      "app": {
+        "label": "Support app",
+        "sub": "8k in, 300 out"
+      },
+      "model": {
+        "label": "Μοντέλο 70B",
+        "sub": "16-bit σε 2 GPUs"
+      },
+      "lat": {
+        "label": "Latency",
+        "sub": "TTFT 1.5 s, σύνολο 10.5 s"
+      },
+      "cost": {
+        "label": "Κόστος",
+        "sub": "2 GPUs ≈ $3,600/μήνα"
+      },
+      "quant": {
+        "label": "Quantization",
+        "sub": "16 → 4 bits",
+        "tag": "μοχλός 1"
+      },
+      "spec": {
+        "label": "Draft model",
+        "sub": "speculative decoding",
+        "tag": "μοχλός 2"
+      },
+      "flash": {
+        "label": "FlashAttention",
+        "sub": "tiles σε on-chip μνήμη",
+        "tag": "μοχλός 3"
+      },
+      "prefix": {
+        "label": "Prefix cache",
+        "sub": "prompt 3,000 tokens ξανά",
+        "tag": "μοχλός 4"
+      }
+    },
+    "edges": {
+      "a-m": "αίτημα",
+      "m-l": "ταχύτητα",
+      "m-c": "λογαριασμός",
+      "q-m": "4-bit βάρη",
+      "s-m": "μαντεψιές",
+      "f-m": "tiled attention",
+      "p-m": "KV ξανά"
+    },
+    "steps": [
+      {
+        "title": "«Πολύ αργό και πολύ ακριβό»",
+        "text": [
+          "Ένα ταξιδιωτικό γραφείο τρέχει ένα ανοιχτό μοντέλο 70B σε δύο δικές του GPUs. Κάθε αίτημα στέλνει ένα prompt 8,000 tokens και παίρνει απάντηση 300 tokens. Οι υπάλληλοι περιμένουν 10.5 δευτερόλεπτα· το λογιστήριο βλέπει $3,600 τον μήνα.",
+          "Έχεις τέσσερις <b>μοχλούς</b>, και ο καθένας κινεί διαφορετική βελόνα. Πρώτα ρώτα ποιος αριθμός πονάει."
+        ],
+        "takeaway": "Ονόμασε τον αριθμό που πονάει: πρώτο token, συνολικός χρόνος ή κόστος.",
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "1.5 s"
+          },
+          {
+            "label": "Σύνολο",
+            "value": "10.5 s"
+          },
+          {
+            "label": "Κόστος",
+            "value": "$3,600/μήνα"
+          }
+        ],
+        "flows": [
+          "req",
+          "10.5 s",
+          "$"
+        ]
+      },
+      {
+        "title": "Μοχλός 1: το quantization μικραίνει τον λογαριασμό",
+        "text": [
+          "Το <b>quantization</b> το είδες στο μάθημα για το self-hosting: τα βάρη των 16 bit γίνονται 4 bit, οπότε τα 140 GB γίνονται περίπου 35 GB και μία GPU χωρά το μοντέλο. Ο λογαριασμός πέφτει στο μισό.",
+          "Και το decode επιταχύνεται (30 → 20 ms ανά token), αφού κάθε token διαβάζει λιγότερα bytes. Ξανατρέξε τα evals: η ποιότητα πέφτει λίγο."
+        ],
+        "subs": {
+          "model": "4-bit σε 1 GPU",
+          "cost": "1 GPU ≈ $1,800/μήνα",
+          "lat": "TTFT 1.5 s, σύνολο 7.5 s"
+        },
+        "metrics": [
+          {
+            "label": "Βάρη",
+            "value": "140 → ≈ 35 GB"
+          },
+          {
+            "label": "Σύνολο",
+            "value": "7.5 s"
+          },
+          {
+            "label": "Κόστος",
+            "value": "$1,800/μήνα"
+          }
+        ],
+        "flows": [
+          "4-bit",
+          "$"
+        ]
+      },
+      {
+        "title": "Μοχλός 2: ένα μικρό μοντέλο μαντεύει, το μεγάλο ελέγχει",
+        "text": [
+          "Στο <b>speculative decoding</b> ένα μικρό draft model μαντεύει τα επόμενα 4 tokens. Το μοντέλο 70B τα ελέγχει και τα 4 σε ένα πέρασμα και κρατά το σωστό πρόθεμα, διορθώνοντας μόνο του την πρώτη αστοχία.",
+          "Εδώ πετυχαίνουν περίπου 3 στις 4 μαντεψιές, οπότε το decode τρέχει ≈ 2× γρηγορότερα. Το κείμενο είναι ίδιο με αυτό που θα έγραφε μόνο του το μεγάλο μοντέλο."
+        ],
+        "subs": {
+          "lat": "TTFT 1.5 s, σύνολο 4.5 s"
+        },
+        "metrics": [
+          {
+            "label": "Ανά token",
+            "value": "20 → 10 ms"
+          },
+          {
+            "label": "Σύνολο",
+            "value": "4.5 s"
+          }
+        ],
+        "flows": [
+          "4 μαντεψιές",
+          "κράτα 3 + 1"
+        ],
+        "callout": "\"your flight to Lisbon\" ✓✓✓ ✗ → κράτα 3, διόρθωσε 1"
+      },
+      {
+        "title": "Μοχλός 3: το FlashAttention κρατά το attention on-chip",
+        "text": [
+          "Το attention συγκρίνει κάθε token του prompt με κάθε άλλο: 8,000 tokens σημαίνουν 64 εκατομμύρια scores ανά head. Ο απλός κώδικας τα γράφει όλα στη μνήμη της GPU και τα ξαναδιαβάζει.",
+          "Το <b>FlashAttention</b> τα υπολογίζει σε μικρά tiles μέσα σε γρήγορη on-chip μνήμη και δεν αποθηκεύει ποτέ ολόκληρο τον πίνακα. Ίδια μαθηματικά, πολύ λιγότερη κίνηση στη μνήμη, οπότε το prefill γίνεται γρηγορότερο."
+        ],
+        "subs": {
+          "lat": "TTFT 1.0 s, σύνολο 4.0 s"
+        },
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "1.5 → 1.0 s"
+          },
+          {
+            "label": "Σύνολο",
+            "value": "4.0 s"
+          }
+        ],
+        "flows": [
+          "tile",
+          "1.0 s"
+        ]
+      },
+      {
+        "title": "Μοχλός 4: μην ξαναδιαβάζεις ποτέ το κοινό prompt",
+        "text": [
+          "Τα πρώτα 3,000 tokens κάθε prompt είναι οι ίδιες πολιτικές κρατήσεων. Με <b>prefix caching</b>, ο server κρατά το KV cache τους μετά το πρώτο αίτημα, και τα επόμενα αιτήματα επεξεργάζονται μόνο τα 5,000 νέα tokens.",
+          "Στον δικό σου server ένα αντίγραφο στο cache εξυπηρετεί κάθε υπάλληλο, όλη τη μέρα."
+        ],
+        "takeaway": "Ίδιο prefix σε κάθε αίτημα; Κάν' το cache μία φορά.",
+        "subs": {
+          "lat": "TTFT 0.6 s, σύνολο 3.6 s"
+        },
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "0.6 s"
+          },
+          {
+            "label": "Σύνολο",
+            "value": "3.6 s"
+          }
+        ],
+        "flows": [
+          "req",
+          "KV 3k"
+        ]
+      },
+      {
+        "title": "Ποιος μοχλός για ποιο παράπονο",
+        "text": [
+          "«Ο λογαριασμός είναι πολύ μεγάλος» ή «δεν χωράει»: quantization. «Οι απαντήσεις γράφονται αργά»: speculative decoding. «Τα μεγάλα έγγραφα είναι αργά»: FlashAttention. «Η πρώτη λέξη αργεί πολύ» με κοινό prompt: prefix caching.",
+          "Engines όπως το vLLM προσφέρουν και τα τέσσερα. Η δουλειά σου: <b>μέτρα πρώτα</b>, μετά τράβα τον σωστό."
+        ],
+        "takeaway": "Μέτρα TTFT, συνολικό χρόνο και κόστος, μετά τράβα τον μοχλό που κινεί τον αριθμό που πονάει.",
+        "metrics": [
+          {
+            "label": "Σύνολο",
+            "value": "10.5 → 3.6 s"
+          },
+          {
+            "label": "TTFT",
+            "value": "1.5 → 0.6 s"
+          },
+          {
+            "label": "Κόστος",
+            "value": "$3,600 → $1,800/μήνα"
+          }
+        ],
+        "flows": [
+          "4-bit",
+          "4 μαντεψιές",
+          "tile",
+          "KV 3k"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Το self-hosted μοντέλο μιας δικηγορικής εταιρείας δείχνει την πρώτη λέξη σε 0.3 s, αλλά οι περιλήψεις συμβάσεων 600 tokens θέλουν 15 s για να τελειώσουν. Το budget για GPUs είναι ΟΚ. Ποιος μοχλός πρώτα;",
+        "options": [
+          "Prefix caching",
+          "FlashAttention",
+          "Speculative decoding",
+          "Μεγαλύτερο system prompt"
+        ],
+        "why": "Ο χρόνος είναι στο decode, ένα token ανά πέρασμα. Το speculative decoding βγάζει αρκετά tokens ανά πέρασμα του μεγάλου μοντέλου, με το ίδιο output."
+      },
+      {
+        "q": "Τα 50 εσωτερικά bots μιας τράπεζας ξεκινούν όλα με το ίδιο compliance prompt 5,000 tokens, και το πρώτο token θέλει 2 s. Τι βοηθά περισσότερο;",
+        "options": [
+          "Prefix caching",
+          "Quantization σε 4-bit",
+          "Speculative decoding",
+          "Να ζητάς πιο σύντομες απαντήσεις"
+        ],
+        "why": "Αργό πρώτο token συν ίδιο μεγάλο prefix σημαίνει επαναλαμβανόμενη δουλειά prefill. Αν κάνεις cache το KV του prefix, την παρακάμπτεις σε κάθε αίτημα."
+      }
+    ]
+  },
+  "inference-engines": {
+    "title": "Διάλεξε inference engine ανάλογα με το πού τρέχει",
+    "summary": "Μια εταιρεία ηλεκτρισμού σερβίρει ένα μοντέλο 8B με τρεις τρόπους: llama.cpp σε offline laptop, SGLang για agents με κοινό prompt, TensorRT-LLM για την κίνηση στις καταιγίδες.",
+    "nodes": {
+      "rule": {
+        "label": "Ρώτα πρώτα",
+        "sub": "Hardware; Κίνηση; Δεξιότητες ομάδας;"
+      },
+      "model": {
+        "label": "Grid-assist 8B",
+        "sub": "fine-tuned · 16 GB σε 16-bit"
+      },
+      "build": {
+        "label": "Engine build",
+        "sub": "ενώνει kernels, FP8",
+        "tag": "compile step"
+      },
+      "llama": {
+        "label": "llama.cpp",
+        "sub": "4-bit GGUF · 4.9 GB",
+        "tag": "engine"
+      },
+      "sglang": {
+        "label": "SGLang",
+        "sub": "RadixAttention prefix cache",
+        "tag": "engine"
+      },
+      "trt": {
+        "label": "TensorRT-LLM",
+        "sub": "χτισμένο για H100 · FP8",
+        "tag": "engine"
+      },
+      "tech": {
+        "label": "Τεχνικός πεδίου",
+        "sub": "laptop, χωρίς internet",
+        "tag": "offline"
+      },
+      "agents": {
+        "label": "Πλατφόρμα agents",
+        "sub": "40 agents, ίδιο prompt 3k",
+        "tag": "εσωτερικό"
+      },
+      "pub": {
+        "label": "Chat διακοπών",
+        "sub": "αιχμές: 2,000 χρήστες",
+        "tag": "δημόσιο"
+      }
+    },
+    "edges": {
+      "d-tech": "offline",
+      "d-ag": "πολλοί agents",
+      "d-pub": "αιχμές",
+      "m-l": "GGUF, 4.9 GB",
+      "m-s": "βάρη",
+      "b-t": "engine"
+    },
+    "steps": [
+      {
+        "title": "Ένα μοντέλο, τρία μέρη να τρέξει",
+        "text": [
+          "Μια εταιρεία ηλεκτρισμού έκανε fine-tune ένα μοντέλο 8B στα εγχειρίδια επισκευών της. Το θέλει σε τρία μέρη: στα laptops των τεχνικών σε υποσταθμούς χωρίς σήμα, σε 40 εσωτερικούς agents και σε ένα δημόσιο chat για διακοπές ρεύματος που εκτοξεύεται στις καταιγίδες.",
+          "Το <b>inference engine</b> είναι το software που φορτώνει τα βάρη και σερβίρει tokens. Κανένα engine δεν ταιριάζει και στα τρία."
+        ],
+        "takeaway": "Ίδια βάρη, διαφορετικά engines: διάλεξε ανάλογα με το πού τρέχει.",
+        "metrics": [
+          {
+            "label": "Μοντέλο",
+            "value": "8B · 16 GB"
+          },
+          {
+            "label": "Deployments",
+            "value": "3"
+          }
+        ],
+        "flows": [
+          "?",
+          "?",
+          "?"
+        ]
+      },
+      {
+        "title": "Laptop, χωρίς internet: llama.cpp",
+        "text": [
+          "Στον υποσταθμό δεν υπάρχει cloud. Το llama.cpp τρέχει στη CPU ή στο Apple silicon του laptop από ένα αρχείο <b>GGUF</b>: τα βάρη με quantization στα 4 bits, από 16 GB σε περίπου 4.9 GB.",
+          "Ένας τεχνικός παίρνει περίπου 25 tokens το δευτερόλεπτο, εντελώς offline. Τέλειο για έναν χρήστη, όχι φτιαγμένο για εκατοντάδες."
+        ],
+        "subs": {
+          "tech": "≈ 25 tok/s · 1 χρήστης"
+        },
+        "metrics": [
+          {
+            "label": "Ταχύτητα",
+            "value": "≈ 25 tok/s"
+          },
+          {
+            "label": "Χρήστες",
+            "value": "1"
+          },
+          {
+            "label": "Δίκτυο",
+            "value": "δεν χρειάζεται"
+          }
+        ],
+        "flows": [
+          null,
+          "tok"
+        ],
+        "callout": "«Εδώ δεν έχει σήμα, κι όμως απαντά.»"
+      },
+      {
+        "title": "40 agents, ένα κοινό prompt: SGLang",
+        "text": [
+          "Κάθε κλήση agent ξεκινά με τα ίδια 3,000 tokens κανόνων και tool schemas, συν περίπου 200 νέα. Το <b>RadixAttention</b> του SGLang κρατά τα prefixes σε ένα δέντρο από KV cache, οπότε κάθε κλήση ξαναχρησιμοποιεί τα κοινά 3,000 και κάνει prefill μόνο τα 200 της.",
+          "Το γρήγορο constrained decoding του κρατά επίσης έγκυρο το JSON των agents."
+        ],
+        "takeaway": "Πολλές κλήσεις με κοινό prefix; Χρησιμοποίησε ένα engine που το ξαναχρησιμοποιεί.",
+        "subs": {
+          "agents": "≈ 4,000 tok/s · 40 agents"
+        },
+        "metrics": [
+          {
+            "label": "Prefill ανά κλήση",
+            "value": "3,200 → 200 tok"
+          },
+          {
+            "label": "Throughput",
+            "value": "≈ 4,000 tok/s"
+          }
+        ],
+        "flows": [
+          "req",
+          "JSON"
+        ],
+        "callout": "3,000 από 3,200 tokens ήδη στο cache"
+      },
+      {
+        "title": "Νύχτα καταιγίδας: compile με TensorRT-LLM",
+        "text": [
+          "Όταν χτυπά καταιγίδα, το δημόσιο chat εκτοξεύεται στους 2,000 χρήστες σε ένα σταθερό στόλο 4 H100 GPUs. Το TensorRT-LLM, ο compiler της NVIDIA, τρέχει ένα <b>engine build</b> για αυτή ακριβώς τη GPU.",
+          "Ενώνει πολλές μικρές λειτουργίες της GPU σε λιγότερα kernels και αποθηκεύει τα βάρη σε FP8, μειώνοντάς τα στο μισό, περίπου 8 GB."
+        ],
+        "metrics": [
+          {
+            "label": "GPUs",
+            "value": "4 × H100"
+          },
+          {
+            "label": "Βάρη",
+            "value": "16 → 8 GB (FP8)"
+          }
+        ],
+        "flows": [
+          "βάρη",
+          "H100 engine"
+        ]
+      },
+      {
+        "title": "Κορυφαίο throughput, περισσότερη δουλειά ops",
+        "text": [
+          "Το compiled engine στέλνει περίπου 24,000 tokens το δευτερόλεπτο σε 2,000 χρήστες, γύρω στο 30% περισσότερο από ένα default setup στις ίδιες κάρτες.",
+          "Η τιμή: ένα νέο fine-tune, ένας νέος τύπος GPU ή ένα upgrade του engine σημαίνει το καθένα <b>rebuild</b> και νέο test. Πες στον πελάτη ότι χρειάζεται μια ομάδα άνετη με τα εργαλεία της NVIDIA."
+        ],
+        "subs": {
+          "pub": "≈ 24,000 tok/s · 2,000 χρήστες"
+        },
+        "metrics": [
+          {
+            "label": "Throughput",
+            "value": "≈ 24,000 tok/s"
+          },
+          {
+            "label": "Κόπος ops",
+            "value": "υψηλός"
+          }
+        ],
+        "flows": [
+          "tok",
+          "v2"
+        ],
+        "callout": "Νέα βάρη ή νέα GPU = rebuild"
+      },
+      {
+        "title": "Διάλεξε με βάση hardware, κίνηση και ομάδα",
+        "text": [
+          "Ίδιο μοντέλο 8B, τρία engines. Πριν προτείνεις ένα, ρώτα τον πελάτη για <b>hardware, κίνηση και ομάδα</b>: σε τι τρέχει, πόσοι χρήστες και πόσο κοινό prompt, και ποιος θα το λειτουργεί.",
+          "Αν τίποτα δεν δείχνει κάπου ιδιαίτερα, το vLLM είναι η συνηθισμένη default επιλογή. Μετά κάνε benchmark στα δικά τους prompts."
+        ],
+        "takeaway": "Διάλεξε engine ανάλογα με το hardware, την κίνηση και την ομάδα που θα το τρέχει.",
+        "metrics": [
+          {
+            "label": "Laptop",
+            "value": "25 tok/s · 1"
+          },
+          {
+            "label": "Agents",
+            "value": "4k tok/s · 40"
+          },
+          {
+            "label": "Δημόσιο",
+            "value": "24k tok/s · 2,000"
+          }
+        ],
+        "flows": [
+          "25",
+          "4k",
+          "24k"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Μια εταιρεία εξόρυξης θέλει το μοντέλο 8B της σε ανθεκτικά laptops βαθιά μέσα σε ορυχείο χωρίς δίκτυο, έναν επιθεωρητή ανά laptop. Ποιο engine ταιριάζει;",
+        "options": [
+          "TensorRT-LLM σε στόλο H100",
+          "SGLang, για επαναχρήση prefix",
+          "llama.cpp με αρχείο GGUF 4-bit",
+          "Οποιοδήποτε engine, αρκεί να κάνει streaming"
+        ],
+        "why": "Offline, ένας χρήστης, μέτριο hardware: το llama.cpp τρέχει τοπικά ένα μοντέλο GGUF με quantization σε CPU ή Apple silicon. Τα server engines προϋποθέτουν ένα μηχάνημα με GPU και πολλούς χρήστες."
+      },
+      {
+        "q": "Μια δικηγορική εταιρεία τρέχει 200 review agents που ξεκινούν όλοι με τις ίδιες οδηγίες 5,000 tokens, σε νοικιασμένες GPUs που αλλάζουν τύπο κάθε λίγους μήνες. Καλύτερη πρώτη επιλογή;",
+        "options": [
+          "SGLang, ώστε να ξαναχρησιμοποιείται το κοινό prefix των 5,000 tokens",
+          "TensorRT-LLM, για το υψηλότερο throughput",
+          "llama.cpp στο laptop κάθε δικηγόρου"
+        ],
+        "why": "Το κοινό prefix είναι το μεγάλο κέρδος, και το SGLang το ξαναχρησιμοποιεί χωρίς build ανά GPU. Οι συχνές αλλαγές τύπου GPU θα σήμαιναν συχνά rebuilds του TensorRT-LLM."
+      }
+    ]
+  },
   "api-vs-self-host-cost": {
     "title": "API ή self-hosted; Quantization και κόστος ανά αίτημα",
     "summary": "Υπολόγισε το κόστος ενός αιτήματος, και μετά αποφάσισε πότε αξίζει το quantization και να τρέχεις μόνος σου ένα open μοντέλο.",
@@ -511,7 +976,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Διάλεξε το engine για τη δουλειά",
         "text": [
-          "Για πολλούς ταυτόχρονους χρήστες, χρησιμοποίησε ένα serving engine φτιαγμένο για throughput: vLLM, SGLang ή TensorRT-LLM, με paged attention και continuous batching.",
+          "Για πολλούς ταυτόχρονους χρήστες, χρησιμοποίησε ένα από τα throughput engines του προηγούμενου μαθήματος, όπως το vLLM.",
           "Για ένα demo σε laptop σε συνάντηση με πελάτη χωρίς internet, το Ollama τρέχει ένα quantized αρχείο GGUF μέσω llama.cpp σε CPU ή μικρή GPU. Τέλειο για έναν άνθρωπο, όχι για 2 εκατομμύρια αιτήματα."
         ],
         "takeaway": "Κόψε πρώτα tokens· κάνε self-host όταν ο όγκος ή οι κανόνες δεδομένων το δικαιολογούν· ξαναέλεγχε πάντα την ποιότητα.",
