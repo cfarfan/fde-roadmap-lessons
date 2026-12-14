@@ -230,6 +230,7 @@ window.LESSONS.push({
   readMore: [
     { title: 'How does the Context Window work?', url: 'https://outcomeschool.com/blog/context-window' },
     { title: 'What is the Lost in the Middle Problem in LLMs?', url: 'https://outcomeschool.com/blog/lost-in-the-middle-problem-in-llms' },
+    { title: 'Why is the context window limited in LLMs?', url: 'https://www.youtube.com/watch?v=CGIhxIaOg3M' },
     { title: 'What is Self Attention in Transformers?', url: 'https://outcomeschool.com/blog/self-attention-in-transformers' },
     { title: 'What are Embeddings?', url: 'https://outcomeschool.com/blog/what-are-embeddings' },
   ],
