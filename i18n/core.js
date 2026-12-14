@@ -19,6 +19,7 @@
     { code: 'de', name: 'Deutsch' },
     { code: 'fr', name: 'Français' },
     { code: 'it', name: 'Italiano' },
+    { code: 'nl', name: 'Nederlands' },
     { code: 'ja', name: '日本語' },
   ];
 
