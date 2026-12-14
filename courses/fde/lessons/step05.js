@@ -459,6 +459,7 @@ window.LESSONS.push({
     },
   ],
   readMore: [
+    { title: 'Agentic RAG Explained', url: 'https://www.youtube.com/watch?v=6nSegpuWJVw' },
     { title: 'How do Query Rewriting and Multi-Query Retrieval work?', url: 'https://outcomeschool.com/blog/how-do-query-rewriting-and-multi-query-retrieval-work' },
     { title: 'How does HyDE work in RAG?', url: 'https://outcomeschool.com/blog/how-does-hyde-work' },
     { title: 'What is Agentic RAG?', url: 'https://outcomeschool.com/blog/agentic-rag' },
