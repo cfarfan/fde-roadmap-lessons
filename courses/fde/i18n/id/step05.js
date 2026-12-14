@@ -170,6 +170,274 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "embedding-models-ann-hnsw": {
+    "title": "Model embedding dan vector search cepat (ANN, HNSW)",
+    "summary": "Jaringan servis HP mencari di 5 juta chunk lewat teks atau foto: bagaimana model embedding mempelajari ruangnya, dan bagaimana HNSW menemukan chunk terdekat dalam 5 ms, bukan 400.",
+    "nodes": {
+      "pairs": {
+        "label": "Pasangan cocok",
+        "sub": "pertanyaan ↔ jawabannya",
+        "tag": "data training"
+      },
+      "q": {
+        "label": "Teknisi",
+        "sub": "\"garis hijau setelah jatuh\""
+      },
+      "photo": {
+        "label": "Foto HP",
+        "sub": "layar retak, tanpa teks",
+        "tag": "query foto"
+      },
+      "enc": {
+        "label": "Model embedding",
+        "sub": "encoder · 1 vektor per teks"
+      },
+      "vdb": {
+        "label": "Vector database",
+        "sub": "5,000,000 vektor",
+        "tag": "vector db"
+      },
+      "a2": {
+        "label": "Titik masuk",
+        "sub": "\"servis HP\"",
+        "tag": "vektor"
+      },
+      "b2": {
+        "label": "Hub layar",
+        "sub": "\"masalah layar\"",
+        "tag": "vektor"
+      },
+      "b1": {
+        "label": "Hub layar",
+        "sub": "vektor yang sama",
+        "tag": "vektor"
+      },
+      "c1": {
+        "label": "Kerusakan OLED",
+        "sub": "\"garis, kedip\"",
+        "tag": "vektor"
+      },
+      "c0": {
+        "label": "Kerusakan OLED",
+        "sub": "link pendek",
+        "tag": "vektor"
+      },
+      "d0": {
+        "label": "Panduan 4471",
+        "sub": "ganti panel OLED",
+        "tag": "terdekat"
+      },
+      "knobs": {
+        "label": "Setelan index",
+        "sub": "M 16 · ef 100"
+      }
+    },
+    "edges": {
+      "a-b": "lompatan jauh",
+      "b-c": "loncat",
+      "c-d": "langkah halus"
+    },
+    "groups": {
+      "l2": "Layer 2 · jarang, lompatan jauh",
+      "l1": "Layer 1 · lebih padat",
+      "l0": "Layer 0 · lengkap"
+    },
+    "steps": [
+      {
+        "title": "5 juta chunk, satu pertanyaan",
+        "text": [
+          "Sebuah jaringan servis HP ingin 600 tokonya bisa mencari di 5 juta chunk panduan servis dan tiket lama. Seorang teknisi mengetik \"garis hijau setelah jatuh\".",
+          "Kamu sudah bertemu vektor di Langkah 2. Mesin yang membuatnya adalah <b>encoder</b>: transformer yang membaca seluruh teks dan mengeluarkan satu vektor, 1,024 angka, per chunk atau query."
+        ],
+        "metrics": [
+          {
+            "label": "Chunk",
+            "value": "5,000,000"
+          },
+          {
+            "label": "Angka per vektor",
+            "value": "1,024"
+          }
+        ],
+        "flows": [
+          "teks",
+          "1,024 angka"
+        ]
+      },
+      {
+        "title": "Cara ia belajar: pasangan yang cocok",
+        "text": [
+          "Tidak ada yang mengatur angka-angka itu dengan tangan. Encoder dilatih dengan jutaan pasangan cocok, misalnya pertanyaan dan artikel yang menjawabnya. <b>Contrastive training</b> ini menarik tiap pasangan berdekatan dan mendorong yang tidak cocok saling menjauh.",
+          "Jadi query dan chunk harus memakai model yang sama: model lain punya ruang yang berbeda. Ganti model berarti meng-embed ulang kelima juta chunk."
+        ],
+        "takeaway": "Satu model untuk chunk dan query. Ganti model, embed ulang semuanya.",
+        "flows": [
+          "cocok → dekat",
+          "tak cocok → jauh"
+        ],
+        "callout": "\"garis di layar setelah jatuh\" ↔ \"penggantian panel OLED\""
+      },
+      {
+        "title": "Foto pun bisa jadi query",
+        "text": [
+          "Sekarang teknisi cukup memotret HP yang retak. Model <b>image embedding</b>, yang dilatih dengan foto berpasangan caption, menaruh gambar dan teks di satu ruang yang sama.",
+          "Vektor foto itu mendarat di dekat teks Panduan 4471, \"ganti panel OLED\", jadi panduan yang tepat muncul tanpa satu kata pun diketik."
+        ],
+        "metrics": [
+          {
+            "label": "Query",
+            "value": "foto"
+          },
+          {
+            "label": "Hasil teratas",
+            "value": "Panduan 4471"
+          }
+        ],
+        "flows": [
+          "foto",
+          "vektor"
+        ],
+        "callout": "Hasil teratas: Panduan 4471, ganti panel OLED"
+      },
+      {
+        "title": "Exact search membaca setiap vektor",
+        "text": [
+          "\"Terdekat\" menyembunyikan biaya. <b>Exact search</b> (brute force) membandingkan query dengan kelima juta vektor: sekitar 5 miliar perkalian, di setiap query.",
+          "Hasilnya sempurna, dan butuh sekitar 400 ms. Dengan 600 toko mencari bersamaan, request mengantre dan asisten terasa lambat."
+        ],
+        "subs": {
+          "vdb": "cek semua 5,000,000"
+        },
+        "metrics": [
+          {
+            "label": "Vektor dicek",
+            "value": "5,000,000"
+          },
+          {
+            "label": "Latensi",
+            "value": "≈ 400 ms"
+          },
+          {
+            "label": "Recall",
+            "value": "100 %"
+          }
+        ],
+        "flows": [
+          "query"
+        ],
+        "callout": "5,000,000 × 1,024 ≈ 5 miliar perkalian"
+      },
+      {
+        "title": "Approximate: lewati hampir semuanya",
+        "text": [
+          "Pencarian <b>approximate nearest neighbor</b> (ANN) membangun index sekali, lalu hanya mengecek beberapa ribu vektor yang menjanjikan per query.",
+          "Ia bisa melewatkan tetangga sebenarnya: dari 100 teratas yang asli, ia menemukan sekitar 98. Sebagai gantinya, satu pencarian butuh sekitar 5 ms, bukan 400. Untuk asisten servis, tukar-tambah itu mudah."
+        ],
+        "takeaway": "ANN mengorbankan sedikit recall demi banyak kecepatan.",
+        "subs": {
+          "vdb": "index ANN · cek ≈ 2,000"
+        },
+        "metrics": [
+          {
+            "label": "Vektor dicek",
+            "value": "≈ 2,000"
+          },
+          {
+            "label": "Latensi",
+            "value": "≈ 5 ms"
+          },
+          {
+            "label": "Recall",
+            "value": "≈ 98 %"
+          }
+        ],
+        "flows": [
+          "query"
+        ]
+      },
+      {
+        "title": "HNSW: zoom in, layer demi layer",
+        "text": [
+          "Index ANN yang paling umum adalah <b>HNSW</b>, sebuah graf berlapis. Layer atas yang jarang menghubungkan sedikit vektor dengan lompatan jauh; layer bawah memuat kelima juta vektor dengan link pendek.",
+          "Query mulai dari titik masuk, loncat ke tetangga mana pun yang lebih dekat, dan turun satu layer saat tidak ada lagi. Setiap layer mempersempit pencarian."
+        ],
+        "takeaway": "Lompatan jauh di atas, langkah halus di bawah.",
+        "metrics": [
+          {
+            "label": "Vektor dicek",
+            "value": "≈ 2,000"
+          },
+          {
+            "label": "Latensi",
+            "value": "≈ 5 ms"
+          }
+        ],
+        "flows": [
+          "query",
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "title": "Setel dengan query asli pelanggan",
+        "text": [
+          "Dua tuas mengatur tukar-tambahnya: <code>M</code>, link per vektor (lebih banyak memori, jalur lebih baik), dan <code>ef</code>, kandidat yang disimpan saat mencari (lebih lambat, recall lebih tinggi).",
+          "Ukur <b>recall@k</b>: dari 10 teratas exact search, berapa yang dikembalikan HNSW? Jalankan 500 query asli dengan kedua cara, lalu pilih <code>ef</code> terkecil yang melewati target, di sini 97 %."
+        ],
+        "takeaway": "Jangan pernah rilis dengan setelan default index: uji recall@k pada query asli dan pilih setelannya.",
+        "subs": {
+          "knobs": "M 16 · ef 100 → recall@10 98 %"
+        },
+        "metrics": [
+          {
+            "label": "ef 40",
+            "value": "91 % · 2 ms"
+          },
+          {
+            "label": "ef 100",
+            "value": "98 % · 5 ms"
+          },
+          {
+            "label": "ef 400",
+            "value": "99.6 % · 14 ms"
+          }
+        ],
+        "flows": [
+          "ef 100",
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Sebuah bank tetap memakai 2 juta vektor tersimpannya, tapi mulai meng-embed query dengan model baru yang lebih bagus. Apa yang terjadi pada pencarian?",
+        "options": [
+          "Hasil membaik, karena model query-nya lebih bagus",
+          "Hanya latensi yang berubah; hasilnya tetap sama",
+          "Hasil jadi kebanyakan tidak relevan: vektor query dan chunk tidak lagi berbagi ruang",
+          "Recall@10 naik karena ANN memang approximate"
+        ],
+        "why": "Setiap model punya koordinatnya sendiri. Query dan chunk harus berasal dari model yang sama, jadi ganti model berarti meng-embed ulang seluruh koleksi."
+      },
+      {
+        "q": "Pencarian HNSW sebuah retailer menjawab dalam 3 ms, tapi recall@10 pada 500 query uji hanya 88 %. Targetnya 97 % dan latensi boleh naik sampai 20 ms. Apa yang kamu coba dulu?",
+        "options": [
+          "Naikkan ef dan ukur ulang recall@10",
+          "Beralih ke exact search atas semua vektor",
+          "Pecah ulang semua dokumen jadi bagian lebih kecil",
+          "Kembalikan 5 teratas, bukan 10 teratas"
+        ],
+        "why": "ef mengatur berapa kandidat yang disimpan pencarian. Masih ada ruang latensi, jadi tukar sebagian untuk recall, dan pastikan dengan query uji yang sama."
+      }
+    ]
+  },
   "chunking-strategies": {
     "title": "Chunking: cara memecah menentukan apa yang ditemukan",
     "summary": "Perbaiki asisten bank yang mengutip biaya kartu yang salah dengan mengubah cara dokumen dipotong.",
@@ -351,6 +619,265 @@ Object.assign(FR_I18N.lessons, {
           "Kembalikan 20 chunk teratas, bukan 5"
         ],
         "why": "Chunk itu sendiri kehilangan informasi yang mengidentifikasinya. Chunking yang sadar struktur dan contextual retrieval mengembalikan informasi itu ke dalam chunk."
+      }
+    ]
+  },
+  "inverted-index-colbert": {
+    "title": "Dua cara lain untuk mencocokkan: inverted index dan ColBERT",
+    "summary": "Retailer suku cadang mobil menemukan SKU persis dalam milidetik dengan inverted index, dan pertanyaan yang samar dengan vektor per token, dengan harga penyimpanan.",
+    "nodes": {
+      "clerk": {
+        "label": "Petugas kasir",
+        "sub": "\"BP-7731 kampas belakang\""
+      },
+      "store": {
+        "label": "Semua chunk",
+        "sub": "5,000,000 chunk"
+      },
+      "t1": {
+        "label": "bp-7731",
+        "sub": "3 id: 18802, 55410, 90233",
+        "tag": "posting list"
+      },
+      "t2": {
+        "label": "belakang",
+        "sub": "410,000 id",
+        "tag": "posting list"
+      },
+      "t3": {
+        "label": "kampas",
+        "sub": "96,000 id",
+        "tag": "posting list"
+      },
+      "res": {
+        "label": "Hasil cocok",
+        "sub": "chunk 18802, 90233"
+      },
+      "mech": {
+        "label": "Mekanik",
+        "sub": "\"kampas belakang anti decit\""
+      },
+      "vec": {
+        "label": "Chunk 4021",
+        "sub": "380 token → 1 vektor"
+      },
+      "qt1": {
+        "label": "belakang",
+        "sub": "128 angka",
+        "tag": "token query"
+      },
+      "qt2": {
+        "label": "kampas",
+        "sub": "128 angka",
+        "tag": "token query"
+      },
+      "qt3": {
+        "label": "decit",
+        "sub": "128 angka",
+        "tag": "token query"
+      },
+      "dt1": {
+        "label": "belakang",
+        "sub": "128 angka",
+        "tag": "token chunk"
+      },
+      "dt2": {
+        "label": "kampas",
+        "sub": "128 angka",
+        "tag": "token chunk"
+      },
+      "dt3": {
+        "label": "keramik",
+        "sub": "128 angka",
+        "tag": "token chunk"
+      },
+      "dt4": {
+        "label": "bunyi",
+        "sub": "128 angka",
+        "tag": "token chunk"
+      },
+      "score": {
+        "label": "Skor chunk",
+        "sub": "0.97 + 0.95 + 0.81 = 2.73"
+      },
+      "disk": {
+        "label": "Ukuran index",
+        "sub": "≈ 380 GB mentah"
+      }
+    },
+    "edges": {
+      "c-s": "baca tiap chunk",
+      "c-2": "cari",
+      "2-r": "irisan",
+      "m-v": "cosine 0.62",
+      "x1": "0.97",
+      "x2": "0.95",
+      "x3": "0.81"
+    },
+    "groups": {
+      "qg": "Query · 3 vektor",
+      "dg": "Chunk 4021 · 380 vektor"
+    },
+    "steps": [
+      {
+        "title": "Membaca 5 juta chunk per pertanyaan",
+        "text": [
+          "Sebuah retailer suku cadang mobil meng-index 5 juta chunk katalog dan panduan kecocokan part. Seorang petugas mengetik \"BP-7731 kampas belakang\".",
+          "Cara naif mencari kata persis adalah membaca setiap chunk dan mengeceknya. Itu butuh sekitar 4 detik per pencarian, dan di kasir ada antrean. Keyword search pasti melakukan sesuatu yang lebih cerdas."
+        ],
+        "metrics": [
+          {
+            "label": "Chunk",
+            "value": "5,000,000"
+          },
+          {
+            "label": "Scan penuh",
+            "value": "≈ 4 dtk"
+          }
+        ],
+        "flows": [
+          "scan"
+        ]
+      },
+      {
+        "title": "Balik: kata → daftar chunk",
+        "text": [
+          "Saat indexing, bangun <b>inverted index</b>: kamus dari setiap kata ke id chunk yang memuatnya. Ini indeks di belakang buku, bukan bukunya.",
+          "Sekarang query cukup melakukan tiga pencarian kamus, satu per kata, dan tidak pernah membuka chunk."
+        ],
+        "metrics": [
+          {
+            "label": "Lookup",
+            "value": "3"
+          },
+          {
+            "label": "Chunk dibuka",
+            "value": "0"
+          }
+        ],
+        "flows": [
+          "bp-7731",
+          "belakang",
+          "kampas"
+        ]
+      },
+      {
+        "title": "Iris daftarnya, mulai dari yang terpendek",
+        "text": [
+          "Daftar id setiap kata adalah <b>posting list</b>-nya. \"bp-7731\" hanya punya 3 id, jadi cukup cek 3 itu terhadap daftar \"belakang\" dan \"kampas\". Dua yang lolos: chunk 18802 dan 90233.",
+          "Jelaskan ke pelanggan: inilah kenapa BM25 jitu untuk SKU, kode, dan nama, dalam sekitar 3 ms."
+        ],
+        "takeaway": "ID persis, kode, nama: inverted index menemukannya dengan cepat dan tak pernah melewatkan yang cocok.",
+        "metrics": [
+          {
+            "label": "Scan penuh",
+            "value": "≈ 4 dtk"
+          },
+          {
+            "label": "Lookup index",
+            "value": "≈ 3 ms"
+          }
+        ],
+        "flows": [
+          "3 id",
+          null,
+          null
+        ]
+      },
+      {
+        "title": "\"Anti decit\": tidak ada kata yang sama",
+        "text": [
+          "Seorang mekanik mencari \"kampas belakang anti decit\". Chunk yang benar berbunyi \"senyawa keramik meredam bunyi rem di as belakang\": tidak ada kata \"decit\", jadi keyword search melewatkannya.",
+          "Vector search mencoba, tapi chunk 4021 dipadatkan menjadi <b>satu vektor</b> untuk 380 token. Detail soal bunyi kabur di antara topik lain, dan chunk itu mendarat di peringkat 23."
+        ],
+        "metrics": [
+          {
+            "label": "Peringkat chunk 4021",
+            "value": "#23"
+          }
+        ],
+        "flows": [
+          "vektor query"
+        ],
+        "callout": "\"...senyawa keramik meredam bunyi rem di as belakang...\""
+      },
+      {
+        "title": "Simpan satu vektor per token",
+        "text": [
+          "ColBERT menjaga detailnya: ia menyimpan satu vektor kecil (128 angka) untuk setiap token chunk, masing-masing dibentuk oleh kata-kata di sekitarnya. Query juga mendapat satu per token.",
+          "Query dan chunk tetap terpisah sampai waktu pencarian. Itulah <b>late interaction</b>: keduanya baru bertemu di akhir."
+        ],
+        "metrics": [
+          {
+            "label": "Vektor chunk 4021",
+            "value": "1 → 380"
+          }
+        ]
+      },
+      {
+        "title": "Tiap token query mencari pasangan terbaiknya",
+        "text": [
+          "Untuk setiap token query, ambil kemiripan tertingginya dengan token chunk mana pun. Itulah <b>MaxSim</b>. \"decit\" mendapat 0.81 terhadap \"bunyi\", pasangan terbaiknya, dan hanya 0.41 terhadap \"keramik\".",
+          "Jumlahkan tiga skor terbaik: 2.73. Setiap kata dalam pertanyaan harus tertutup di suatu tempat, jadi chunk 4021 naik dari #23 ke #2."
+        ],
+        "takeaway": "Late interaction: skor = jumlah, atas token query, dari token chunk yang paling cocok.",
+        "metrics": [
+          {
+            "label": "Skor chunk",
+            "value": "2.73"
+          },
+          {
+            "label": "Peringkat chunk 4021",
+            "value": "#23 → #2"
+          }
+        ]
+      },
+      {
+        "title": "Tagihan penyimpanan",
+        "text": [
+          "Presisi ada harganya. Satu vektor per chunk sekitar 20 GB untuk 5 juta chunk. Satu per token, dengan sekitar 300 token per chunk, sekitar 380 GB. <b>Kompresi</b> vektor token menurunkannya ke sekitar 60 GB.",
+          "Saranmu: inverted index untuk ID persis, late interaction saat nuansa sepadan, vektor tunggal saat anggaran yang menentukan."
+        ],
+        "takeaway": "Kode → inverted index; nuansa → late interaction; selalu hitung biaya index sebelum menjanjikannya.",
+        "subs": {
+          "disk": "≈ 380 GB mentah · ≈ 60 GB terkompresi"
+        },
+        "metrics": [
+          {
+            "label": "1 vektor / chunk",
+            "value": "≈ 20 GB"
+          },
+          {
+            "label": "1 vektor / token",
+            "value": "≈ 380 GB"
+          },
+          {
+            "label": "Terkompresi",
+            "value": "≈ 60 GB"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Jaringan apotek mencari kode obat persis seperti \"NDC 0093-7146\" di 2 juta chunk. Jawaban sering kembali dengan kode yang mirip tapi salah. Apa yang kamu tambahkan dulu?",
+        "options": [
+          "ColBERT, karena lebih presisi daripada vektor tunggal",
+          "Model embedding yang lebih besar",
+          "Inverted index (keyword search) atas chunk-chunk itu",
+          "Overlap yang lebih besar antar-chunk"
+        ],
+        "why": "Identifier persis adalah tujuan inverted index dibuat: posting list untuk kode itu memuat tepat chunk yang mengandungnya, bukan yang mirip."
+      },
+      {
+        "q": "Index vektor tunggal sebuah perusahaan asuransi berukuran 40 GB. Mereka minta beralih ke late interaction \"supaya recall lebih baik\". Apa yang pertama kamu sampaikan?",
+        "options": [
+          "Penyimpanan tumbuh sekitar 10–100×, jadi ukur kenaikan recall dan hitung biaya index dulu",
+          "Ukurannya akan lebih kecil, karena tiap vektor token lebih pendek",
+          "Tidak ada yang berubah kecuali kualitas pencarian",
+          "Ini hanya bekerja dengan keyword query"
+        ],
+        "why": "Vektor per token mengalikan jumlah vektor dengan jumlah token per chunk. Kompresi membantu, tapi tetap biaya nyata yang harus dibenarkan dengan kenaikan yang terukur."
       }
     ]
   },
@@ -705,6 +1232,468 @@ Object.assign(FR_I18N.lessons, {
           "Ia butuh fine-tuning"
         ],
         "why": "Setiap rencana, keputusan pencarian, dan pengecekan adalah satu panggilan model lagi, itulah sebabnya pertanyaan sederhana harus lewat jalur yang lebih murah."
+      }
+    ]
+  },
+  "graphrag-vectorless-rag": {
+    "title": "GraphRAG dan vectorless RAG",
+    "summary": "Pertanyaan sebuah pabrik yang tidak bisa dijawab vector search top-5: ikuti knowledge graph, atau baca daftar isinya.",
+    "nodes": {
+      "team": {
+        "label": "Tim operasional",
+        "sub": "yang bertanya"
+      },
+      "vec": {
+        "label": "Vector search",
+        "sub": "5 chunk teratas",
+        "tag": "vector db"
+      },
+      "docs": {
+        "label": "Dokumen operasional",
+        "sub": "4,200 file",
+        "tag": "data pelanggan"
+      },
+      "ext": {
+        "label": "Ekstraktor LLM",
+        "sub": "sekali baca per dok"
+      },
+      "kg": {
+        "label": "Knowledge graph",
+        "sub": "≈ 50,000 entitas",
+        "tag": "graf"
+      },
+      "ship": {
+        "label": "Kiriman telat",
+        "sub": "12 bulan ini"
+      },
+      "po": {
+        "label": "Pesanan",
+        "sub": "31 terhubung"
+      },
+      "sup": {
+        "label": "Pemasok",
+        "sub": "4 ditemukan"
+      },
+      "comm": {
+        "label": "Komunitas",
+        "sub": "7 klaster, diringkas",
+        "tag": "graf"
+      },
+      "toc": {
+        "label": "Kontrak pasokan",
+        "sub": "280 halaman",
+        "tag": "data pelanggan"
+      },
+      "sec": {
+        "label": "Bagian 14",
+        "sub": "Pengiriman"
+      },
+      "page": {
+        "label": "Halaman 212",
+        "sub": "§14.3 denda telat",
+        "tag": "halaman"
+      }
+    },
+    "edges": {
+      "t-v": "pertanyaan",
+      "d-x": "setiap dok",
+      "x-k": "fakta",
+      "k-s": "mulai di sini",
+      "s-p": "memuat",
+      "p-u": "dipesan dari",
+      "u-t": "jawaban",
+      "k-c": "klaster",
+      "c-t": "ringkasan",
+      "t-c": "baca daftar isi",
+      "c-s": "pilih §14",
+      "s-pg": "buka hlm. 212"
+    },
+    "steps": [
+      {
+        "title": "\"Pemasok mana di balik kiriman yang telat?\"",
+        "text": [
+          "Tim operasional sebuah pabrik punya 4,200 dokumen: log pengiriman, purchase order, email pemasok. Mereka bertanya pemasok mana yang terkait dengan 12 kiriman telat bulan ini.",
+          "Vector search mengembalikan 5 chunk yang paling mirip \"kiriman telat\": semuanya log pengiriman. Nama pemasok ada di purchase order, jadi hanya 1 dari 4 pemasok yang muncul."
+        ],
+        "metrics": [
+          {
+            "label": "Pemasok ditemukan",
+            "value": "1 dari 4"
+          }
+        ],
+        "flows": [
+          "Q"
+        ],
+        "callout": "Top 5: lima log pengiriman, satu nama pemasok"
+      },
+      {
+        "title": "Index sekali: LLM mencatat faktanya",
+        "text": [
+          "Di <b>GraphRAG</b>, LLM membaca setiap dokumen sekali dan mengekstrak entitas serta hubungannya: kiriman SH-1042 memuat pesanan PO-77, PO-77 dipesan dari Nordbolt. Fakta-fakta itu membentuk knowledge graph.",
+          "Inilah harganya: sekitar 4,200 panggilan LLM dan beberapa jam, ≈ $300, sementara embedding biasa hanya ≈ $5."
+        ],
+        "takeaway": "GraphRAG membayar di depan: satu kali baca LLM atas setiap dokumen.",
+        "metrics": [
+          {
+            "label": "Index graf",
+            "value": "≈ $300"
+          },
+          {
+            "label": "Embed saja",
+            "value": "≈ $5"
+          }
+        ],
+        "flows": [
+          "dok",
+          "fakta"
+        ],
+        "callout": "PO-77 → dipesan dari → Nordbolt"
+      },
+      {
+        "title": "Ikuti edge-nya, bukan kemiripannya",
+        "text": [
+          "Sekarang pertanyaannya menjadi jalan-jalan di graf: mulai dari 12 kiriman telat, ikuti \"memuat\" ke 31 pesanan, ikuti \"dipesan dari\" ke 4 pemasok.",
+          "Ini pertanyaan <b>multi-hop</b>: jawabannya menggabungkan fakta dari tiga jenis dokumen. Tidak perlu untung-untungan peringkat; setiap pemasok di jalurnya ditemukan."
+        ],
+        "takeaway": "Pertanyaan yang menghubungkan fakta antar-dokumen mengikuti edge, bukan kemiripan top-5.",
+        "metrics": [
+          {
+            "label": "Pemasok ditemukan",
+            "value": "4 dari 4"
+          }
+        ],
+        "flows": [
+          "12",
+          "31",
+          "4",
+          null
+        ]
+      },
+      {
+        "title": "\"Apa risiko pasokan utama kita?\"",
+        "text": [
+          "COO mengajukan pertanyaan gambaran besar. Tidak ada 5 chunk yang memuat jawabannya. Saat indexing, GraphRAG mengelompokkan entitas yang saling terhubung erat menjadi 7 klaster dan meminta LLM menulis <b>community summary</b> untuk masing-masing.",
+          "Jawabannya disusun dari 7 ringkasan itu, jadi mencakup seluruh koleksi, bukan sampel yang kebetulan."
+        ],
+        "flows": [
+          "7",
+          "ringkasan"
+        ],
+        "callout": "\"Baja Baltik: 3 pemasok, 9 dari 12 kiriman telat\""
+      },
+      {
+        "title": "Vectorless: baca daftar isi seperti manusia",
+        "text": [
+          "Berikutnya: \"Berapa denda keterlambatan Nordbolt?\" Jawabannya ada di satu kontrak 280 halaman. Di <b>vectorless RAG</b> tidak ada embedding dan vector database: LLM membaca daftar isi, memilih bagian 14, lalu membuka halaman 212.",
+          "Tiga panggilan LLM kecil, dan kutipannya berupa nomor halaman yang nyata."
+        ],
+        "metrics": [
+          {
+            "label": "Embedding",
+            "value": "0"
+          },
+          {
+            "label": "Panggilan LLM",
+            "value": "3"
+          }
+        ],
+        "flows": [
+          "Daftar isi",
+          "§14",
+          "hlm. 212"
+        ],
+        "callout": "§14.3: 0.5 % nilai pesanan per hari telat, maks 10 %"
+      },
+      {
+        "title": "Pilih retrieval sesuai pertanyaannya",
+        "text": [
+          "Yang kamu sampaikan ke pelanggan: vektor adalah satu alat, bukan keharusan. Mencari di teks yang berantakan: vektor. Hubungan antar banyak dokumen: graf. Manual dan kontrak panjang yang terstruktur rapi: navigasi strukturnya. ID dan angka persis: <b>keyword search atau SQL</b>."
+        ],
+        "takeaway": "Tanyakan \"ini jenis pertanyaan apa?\" sebelum meraih embedding.",
+        "metrics": [
+          {
+            "label": "Multi-hop",
+            "value": "graf"
+          },
+          {
+            "label": "Gambaran besar",
+            "value": "ringkasan"
+          },
+          {
+            "label": "Satu dok panjang",
+            "value": "daftar isi"
+          }
+        ],
+        "flows": [
+          "tema",
+          "klausul"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Sebuah perusahaan properti bertanya: \"Apa isi klausul 9.2 dari kontrak sewa 400 halaman ini soal menyewakan ulang?\" Retrieval mana yang paling cocok?",
+        "options": [
+          "Bangun index GraphRAG atas semua kontrak sewa mereka",
+          "Biarkan LLM mengikuti daftar isi kontrak ke klausul 9.2",
+          "Chunk dan embed kontraknya, lalu kirim 5 chunk teratas",
+          "Fine-tune model dengan kontrak itu"
+        ],
+        "why": "Satu dokumen panjang yang terstruktur rapi dan nomor klausul yang sudah diketahui: mengikuti strukturnya langsung mendarat di bagian yang tepat dan mengutipnya, tanpa index yang perlu dibangun."
+      },
+      {
+        "q": "Sebuah perusahaan farmasi bertanya: \"Lokasi uji klinis mana yang berbagi peneliti dengan lokasi yang melaporkan penyimpangan protokol?\" di 9,000 laporan. Apa yang paling membantu?",
+        "options": [
+          "Naikkan top-k dari 5 ke 50",
+          "Navigasi daftar isi setiap laporan",
+          "Pakai model embedding yang lebih besar",
+          "Ekstrak lokasi, peneliti, dan penyimpangan ke knowledge graph lalu ikuti hubungannya"
+        ],
+        "why": "Jawabannya adalah rantai hubungan yang tersebar di banyak dokumen. Graf mengikuti hubungannya; similarity search hanya menemukan passage yang terdengar mirip."
+      }
+    ]
+  },
+  "embedding-semantic-cache": {
+    "title": "Dua cache yang membuat RAG lebih murah dan cepat",
+    "summary": "Bot support sebuah retailer berhenti meng-embed ulang teks yang tidak berubah dan berhenti menjawab ulang pertanyaan yang sama, dan belajar di mana semantic cache bisa keliru.",
+    "nodes": {
+      "reindex": {
+        "label": "Re-index malam",
+        "sub": "200,000 chunk"
+      },
+      "ecache": {
+        "label": "Embedding cache",
+        "sub": "hash(teks + model) → vektor",
+        "tag": "cache"
+      },
+      "embed": {
+        "label": "Model embedding",
+        "sub": "embed-v3 · bayar per panggilan"
+      },
+      "user": {
+        "label": "Pembeli",
+        "sub": "\"Pesananku di mana?\"",
+        "tag": "pelanggan"
+      },
+      "app": {
+        "label": "Layanan RAG",
+        "sub": "kodemu"
+      },
+      "rag": {
+        "label": "Retrieve + LLM",
+        "sub": "≈ 2 dtk · ≈ $0.01 per tanya"
+      },
+      "scache": {
+        "label": "Semantic cache",
+        "sub": "vektor query → jawaban",
+        "tag": "cache"
+      },
+      "rules": {
+        "label": "Aturan cache",
+        "sub": "threshold dari log · key per user · TTL 24 jam · lewati aksi"
+      }
+    },
+    "edges": {
+      "r-e": "cari",
+      "e-m": "hanya miss",
+      "u-a": "pertanyaan",
+      "a-u": "jawaban",
+      "a-r": "RAG penuh",
+      "a-e": "embed",
+      "a-s": "mirip?",
+      "s-a": "jawaban tersimpan"
+    },
+    "steps": [
+      {
+        "title": "\"Bot kami lambat dan tagihannya terus naik\"",
+        "text": [
+          "Bot support sebuah toko online menjawab 40,000 pertanyaan sehari. Masing-masing di-embed, dicari, dan dijawab oleh LLM: sekitar 2 detik dan sekitar $0.01.",
+          "Setiap malam, sebuah job juga meng-embed ulang seluruh help center: 200,000 chunk. Sebagian besar pekerjaan itu mengulang apa yang sudah dikerjakan kemarin."
+        ],
+        "metrics": [
+          {
+            "label": "Pertanyaan / hari",
+            "value": "40,000"
+          },
+          {
+            "label": "Latensi",
+            "value": "≈ 2 dtk"
+          },
+          {
+            "label": "Biaya LLM / hari",
+            "value": "≈ $400"
+          }
+        ],
+        "flows": [
+          "Q",
+          "Q",
+          null,
+          "jawaban"
+        ]
+      },
+      {
+        "title": "Re-index tanpa embed ulang",
+        "text": [
+          "Tambahkan <b>embedding cache</b>: sebelum memanggil model, cari hash dari teks chunk plus nama modelnya. Teks sama, model sama, vektor sama.",
+          "Semalam hanya 1,200 chunk yang diedit. Chunk itu miss dan di-embed; 198,800 sisanya langsung diambil dari cache."
+        ],
+        "takeaway": "Teks tak berubah + model tak berubah = tidak ada panggilan embedding baru.",
+        "subs": {
+          "reindex": "200,000 chunk · 1,200 diedit"
+        },
+        "metrics": [
+          {
+            "label": "Panggilan embed / malam",
+            "value": "200,000 → 1,200"
+          }
+        ],
+        "flows": [
+          "chunk",
+          "miss"
+        ]
+      },
+      {
+        "title": "Pertanyaan berulang juga melewati embed",
+        "text": [
+          "Cache yang sama melayani query live. \"Pesananku di mana?\" datang sekitar 3,000 kali sehari, kata per kata sama. Setelah yang pertama, vektornya menjadi <b>cache hit</b>: lookup sekitar 1 ms, bukan panggilan jaringan.",
+          "Langkah embed memang kecil, tapi ada di setiap request."
+        ],
+        "metrics": [
+          {
+            "label": "Kata sama / hari",
+            "value": "≈ 3,000"
+          },
+          {
+            "label": "Embed saat hit",
+            "value": "≈ 1 ms"
+          }
+        ],
+        "flows": [
+          "Q",
+          "hash",
+          "vektor"
+        ],
+        "callout": "hash(\"pesananku di mana?\" + embed-v3) → hit"
+      },
+      {
+        "title": "Model embedding baru? Mulai dari nol",
+        "text": [
+          "Tim meng-upgrade ke embed-v4. Vektornya berada di ruang yang berbeda, jadi mencampurnya dengan vektor v3 lama akan merusak pencarian diam-diam.",
+          "Karena nama model adalah bagian dari key, setiap lookup miss dan index dibangun ulang sekali. Itulah <b>invalidation</b>: cache mengosongkan diri dengan alasan yang benar."
+        ],
+        "takeaway": "Masukkan nama model ke cache key, atau vektor lama bocor ke index baru.",
+        "subs": {
+          "embed": "embed-v4 · ruang vektor baru"
+        },
+        "metrics": [
+          {
+            "label": "Panggilan embed malam ini",
+            "value": "200,000"
+          }
+        ],
+        "flows": [
+          "chunk",
+          "miss"
+        ]
+      },
+      {
+        "title": "Makna sama, jawaban sama, tanpa LLM",
+        "text": [
+          "Sekarang kemenangan yang lebih besar. <b>Semantic cache</b> menyimpan vektor setiap pertanyaan di samping jawaban akhirnya. \"Paketku sampai mana?\" mendapat skor 0.97 terhadap \"Pesananku di mana?\" yang tersimpan.",
+          "Itu di atas threshold 0.95, jadi jawaban tersimpan dikirim dalam sekitar 20 ms, tanpa retrieval dan tanpa panggilan LLM."
+        ],
+        "subs": {
+          "user": "\"Paketku sampai mana?\""
+        },
+        "metrics": [
+          {
+            "label": "Latensi",
+            "value": "2 dtk → 20 ms"
+          },
+          {
+            "label": "Biaya saat hit",
+            "value": "$0"
+          }
+        ],
+        "flows": [
+          "Q",
+          "vektor",
+          "0.97 ✓",
+          "jawaban"
+        ]
+      },
+      {
+        "title": "Mirip tidak sama dengan sama",
+        "text": [
+          "Seorang pembeli menulis \"Jangan batalkan pesananku\". Skornya 0.96 terhadap \"Batalkan pesananku\" yang tersimpan, karena kata-katanya hampir identik. Cache mengembalikan jawaban pembatalan. Itulah <b>false hit</b>.",
+          "Jawaban pribadi bocor dengan cara yang sama: nomor resi Anna tidak boleh diberikan ke Ben."
+        ],
+        "subs": {
+          "user": "\"Jangan batalkan pesananku\""
+        },
+        "metrics": [
+          {
+            "label": "Kemiripan",
+            "value": "0.96"
+          }
+        ],
+        "flows": [
+          "Q",
+          "0.96 ✗",
+          "salah"
+        ],
+        "callout": "Tersimpan: \"Pesananmu sudah dibatalkan.\""
+      },
+      {
+        "title": "Jual penghematannya, tunjukkan risikonya",
+        "text": [
+          "Tetapkan aturan sebelum menyalakannya: setel threshold dengan pasangan asli dari log, beri key per user untuk jawaban pribadi, lewati cache untuk aksi seperti batal atau refund, dan beri setiap entri <b>TTL</b> (24 jam) agar jawaban basi kedaluwarsa.",
+          "Lalu tunjukkan kedua angka ke pelanggan: hit rate dan uang yang dihemat, di samping tingkat hit yang salah."
+        ],
+        "takeaway": "Cache vektor dengan bebas; cache jawaban dengan hati-hati, dan laporkan hit rate di samping tingkat hit yang salah.",
+        "subs": {
+          "user": "\"Pesananku di mana?\""
+        },
+        "metrics": [
+          {
+            "label": "Hit rate",
+            "value": "30 %"
+          },
+          {
+            "label": "Hemat / hari",
+            "value": "≈ $120"
+          },
+          {
+            "label": "Hit salah",
+            "value": "≈ 0.2 %"
+          }
+        ],
+        "flows": [
+          "vektor",
+          "hit"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Sebuah bank menambahkan semantic cache ke bot FAQ-nya. Seorang nasabah mengetik \"Tolong JANGAN tutup rekening saya\" dan mendapat \"Penutupan rekening Anda sudah dimulai.\" Apa perbaikan terbaiknya?",
+        "options": [
+          "Turunkan threshold dari 0.95 ke 0.85 agar lebih banyak pertanyaan hit",
+          "Perpendek TTL dari 24 jam ke 1 jam",
+          "Lewati cache untuk permintaan aksi dan setel threshold dengan pasangan pertanyaan asli dari log",
+          "Hapus juga embedding cache-nya"
+        ],
+        "why": "Kata negasi hampir tidak menggeser embedding, jadi kalimat yang nyaris sama bisa bermakna sebaliknya. Aksi harus melewati cache, dan threshold harus ditetapkan dari pasangan asli, bukan tebakan."
+      },
+      {
+        "q": "Sebuah tim beralih ke model embedding baru, tapi key embedding cache-nya hanya hash dari teks chunk. Apa yang terjadi di re-index berikutnya?",
+        "options": [
+          "Setiap chunk di-embed ulang dengan model baru",
+          "Vektor model lama dipakai ulang di samping vektor query model baru, dan kualitas pencarian turun tanpa error apa pun",
+          "Vector database menolak vektor lama",
+          "Tidak ada: embedding dari teks yang sama identik di semua model"
+        ],
+        "why": "Setiap model punya ruang vektornya sendiri. Tanpa nama model di key, cache terus menyajikan vektor dari ruang lama."
       }
     ]
   }

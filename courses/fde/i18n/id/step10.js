@@ -371,6 +371,471 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "inference-optimization-tricks": {
+    "title": "Empat tuas untuk inference yang lebih cepat dan murah",
+    "summary": "Model self-hosted sebuah agen perjalanan lambat dan mahal; tarik empat tuas satu per satu dan lihat jarum mana yang digerakkan masing-masing.",
+    "nodes": {
+      "app": {
+        "label": "Aplikasi support",
+        "sub": "8k masuk, 300 keluar"
+      },
+      "model": {
+        "label": "Model 70B",
+        "sub": "16-bit di 2 GPU"
+      },
+      "lat": {
+        "label": "Latensi",
+        "sub": "TTFT 1.5 dtk, total 10.5 dtk"
+      },
+      "cost": {
+        "label": "Biaya",
+        "sub": "2 GPU ≈ $3,600/bln"
+      },
+      "quant": {
+        "label": "Kuantisasi",
+        "sub": "16 → 4 bit",
+        "tag": "tuas 1"
+      },
+      "spec": {
+        "label": "Model draf",
+        "sub": "speculative decoding",
+        "tag": "tuas 2"
+      },
+      "flash": {
+        "label": "FlashAttention",
+        "sub": "tile di memori on-chip",
+        "tag": "tuas 3"
+      },
+      "prefix": {
+        "label": "Prefix cache",
+        "sub": "prompt 3,000 token dipakai ulang",
+        "tag": "tuas 4"
+      }
+    },
+    "edges": {
+      "a-m": "request",
+      "m-l": "kecepatan",
+      "m-c": "tagihan",
+      "q-m": "bobot 4-bit",
+      "s-m": "tebakan",
+      "f-m": "attention ber-tile",
+      "p-m": "KV dipakai ulang"
+    },
+    "steps": [
+      {
+        "title": "\"Terlalu lambat, dan terlalu mahal\"",
+        "text": [
+          "Sebuah agen perjalanan menjalankan model open 70B di dua GPU miliknya sendiri. Setiap request mengirim prompt 8,000 token dan mendapat jawaban 300 token. Para agen menunggu 10.5 detik; bagian keuangan melihat $3,600 sebulan.",
+          "Kamu punya empat <b>tuas</b>, dan masing-masing menggerakkan jarum yang berbeda. Tanyakan dulu angka mana yang menyakitkan."
+        ],
+        "takeaway": "Sebut angka yang menyakitkan: token pertama, total waktu, atau biaya.",
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "1.5 dtk"
+          },
+          {
+            "label": "Total",
+            "value": "10.5 dtk"
+          },
+          {
+            "label": "Biaya",
+            "value": "$3,600/bln"
+          }
+        ],
+        "flows": [
+          "req",
+          "10.5 dtk",
+          "$"
+        ]
+      },
+      {
+        "title": "Tuas 1: kuantisasi memangkas tagihan",
+        "text": [
+          "Kamu sudah bertemu <b>kuantisasi</b> di pelajaran self-hosting: bobot 16-bit menjadi 4-bit, jadi 140 GB menyusut ke sekitar 35 GB dan satu GPU cukup memuat modelnya. Tagihan turun separuh.",
+          "Decode juga lebih cepat (30 → 20 ms per token), karena setiap token membaca lebih sedikit byte. Jalankan ulang eval: kualitasnya turun sedikit."
+        ],
+        "subs": {
+          "model": "4-bit di 1 GPU",
+          "cost": "1 GPU ≈ $1,800/bln",
+          "lat": "TTFT 1.5 dtk, total 7.5 dtk"
+        },
+        "metrics": [
+          {
+            "label": "Bobot",
+            "value": "140 → ≈ 35 GB"
+          },
+          {
+            "label": "Total",
+            "value": "7.5 dtk"
+          },
+          {
+            "label": "Biaya",
+            "value": "$1,800/bln"
+          }
+        ],
+        "flows": [
+          "4-bit",
+          "$"
+        ]
+      },
+      {
+        "title": "Tuas 2: model kecil menebak, model besar mengecek",
+        "text": [
+          "Di <b>speculative decoding</b>, model draf kecil menebak 4 token berikutnya. Model 70B mengecek keempatnya dalam satu pass dan menyimpan awalan yang benar, lalu memperbaiki tebakan meleset yang pertama sendiri.",
+          "Di sini sekitar 3 dari 4 tebakan tepat, jadi decode berjalan ≈ 2× lebih cepat. Teksnya identik dengan yang ditulis model besar sendirian."
+        ],
+        "subs": {
+          "lat": "TTFT 1.5 dtk, total 4.5 dtk"
+        },
+        "metrics": [
+          {
+            "label": "Per token",
+            "value": "20 → 10 ms"
+          },
+          {
+            "label": "Total",
+            "value": "4.5 dtk"
+          }
+        ],
+        "flows": [
+          "4 tebakan",
+          "simpan 3 + 1"
+        ],
+        "callout": "\"penerbanganmu ke Lisbon\" ✓✓✓ ✗ → simpan 3, perbaiki 1"
+      },
+      {
+        "title": "Tuas 3: FlashAttention menjaga attention di chip",
+        "text": [
+          "Attention membandingkan setiap token prompt dengan setiap token lainnya: 8,000 token berarti 64 juta skor per head. Kode biasa menulis semuanya ke memori GPU lalu membacanya kembali.",
+          "<b>FlashAttention</b> menghitungnya dalam tile kecil di memori on-chip yang cepat dan tidak pernah menyimpan tabel penuhnya. Matematikanya sama, lalu lintas memori jauh lebih sedikit, jadi prefill lebih cepat."
+        ],
+        "subs": {
+          "lat": "TTFT 1.0 dtk, total 4.0 dtk"
+        },
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "1.5 → 1.0 dtk"
+          },
+          {
+            "label": "Total",
+            "value": "4.0 dtk"
+          }
+        ],
+        "flows": [
+          "tile",
+          "1.0 dtk"
+        ]
+      },
+      {
+        "title": "Tuas 4: jangan pernah membaca ulang prompt bersama",
+        "text": [
+          "3,000 token pertama setiap prompt adalah kebijakan booking yang sama. Dengan <b>prefix caching</b>, server menyimpan KV cache-nya setelah request pertama, dan request berikutnya hanya memproses 5,000 token baru.",
+          "Di server milikmu sendiri, satu salinan cache melayani semua agen, sepanjang hari."
+        ],
+        "takeaway": "Awalan sama di setiap request? Cache sekali saja.",
+        "subs": {
+          "lat": "TTFT 0.6 dtk, total 3.6 dtk"
+        },
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "0.6 dtk"
+          },
+          {
+            "label": "Total",
+            "value": "3.6 dtk"
+          }
+        ],
+        "flows": [
+          "req",
+          "KV 3k"
+        ]
+      },
+      {
+        "title": "Tuas mana untuk keluhan apa",
+        "text": [
+          "\"Tagihannya terlalu tinggi\" atau \"modelnya tidak muat\": kuantisasi. \"Jawabannya muncul pelan-pelan\": speculative decoding. \"Dokumen panjang lambat\": FlashAttention. \"Kata pertama lama sekali\" dengan prompt bersama: prefix caching.",
+          "Engine seperti vLLM menawarkan keempatnya. Tugasmu: <b>ukur dulu</b>, lalu tarik tuas yang tepat."
+        ],
+        "takeaway": "Ukur TTFT, total waktu, dan biaya, lalu tarik tuas yang menggerakkan angka yang menyakitkan.",
+        "metrics": [
+          {
+            "label": "Total",
+            "value": "10.5 → 3.6 dtk"
+          },
+          {
+            "label": "TTFT",
+            "value": "1.5 → 0.6 dtk"
+          },
+          {
+            "label": "Biaya",
+            "value": "$3,600 → $1,800/bln"
+          }
+        ],
+        "flows": [
+          "4-bit",
+          "4 tebakan",
+          "tile",
+          "KV 3k"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Model self-hosted sebuah firma hukum menampilkan kata pertama dalam 0.3 dtk, tapi ringkasan kontrak 600 token butuh 15 dtk untuk selesai. Anggaran GPU aman. Tuas mana yang pertama?",
+        "options": [
+          "Prefix caching",
+          "FlashAttention",
+          "Speculative decoding",
+          "System prompt yang lebih panjang"
+        ],
+        "why": "Waktunya habis di decode, satu token per pass. Speculative decoding mendapat beberapa token per pass model besar, dengan output yang sama."
+      },
+      {
+        "q": "50 bot internal sebuah bank semuanya diawali prompt kepatuhan 5,000 token yang sama, dan token pertama butuh 2 dtk. Apa yang paling membantu?",
+        "options": [
+          "Prefix caching",
+          "Kuantisasi ke 4-bit",
+          "Speculative decoding",
+          "Meminta jawaban yang lebih pendek"
+        ],
+        "why": "Token pertama yang lambat ditambah awalan panjang yang identik berarti pekerjaan prefill yang berulang. Meng-cache KV awalan itu melewatinya di setiap request."
+      }
+    ]
+  },
+  "inference-engines": {
+    "title": "Pilih inference engine berdasarkan tempat ia berjalan",
+    "summary": "Sebuah perusahaan listrik menyajikan satu model 8B dengan tiga cara: llama.cpp di laptop offline, SGLang untuk agent yang berbagi prompt, TensorRT-LLM untuk lonjakan trafik malam badai.",
+    "nodes": {
+      "rule": {
+        "label": "Tanyakan dulu",
+        "sub": "Hardware? Trafik? Kemampuan tim?"
+      },
+      "model": {
+        "label": "Grid-assist 8B",
+        "sub": "di-fine-tune · 16 GB di 16-bit"
+      },
+      "build": {
+        "label": "Engine build",
+        "sub": "menggabung kernel, FP8",
+        "tag": "tahap compile"
+      },
+      "llama": {
+        "label": "llama.cpp",
+        "sub": "GGUF 4-bit · 4.9 GB",
+        "tag": "engine"
+      },
+      "sglang": {
+        "label": "SGLang",
+        "sub": "prefix cache RadixAttention",
+        "tag": "engine"
+      },
+      "trt": {
+        "label": "TensorRT-LLM",
+        "sub": "dibangun untuk H100 · FP8",
+        "tag": "engine"
+      },
+      "tech": {
+        "label": "Teknisi lapangan",
+        "sub": "laptop, tanpa internet",
+        "tag": "offline"
+      },
+      "agents": {
+        "label": "Platform agent",
+        "sub": "40 agent, prompt 3k sama",
+        "tag": "internal"
+      },
+      "pub": {
+        "label": "Chat gangguan",
+        "sub": "puncak badai: 2,000 user",
+        "tag": "publik"
+      }
+    },
+    "edges": {
+      "d-tech": "offline",
+      "d-ag": "banyak agent",
+      "d-pub": "puncak",
+      "m-l": "GGUF, 4.9 GB",
+      "m-s": "bobot",
+      "b-t": "engine"
+    },
+    "steps": [
+      {
+        "title": "Satu model, tiga tempat menjalankannya",
+        "text": [
+          "Sebuah perusahaan listrik melakukan fine-tune model 8B dengan manual perbaikannya. Mereka ingin model itu ada di tiga tempat: laptop teknisi di gardu tanpa sinyal, 40 agent internal, dan chat gangguan publik yang melonjak saat badai.",
+          "<b>Inference engine</b> adalah software yang memuat bobot dan menyajikan token. Tidak ada satu engine yang cocok untuk ketiganya."
+        ],
+        "takeaway": "Bobot sama, engine berbeda: pilih berdasarkan tempat ia berjalan.",
+        "metrics": [
+          {
+            "label": "Model",
+            "value": "8B · 16 GB"
+          },
+          {
+            "label": "Deployment",
+            "value": "3"
+          }
+        ],
+        "flows": [
+          "?",
+          "?",
+          "?"
+        ]
+      },
+      {
+        "title": "Laptop, tanpa internet: llama.cpp",
+        "text": [
+          "Di gardu tidak ada cloud. llama.cpp berjalan di CPU laptop atau Apple silicon dari satu file <b>GGUF</b>: bobot yang dikuantisasi ke 4 bit, dari 16 GB turun ke sekitar 4.9 GB.",
+          "Satu teknisi mendapat sekitar 25 token per detik, sepenuhnya offline. Sempurna untuk satu user, tidak dibuat untuk ratusan."
+        ],
+        "subs": {
+          "tech": "≈ 25 tok/dtk · 1 user"
+        },
+        "metrics": [
+          {
+            "label": "Kecepatan",
+            "value": "≈ 25 tok/dtk"
+          },
+          {
+            "label": "User",
+            "value": "1"
+          },
+          {
+            "label": "Jaringan",
+            "value": "tidak perlu"
+          }
+        ],
+        "flows": [
+          null,
+          "tok"
+        ],
+        "callout": "\"Di sini tak ada sinyal, dan ia tetap menjawab.\""
+      },
+      {
+        "title": "40 agent, satu prompt bersama: SGLang",
+        "text": [
+          "Setiap panggilan agent diawali 3,000 token aturan dan skema tool yang sama, plus sekitar 200 token baru. <b>RadixAttention</b> milik SGLang menyimpan awalan dalam pohon KV cache, jadi setiap panggilan memakai ulang 3,000 token bersama dan hanya melakukan prefill untuk 200-nya.",
+          "Constrained decoding-nya yang cepat juga menjaga JSON para agent tetap valid."
+        ],
+        "takeaway": "Banyak panggilan dengan awalan bersama? Pakai engine yang memakainya ulang.",
+        "subs": {
+          "agents": "≈ 4,000 tok/dtk · 40 agent"
+        },
+        "metrics": [
+          {
+            "label": "Prefill per panggilan",
+            "value": "3,200 → 200 tok"
+          },
+          {
+            "label": "Throughput",
+            "value": "≈ 4,000 tok/dtk"
+          }
+        ],
+        "flows": [
+          "req",
+          "JSON"
+        ],
+        "callout": "3,000 dari 3,200 token sudah di-cache"
+      },
+      {
+        "title": "Malam badai: compile dengan TensorRT-LLM",
+        "text": [
+          "Saat badai datang, chat publik melonjak ke 2,000 user di armada tetap berisi 4 GPU H100. TensorRT-LLM, compiler buatan NVIDIA, menjalankan <b>engine build</b> untuk GPU itu persis.",
+          "Ia menggabungkan banyak operasi GPU kecil menjadi lebih sedikit kernel dan menyimpan bobot dalam FP8, memangkasnya separuh menjadi sekitar 8 GB."
+        ],
+        "metrics": [
+          {
+            "label": "GPU",
+            "value": "4 × H100"
+          },
+          {
+            "label": "Bobot",
+            "value": "16 → 8 GB (FP8)"
+          }
+        ],
+        "flows": [
+          "bobot",
+          "engine H100"
+        ]
+      },
+      {
+        "title": "Throughput tertinggi, kerja ops lebih banyak",
+        "text": [
+          "Engine hasil compile mengalirkan sekitar 24,000 token per detik ke 2,000 user, kira-kira 30% lebih banyak daripada setelan default di kartu yang sama.",
+          "Harganya: fine-tune baru, tipe GPU baru, atau upgrade engine masing-masing berarti <b>rebuild</b> dan uji ulang. Sampaikan ke pelanggan bahwa mereka butuh tim yang nyaman dengan tooling NVIDIA."
+        ],
+        "subs": {
+          "pub": "≈ 24,000 tok/dtk · 2,000 user"
+        },
+        "metrics": [
+          {
+            "label": "Throughput",
+            "value": "≈ 24,000 tok/dtk"
+          },
+          {
+            "label": "Usaha ops",
+            "value": "tinggi"
+          }
+        ],
+        "flows": [
+          "tok",
+          "v2"
+        ],
+        "callout": "Bobot baru atau GPU baru = rebuild"
+      },
+      {
+        "title": "Pilih berdasarkan hardware, trafik, dan tim",
+        "text": [
+          "Model 8B yang sama, tiga engine. Sebelum menyebut satu, tanyakan ke pelanggan soal <b>hardware, trafik, dan tim</b>: berjalan di atas apa, berapa user dan seberapa banyak prompt bersama, dan siapa yang akan mengoperasikannya.",
+          "Jika tidak ada yang mengarah ke pilihan khusus, vLLM adalah default yang umum. Lalu lakukan benchmark dengan prompt mereka sendiri."
+        ],
+        "takeaway": "Pilih engine berdasarkan hardware, trafik, dan tim yang akan menjalankannya.",
+        "metrics": [
+          {
+            "label": "Laptop",
+            "value": "25 tok/dtk · 1"
+          },
+          {
+            "label": "Agent",
+            "value": "4k tok/dtk · 40"
+          },
+          {
+            "label": "Publik",
+            "value": "24k tok/dtk · 2,000"
+          }
+        ],
+        "flows": [
+          "25",
+          "4k",
+          "24k"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Sebuah perusahaan tambang ingin model 8B-nya ada di laptop tangguh jauh di dalam tambang tanpa jaringan, satu inspektur per laptop. Engine mana yang cocok?",
+        "options": [
+          "TensorRT-LLM di armada H100",
+          "SGLang, untuk pemakaian ulang awalan",
+          "llama.cpp dengan file GGUF 4-bit",
+          "Engine apa saja, asalkan bisa streaming"
+        ],
+        "why": "Offline, satu user, hardware sederhana: llama.cpp menjalankan model GGUF terkuantisasi secara lokal di CPU atau Apple silicon. Engine server mengandaikan mesin GPU dan banyak user."
+      },
+      {
+        "q": "Sebuah firma hukum menjalankan 200 agent review yang semuanya diawali instruksi 5,000 token yang sama, di GPU sewaan yang tipenya berganti setiap beberapa bulan. Pilihan pertama terbaik?",
+        "options": [
+          "SGLang, agar awalan bersama 5,000 token dipakai ulang",
+          "TensorRT-LLM, untuk throughput tertinggi",
+          "llama.cpp di laptop setiap pengacara"
+        ],
+        "why": "Awalan bersama adalah keuntungan terbesar, dan SGLang memakainya ulang tanpa build per GPU. Tipe GPU yang sering berganti berarti rebuild TensorRT-LLM yang sering."
+      }
+    ]
+  },
   "api-vs-self-host-cost": {
     "title": "API atau self-hosted? Kuantisasi dan biaya per request",
     "summary": "Hitung biaya satu request, lalu putuskan kapan kuantisasi dan menjalankan model open sendiri sepadan.",
@@ -511,7 +976,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pilih engine sesuai tugasnya",
         "text": [
-          "Untuk banyak user bersamaan, pakai serving engine yang dibangun untuk throughput: vLLM, SGLang, atau TensorRT-LLM, dengan paged attention dan continuous batching.",
+          "Untuk banyak user bersamaan, pakai salah satu engine throughput dari pelajaran sebelumnya, misalnya vLLM.",
           "Untuk demo di laptop saat rapat dengan pelanggan tanpa internet, Ollama menjalankan file GGUF terkuantisasi lewat llama.cpp di CPU atau GPU kecil. Bagus untuk satu orang, bukan untuk 2 juta request."
         ],
         "takeaway": "Pangkas token dulu; self-host ketika volume atau aturan data membenarkannya; selalu cek ulang kualitas.",

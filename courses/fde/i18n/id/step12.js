@@ -403,6 +403,236 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "ai-accelerators": {
+    "title": "GPU, TPU, LPU: kenapa model yang sama berjalan dengan kecepatan berbeda",
+    "summary": "Voice agent sebuah perusahaan asuransi terasa lambat di satu provider dan gesit di provider lain, dengan model 70B yang sama. Chip-nya yang menjelaskan.",
+    "nodes": {
+      "cust": {
+        "label": "Voice agent klaim",
+        "sub": "penelepon menunggu tiap balasan"
+      },
+      "w": {
+        "label": "Model 70B sama",
+        "sub": "bobot 70 GB (8-bit)"
+      },
+      "ask": {
+        "label": "Tanya sebelum beli chip",
+        "sub": "token pertama atau token/dtk? · live atau batch? · berapa penelepon?"
+      },
+      "gpu": {
+        "label": "Memori GPU",
+        "sub": "80 GB, ≈ 3.35 TB/dtk",
+        "tag": "provider A"
+      },
+      "cores": {
+        "label": "CUDA core",
+        "sub": "≈ 17,000 core kecil",
+        "tag": "GPU"
+      },
+      "tpu": {
+        "label": "TPU pod",
+        "sub": "chip matriks Google",
+        "tag": "provider B"
+      },
+      "sys": {
+        "label": "Systolic array",
+        "sub": "128 × 128 pengali",
+        "tag": "TPU"
+      },
+      "lpu": {
+        "label": "Chip LPU",
+        "sub": "≈ 230 MB SRAM tiap chip",
+        "tag": "provider C"
+      },
+      "pipe": {
+        "label": "Pipeline ter-compile",
+        "sub": "tiap siklus direncanakan",
+        "tag": "LPU"
+      }
+    },
+    "edges": {
+      "w-g": "muat",
+      "w-t": "muat",
+      "w-l": "bagi"
+    },
+    "steps": [
+      {
+        "title": "\"Kami butuh lebih cepat\"",
+        "text": [
+          "Hotline klaim sebuah perusahaan asuransi memakai voice agent. Setiap balasan sekitar 120 token, dan saat ini di-stream sekitar 40 token per detik: jeda 3 detik di setiap giliran. Penelepon menutup telepon.",
+          "Provider pesaing menyajikan <b>model open 70B yang sama</b> dengan sekitar 250 token per detik. Bobotnya sama, jadi kenapa ada selisih? Jawabannya ada di chip di bawahnya."
+        ],
+        "metrics": [
+          {
+            "label": "Saat ini",
+            "value": "≈ 40 tok/dtk"
+          },
+          {
+            "label": "Jeda per balasan",
+            "value": "≈ 3 dtk"
+          },
+          {
+            "label": "Target",
+            "value": "< 1 dtk"
+          }
+        ],
+        "flows": [
+          "120 token"
+        ]
+      },
+      {
+        "title": "GPU: ribuan pekerja kecil",
+        "text": [
+          "Provider A memuat bobot ke memori GPU. Sebuah GPU punya sekitar 17,000 core kecil yang menjalankan ribuan thread sekaligus.",
+          "<b>CUDA kernel</b> adalah fungsi yang diluncurkan di semua core itu: satu perkalian matriks besar dipotong menjadi tile, dan setiap blok thread menghitung satu tile secara paralel."
+        ],
+        "subs": {
+          "cores": "1 matmul → 64 tile sekaligus"
+        },
+        "metrics": [
+          {
+            "label": "Core",
+            "value": "≈ 17,000"
+          },
+          {
+            "label": "Tile paralel",
+            "value": "64"
+          }
+        ],
+        "flows": [
+          "70 GB",
+          "tile"
+        ]
+      },
+      {
+        "title": "Bottleneck sebenarnya: memindahkan bobot",
+        "text": [
+          "Untuk menulis satu token, GPU harus membaca seluruh 70 GB bobot dari memori. Dengan sekitar 3.35 TB/dtk itu butuh ≈ 21 ms, jadi satu penelepon tidak pernah bisa mendapat lebih dari ≈ 48 token/dtk.",
+          "Core menyelesaikan hitungannya dengan cepat lalu menunggu. Batasnya adalah <b>memory bandwidth</b>, bukan compute."
+        ],
+        "takeaway": "Untuk satu user, kecepatan token ditentukan seberapa cepat bobot berpindah, bukan seberapa cepat chip mengalikan.",
+        "subs": {
+          "cores": "kebanyakan diam, menunggu data"
+        },
+        "metrics": [
+          {
+            "label": "Per token",
+            "value": "≈ 21 ms"
+          },
+          {
+            "label": "Batas atas",
+            "value": "≈ 48 tok/dtk"
+          },
+          {
+            "label": "Core sibuk",
+            "value": "rendah"
+          }
+        ],
+        "flows": [
+          "70 GB / token"
+        ]
+      },
+      {
+        "title": "TPU: data berdenyut melewati grid",
+        "text": [
+          "Provider B memakai TPU Google. Intinya adalah <b>systolic array</b>: grid pengali berukuran 128 × 128. Bobot diam di grid; input berdenyut melewatinya dari sel ke sel, seperti detak jantung.",
+          "Setiap bobot yang dimuat sekali dipakai ulang oleh banyak request sekaligus. Bagus untuk batch besar dan biaya per token rendah; satu penelepon tetap menunggu memori."
+        ],
+        "subs": {
+          "sys": "bobot dipakai ulang 64× per muat"
+        },
+        "metrics": [
+          {
+            "label": "Biaya per token",
+            "value": "rendah"
+          },
+          {
+            "label": "Kecepatan per penelepon",
+            "value": "seperti GPU"
+          }
+        ],
+        "flows": [
+          "70 GB",
+          "batch 64"
+        ]
+      },
+      {
+        "title": "LPU: simpan setiap bobot di chip",
+        "text": [
+          "Provider C memakai LPU (ala Groq). Setiap chip hanya memuat ≈ 230 MB di <b>SRAM</b> on-chip, jadi model 70 GB dibagi ke sekitar 300 chip. Tidak ada perjalanan ke memori luar.",
+          "Compiler merencanakan setiap siklus di muka, jadi token mengalir seperti jalur perakitan: ≈ 250 token/dtk per penelepon. Harganya: ratusan chip untuk satu model."
+        ],
+        "takeaway": "LPU membeli kecepatan per user dengan banyak chip. Itulah sebabnya harga per token-nya berbeda.",
+        "subs": {
+          "lpu": "≈ 300 chip untuk 70 GB"
+        },
+        "metrics": [
+          {
+            "label": "Per penelepon",
+            "value": "≈ 250 tok/dtk"
+          },
+          {
+            "label": "Jeda per balasan",
+            "value": "≈ 0.5 dtk"
+          },
+          {
+            "label": "Chip",
+            "value": "≈ 300"
+          }
+        ],
+        "flows": [
+          "300 irisan",
+          "token"
+        ]
+      },
+      {
+        "title": "Yang pertama ditanyakan FDE",
+        "text": [
+          "\"Lebih cepat\" punya tiga arti. <b>Time to first token</b> (membaca prompt panjang, dibatasi compute), token per detik untuk satu penelepon (dibatasi memori), atau lebih banyak penelepon sekaligus (batching).",
+          "Untuk hotline ini, kecepatan per penelepon yang menang: provider ala LPU untuk panggilan live, batch GPU atau TPU yang murah untuk ringkasan klaim di malam hari."
+        ],
+        "takeaway": "Model sama, chip berbeda: tanyakan \"cepat\" mana yang dimaksud pelanggan sebelum memilih provider.",
+        "metrics": [
+          {
+            "label": "Panggilan live",
+            "value": "≈ 250 tok/dtk"
+          },
+          {
+            "label": "Kerja batch",
+            "value": "biaya terendah"
+          }
+        ],
+        "flows": [
+          "live",
+          "panggilan",
+          "batch malam",
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Sebuah startup menjalankan model 13B dalam 16-bit (bobot 26 GB) untuk satu user di GPU dengan memory bandwidth 2 TB/dtk. Kira-kira berapa token/dtk terbaik yang bisa mereka harapkan?",
+        "options": [
+          "Sekitar 2,000 token/dtk, satu per GB/dtk",
+          "Sekitar 7 token/dtk",
+          "Sekitar 75 token/dtk",
+          "Hanya bergantung pada jumlah core GPU"
+        ],
+        "why": "Setiap token membaca semua bobot sekali: 26 GB ÷ 2 TB/dtk ≈ 13 ms, jadi paling banyak sekitar 75 token/dtk. Memory bandwidth yang menentukan batas atasnya, bukan jumlah core."
+      },
+      {
+        "q": "Sebuah firma hukum ingin meringkas 2 juta kontrak arsip selama akhir pekan dengan biaya terendah. Tidak ada yang memantau output-nya secara live. Apa rekomendasi pertamamu?",
+        "options": [
+          "Provider ala LPU untuk token/dtk tertinggi per request",
+          "Batch besar di GPU atau TPU, di mana setiap muat bobot melayani banyak dokumen",
+          "Model lebih besar agar setiap ringkasan butuh lebih sedikit token",
+          "Jalankan di laptop para pengacara untuk menghindari biaya cloud"
+        ],
+        "why": "Job batch peduli pada total throughput dan harga, bukan kecepatan per user. Batching memakai ulang setiap muat bobot untuk banyak request, dan itulah yang dilakukan GPU dan TPU dengan murah."
+      }
+    ]
+  },
   "shadow-rollout-llmops": {
     "title": "Merilis model baru: shadow, canary, LLMOps",
     "summary": "Uji model yang lebih murah pada trafik nyata tanpa satu pun pelanggan melihatnya, lalu rilis dengan aman.",

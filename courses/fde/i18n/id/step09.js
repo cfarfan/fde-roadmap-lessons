@@ -470,5 +470,249 @@ Object.assign(FR_I18N.lessons, {
         "why": "Poisoning bekerja dengan membuat konten buruk dipercaya. Mengendalikan siapa yang boleh mengubah sumber tepercaya, dan bisa membatalkannya dengan cepat, memutus jalannya."
       }
     ]
+  },
+  "llm-watermarking": {
+    "title": "Watermark teks LLM: sinyal token hijau yang tersembunyi",
+    "summary": "Sebuah universitas bertanya apakah esai buatan AI bisa dideteksi: lihat bagaimana kunci rahasia memiringkan pilihan kata ke \"green list\", bagaimana detektor menghitungnya, dan di mana ia gagal.",
+    "nodes": {
+      "prev": {
+        "label": "Token terakhir",
+        "sub": "\"naik\"",
+        "tag": "konteks"
+      },
+      "key": {
+        "label": "Kunci rahasia",
+        "sub": "hanya provider",
+        "tag": "kunci"
+      },
+      "split": {
+        "label": "Pembagian vocab",
+        "sub": "kunci + token terakhir"
+      },
+      "green": {
+        "label": "Green list",
+        "sub": "\"perlahan\"…",
+        "tag": "separuh"
+      },
+      "red": {
+        "label": "Red list",
+        "sub": "\"cepat\"…",
+        "tag": "separuh lain"
+      },
+      "model": {
+        "label": "LLM",
+        "sub": "memilih token berikutnya"
+      },
+      "essay": {
+        "label": "Esai",
+        "sub": "300 token",
+        "tag": "output"
+      },
+      "para": {
+        "label": "Parafraser",
+        "sub": "mengubah kata-katanya"
+      },
+      "det": {
+        "label": "Detektor",
+        "sub": "kunci sama, hitung hijau"
+      },
+      "score": {
+        "label": "Skor",
+        "sub": "porsi hijau · z"
+      }
+    },
+    "edges": {
+      "p-m": "konteks",
+      "m-e": "token"
+    },
+    "steps": [
+      {
+        "title": "\"Bisakah kami tahu kalau esai ini ditulis AI?\"",
+        "text": [
+          "Sebuah universitas menilai sekitar 30,000 esai per semester dan menanyakan itu padamu. Mulai dari cara teksnya dibuat: LLM menulis satu token setiap kali, masing-masing dipilih dari konteks sejauh ini.",
+          "<b>Watermark</b> menyembunyikan sinyal dalam pilihan-pilihan itu saat model menulis. Ini bukan cap yang terlihat: tidak ada yang tampak berbeda di esai."
+        ],
+        "metrics": [
+          {
+            "label": "Esai / semester",
+            "value": "≈30,000"
+          },
+          {
+            "label": "Tanda terlihat",
+            "value": "tidak ada"
+          }
+        ],
+        "flows": [
+          "\"naik\"",
+          "berikutnya"
+        ]
+      },
+      {
+        "title": "Kunci rahasia membagi vocabulary",
+        "text": [
+          "Sebelum setiap token, provider mencampur kunci rahasianya dengan token terakhir (\"naik\") untuk menjadi seed pembagian acak vocabulary: separuh kata masuk <b>green list</b>, separuh masuk red list.",
+          "Token berikutnya mendapat pembagian baru, dengan seed dari token terakhir yang berbeda. Tanpa kuncinya, tidak ada yang bisa tahu kata mana yang hijau."
+        ],
+        "takeaway": "Kunci + token terakhir = green list rahasia yang baru untuk setiap token.",
+        "flows": [
+          "\"naik\"",
+          "kunci",
+          "hijau",
+          "merah"
+        ]
+      },
+      {
+        "title": "Dorongan kecil ke arah hijau",
+        "text": [
+          "Model ingin \"cepat\" (45%) atau \"perlahan\" (35%). Watermark menambahkan <b>boost</b> kecil ke setiap kata hijau, jadi \"perlahan\" naik ke sekitar 65%. Tetap saja lempar dadu, dan kalimatnya tetap terbaca wajar.",
+          "Diulang sepanjang 300 token, sekitar 80% esai berakhir hijau, bukan 50% seperti yang dihasilkan kebetulan."
+        ],
+        "subs": {
+          "model": "\"perlahan\" 35% → ≈65%",
+          "essay": "300 token · ≈80% hijau"
+        },
+        "metrics": [
+          {
+            "label": "Porsi hijau",
+            "value": "≈80%"
+          },
+          {
+            "label": "Kebetulan",
+            "value": "50%"
+          }
+        ],
+        "flows": [
+          "perlahan +",
+          "cepat",
+          "perlahan"
+        ],
+        "callout": "\"…permukaan laut naik perlahan…\""
+      },
+      {
+        "title": "Detektor menghitung token hijau",
+        "text": [
+          "<b>Detektor</b> memegang kunci yang sama. Ia membangun ulang green list di setiap posisi dari token sebelumnya, dan menghitung berapa token yang mendarat di hijau. Ia tidak butuh model atau prompt-nya.",
+          "Esai ini: 240 dari 300 token hijau. Esai manusia dengan panjang sama mendapat sekitar 150, separuhnya, karena manusia tidak tahu daftarnya."
+        ],
+        "subs": {
+          "score": "240 / 300 hijau (80%)"
+        },
+        "metrics": [
+          {
+            "label": "Esai manusia",
+            "value": "≈150 / 300"
+          },
+          {
+            "label": "Esai ini",
+            "value": "240 / 300"
+          }
+        ],
+        "flows": [
+          "300 token",
+          "kunci",
+          "240 hijau"
+        ]
+      },
+      {
+        "title": "Seberapa yakin? z-score",
+        "text": [
+          "Untuk teks manusia, 300 token memberi 150 hijau, plus-minus sekitar 9. <b>z-score</b> menyatakan berapa kali \"plus-minus\" itu kamu berada di atas 150: (240 − 150) / 8.7 ≈ 10.",
+          "Threshold yang umum adalah z di atas 4, yang dicapai esai manusia secara kebetulan kira-kira 1 dari 30,000 kali. Dengan z ≈ 10, esai ini ber-watermark."
+        ],
+        "takeaway": "Deteksi adalah statistik: lebih banyak hijau daripada yang mungkin secara kebetulan, atas cukup banyak token.",
+        "subs": {
+          "score": "80% hijau · z ≈ 10"
+        },
+        "metrics": [
+          {
+            "label": "Ekspektasi (manusia)",
+            "value": "150 ± 9"
+          },
+          {
+            "label": "z-score",
+            "value": "≈10"
+          },
+          {
+            "label": "Threshold",
+            "value": "z > 4"
+          }
+        ],
+        "flows": [
+          "z ≈ 10"
+        ]
+      },
+      {
+        "title": "Teks pendek atau diubah menghapusnya",
+        "text": [
+          "Seorang mahasiswa memasukkan esainya ke <b>parafraser</b>, atau menerjemahkannya bolak-balik. Sebagian besar token berubah, dan setiap token baru hijau hanya karena kebetulan: porsinya turun ke sekitar 58%, z ≈ 2.8. Tidak ditandai.",
+          "Teks pendek juga gagal: paragraf 40 token yang 70% hijau hanya mencapai z ≈ 2.5. Buktinya terlalu sedikit untuk dua arah."
+        ],
+        "subs": {
+          "score": "≈58% hijau · z ≈ 2.8",
+          "essay": "300 token"
+        },
+        "metrics": [
+          {
+            "label": "Setelah parafrase",
+            "value": "z ≈ 2.8"
+          },
+          {
+            "label": "Teks 40 token",
+            "value": "z ≈ 2.5"
+          }
+        ],
+        "flows": [
+          "esai",
+          "diubah",
+          "z ≈ 2.8"
+        ]
+      },
+      {
+        "title": "Apa yang kamu janjikan ke universitas",
+        "text": [
+          "Kamu bisa menjanjikan: teks panjang yang tidak diedit dari provider yang memasang watermark dan membagikan kuncinya (atau API deteksi) akan tertangkap, dengan sangat sedikit alarm palsu.",
+          "Kamu tidak bisa menjanjikan sebaliknya. Model lain dan teks yang diubah tidak membawa tanda: <b>tanpa watermark ≠ manusia</b>. Perlakukan skornya sebagai bukti di samping draf dan percakapan, bukan sebagai vonis."
+        ],
+        "takeaway": "Watermark bisa menunjukkan \"provider ini yang menulisnya\", tidak pernah \"manusia yang menulisnya\".",
+        "subs": {
+          "score": "bukti, bukan vonis"
+        },
+        "metrics": [
+          {
+            "label": "Bisa dijanjikan",
+            "value": "panjang, utuh, berkunci"
+          },
+          {
+            "label": "Tidak bisa",
+            "value": "bukti manusia"
+          }
+        ],
+        "flows": [
+          "kunci",
+          "bukti"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Sebuah penerbit memindai naskah 2,000 kata dengan detektor watermark satu provider. Skornya 51% hijau, z ≈ 0.4. Editornya bilang: \"Bagus, manusia yang menulisnya.\" Apa yang kamu sampaikan?",
+        "options": [
+          "Benar: z-score mendekati 0 membuktikan teksnya buatan manusia",
+          "Teksnya terlalu panjang untuk detektor",
+          "Itu hanya menunjukkan watermark provider itu tidak ada; model lain atau draf yang diubah akan mendapat skor yang sama",
+          "Turunkan threshold ke z > 0.3 dan teksnya akan ditandai"
+        ],
+        "why": "Detektor hanya bisa memastikan sinyal dari kuncinya sendiri. Sinyal yang tidak ada berarti \"bukan provider ini, tanpa edit\", bukan \"ditulis manusia\"."
+      },
+      {
+        "q": "Sebuah bank ingin menandai keluhan nasabah yang ditulis AI. Rata-rata keluhan 35 token. Apa yang bisa kamu harapkan dari detektor watermark?",
+        "options": [
+          "Kebanyakan skor tidak meyakinkan: 35 token terlalu sedikit sebagai bukti, jadi nilai teks yang lebih panjang atau pakai sinyal lain",
+          "Hasil yang jelas, karena setiap token dicek terhadap green list",
+          "Akurasi lebih baik jika threshold diturunkan ke z > 1"
+        ],
+        "why": "z-score tumbuh seiring jumlah token. Teks pendek tidak bisa menjauh dari 50% hijau dengan yakin, dan threshold yang lebih rendah menandai manusia karena kebetulan."
+      }
+    ]
   }
 });

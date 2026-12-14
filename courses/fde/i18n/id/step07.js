@@ -1,5 +1,213 @@
 // Bahasa Indonesia: lessons for roadmap step 7. Translated from lessons/step07.js; see scripts/i18n.js (course fde).
 Object.assign(FR_I18N.lessons, {
+  "chains-and-graphs": {
+    "title": "Chain vs graph: merangkai aplikasi LLM",
+    "summary": "Pipeline email klaim sebuah perusahaan asuransi berawal dari chain tetap, lalu menjadi graph dengan loop retry, cabang, dan jeda untuk persetujuan manusia.",
+    "nodes": {
+      "email": {
+        "label": "Email klaim",
+        "sub": "1,200 sehari"
+      },
+      "tpl": {
+        "label": "Prompt template",
+        "sub": "mengisi {email}"
+      },
+      "llm": {
+        "label": "LLM",
+        "sub": "membaca, mengekstrak"
+      },
+      "parser": {
+        "label": "Output parser",
+        "sub": "teks → field JSON"
+      },
+      "claims": {
+        "label": "Sistem klaim",
+        "sub": "klaim baru tercatat"
+      },
+      "retr": {
+        "label": "Retriever",
+        "sub": "klausul polis"
+      },
+      "check": {
+        "label": "Cek",
+        "sub": "semua field ada?"
+      },
+      "state": {
+        "label": "State bersama",
+        "sub": "claim_id · nominal · field · percobaan"
+      },
+      "adj": {
+        "label": "Adjuster",
+        "sub": "menyetujui klaim besar"
+      }
+    },
+    "edges": {
+      "e-t": "email",
+      "t-m": "prompt",
+      "m-p": "teks",
+      "p-cl": "field",
+      "r-t": "klausul",
+      "p-c": "field",
+      "c-m": "ulangi",
+      "c-cl": "≤ €10k",
+      "c-a": "> €10k",
+      "a-cl": "disetujui"
+    },
+    "steps": [
+      {
+        "title": "Perusahaan asuransi ingin email klaim dipilah",
+        "text": [
+          "Sebuah asuransi rumah menerima sekitar 1,200 email klaim sehari dan ingin setiap email diubah menjadi klaim yang tercatat. Bagian pertama adalah <b>prompt template</b>: instruksi tetap dengan slot tempat setiap email dimasukkan.",
+          "Prompt yang sudah terisi dikirim ke model. Framework seperti LangChain menyediakan ini sebagai blok siap pakai."
+        ],
+        "metrics": [
+          {
+            "label": "Email / hari",
+            "value": "≈ 1,200"
+          }
+        ],
+        "flows": [
+          "email",
+          "prompt"
+        ]
+      },
+      {
+        "title": "Parse balasannya, teruskan",
+        "text": [
+          "Model menjawab dalam teks. <b>Output parser</b> mengubah teks itu menjadi field yang bisa dipakai langkah berikutnya: jenis, tanggal, nominal. Field itu dipakai untuk mencatat klaim.",
+          "Template, model, parser, langkah berikutnya, selalu dalam urutan itu. Jalur tetap itu adalah chain: output satu bagian menjadi input bagian berikutnya."
+        ],
+        "takeaway": "Chain adalah jalur langkah yang tetap: output yang satu, input yang berikutnya.",
+        "flows": [
+          "teks",
+          "JSON"
+        ],
+        "callout": "{\"type\": \"water damage\", \"amount\": 4200}"
+      },
+      {
+        "title": "Pasang bagian yang bisa dipakai ulang",
+        "text": [
+          "Model butuh polis pelanggan untuk menilai pertanggungan, jadi kamu memasang <b>retriever</b> di depan template: ia menemukan 3 klausul polis paling relevan dan menambahkannya ke prompt.",
+          "Tool dan memori percakapan adalah bagian siap pakai lainnya. Kamu bisa menukarnya tanpa menulis ulang jalurnya."
+        ],
+        "metrics": [
+          {
+            "label": "Langkah chain",
+            "value": "5, tetap"
+          }
+        ],
+        "flows": [
+          "3 klausul",
+          "prompt"
+        ]
+      },
+      {
+        "title": "\"5% balasan rusak. Bisa dicoba lagi?\"",
+        "text": [
+          "Sekitar 5% balasan tidak menyertakan nominal, dan chain hanya bisa bergerak maju. Jadi kamu merangkainya ulang sebagai <b>graph</b>: setiap langkah adalah node, setiap transisi adalah edge, dan edge boleh menunjuk ke belakang.",
+          "Node cek kini mengirim balasan yang rusak kembali ke model, maksimal 2 kali retry, sampai semua field ada."
+        ],
+        "takeaway": "Butuh loop? Chain tidak bisa; graph bisa.",
+        "metrics": [
+          {
+            "label": "Balasan rusak",
+            "value": "≈ 5% → 0.3%"
+          },
+          {
+            "label": "Retry maks",
+            "value": "2"
+          }
+        ],
+        "flows": [
+          "tanpa nominal",
+          "ulangi",
+          "teks"
+        ]
+      },
+      {
+        "title": "Cabang: klaim besar ke manusia",
+        "text": [
+          "Setiap node membaca dan menulis satu <b>state bersama</b>: ID klaim, nominal, field, jumlah retry. Node cek membaca nominal dan memilih edge.",
+          "Sampai €10,000, klaim langsung dicatat. Di atas itu, sekitar 8% klaim, diteruskan ke adjuster."
+        ],
+        "subs": {
+          "state": "klaim #4471 · €18,500 · percobaan 1"
+        },
+        "metrics": [
+          {
+            "label": "Tercatat otomatis",
+            "value": "≈ 92%"
+          },
+          {
+            "label": "Ke adjuster",
+            "value": "≈ 8%"
+          }
+        ],
+        "flows": [
+          "€4,200",
+          "€18,500"
+        ]
+      },
+      {
+        "title": "Jeda semalam, lanjut pagi harinya",
+        "text": [
+          "Adjuster sudah pulang. Graph menyimpan <b>checkpoint</b>, snapshot dari state, dan prosesnya berhenti begitu saja. Tidak ada proses yang menunggu semalaman.",
+          "Pukul 09:10 ia menyetujui klaim #4471. Proses memuat checkpoint dan lanjut dari edge berikutnya, mencatat klaim tanpa menghitung ulang apa pun."
+        ],
+        "subs": {
+          "state": "disimpan 17:40 · lanjut 09:10"
+        },
+        "flows": [
+          "disetujui"
+        ],
+        "callout": "Checkpoint: klaim #4471, €18,500, menunggu sejak 17:40"
+      },
+      {
+        "title": "Chain, graph, atau 100 baris kode?",
+        "text": [
+          "Jalur lurus, tanpa retry, tanpa jeda: chain sudah cukup. Loop, cabang, atau persetujuan manusia: pakai graph.",
+          "<b>Framework</b> memberimu checkpoint, tracing, dan bagian siap pakai, tapi menambah dependensi dan lapisan yang harus di-debug. Untuk alur sebesar ini, sekitar 100 baris kode biasa dengan satu baris database sebagai state bisa lebih mudah dirawat tim pelanggan."
+        ],
+        "takeaway": "Pilih bentuk yang dibutuhkan alurnya, lalu pilih framework atau kode biasa berdasarkan siapa yang akan merawatnya.",
+        "metrics": [
+          {
+            "label": "Chain",
+            "value": "jalur tetap"
+          },
+          {
+            "label": "Graph",
+            "value": "loop · cabang · jeda"
+          }
+        ],
+        "flows": [
+          "loop",
+          "lanjut"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Pipeline sebuah bank meringkas setiap tiket support, lalu menerjemahkan ringkasannya ke bahasa Spanyol. Tanpa retry, tanpa persetujuan. Bagaimana kamu merangkainya?",
+        "options": [
+          "Graph dengan checkpoint, kalau-kalau perlu jeda",
+          "Chain sederhana, atau beberapa pemanggilan fungsi biasa",
+          "Agent otonom yang menentukan langkahnya sendiri",
+          "Dua graph terpisah, satu per langkah"
+        ],
+        "why": "Urutan tetap yang hanya maju adalah tepat kegunaan chain. Mesin graph baru sepadan saat kamu butuh loop, cabang, atau jeda."
+      },
+      {
+        "q": "Alur review kontrak tim legal harus menunggu persetujuan pengacara, kadang sampai dua hari, sebelum mengirim redline. Apa yang memungkinkannya tanpa membiarkan proses tetap berjalan?",
+        "options": [
+          "Timeout yang lebih lama pada panggilan model",
+          "Context window yang lebih besar",
+          "Loop retry di node cek",
+          "Checkpoint yang menyimpan state agar proses bisa lanjut setelah disetujui"
+        ],
+        "why": "Checkpoint menyimpan state proses saat jeda. Saat persetujuan datang, proses memuatnya kembali dan lanjut dari edge berikutnya."
+      }
+    ]
+  },
   "agent-harness": {
     "title": "Harness: semua yang ada di sekitar model",
     "summary": "Bangun loop, konteks, tool, izin akses, dan pengecekan yang mengubah LLM menjadi agent yang andal.",
