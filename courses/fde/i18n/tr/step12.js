@@ -403,6 +403,236 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "ai-accelerators": {
+    "title": "GPU, TPU, LPU: aynı model neden farklı hızlarda çalışır",
+    "summary": "Bir sigortacının sesli agent'ı aynı 70B modelle bir sağlayıcıda yavaş, diğerinde çevik hissettiriyor. Çipler nedenini açıklıyor.",
+    "nodes": {
+      "cust": {
+        "label": "Hasar sesli agent'ı",
+        "sub": "arayanlar her cevabı bekler"
+      },
+      "w": {
+        "label": "Aynı 70B model",
+        "sub": "70 GB ağırlık (8-bit)"
+      },
+      "ask": {
+        "label": "Çip almadan önce sor",
+        "sub": "ilk token mı tok/sn mi? · canlı mı batch mi? · kaç arayan?"
+      },
+      "gpu": {
+        "label": "GPU belleği",
+        "sub": "80 GB, ≈ 3.35 TB/s",
+        "tag": "sağlayıcı A"
+      },
+      "cores": {
+        "label": "CUDA çekirdekleri",
+        "sub": "≈ 17,000 küçük çekirdek",
+        "tag": "GPU"
+      },
+      "tpu": {
+        "label": "TPU pod",
+        "sub": "Google'ın matris çipleri",
+        "tag": "sağlayıcı B"
+      },
+      "sys": {
+        "label": "Systolic array",
+        "sub": "128 × 128 çarpıcı",
+        "tag": "TPU"
+      },
+      "lpu": {
+        "label": "LPU çipleri",
+        "sub": "her biri ≈ 230 MB SRAM",
+        "tag": "sağlayıcı C"
+      },
+      "pipe": {
+        "label": "Derlenmiş pipeline",
+        "sub": "her döngü önceden planlı",
+        "tag": "LPU"
+      }
+    },
+    "edges": {
+      "w-g": "yükle",
+      "w-t": "yükle",
+      "w-l": "böl"
+    },
+    "steps": [
+      {
+        "title": "\"Daha hızlı olmalı\"",
+        "text": [
+          "Bir sigortacının hasar hattı bir sesli agent kullanıyor. Her cevap yaklaşık 120 token ve bugün saniyede yaklaşık 40 token stream ediyor: her turda 3 saniyelik bir duraklama. Arayanlar telefonu kapatıyor.",
+          "Rakip bir sağlayıcı <b>aynı açık 70B modeli</b> saniyede yaklaşık 250 token ile sunuyor. Ağırlıklar aynı, peki fark neden? Cevap alttaki çiplerde."
+        ],
+        "metrics": [
+          {
+            "label": "Bugün",
+            "value": "≈ 40 tok/sn"
+          },
+          {
+            "label": "Cevap başı duraklama",
+            "value": "≈ 3 sn"
+          },
+          {
+            "label": "Hedef",
+            "value": "< 1 sn"
+          }
+        ],
+        "flows": [
+          "120 token"
+        ]
+      },
+      {
+        "title": "GPU: binlerce küçük işçi",
+        "text": [
+          "Sağlayıcı A ağırlıkları GPU belleğine yükler. Bir GPU'da aynı anda binlerce thread çalıştıran yaklaşık 17,000 küçük çekirdek var.",
+          "Bir <b>CUDA kernel</b>, onlara dağıtılarak başlatılan fonksiyondur: büyük bir matris çarpımı tile'lara bölünür ve her thread bloğu bir tile'ı paralel hesaplar."
+        ],
+        "subs": {
+          "cores": "1 matmul → aynı anda 64 tile"
+        },
+        "metrics": [
+          {
+            "label": "Çekirdek",
+            "value": "≈ 17,000"
+          },
+          {
+            "label": "Paralel tile",
+            "value": "64"
+          }
+        ],
+        "flows": [
+          "70 GB",
+          "tile'lar"
+        ]
+      },
+      {
+        "title": "Asıl darboğaz: ağırlıkları taşımak",
+        "text": [
+          "Tek bir token yazmak için GPU 70 GB ağırlığın hepsini bellekten okumalı. Yaklaşık 3.35 TB/s ile bu ≈ 21 ms sürer, yani bir arayan asla ≈ 48 token/sn'den fazlasını alamaz.",
+          "Çekirdekler matematiği hızlı bitirir ve sonra bekler. Sınır compute değil, <b>memory bandwidth</b>."
+        ],
+        "takeaway": "Tek kullanıcı için token hızını çiplerin ne kadar hızlı çarptığı değil, ağırlıkların ne kadar hızlı taşındığı belirler.",
+        "subs": {
+          "cores": "çoğunlukla boşta, veri bekliyor"
+        },
+        "metrics": [
+          {
+            "label": "Token başına",
+            "value": "≈ 21 ms"
+          },
+          {
+            "label": "Tavan",
+            "value": "≈ 48 tok/sn"
+          },
+          {
+            "label": "Çekirdek doluluğu",
+            "value": "düşük"
+          }
+        ],
+        "flows": [
+          "70 GB / token"
+        ]
+      },
+      {
+        "title": "TPU: veri bir ızgaradan nabız gibi akar",
+        "text": [
+          "Sağlayıcı B Google TPU'ları kullanıyor. Çekirdekleri bir <b>systolic array</b>: 128 × 128'lik bir çarpıcı ızgarası. Ağırlıklar ızgarada durur; girdiler bir kalp atışı gibi hücreden hücreye akar.",
+          "Bir kez yüklenen her ağırlık aynı anda birçok istek tarafından yeniden kullanılır. Büyük batch'ler ve düşük token başı maliyet için harika; tek bir arayan yine de belleği bekler."
+        ],
+        "subs": {
+          "sys": "yükleme başına ağırlıklar 64× kullanılır"
+        },
+        "metrics": [
+          {
+            "label": "Token başı maliyet",
+            "value": "düşük"
+          },
+          {
+            "label": "Arayan başı hız",
+            "value": "GPU gibi"
+          }
+        ],
+        "flows": [
+          "70 GB",
+          "64'lük batch"
+        ]
+      },
+      {
+        "title": "LPU: her ağırlığı çipte tut",
+        "text": [
+          "Sağlayıcı C LPU'lar (Groq tarzı) kullanıyor. Her çip çip içi <b>SRAM</b>'de sadece ≈ 230 MB tutar, bu yüzden 70 GB'lık model yaklaşık 300 çipe bölünür. Dış belleğe gidiş yok.",
+          "Bir derleyici her döngüyü önceden planlar, böylece token'lar bir montaj hattı gibi akar: arayan başına ≈ 250 token/sn. Bedeli: tek bir model için yüzlerce çip."
+        ],
+        "takeaway": "Bir LPU kullanıcı başı hızı çok sayıda çiple satın alır. Token başı fiyatının farklı olmasının nedeni bu.",
+        "subs": {
+          "lpu": "70 GB için ≈ 300 çip"
+        },
+        "metrics": [
+          {
+            "label": "Arayan başına",
+            "value": "≈ 250 tok/sn"
+          },
+          {
+            "label": "Cevap başı duraklama",
+            "value": "≈ 0.5 sn"
+          },
+          {
+            "label": "Çip",
+            "value": "≈ 300"
+          }
+        ],
+        "flows": [
+          "300 dilim",
+          "token"
+        ]
+      },
+      {
+        "title": "FDE'nin ilk sorduğu",
+        "text": [
+          "\"Daha hızlı\"nın üç anlamı var. <b>Time to first token</b> (uzun bir prompt'u okumak, compute sınırlı), tek arayan için saniyedeki token (bellek sınırlı) ya da aynı anda daha çok arayan (batching).",
+          "Bu hat için arayan başı hız kazanır: canlı aramalar için LPU tarzı bir sağlayıcı, gece hasar özetleri için ucuz GPU ya da TPU batch'leri."
+        ],
+        "takeaway": "Aynı model, farklı çipler: bir sağlayıcı seçmeden önce müşterinin hangi \"hızlı\"yı kastettiğini sor.",
+        "metrics": [
+          {
+            "label": "Canlı aramalar",
+            "value": "≈ 250 tok/sn"
+          },
+          {
+            "label": "Batch işler",
+            "value": "en düşük maliyet"
+          }
+        ],
+        "flows": [
+          "canlı",
+          "aramalar",
+          "gece batch",
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Bir startup 13B bir modeli 16-bit'te (26 GB ağırlık), 2 TB/s bellek bant genişliğine sahip bir GPU'da tek kullanıcı için çalıştırıyor. Bekleyebilecekleri en iyi tok/sn kabaca ne?",
+        "options": [
+          "Yaklaşık 2,000 token/sn, GB/s başına bir",
+          "Yaklaşık 7 token/sn",
+          "Yaklaşık 75 token/sn",
+          "Sadece GPU'nun kaç çekirdeği olduğuna bağlı"
+        ],
+        "why": "Her token tüm ağırlıkları bir kez okur: 26 GB ÷ 2 TB/s ≈ 13 ms, yani en fazla yaklaşık 75 token/sn. Tavanı çekirdek sayısı değil, memory bandwidth belirler."
+      },
+      {
+        "q": "Bir hukuk bürosu 2 milyon arşivlenmiş sözleşmeyi bir hafta sonunda en düşük maliyetle özetlemek istiyor. Çıktıyı canlı izleyen kimse yok. İlk ne önermelisin?",
+        "options": [
+          "İstek başına en yüksek tok/sn için LPU tarzı bir sağlayıcı",
+          "Her ağırlık yüklemesinin birçok dokümana hizmet ettiği, GPU ya da TPU'larda büyük batch'ler",
+          "Her özet daha az token gerektirsin diye daha büyük bir model",
+          "Cloud maliyetinden kaçmak için avukatların laptop'larında çalıştırmak"
+        ],
+        "why": "Batch işler kullanıcı başı hıza değil, toplam throughput'a ve fiyata önem verir. Batching her ağırlık yüklemesini birçok istek arasında yeniden kullanır; GPU ve TPU'ların ucuza yaptığı şey de bu."
+      }
+    ]
+  },
   "shadow-rollout-llmops": {
     "title": "Yeni bir modeli yayına almak: shadow, canary, LLMOps",
     "summary": "Daha ucuz bir modeli hiçbir müşteri görmeden gerçek trafikte test et, sonra güvenle yaygınlaştır.",

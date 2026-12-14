@@ -1,5 +1,213 @@
 // Türkçe: lessons for roadmap step 7. Translated from lessons/step07.js; see scripts/i18n.js (course fde).
 Object.assign(FR_I18N.lessons, {
+  "chains-and-graphs": {
+    "title": "Chain'ler ve graph'lar: bir LLM uygulamasını bağlamak",
+    "summary": "Bir sigortacının hasar e-postası pipeline'ı sabit bir chain olarak başlıyor, sonra retry loop'u, bir dalı ve insan onayı için bir duraklaması olan bir graph'a dönüşüyor.",
+    "nodes": {
+      "email": {
+        "label": "Hasar e-postası",
+        "sub": "günde 1,200"
+      },
+      "tpl": {
+        "label": "Prompt şablonu",
+        "sub": "{email}'i doldurur"
+      },
+      "llm": {
+        "label": "LLM",
+        "sub": "okur, çıkarır"
+      },
+      "parser": {
+        "label": "Output parser",
+        "sub": "metin → JSON alanları"
+      },
+      "claims": {
+        "label": "Hasar sistemi",
+        "sub": "yeni hasar açıldı"
+      },
+      "retr": {
+        "label": "Retriever",
+        "sub": "poliçe maddeleri"
+      },
+      "check": {
+        "label": "Kontrol",
+        "sub": "tüm alanlar var mı?"
+      },
+      "state": {
+        "label": "Ortak state",
+        "sub": "claim_id · tutar · alanlar · deneme"
+      },
+      "adj": {
+        "label": "Eksper",
+        "sub": "büyük hasarları onaylar"
+      }
+    },
+    "edges": {
+      "e-t": "e-posta",
+      "t-m": "prompt",
+      "m-p": "metin",
+      "p-cl": "alanlar",
+      "r-t": "maddeler",
+      "p-c": "alanlar",
+      "c-m": "retry",
+      "c-cl": "≤ €10k",
+      "c-a": "> €10k",
+      "a-cl": "onaylandı"
+    },
+    "steps": [
+      {
+        "title": "Bir sigortacı hasar e-postalarının ayrıştırılmasını istiyor",
+        "text": [
+          "Bir konut sigortacısı günde yaklaşık 1,200 hasar e-postası alıyor ve her birinin açılmış bir hasar dosyasına dönüşmesini istiyor. İlk parça bir <b>prompt şablonu</b>: her e-postanın içine bırakıldığı bir boşluğu olan sabit talimatlar.",
+          "Doldurulmuş prompt modele gider. LangChain gibi framework'ler bunu sana hazır bir yapı taşı olarak verir."
+        ],
+        "metrics": [
+          {
+            "label": "E-posta / gün",
+            "value": "≈ 1,200"
+          }
+        ],
+        "flows": [
+          "e-posta",
+          "prompt"
+        ]
+      },
+      {
+        "title": "Cevabı parse et, ileri aktar",
+        "text": [
+          "Model metinle cevap verir. Bir <b>output parser</b> bu metni sonraki adımın kullanabileceği alanlara çevirir: tür, tarih, tutar. Bu alanlar hasarı açar.",
+          "Şablon, model, parser, sonraki adım; hep bu sırayla. Bu sabit hat bir chain: her parçanın çıktısı bir sonrakinin girdisi."
+        ],
+        "takeaway": "Chain sabit bir adım hattıdır: birinin çıktısı, sonrakinin girdisi.",
+        "flows": [
+          "metin",
+          "JSON"
+        ],
+        "callout": "{\"type\": \"water damage\", \"amount\": 4200}"
+      },
+      {
+        "title": "Tekrar kullanılabilir parçaları tak",
+        "text": [
+          "Teminatı değerlendirmek için modelin müşterinin poliçesine ihtiyacı var, bu yüzden şablonun önüne bir <b>retriever</b> takarsın: en alakalı 3 poliçe maddesini bulur ve prompt'a ekler.",
+          "Tool'lar ve konuşma memory'si de hazır parçalardır. Hattı yeniden yazmadan onları takarsın."
+        ],
+        "metrics": [
+          {
+            "label": "Chain adımı",
+            "value": "5, sabit"
+          }
+        ],
+        "flows": [
+          "3 madde",
+          "prompt"
+        ]
+      },
+      {
+        "title": "\"5%'i bozuk geliyor. Yeniden deneyebilir mi?\"",
+        "text": [
+          "Cevapların yaklaşık 5%'inde tutar eksik ve bir chain sadece ileri gidebilir. Bu yüzden onu bir <b>graph</b> olarak yeniden bağlarsın: her adım bir node, her geçiş bir edge ve bir edge geriye işaret edebilir.",
+          "Bir kontrol node'u artık bozuk cevabı, tüm alanlar gelene kadar en fazla 2 retry ile modele geri gönderiyor."
+        ],
+        "takeaway": "Loop mu lazım? Chain yapamaz; graph yapar.",
+        "metrics": [
+          {
+            "label": "Bozuk cevap",
+            "value": "≈ 5% → 0.3%"
+          },
+          {
+            "label": "Maks retry",
+            "value": "2"
+          }
+        ],
+        "flows": [
+          "tutar yok",
+          "retry",
+          "metin"
+        ]
+      },
+      {
+        "title": "Dal: büyük hasarlar bir insana gider",
+        "text": [
+          "Her node tek bir <b>ortak state</b>'i okur ve yazar: hasar ID'si, tutar, alanlar, retry sayısı. Kontrol tutarı okur ve bir edge seçer.",
+          "€10,000'a kadar hasar hemen açılır. Bunun üstündekiler, hasarların yaklaşık 8%'i, bir eksper'e gider."
+        ],
+        "subs": {
+          "state": "hasar #4471 · €18,500 · deneme 1"
+        },
+        "metrics": [
+          {
+            "label": "Otomatik açılan",
+            "value": "≈ 92%"
+          },
+          {
+            "label": "Eksper'e",
+            "value": "≈ 8%"
+          }
+        ],
+        "flows": [
+          "€4,200",
+          "€18,500"
+        ]
+      },
+      {
+        "title": "Gece duraklat, sabah devam et",
+        "text": [
+          "Eksper eve gitti. Graph bir <b>checkpoint</b>, yani state'in bir anlık görüntüsünü kaydeder ve çalışma basitçe durur. Bütün gece bekleyen bir process yok.",
+          "09:10'da #4471 hasarını onaylıyor. Çalışma checkpoint'i yükler ve sonraki edge'den devam eder; hiçbir şey yeniden hesaplanmadan hasarı açar."
+        ],
+        "subs": {
+          "state": "17:40 kaydedildi · 09:10 devam"
+        },
+        "flows": [
+          "onaylandı"
+        ],
+        "callout": "Checkpoint: hasar #4471, €18,500, 17:40'tan beri bekliyor"
+      },
+      {
+        "title": "Chain mi, graph mı, 100 satır kod mu?",
+        "text": [
+          "Düz hat, retry yok, duraklama yok: chain yeter. Loop'lar, dallar ya da insan onayı: graph kullan.",
+          "Bir <b>framework</b> sana checkpoint'ler, tracing ve hazır parçalar verir ama bir bağımlılık ve debug edilecek katmanlar ekler. Bu boyutta bir akış için, state olarak bir veritabanı satırı kullanan yaklaşık 100 satır düz kodun bakımı müşterinin ekibi için daha kolay olabilir."
+        ],
+        "takeaway": "Akışın ihtiyacı olan şekli seç, sonra framework ya da düz kodu bakımı kimin yapacağına göre seç.",
+        "metrics": [
+          {
+            "label": "Chain",
+            "value": "sabit hat"
+          },
+          {
+            "label": "Graph",
+            "value": "loop · dal · duraklama"
+          }
+        ],
+        "flows": [
+          "loop",
+          "devam"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Bir bankanın pipeline'ı her destek ticket'ını özetliyor, sonra özeti İspanyolcaya çeviriyor. Retry yok, onay yok. Nasıl bağlarsın?",
+        "options": [
+          "Duraklaması gerekebilir diye checkpoint'li bir graph",
+          "Basit bir chain ya da birkaç düz fonksiyon çağrısı",
+          "Adımlara kendisi karar veren otonom bir agent",
+          "Her adım için bir tane, iki ayrı graph"
+        ],
+        "why": "Sabit, sadece ileri giden bir dizi tam olarak chain'in işi. Graph mekanizması ancak loop, dal ya da duraklama gerektiğinde karşılığını verir."
+      },
+      {
+        "q": "Bir hukuk ekibinin sözleşme inceleme akışı, bir redline göndermeden önce bir avukatın onayını, bazen iki gün, beklemek zorunda. Bir process'i çalışır tutmadan bunu ne mümkün kılar?",
+        "options": [
+          "Model çağrısında daha uzun bir timeout",
+          "Daha büyük bir context window",
+          "Kontrol node'unda bir retry loop",
+          "Onaydan sonra çalışmanın devam edebilmesi için state'i kaydeden bir checkpoint"
+        ],
+        "why": "Bir checkpoint, çalışmanın state'ini duraklama anında saklar. Onay gelince çalışma onu yeniden yükler ve sonraki edge'den devam eder."
+      }
+    ]
+  },
   "agent-harness": {
     "title": "Harness: modelin etrafındaki her şey",
     "summary": "Bir LLM'i güvenilir bir agent'a dönüştüren döngüyü, context'i, tool'ları, izinleri ve kontrolleri adım adım kur.",

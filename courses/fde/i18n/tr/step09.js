@@ -470,5 +470,249 @@ Object.assign(FR_I18N.lessons, {
         "why": "Poisoning kötü içeriğe güvenilmesini sağlayarak çalışır. Güvenilen kaynakları kimin değiştirebileceğini kontrol etmek ve hızla geri alabilmek bunu keser."
       }
     ]
+  },
+  "llm-watermarking": {
+    "title": "LLM metnine watermark: gizli bir yeşil token sinyali",
+    "summary": "Bir üniversite yapay zekâyla yazılmış ödevleri tespit edip edemeyeceğini soruyor: gizli bir anahtarın kelime seçimini nasıl bir \"yeşil liste\"ye eğdiğini, bir detektörün bunu nasıl saydığını ve nerede bozulduğunu gör.",
+    "nodes": {
+      "prev": {
+        "label": "Son token",
+        "sub": "\"yükseliyor\"",
+        "tag": "context"
+      },
+      "key": {
+        "label": "Gizli anahtar",
+        "sub": "sadece sağlayıcıda",
+        "tag": "anahtar"
+      },
+      "split": {
+        "label": "Kelime bölme",
+        "sub": "anahtar + son token"
+      },
+      "green": {
+        "label": "Yeşil liste",
+        "sub": "\"istikrarla\"…",
+        "tag": "yarısı"
+      },
+      "red": {
+        "label": "Kırmızı liste",
+        "sub": "\"hızla\"…",
+        "tag": "diğer yarı"
+      },
+      "model": {
+        "label": "LLM",
+        "sub": "sonraki token'ı seçer"
+      },
+      "essay": {
+        "label": "Ödev",
+        "sub": "300 token",
+        "tag": "çıktı"
+      },
+      "para": {
+        "label": "Paraphraser",
+        "sub": "yeniden ifade eder"
+      },
+      "det": {
+        "label": "Detektör",
+        "sub": "aynı anahtar, yeşili sayar"
+      },
+      "score": {
+        "label": "Skor",
+        "sub": "yeşil oranı · z"
+      }
+    },
+    "edges": {
+      "p-m": "context",
+      "m-e": "token"
+    },
+    "steps": [
+      {
+        "title": "\"Bu ödevi bir yapay zekânın yazıp yazmadığını anlayabilir miyiz?\"",
+        "text": [
+          "Bir üniversite dönem başına yaklaşık 30,000 ödev notluyor ve sana bu soruyu soruyor. Metnin nasıl üretildiğiyle başla: LLM her seferinde bir token yazar, her biri o ana kadarki context'ten seçilir.",
+          "Bir <b>watermark</b>, model yazarken bu seçimlerin içine bir sinyal gizler. Görünür bir damga değildir: ödevde hiçbir şey farklı görünmez."
+        ],
+        "metrics": [
+          {
+            "label": "Ödev / dönem",
+            "value": "≈30,000"
+          },
+          {
+            "label": "Görünür iz",
+            "value": "yok"
+          }
+        ],
+        "flows": [
+          "\"yükseliyor\"",
+          "sonraki"
+        ]
+      },
+      {
+        "title": "Gizli bir anahtar kelime dağarcığını böler",
+        "text": [
+          "Her token'dan önce sağlayıcı gizli anahtarını son token ile (\"yükseliyor\") karıştırarak kelime dağarcığının rastgele bölünmesini tohumlar: kelimelerin yarısı bir <b>yeşil listeye</b>, yarısı kırmızı listeye gider.",
+          "Sonraki token, farklı bir son token ile tohumlanan yeni bir bölünme alır. Anahtar olmadan hangi kelimelerin yeşil olduğunu kimse bilemez."
+        ],
+        "takeaway": "Anahtar + son token = her token için yeni, gizli bir yeşil liste.",
+        "flows": [
+          "\"yükseliyor\"",
+          "anahtar",
+          "yeşil",
+          "kırmızı"
+        ]
+      },
+      {
+        "title": "Yeşile doğru küçük bir itme",
+        "text": [
+          "Model \"hızla\" (45%) ya da \"istikrarla\" (35%) yazmak istedi. Watermark her yeşil kelimeye küçük bir <b>boost</b> ekler, böylece \"istikrarla\" yaklaşık 65%'e çıkar. Hâlâ bir zar atışı ve cümle hâlâ doğal okunuyor.",
+          "300 token boyunca tekrarlanınca ödevin yaklaşık 80%'i, şansın vereceği 50% yerine yeşil olur."
+        ],
+        "subs": {
+          "model": "\"istikrarla\" 35% → ≈65%",
+          "essay": "300 token · ≈80% yeşil"
+        },
+        "metrics": [
+          {
+            "label": "Yeşil oranı",
+            "value": "≈80%"
+          },
+          {
+            "label": "Şansla",
+            "value": "50%"
+          }
+        ],
+        "flows": [
+          "istikrarla +",
+          "hızla",
+          "istikrarla"
+        ],
+        "callout": "\"…deniz seviyesi istikrarla yükseliyor…\""
+      },
+      {
+        "title": "Detektör yeşil token'ları sayar",
+        "text": [
+          "<b>Detektör</b> aynı anahtarı tutar. Her konumdaki yeşil listeyi önceki token'dan yeniden kurar ve kaç token'ın yeşile düştüğünü sayar. Modele ya da prompt'a ihtiyacı yoktur.",
+          "Bu ödev: 300 token'ın 240'ı yeşil. Aynı uzunlukta bir insan ödevi yaklaşık 150, yani yarı yarıya alır, çünkü insanlar listeyi bilmez."
+        ],
+        "subs": {
+          "score": "240 / 300 yeşil (80%)"
+        },
+        "metrics": [
+          {
+            "label": "İnsan ödevi",
+            "value": "≈150 / 300"
+          },
+          {
+            "label": "Bu ödev",
+            "value": "240 / 300"
+          }
+        ],
+        "flows": [
+          "300 token",
+          "anahtar",
+          "240 yeşil"
+        ]
+      },
+      {
+        "title": "Ne kadar emin? z-score",
+        "text": [
+          "İnsan metni için 300 token aşağı yukarı 9 farkla 150 yeşil verir. <b>z-score</b>, 150'nin kaç \"aşağı yukarı\" üstünde olduğunu söyler: (240 − 150) / 8.7 ≈ 10.",
+          "Yaygın bir eşik z'nin 4'ün üstünde olmasıdır; bir insan ödevi buna şans eseri kabaca 30,000'de 1 kez ulaşır. z ≈ 10 ile bu metin watermark'lı."
+        ],
+        "takeaway": "Tespit istatistiktir: yeterli token boyunca, şansın izin verdiğinden fazla yeşil.",
+        "subs": {
+          "score": "80% yeşil · z ≈ 10"
+        },
+        "metrics": [
+          {
+            "label": "Beklenen (insan)",
+            "value": "150 ± 9"
+          },
+          {
+            "label": "z-score",
+            "value": "≈10"
+          },
+          {
+            "label": "Eşik",
+            "value": "z > 4"
+          }
+        ],
+        "flows": [
+          "z ≈ 10"
+        ]
+      },
+      {
+        "title": "Kısa ya da yeniden yazılmış metin izi siler",
+        "text": [
+          "Bir öğrenci ödevi bir <b>paraphraser</b>'dan geçiriyor ya da çevirip geri çeviriyor. Token'ların çoğu değişir ve her yenisi sadece şans eseri yeşildir: oran yaklaşık 58%'e, z ≈ 2.8'e düşer. İşaretlenmez.",
+          "Kısa metin de başarısız olur: 70%'i yeşil olan 40 token'lık bir paragraf sadece z ≈ 2.5'e ulaşır. İki yönde de kanıt çok az."
+        ],
+        "subs": {
+          "score": "≈58% yeşil · z ≈ 2.8",
+          "essay": "300 token"
+        },
+        "metrics": [
+          {
+            "label": "Paraphrase sonrası",
+            "value": "z ≈ 2.8"
+          },
+          {
+            "label": "40 token'lık metin",
+            "value": "z ≈ 2.5"
+          }
+        ],
+        "flows": [
+          "ödev",
+          "yeniden yazıldı",
+          "z ≈ 2.8"
+        ]
+      },
+      {
+        "title": "Üniversiteye ne söz verirsin",
+        "text": [
+          "Şunu söz verebilirsin: watermark kullanan ve anahtarını (ya da bir tespit API'sini) paylaşan bir sağlayıcıdan gelen uzun, düzenlenmemiş metin, çok az yanlış alarmla yakalanır.",
+          "Tersini söz veremezsin. Diğer modeller ve yeniden yazılmış metin iz taşımaz: <b>watermark yok ≠ insan</b>. Skoru asla hüküm olarak değil, taslakların ve bir konuşmanın yanında kanıt olarak kullan."
+        ],
+        "takeaway": "Bir watermark \"bunu bu sağlayıcı yazdı\"yı gösterebilir, asla \"bunu bir insan yazdı\"yı değil.",
+        "subs": {
+          "score": "hüküm değil, kanıt"
+        },
+        "metrics": [
+          {
+            "label": "Söz verilebilir",
+            "value": "uzun, ham, anahtarlı"
+          },
+          {
+            "label": "Verilemez",
+            "value": "insan kanıtı"
+          }
+        ],
+        "flows": [
+          "anahtar",
+          "kanıt"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Bir yayınevi 2,000 kelimelik bir gönderiyi bir sağlayıcının watermark detektörüyle tarıyor. 51% yeşil, z ≈ 0.4 alıyor. Editör diyor ki: \"Harika, bunu bir insan yazmış.\" Ona ne söylersin?",
+        "options": [
+          "Doğru: 0'a yakın bir z-score metnin insan yazısı olduğunu kanıtlar",
+          "Metin detektörün çalışması için fazla uzun",
+          "Sadece o sağlayıcının watermark'ının olmadığını gösterir; başka bir model ya da yeniden yazılmış bir taslak da aynı skoru alır",
+          "Eşiği z > 0.3'e düşür, işaretlenir"
+        ],
+        "why": "Bir detektör sadece kendi anahtarının sinyalini doğrulayabilir. Sinyalin olmaması \"bir insan yazdı\" değil, \"düzenlenmemiş haliyle bu sağlayıcıdan değil\" demektir."
+      },
+      {
+        "q": "Bir banka yapay zekâyla yazılmış müşteri şikâyetlerini işaretlemek istiyor. Ortalama şikâyet 35 token. Bir watermark detektöründen ne beklemelisin?",
+        "options": [
+          "Çoğunlukla belirsiz skorlar: 35 token çok az kanıt, bu yüzden daha uzun metinleri değerlendir ya da başka sinyaller kullan",
+          "Net sonuçlar, çünkü her token yeşil listeye karşı kontrol edilir",
+          "Eşiği z > 1'e düşürürsen daha iyi doğruluk"
+        ],
+        "why": "z-score token sayısıyla büyür. Kısa metinler güvenle 50% yeşilden uzaklaşamaz ve daha düşük bir eşik insanları şans eseri işaretler."
+      }
+    ]
   }
 });

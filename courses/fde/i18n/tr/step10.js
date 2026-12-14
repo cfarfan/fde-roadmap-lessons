@@ -371,6 +371,471 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "inference-optimization-tricks": {
+    "title": "Daha hızlı, daha ucuz inference için dört kaldıraç",
+    "summary": "Bir seyahat acentesinin self-host modeli yavaş ve pahalı; dört kaldıracı tek tek çek ve her birinin hangi ibreyi oynattığını izle.",
+    "nodes": {
+      "app": {
+        "label": "Destek uygulaması",
+        "sub": "8k girdi, 300 çıktı"
+      },
+      "model": {
+        "label": "70B model",
+        "sub": "2 GPU'da 16-bit"
+      },
+      "lat": {
+        "label": "Latency",
+        "sub": "TTFT 1.5 sn, toplam 10.5 sn"
+      },
+      "cost": {
+        "label": "Maliyet",
+        "sub": "2 GPU ≈ $3,600/ay"
+      },
+      "quant": {
+        "label": "Quantization",
+        "sub": "16 → 4 bit",
+        "tag": "kaldıraç 1"
+      },
+      "spec": {
+        "label": "Taslak model",
+        "sub": "speculative decoding",
+        "tag": "kaldıraç 2"
+      },
+      "flash": {
+        "label": "FlashAttention",
+        "sub": "çip içi bellekte tile'lar",
+        "tag": "kaldıraç 3"
+      },
+      "prefix": {
+        "label": "Prefix cache",
+        "sub": "3,000 token'lık prompt tekrar",
+        "tag": "kaldıraç 4"
+      }
+    },
+    "edges": {
+      "a-m": "istek",
+      "m-l": "hız",
+      "m-c": "fatura",
+      "q-m": "4-bit ağırlıklar",
+      "s-m": "tahminler",
+      "f-m": "tile'lı attention",
+      "p-m": "tekrar KV"
+    },
+    "steps": [
+      {
+        "title": "\"Çok yavaş ve çok pahalı\"",
+        "text": [
+          "Bir seyahat acentesi açık bir 70B modeli kendi iki GPU'sunda çalıştırıyor. Her istek 8,000 token'lık bir prompt gönderiyor ve 300 token'lık bir cevap alıyor. Temsilciler 10.5 saniye bekliyor; finans ayda $3,600 görüyor.",
+          "Dört <b>kaldıracın</b> var ve her biri farklı bir ibreyi oynatıyor. Önce hangi sayının can yaktığını sor."
+        ],
+        "takeaway": "Can yakan sayıyı adlandır: ilk token, toplam süre ya da maliyet.",
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "1.5 sn"
+          },
+          {
+            "label": "Toplam",
+            "value": "10.5 sn"
+          },
+          {
+            "label": "Maliyet",
+            "value": "$3,600/ay"
+          }
+        ],
+        "flows": [
+          "istek",
+          "10.5 sn",
+          "$"
+        ]
+      },
+      {
+        "title": "Kaldıraç 1: quantization faturayı küçültür",
+        "text": [
+          "<b>Quantization</b>'ı self-hosting dersinde gördün: 16-bit ağırlıklar 4-bit olur, böylece 140 GB yaklaşık 35 GB'a iner ve modeli tek GPU taşır. Fatura yarıya düşer.",
+          "Decode da hızlanır (token başına 30 → 20 ms), çünkü her token daha az byte okur. Eval'leri yeniden çalıştır: kalite biraz düşer."
+        ],
+        "subs": {
+          "model": "1 GPU'da 4-bit",
+          "cost": "1 GPU ≈ $1,800/ay",
+          "lat": "TTFT 1.5 sn, toplam 7.5 sn"
+        },
+        "metrics": [
+          {
+            "label": "Ağırlıklar",
+            "value": "140 → ≈ 35 GB"
+          },
+          {
+            "label": "Toplam",
+            "value": "7.5 sn"
+          },
+          {
+            "label": "Maliyet",
+            "value": "$1,800/ay"
+          }
+        ],
+        "flows": [
+          "4-bit",
+          "$"
+        ]
+      },
+      {
+        "title": "Kaldıraç 2: küçük model tahmin eder, büyük olan kontrol eder",
+        "text": [
+          "<b>Speculative decoding</b>'de küçük bir taslak model sonraki 4 token'ı tahmin eder. 70B model dördünü tek geçişte kontrol eder ve doğru ön kısmı tutar, ilk hatayı kendisi düzeltir.",
+          "Burada 4 tahminin yaklaşık 3'ü tutuyor, bu yüzden decode ≈ 2× hızlı çalışır. Metin, büyük modelin tek başına yazacağıyla birebir aynı."
+        ],
+        "subs": {
+          "lat": "TTFT 1.5 sn, toplam 4.5 sn"
+        },
+        "metrics": [
+          {
+            "label": "Token başına",
+            "value": "20 → 10 ms"
+          },
+          {
+            "label": "Toplam",
+            "value": "4.5 sn"
+          }
+        ],
+        "flows": [
+          "4 tahmin",
+          "3 tut + 1"
+        ],
+        "callout": "\"Lizbon'a uçuşunuz\" ✓✓✓ ✗ → 3'ü tut, 1'i düzelt"
+      },
+      {
+        "title": "Kaldıraç 3: FlashAttention attention'ı çipte tutar",
+        "text": [
+          "Attention her prompt token'ını diğer hepsiyle karşılaştırır: 8,000 token, head başına 64 milyon skor demek. Düz kod hepsini GPU belleğine yazar ve geri okur.",
+          "<b>FlashAttention</b> onları hızlı çip içi bellekte küçük tile'lar halinde hesaplar ve tam tabloyu hiç saklamaz. Aynı matematik, çok daha az bellek trafiği, bu yüzden prefill hızlanır."
+        ],
+        "subs": {
+          "lat": "TTFT 1.0 sn, toplam 4.0 sn"
+        },
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "1.5 → 1.0 sn"
+          },
+          {
+            "label": "Toplam",
+            "value": "4.0 sn"
+          }
+        ],
+        "flows": [
+          "tile",
+          "1.0 sn"
+        ]
+      },
+      {
+        "title": "Kaldıraç 4: ortak prompt'u asla yeniden okuma",
+        "text": [
+          "Her prompt'un ilk 3,000 token'ı aynı rezervasyon politikaları. <b>Prefix caching</b> ile sunucu ilk istekten sonra onların KV cache'ini tutar ve sonraki istekler sadece 5,000 yeni token'ı işler.",
+          "Kendi sunucunda tek bir cache kopyası bütün gün her temsilciye hizmet eder."
+        ],
+        "takeaway": "Her istekte aynı prefix mi var? Bir kez cache'le.",
+        "subs": {
+          "lat": "TTFT 0.6 sn, toplam 3.6 sn"
+        },
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "0.6 sn"
+          },
+          {
+            "label": "Toplam",
+            "value": "3.6 sn"
+          }
+        ],
+        "flows": [
+          "istek",
+          "KV 3k"
+        ]
+      },
+      {
+        "title": "Hangi şikâyete hangi kaldıraç",
+        "text": [
+          "\"Fatura çok yüksek\" ya da \"sığmıyor\": quantization. \"Cevaplar yavaş yazılıyor\": speculative decoding. \"Uzun dokümanlar yavaş\": FlashAttention. Ortak bir prompt varken \"ilk kelime çok uzun sürüyor\": prefix caching.",
+          "vLLM gibi engine'ler dördünü de sunar. Senin işin: <b>önce ölç</b>, sonra doğru olanı çek."
+        ],
+        "takeaway": "TTFT'yi, toplam süreyi ve maliyeti ölç, sonra can yakan sayıyı oynatan kaldıracı çek.",
+        "metrics": [
+          {
+            "label": "Toplam",
+            "value": "10.5 → 3.6 sn"
+          },
+          {
+            "label": "TTFT",
+            "value": "1.5 → 0.6 sn"
+          },
+          {
+            "label": "Maliyet",
+            "value": "$3,600 → $1,800/ay"
+          }
+        ],
+        "flows": [
+          "4-bit",
+          "4 tahmin",
+          "tile",
+          "KV 3k"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Bir hukuk bürosunun self-host modeli ilk kelimeyi 0.3 sn'de gösteriyor ama 600 token'lık sözleşme özetlerinin bitmesi 15 sn sürüyor. GPU bütçesi sorun değil. İlk hangi kaldıraç?",
+        "options": [
+          "Prefix caching",
+          "FlashAttention",
+          "Speculative decoding",
+          "Daha uzun bir system prompt"
+        ],
+        "why": "Süre decode'da, geçiş başına bir token. Speculative decoding büyük modelin her geçişinde birkaç token alır, çıktı da aynı kalır."
+      },
+      {
+        "q": "Bir bankanın 50 dahili botunun hepsi aynı 5,000 token'lık compliance prompt'uyla başlıyor ve ilk token 2 sn sürüyor. En çok ne yardımcı olur?",
+        "options": [
+          "Prefix caching",
+          "4-bit'e quantize etmek",
+          "Speculative decoding",
+          "Daha kısa cevaplar istemek"
+        ],
+        "why": "Yavaş ilk token artı birebir aynı uzun prefix, tekrarlanan prefill işi demek. Prefix'in KV'sini cache'lemek bunu her istekte atlar."
+      }
+    ]
+  },
+  "inference-engines": {
+    "title": "Inference engine'i çalışacağı yere göre seç",
+    "summary": "Bir elektrik şirketi tek bir 8B modeli üç şekilde sunuyor: offline bir laptop'ta llama.cpp, bir prompt'u paylaşan agent'lar için SGLang, fırtına gecesi trafiği için TensorRT-LLM.",
+    "nodes": {
+      "rule": {
+        "label": "Önce sor",
+        "sub": "Donanım? Trafik? Ekip becerisi?"
+      },
+      "model": {
+        "label": "Grid-assist 8B",
+        "sub": "fine-tune · 16-bit'te 16 GB"
+      },
+      "build": {
+        "label": "Engine build",
+        "sub": "kernel'ları birleştirir, FP8",
+        "tag": "derleme adımı"
+      },
+      "llama": {
+        "label": "llama.cpp",
+        "sub": "4-bit GGUF · 4.9 GB",
+        "tag": "engine"
+      },
+      "sglang": {
+        "label": "SGLang",
+        "sub": "RadixAttention ile prefix cache",
+        "tag": "engine"
+      },
+      "trt": {
+        "label": "TensorRT-LLM",
+        "sub": "H100 için build · FP8",
+        "tag": "engine"
+      },
+      "tech": {
+        "label": "Saha teknisyeni",
+        "sub": "laptop, internet yok",
+        "tag": "offline"
+      },
+      "agents": {
+        "label": "Agent platformu",
+        "sub": "40 agent, aynı 3k prompt",
+        "tag": "dahili"
+      },
+      "pub": {
+        "label": "Kesinti chat'i",
+        "sub": "fırtına zirvesi: 2,000 kişi",
+        "tag": "herkese açık"
+      }
+    },
+    "edges": {
+      "d-tech": "offline",
+      "d-ag": "çok agent",
+      "d-pub": "zirveler",
+      "m-l": "GGUF, 4.9 GB",
+      "m-s": "ağırlıklar",
+      "b-t": "engine"
+    },
+    "steps": [
+      {
+        "title": "Tek model, çalışacağı üç yer",
+        "text": [
+          "Bir elektrik şirketi bir 8B modeli kendi tamir kılavuzlarıyla fine-tune etti. Onu üç yerde istiyor: sinyal olmayan trafo merkezlerindeki teknisyen laptop'larında, 40 dahili agent'ta ve fırtınalarda patlayan herkese açık bir kesinti chat'inde.",
+          "<b>Inference engine</b>, ağırlıkları yükleyip token sunan yazılımdır. Üçüne birden uyan tek bir engine yok."
+        ],
+        "takeaway": "Aynı ağırlıklar, farklı engine'ler: çalışacağı yere göre seç.",
+        "metrics": [
+          {
+            "label": "Model",
+            "value": "8B · 16 GB"
+          },
+          {
+            "label": "Kurulum",
+            "value": "3"
+          }
+        ],
+        "flows": [
+          "?",
+          "?",
+          "?"
+        ]
+      },
+      {
+        "title": "Laptop, internet yok: llama.cpp",
+        "text": [
+          "Trafo merkezinde cloud yok. llama.cpp, laptop'un CPU'sunda ya da Apple silicon'unda tek bir <b>GGUF</b> dosyasından çalışır: 4 bit'e quantize edilmiş ağırlıklar, 16 GB'tan yaklaşık 4.9 GB'a.",
+          "Bir teknisyen tamamen offline olarak saniyede yaklaşık 25 token alır. Tek kullanıcı için mükemmel, yüzlerce kişi için yapılmamış."
+        ],
+        "subs": {
+          "tech": "≈ 25 tok/sn · 1 kişi"
+        },
+        "metrics": [
+          {
+            "label": "Hız",
+            "value": "≈ 25 tok/sn"
+          },
+          {
+            "label": "Kullanıcı",
+            "value": "1"
+          },
+          {
+            "label": "Ağ",
+            "value": "gerekmez"
+          }
+        ],
+        "flows": [
+          null,
+          "tok"
+        ],
+        "callout": "\"Burada sinyal yok, yine de cevap veriyor.\""
+      },
+      {
+        "title": "40 agent, tek ortak prompt: SGLang",
+        "text": [
+          "Her agent çağrısı aynı 3,000 token'lık kurallar ve tool şemalarıyla başlıyor, artı yaklaşık 200 yeni token. SGLang'in <b>RadixAttention</b>'ı prefix'leri bir KV cache ağacında tutar, böylece her çağrı ortak 3,000'i yeniden kullanır ve sadece kendi 200'ünü prefill eder.",
+          "Hızlı constrained decoding'i de agent'ların JSON'unu geçerli tutar."
+        ],
+        "takeaway": "Ortak prefix'li çok sayıda çağrı mı? Onu yeniden kullanan bir engine seç.",
+        "subs": {
+          "agents": "≈ 4,000 tok/sn · 40 agent"
+        },
+        "metrics": [
+          {
+            "label": "Çağrı başı prefill",
+            "value": "3,200 → 200 tok"
+          },
+          {
+            "label": "Throughput",
+            "value": "≈ 4,000 tok/sn"
+          }
+        ],
+        "flows": [
+          "istek",
+          "JSON"
+        ],
+        "callout": "3,200 token'ın 3,000'i zaten cache'te"
+      },
+      {
+        "title": "Fırtına gecesi: TensorRT-LLM ile derle",
+        "text": [
+          "Fırtına vurduğunda herkese açık chat, 4 H100 GPU'luk sabit bir filoda 2,000 kullanıcıya fırlıyor. NVIDIA'nın derleyicisi TensorRT-LLM, tam o GPU için bir <b>engine build</b> çalıştırır.",
+          "Birçok küçük GPU işlemini daha az kernel'da birleştirir ve ağırlıkları FP8'de saklayarak yarıya, yaklaşık 8 GB'a indirir."
+        ],
+        "metrics": [
+          {
+            "label": "GPU",
+            "value": "4 × H100"
+          },
+          {
+            "label": "Ağırlıklar",
+            "value": "16 → 8 GB (FP8)"
+          }
+        ],
+        "flows": [
+          "ağırlıklar",
+          "H100 engine"
+        ]
+      },
+      {
+        "title": "En yüksek throughput, daha çok ops işi",
+        "text": [
+          "Derlenmiş engine 2,000 kullanıcıya saniyede yaklaşık 24,000 token stream eder; aynı kartlarda varsayılan bir kurulumdan kabaca 30% fazla.",
+          "Bedeli: yeni bir fine-tune, yeni bir GPU tipi ya da bir engine güncellemesi her seferinde bir <b>rebuild</b> ve yeniden test demek. Müşteriye NVIDIA araçlarında rahat bir ekibe ihtiyaçları olduğunu söyle."
+        ],
+        "subs": {
+          "pub": "≈ 24,000 tok/sn · 2,000 kişi"
+        },
+        "metrics": [
+          {
+            "label": "Throughput",
+            "value": "≈ 24,000 tok/sn"
+          },
+          {
+            "label": "Ops eforu",
+            "value": "yüksek"
+          }
+        ],
+        "flows": [
+          "tok",
+          "v2"
+        ],
+        "callout": "Yeni ağırlık ya da yeni GPU = rebuild"
+      },
+      {
+        "title": "Donanıma, trafiğe ve ekibe göre seç",
+        "text": [
+          "Aynı 8B model, üç engine. Birini söylemeden önce müşteriye <b>donanımı, trafiği ve ekibi</b> sor: neyin üzerinde çalışacak, kaç kullanıcı ve ne kadar ortak prompt var, kim işletecek.",
+          "Hiçbir şey özel bir yere işaret etmiyorsa yaygın varsayılan vLLM. Sonra onların kendi prompt'larıyla benchmark yap."
+        ],
+        "takeaway": "Engine'i donanıma, trafiğe ve onu işletecek ekibe göre seç.",
+        "metrics": [
+          {
+            "label": "Laptop",
+            "value": "25 tok/sn · 1"
+          },
+          {
+            "label": "Agent'lar",
+            "value": "4k tok/sn · 40"
+          },
+          {
+            "label": "Herkese açık",
+            "value": "24k tok/sn · 2,000"
+          }
+        ],
+        "flows": [
+          "25",
+          "4k",
+          "24k"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Bir maden şirketi 8B modelini, ağ olmayan bir madenin derinliklerinde, laptop başına bir müfettişle dayanıklı laptop'larda istiyor. Hangi engine uygun?",
+        "options": [
+          "Bir H100 filosunda TensorRT-LLM",
+          "Prefix yeniden kullanımı için SGLang",
+          "4-bit GGUF dosyasıyla llama.cpp",
+          "Stream ettiği sürece herhangi bir engine"
+        ],
+        "why": "Offline, tek kullanıcı, mütevazı donanım: llama.cpp quantize edilmiş bir GGUF modelini CPU ya da Apple silicon üzerinde yerel olarak çalıştırır. Sunucu engine'leri bir GPU makinesi ve çok kullanıcı varsayar."
+      },
+      {
+        "q": "Bir hukuk bürosu, hepsi aynı 5,000 token'lık talimatlarla başlayan 200 inceleme agent'ını, tipi birkaç ayda bir değişen kiralık GPU'larda çalıştırıyor. En iyi ilk seçim?",
+        "options": [
+          "Ortak 5,000 token'lık prefix yeniden kullanılsın diye SGLang",
+          "En yüksek throughput için TensorRT-LLM",
+          "Her avukatın laptop'unda llama.cpp"
+        ],
+        "why": "Asıl kazanç ortak prefix ve SGLang onu GPU başına build olmadan yeniden kullanır. GPU tipinin sık değişmesi sık TensorRT-LLM rebuild'leri demek olurdu."
+      }
+    ]
+  },
   "api-vs-self-host-cost": {
     "title": "API mi, kendi sunucun mu? Quantization ve istek başına maliyet",
     "summary": "Tek bir isteğin maliyetini hesapla, sonra quantize edip açık bir modeli kendin çalıştırmanın ne zaman değdiğine karar ver.",
@@ -511,7 +976,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "İşe uygun engine'i seç",
         "text": [
-          "Çok sayıda eşzamanlı kullanıcı için throughput'a göre yapılmış bir serving engine kullan: paged attention ve continuous batching'li vLLM, SGLang ya da TensorRT-LLM.",
+          "Çok sayıda eşzamanlı kullanıcı için önceki dersteki throughput engine'lerinden birini, örneğin vLLM'i kullan.",
           "İnternetin olmadığı bir müşteri toplantısında laptop demosu için Ollama, quantize edilmiş bir GGUF dosyasını llama.cpp üzerinden bir CPU'da ya da küçük bir GPU'da çalıştırır. Tek bir kişi için harika, 2 milyon istek için değil."
         ],
         "takeaway": "Önce token'ları kırp; hacim ya da veri kuralları gerektirdiğinde kendin barındır; kaliteyi her zaman yeniden kontrol et.",
