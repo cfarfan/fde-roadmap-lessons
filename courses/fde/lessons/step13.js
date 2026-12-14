@@ -967,6 +967,129 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'voice-long-calls-handoffs',
+  step: 13,
+  title: 'Long calls: state, handoffs and hanging up',
+  summary: 'Keep a 20-minute call fast with a small state object, pass that state on every handoff, and end the call at the right moment.',
+  nodes: [
+    { id: 'caller', label: 'Caller', sub: '"My Lisbon hotel cancelled on me"', kind: 'user', icon: 'user', x: 120, y: 270, w: 180 },
+    { id: 'triage', label: 'Triage agent', sub: 'works out the need', kind: 'agent', icon: 'route', x: 390, y: 270, w: 180 },
+    { id: 'hist', label: 'Transcript', sub: 'turns 1–3 · 3,500 tokens', kind: 'data', icon: 'file', x: 390, y: 90, w: 200 },
+    { id: 'state', label: 'Call state', sub: 'verified ✓ · ref TQ8K2P · hotel cancelled · policy checked', kind: 'data', icon: 'list', x: 390, y: 450, w: 200, appear: 2 },
+    { id: 'billing', label: 'Billing agent', sub: 'charges, invoices', kind: 'agent', icon: 'card', x: 830, y: 90, w: 180, appear: 4, hide: 5 },
+    { id: 'refunds', label: 'Refunds agent', sub: 'refund policy + tools', kind: 'agent', icon: 'receipt', x: 830, y: 270, w: 180, appear: 4 },
+    { id: 'human', label: 'Human agent', sub: 'out-of-policy cases', kind: 'human', icon: 'headset', x: 830, y: 450, w: 180, appear: 4, hide: 5 },
+    { id: 'end', label: 'End call', sub: 'goodbye, then hang up', kind: 'tool', icon: 'phone', x: 830, y: 450, w: 180, appear: 5 },
+  ],
+  edges: [
+    { id: 'c-t', from: 'caller', to: 'triage', label: 'speech' },
+    { id: 'h-t', from: 'hist', to: 'triage', label: 'full history' },
+    { id: 't-s', from: 'triage', to: 'state', label: 'update', appear: 2 },
+    { id: 't-b', from: 'triage', to: 'billing', dashed: true, appear: 4 },
+    { id: 't-r', from: 'triage', to: 'refunds', label: 'handoff + state', appear: 4 },
+    { id: 't-hu', from: 'triage', to: 'human', dashed: true, appear: 4 },
+    { id: 'r-e', from: 'refunds', to: 'end', label: 'end_call()', appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'Twenty minutes, eighty turns',
+      text: [
+        'A travel booking site\'s voice agent takes 3,000 calls a day. Most last 3 minutes, but a cancelled hotel can take 20: about 80 <b>turns</b>, and each one is a fresh LLM call.',
+        'The first version sends the whole transcript with every turn. At minute 1, with 3,500 tokens of instructions and talk, that is fine.',
+      ],
+      focus: ['caller', 'triage', 'hist', 'c-t', 'h-t'],
+      flows: [{ edge: 'c-t', label: 'turn 3' }, { edge: 'h-t', label: 'history', tone: 'info', delay: 0.6 }],
+      metrics: [{ label: 'Long calls', value: '≈ 20 min' }, { label: 'Prompt', value: '3,500 tokens', tone: 'info' }],
+    },
+    {
+      title: 'Minute 18: slow, pricey, forgetful',
+      text: [
+        'By turn 70 the prompt carries every word and every tool result: about 12,000 tokens. Time to first token slips from 350 to about 700 ms, and each turn costs over three times more.',
+        'Worse, key facts sit buried in the middle. The agent asks for the booking reference a second time. That is <b>context bloat</b>.',
+      ],
+      focus: ['caller', 'triage', 'hist', 'c-t', 'h-t'],
+      flows: [{ edge: 'h-t', label: '12k tokens', tone: 'bad', count: 3 }],
+      states: { hist: 'bad', caller: 'bad' },
+      subs: { hist: 'turns 1–70 · 12,000 tokens' },
+      callout: { node: 'triage', text: '"Could I have your booking reference?" (again)', below: true },
+      metrics: [{ label: 'Prompt', value: '12,000 tokens', tone: 'bad' }, { label: 'First token', value: '≈ 700 ms', tone: 'bad' }],
+    },
+    {
+      title: 'Keep the facts in a state object',
+      text: [
+        'Give the call a <b>state object</b>: a small structured record the agent updates through a tool each time a fact is settled. It goes at the top of every prompt, in full, for about 150 tokens.',
+        'Verified or not, booking ref, issue, steps done: no important fact lives only in the transcript anymore.',
+      ],
+      focus: ['triage', 'state', 't-s'],
+      flows: [{ edge: 't-s', label: 'ref TQ8K2P', tone: 'good' }],
+      states: { state: 'good' },
+      metrics: [{ label: 'State size', value: '≈ 150 tokens', tone: 'good' }],
+    },
+    {
+      title: 'Summarize the old turns',
+      text: [
+        'Now fold older turns into a <b>rolling summary</b> of a few sentences and keep only the last 6 turns word for word. The state already holds the facts, so little is lost.',
+        'The prompt stops growing at about 4,000 tokens. At minute 18 the first token still comes in about 380 ms, and every turn costs the same.',
+      ],
+      focus: ['hist', 'triage', 'state', 'h-t', 't-s'],
+      flows: [{ edge: 'h-t', label: 'summary', tone: 'good' }],
+      states: { hist: 'good', caller: 'good' },
+      subs: { hist: 'summary + last 6 turns' },
+      labels: { 'h-t': 'summary + 6 turns' },
+      metrics: [{ label: 'Prompt', value: '12,000 → 4,000', tone: 'good' }, { label: 'First token', value: '≈ 380 ms', tone: 'good' }],
+      takeaway: 'Over a long call, the prompt should stay flat, not grow with every turn.',
+    },
+    {
+      title: 'Hand off without starting over',
+      text: [
+        'Triage only routes: billing questions to the billing agent, refunds to the refunds agent, out-of-policy cases to a human. This is a refund, so it does a <b>handoff</b> and passes the state along.',
+        'The refunds agent opens with the caller\'s own facts. Nobody repeats anything. A human would get the same state as a warm-transfer summary.',
+      ],
+      focus: ['triage', 'refunds', 'billing', 'human', 't-r', 't-b', 't-hu', 'state'],
+      flows: [{ edge: 't-r', label: 'state', tone: 'good' }],
+      states: { refunds: 'good' },
+      subs: { refunds: 'knows ref TQ8K2P' },
+      callout: { node: 'refunds', text: '"I see your Lisbon hotel was cancelled. Let\'s refund the €412."', below: true },
+      metrics: [{ label: 'Questions repeated', value: '0', tone: 'good' }],
+      takeaway: 'A handoff passes the state, so the caller never says the same thing twice.',
+    },
+    {
+      title: '"Anything else?" "No, thanks."',
+      text: [
+        'The €412 refund is confirmed. The agent asks "Anything else?", the caller says "No, thanks." Goal done and nothing open: <b>end-of-call detection</b> says goodbye, then calls end_call.',
+        'Also hang up after two unanswered "Are you still there?" prompts, or after a warning about abuse. Never in the middle of a task, like a refund still being submitted.',
+      ],
+      focus: ['refunds', 'end', 'r-e', 'caller', 'state'],
+      callout: { node: 'refunds', text: '"Anything else I can help with today?"' },
+      flows: [{ edge: 'r-e', label: 'goodbye', tone: 'good' }],
+      states: { end: 'good', refunds: 'good', caller: 'good', state: 'good' },
+      subs: { state: 'ref TQ8K2P · refund €412 ✓ · nothing open', caller: '"No, thanks. Bye!"' },
+      metrics: [{ label: 'Call length', value: '19 min', tone: 'info' }, { label: 'Refund', value: '€412 ✓', tone: 'good' }],
+      takeaway: 'Long calls stay fast with a small state and a summary, every handoff carries the state, and the call ends only when the work is done.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A bank\'s voice agent handles 25-minute mortgage calls. By minute 20 it answers slowly and asks again for the date of birth it already checked. What is the best fix?',
+      options: ['Switch to a model with a bigger context window', 'Keep settled facts in a state object and summarize older turns', 'Shorten the greeting', 'Ask callers to keep calls under 10 minutes'],
+      answer: 1,
+      why: 'A bigger window still lets the prompt grow and the facts get lost in the middle. A small state plus a rolling summary keeps the prompt flat and the facts on top.',
+    },
+    {
+      q: 'A pharmacy caller says "No, that\'s all" while the agent is still submitting their refill order. What should the agent do?',
+      options: ['Hang up right away: the caller said they are done', 'Transfer the call to a human', 'Finish the submission, confirm it went through, then say goodbye and end the call', 'Keep asking "anything else?" until the silence timeout ends the call'],
+      answer: 2,
+      why: 'End the call only when the goal is done and the caller has nothing else. Never hang up in the middle of a task.',
+    },
+  ],
+  readMore: [
+    { title: 'How does a voice agent manage conversation state across a long call?', url: 'https://outcomeschool.com/blog/conversation-state-in-voice-agents' },
+    { title: 'How do multi-agent handoffs work in a voice AI system?', url: 'https://outcomeschool.com/blog/multi-agent-handoffs-in-voice-ai' },
+    { title: 'How does a voice agent decide when to end the call?', url: 'https://outcomeschool.com/blog/call-ending-in-voice-agents' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'voice-phone-production',
   step: 13,
   title: 'From phone line to production: SIP, handoff, evals',
