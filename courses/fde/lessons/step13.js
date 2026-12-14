@@ -967,6 +967,140 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'voice-structured-inputs',
+  step: 13,
+  title: 'Getting numbers, dates and emails right by voice',
+  summary: 'An insurer\'s agent books home inspections by phone: normalize what it heard, validate it, read it back in chunks, and fix only the part that was wrong.',
+  nodes: [
+    { id: 'caller', label: 'Homeowner', sub: '"…fifty Maple Street"', kind: 'user', icon: 'phone', x: 120, y: 270, w: 190 },
+    { id: 'asr', label: 'ASR', sub: 'hears words, not values', kind: 'model', icon: 'mic', tag: 'speech to text', x: 360, y: 100, w: 180 },
+    { id: 'norm', label: 'Normalizer', sub: 'words → one standard format', kind: 'service', icon: 'filter', x: 640, y: 100, w: 190, appear: 1 },
+    { id: 'valid', label: 'Validator', sub: '9 digits + check digit', kind: 'service', icon: 'check', x: 840, y: 270, w: 180, appear: 2 },
+    { id: 'form', label: 'Booking form', sub: 'policy · date · phone · email · address', kind: 'data', icon: 'table', x: 640, y: 440, w: 200 },
+    { id: 'read', label: 'Read-back', sub: 'agent repeats the value', kind: 'service', icon: 'speaker', x: 360, y: 440, w: 190, appear: 3 },
+    { id: 'nato', label: 'Spelling alphabet', sub: 'B as in Bravo, D as in Delta', kind: 'note', x: 480, y: 270, w: 200, appear: 4 },
+  ],
+  edges: [
+    { id: 'c-a', from: 'caller', to: 'asr', label: 'speech' },
+    { id: 'a-f', from: 'asr', to: 'form', label: 'raw words', hide: 1 },
+    { id: 'a-n', from: 'asr', to: 'norm', label: 'words', appear: 1 },
+    { id: 'n-f', from: 'norm', to: 'form', label: 'value', appear: 1, hide: 2 },
+    { id: 'n-v', from: 'norm', to: 'valid', label: 'value', appear: 2 },
+    { id: 'v-f', from: 'valid', to: 'form', label: 'checked', appear: 2 },
+    { id: 'f-r', from: 'form', to: 'read', label: 'to confirm', appear: 3 },
+    { id: 'r-c', from: 'read', to: 'caller', label: 'read-back', appear: 3 },
+  ],
+  steps: [
+    {
+      title: 'Words are easy, values are hard',
+      text: [
+        'A home insurer books about 1,200 water-damage inspections a week by phone. Each booking needs five <b>structured inputs</b>: policy number, date, phone, email, address.',
+        'The first version wrote the ASR words straight into the form. "Fifty" became "fifteen", "D" became "B", and about 9% of bookings had a wrong field: an adjuster at the wrong house.',
+      ],
+      focus: ['caller', 'asr', 'form', 'c-a', 'a-f'],
+      flows: [{ edge: 'c-a', label: 'fifty' }, { edge: 'a-f', label: 'fifteen?', tone: 'bad', delay: 0.8 }],
+      states: { form: 'bad' },
+      callout: { node: 'caller', text: '"fifteen" or "fifty"? "B" or "D"?', below: true },
+      metrics: [{ label: 'Inspections / week', value: '1,200' }, { label: 'Bookings with a wrong field', value: '9%', tone: 'bad' }],
+    },
+    {
+      title: 'Turn what was said into one format',
+      text: [
+        'A <b>normalizer</b> turns spoken words into a standard value. "Five oh two" becomes 502, "the second" becomes 2, and "next Tuesday" becomes 2026-12-22, in the caller\'s time zone, not the server\'s.',
+        'Careful: the call is on Monday the 14th, so "next Tuesday" could also mean tomorrow. That one goes on the confirm list.',
+      ],
+      focus: ['asr', 'norm', 'form', 'a-n', 'n-f'],
+      flows: [{ edge: 'a-n', label: 'next Tuesday' }, { edge: 'n-f', label: '2026-12-22', tone: 'good', delay: 0.8 }],
+      states: { norm: 'pulse' },
+      subs: { form: 'date: 2026-12-22 (to confirm)' },
+      callout: { node: 'norm', text: '"next Tuesday" → 2026-12-22, Chicago time', below: true },
+    },
+    {
+      title: 'Check the rules before asking the caller',
+      text: [
+        'A <b>validator</b> knows what a real value looks like. Policy numbers have 9 digits and the last one is a check digit computed from the others.',
+        'ASR heard 502 315 008. Nine digits, but the check digit fails, so the agent asks again for just the policy number, before anything is booked.',
+      ],
+      focus: ['norm', 'valid', 'form', 'n-v', 'v-f'],
+      flows: [{ edge: 'n-v', label: '502315008' }, { edge: 'v-f', label: 'rejected', tone: 'bad', delay: 0.8 }],
+      states: { valid: 'bad' },
+      subs: { form: 'policy: asking again' },
+      callout: { node: 'form', text: '502 315 008: 9 digits ✓ · check digit ✕', below: true },
+      metrics: [{ label: 'Policy number', value: 'check digit ✕', tone: 'bad' }],
+      takeaway: 'Let the rules catch what they can, so the caller only fixes what rules cannot.',
+    },
+    {
+      title: 'Read it back in chunks',
+      text: [
+        'Some mistakes pass every rule: 415-555-0129 and 415-555-0192 are both valid phone numbers. So the agent reads the value back the way people say numbers, in <b>chunks</b>: "That\'s 4-1-5, 5-5-5, 0-1-9-2, right?"',
+        'Three short groups are easy to check. Ten digits in one breath are not.',
+      ],
+      focus: ['form', 'read', 'caller', 'f-r', 'r-c'],
+      flows: [{ edge: 'f-r', label: '4155550192' }, { edge: 'r-c', label: '415 · 555 · 0192', tone: 'good', delay: 0.8 }],
+      states: { caller: 'good' },
+      subs: { form: 'phone: 415-555-0192 ✓', caller: '"Yes, that\'s right."' },
+      callout: { node: 'read', text: '"4-1-5, 5-5-5, 0-1-9-2, right?"', below: true },
+      takeaway: 'Read back in the groups people use, then ask a yes/no question.',
+    },
+    {
+      title: 'Spell letters so they cannot blur',
+      text: [
+        'On a phone line, B, D, P and T sound almost the same. For the email, the agent uses a <b>spelling alphabet</b>: "D as in Delta, then O-K-A-F-O-R, at gmail dot com?"',
+        'Now one wrong letter is easy to hear and easy to point at. Use it for emails, postcodes and reference codes, not for every word.',
+      ],
+      focus: ['nato', 'read', 'caller', 'r-c'],
+      flows: [{ edge: 'r-c', label: 'D as in Delta', tone: 'good' }],
+      states: { read: 'good' },
+      subs: { form: 'email: dokafor@gmail.com ✓', caller: '"Yes, D as in Delta."' },
+      metrics: [{ label: 'Email letters', value: '"B" → "D" fixed', tone: 'good' }],
+    },
+    {
+      title: '"No, fifty": change only that part',
+      text: [
+        'The agent reads back "15 Maple Street". The caller says "No, fifty." A <b>targeted correction</b> replaces just the house number and keeps the rest: "Got it, 50 Maple Street."',
+        'Restarting the whole address, or the whole form, makes callers repeat things that were already right, and annoyed callers make more mistakes.',
+      ],
+      focus: ['caller', 'asr', 'norm', 'valid', 'form', 'c-a', 'a-n', 'n-v', 'v-f'],
+      flows: [{ edge: 'c-a', label: 'no, fifty', tone: 'warn' }, { edge: 'a-n', label: 'fifty', delay: 0.5 }, { edge: 'n-v', label: '50', delay: 1.0 }, { edge: 'v-f', label: '50', tone: 'good', delay: 1.5 }],
+      states: { form: 'good' },
+      subs: { form: 'address: 15 → 50 Maple St', caller: '"No, fifty."' },
+      callout: { node: 'form', text: 'house number 15 → 50, street kept', below: true },
+    },
+    {
+      title: 'Confirm what matters, not every word',
+      text: [
+        'Each read-back costs about 4 seconds. The agent confirms only the fields where a mistake sends an adjuster to the wrong place or day: policy, date, phone, email, address. "The kitchen ceiling is dripping" just gets noted.',
+        'That is your <b>confirmation policy</b>, and you agree it with the customer up front.',
+      ],
+      focus: ['caller', 'asr', 'norm', 'valid', 'form', 'read', 'nato'],
+      flows: [{ edge: 'v-f', label: 'checked' }, { edge: 'f-r', label: '5 fields', delay: 0.4 }, { edge: 'r-c', label: 'confirmed', tone: 'good', delay: 0.8 }],
+      states: { asr: 'good', norm: 'good', valid: 'good', form: 'good', read: 'good', caller: 'good' },
+      subs: { form: '5 of 5 fields confirmed', caller: '"Yes, all correct."' },
+      metrics: [{ label: 'Bookings with a wrong field', value: '9% → ≈ 1%', tone: 'good' }, { label: 'Read-backs per call', value: '≈ 20 s', tone: 'info' }],
+      takeaway: 'Normalize, validate, read back what matters in chunks, and fix only the part that was wrong.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A pizza delivery agent reads back "22 Oak Lane". The caller says "No, Oak Lane East." What should the agent do next?',
+      options: ['Ask for the whole address again from the start', 'Change only the street to "Oak Lane East" and read back "22 Oak Lane East, right?"', 'Transfer the call to a human', 'Keep "22 Oak Lane", since ASR heard it clearly'],
+      answer: 1,
+      why: 'Fix just the part the caller corrected and confirm it. Restarting makes them repeat what was already right.',
+    },
+    {
+      q: 'A clinic agent collects a 10-digit callback number. What is the best way to confirm it?',
+      options: ['Skip it, the ASR is 95% accurate', 'Ask the caller to say it twice and compare', 'Read it back in 3-3-4 groups and ask "right?"', 'Read all ten digits back quickly in one breath'],
+      answer: 2,
+      why: 'Short groups match how people say and remember numbers, so a wrong digit stands out. A wrong number passes every format check.',
+    },
+  ],
+  readMore: [
+    { title: 'How does a voice agent handle structured inputs like dates, numbers, and addresses?', url: 'https://outcomeschool.com/blog/structured-inputs-in-voice-agents' },
+    { title: 'How does a voice agent confirm and correct misheard information?', url: 'https://outcomeschool.com/blog/confirm-and-correct-in-voice-agents' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'voice-long-calls-handoffs',
   step: 13,
   title: 'Long calls: state, handoffs and hanging up',
