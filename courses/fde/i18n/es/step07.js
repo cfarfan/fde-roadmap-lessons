@@ -1,5 +1,213 @@
 // Español: lessons for roadmap step 7. Translated from lessons/step07.js; see scripts/i18n.js (course fde).
 Object.assign(FR_I18N.lessons, {
+  "chains-and-graphs": {
+    "title": "Chains vs grafos: cómo cablear una app con LLM",
+    "summary": "El pipeline de correos de siniestros de una aseguradora empieza como una chain fija y luego se vuelve un grafo con un loop de reintento, una bifurcación y una pausa para aprobación humana.",
+    "nodes": {
+      "email": {
+        "label": "Correo de siniestro",
+        "sub": "1,200 al día"
+      },
+      "tpl": {
+        "label": "Plantilla de prompt",
+        "sub": "rellena {email}"
+      },
+      "llm": {
+        "label": "LLM",
+        "sub": "lee, extrae"
+      },
+      "parser": {
+        "label": "Output parser",
+        "sub": "texto → campos JSON"
+      },
+      "claims": {
+        "label": "Sistema de siniestros",
+        "sub": "siniestro registrado"
+      },
+      "retr": {
+        "label": "Retriever",
+        "sub": "cláusulas de póliza"
+      },
+      "check": {
+        "label": "Control",
+        "sub": "¿están todos los campos?"
+      },
+      "state": {
+        "label": "Estado compartido",
+        "sub": "claim_id · monto · campos · intentos"
+      },
+      "adj": {
+        "label": "Liquidadora",
+        "sub": "aprueba los grandes"
+      }
+    },
+    "edges": {
+      "e-t": "correo",
+      "t-m": "prompt",
+      "m-p": "texto",
+      "p-cl": "campos",
+      "r-t": "cláusulas",
+      "p-c": "campos",
+      "c-m": "reintento",
+      "c-cl": "≤ €10k",
+      "c-a": "> €10k",
+      "a-cl": "aprobado"
+    },
+    "steps": [
+      {
+        "title": "Una aseguradora quiere clasificar correos de siniestros",
+        "text": [
+          "Una aseguradora de hogar recibe unos 1,200 correos de siniestros al día y quiere convertir cada uno en un siniestro registrado. La primera pieza es una <b>plantilla de prompt</b>: instrucciones fijas con un espacio donde se mete cada correo.",
+          "El prompt ya completo va al modelo. Frameworks como LangChain te dan esto como un bloque listo para usar."
+        ],
+        "metrics": [
+          {
+            "label": "Correos / día",
+            "value": "≈ 1,200"
+          }
+        ],
+        "flows": [
+          "correo",
+          "prompt"
+        ]
+      },
+      {
+        "title": "Parsea la respuesta, pásala al siguiente",
+        "text": [
+          "El modelo responde en texto. Un <b>output parser</b> convierte ese texto en campos que el siguiente paso puede usar: tipo, fecha, monto. Con esos campos se registra el siniestro.",
+          "Plantilla, modelo, parser, siguiente paso, siempre en ese orden. Esa línea fija es una chain: la salida de cada pieza es la entrada de la siguiente."
+        ],
+        "takeaway": "Una chain es una línea fija de pasos: la salida de uno es la entrada del siguiente.",
+        "flows": [
+          "texto",
+          "JSON"
+        ],
+        "callout": "{\"type\": \"daño por agua\", \"amount\": 4200}"
+      },
+      {
+        "title": "Encaja piezas reutilizables",
+        "text": [
+          "El modelo necesita la póliza del cliente para juzgar la cobertura, así que conectas un <b>retriever</b> antes de la plantilla: encuentra las 3 cláusulas más relevantes de la póliza y las agrega al prompt.",
+          "Las tools y la memoria de conversación son otras piezas listas para usar. Las cambias sin reescribir la línea."
+        ],
+        "metrics": [
+          {
+            "label": "Pasos de la chain",
+            "value": "5, fijos"
+          }
+        ],
+        "flows": [
+          "3 cláusulas",
+          "prompt"
+        ]
+      },
+      {
+        "title": "\"El 5% vuelve roto. ¿Puede reintentar?\"",
+        "text": [
+          "Cerca del 5% de las respuestas no trae el monto, y una chain solo puede avanzar. Así que la recableas como un <b>grafo</b>: cada paso es un nodo, cada transición es una arista, y una arista puede apuntar hacia atrás.",
+          "Ahora un nodo de control devuelve una respuesta rota al modelo, hasta 2 reintentos, hasta que estén todos los campos."
+        ],
+        "takeaway": "¿Necesitas un loop? Una chain no puede; un grafo sí.",
+        "metrics": [
+          {
+            "label": "Respuestas rotas",
+            "value": "≈ 5% → 0.3%"
+          },
+          {
+            "label": "Máx. reintentos",
+            "value": "2"
+          }
+        ],
+        "flows": [
+          "sin monto",
+          "reintento",
+          "texto"
+        ]
+      },
+      {
+        "title": "Bifurcación: los siniestros grandes van a una persona",
+        "text": [
+          "Cada nodo lee y escribe un mismo <b>estado compartido</b>: el ID del siniestro, el monto, los campos, el número de reintentos. El control lee el monto y elige una arista.",
+          "Hasta €10,000, el siniestro se registra de inmediato. Por encima, cerca del 8% de los siniestros, va a una liquidadora."
+        ],
+        "subs": {
+          "state": "siniestro #4471 · €18,500 · intentos 1"
+        },
+        "metrics": [
+          {
+            "label": "Registro automático",
+            "value": "≈ 92%"
+          },
+          {
+            "label": "A liquidadora",
+            "value": "≈ 8%"
+          }
+        ],
+        "flows": [
+          "€4,200",
+          "€18,500"
+        ]
+      },
+      {
+        "title": "Pausa de noche, sigue en la mañana",
+        "text": [
+          "La liquidadora ya se fue a casa. El grafo guarda un <b>checkpoint</b>, una foto del estado, y la ejecución simplemente se detiene. Ningún proceso espera toda la noche.",
+          "A las 09:10 ella aprueba el siniestro #4471. La ejecución carga el checkpoint y sigue en la siguiente arista, registrando el siniestro sin recalcular nada."
+        ],
+        "subs": {
+          "state": "guardado 17:40 · retomado 09:10"
+        },
+        "flows": [
+          "aprobado"
+        ],
+        "callout": "Checkpoint: siniestro #4471, €18,500, esperando desde 17:40"
+      },
+      {
+        "title": "¿Chain, grafo o 100 líneas de código?",
+        "text": [
+          "Línea recta, sin reintentos, sin pausas: basta una chain. Loops, bifurcaciones o aprobación humana: usa un grafo.",
+          "Un <b>framework</b> te da checkpoints, tracing y piezas listas, pero agrega una dependencia y capas que depurar. Para un flujo de este tamaño, unas 100 líneas de código simple con una fila de base de datos como estado pueden ser más fáciles de mantener para el equipo del cliente."
+        ],
+        "takeaway": "Elige la forma que necesita el flujo, y luego framework o código simple según quién lo va a mantener.",
+        "metrics": [
+          {
+            "label": "Chain",
+            "value": "línea fija"
+          },
+          {
+            "label": "Grafo",
+            "value": "loop · bifurcación · pausa"
+          }
+        ],
+        "flows": [
+          "loop",
+          "retomar"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "El pipeline de un banco resume cada ticket de soporte y luego traduce el resumen al español. Sin reintentos ni aprobaciones. ¿Cómo lo cablearías?",
+        "options": [
+          "Un grafo con checkpoints, por si necesita pausar",
+          "Una chain simple, o unas pocas llamadas a funciones",
+          "Un agente autónomo que decide los pasos por sí mismo",
+          "Dos grafos separados, uno por paso"
+        ],
+        "why": "Una secuencia fija que solo avanza es justo para lo que sirve una chain. La maquinaria de un grafo vale la pena solo si necesitas loops, bifurcaciones o pausas."
+      },
+      {
+        "q": "El flujo de revisión de contratos de un equipo legal debe esperar la firma de un abogado, a veces dos días, antes de enviar los cambios. ¿Qué lo hace posible sin dejar un proceso corriendo?",
+        "options": [
+          "Un timeout más largo en la llamada al modelo",
+          "Una ventana de contexto más grande",
+          "Un loop de reintento en el nodo de control",
+          "Un checkpoint que guarda el estado para que la ejecución siga después de la aprobación"
+        ],
+        "why": "Un checkpoint guarda el estado de la ejecución en la pausa. Cuando llega la aprobación, la ejecución lo vuelve a cargar y sigue desde la siguiente arista."
+      }
+    ]
+  },
   "agent-harness": {
     "title": "El harness: todo lo que rodea al modelo",
     "summary": "Construye el loop, el contexto, las tools, los permisos y las verificaciones que convierten un LLM en un agente confiable.",

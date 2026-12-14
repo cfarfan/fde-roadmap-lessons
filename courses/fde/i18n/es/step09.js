@@ -470,5 +470,249 @@ Object.assign(FR_I18N.lessons, {
         "why": "El envenenamiento funciona logrando que se confíe en contenido malo. Controlar quién puede cambiar las fuentes confiables, y poder deshacerlo rápido, lo corta."
       }
     ]
+  },
+  "llm-watermarking": {
+    "title": "Marcas de agua en texto de LLM: una señal oculta de tokens verdes",
+    "summary": "Una universidad pregunta si puede detectar ensayos escritos por IA: mira cómo una clave secreta inclina la elección de palabras hacia una \"lista verde\", cómo la cuenta un detector y dónde falla.",
+    "nodes": {
+      "prev": {
+        "label": "Último token",
+        "sub": "\"subiendo\"",
+        "tag": "contexto"
+      },
+      "key": {
+        "label": "Clave secreta",
+        "sub": "solo el proveedor",
+        "tag": "clave"
+      },
+      "split": {
+        "label": "Corte del vocab",
+        "sub": "clave + último token"
+      },
+      "green": {
+        "label": "Lista verde",
+        "sub": "\"sostenidamente\"…",
+        "tag": "mitad"
+      },
+      "red": {
+        "label": "Lista roja",
+        "sub": "\"rápido\"…",
+        "tag": "otra mitad"
+      },
+      "model": {
+        "label": "LLM",
+        "sub": "elige el siguiente token"
+      },
+      "essay": {
+        "label": "Ensayo",
+        "sub": "300 tokens",
+        "tag": "salida"
+      },
+      "para": {
+        "label": "Parafraseador",
+        "sub": "lo reescribe"
+      },
+      "det": {
+        "label": "Detector",
+        "sub": "misma clave, cuenta verdes"
+      },
+      "score": {
+        "label": "Score",
+        "sub": "% verde · z"
+      }
+    },
+    "edges": {
+      "p-m": "contexto",
+      "m-e": "token"
+    },
+    "steps": [
+      {
+        "title": "\"¿Podemos saber si una IA escribió este ensayo?\"",
+        "text": [
+          "Una universidad califica unos 30,000 ensayos por semestre y te hace esa pregunta. Empieza por cómo se genera el texto: el LLM escribe un token a la vez, cada uno elegido según el contexto hasta ese punto.",
+          "Una <b>marca de agua</b> esconde una señal en esas elecciones mientras el modelo escribe. No es un sello visible: nada en el ensayo se ve distinto."
+        ],
+        "metrics": [
+          {
+            "label": "Ensayos / semestre",
+            "value": "≈30,000"
+          },
+          {
+            "label": "Marca visible",
+            "value": "ninguna"
+          }
+        ],
+        "flows": [
+          "\"subiendo\"",
+          "siguiente"
+        ]
+      },
+      {
+        "title": "Una clave secreta parte el vocabulario",
+        "text": [
+          "Antes de cada token, el proveedor mezcla su clave secreta con el último token (\"subiendo\") como semilla de un corte aleatorio del vocabulario: la mitad de las palabras va a una <b>lista verde</b>, la otra mitad a una lista roja.",
+          "El siguiente token recibe un corte nuevo, con otro último token como semilla. Sin la clave, nadie puede saber qué palabras son verdes."
+        ],
+        "takeaway": "Clave + último token = una nueva lista verde secreta para cada token.",
+        "flows": [
+          "\"subiendo\"",
+          "clave",
+          "verde",
+          "roja"
+        ]
+      },
+      {
+        "title": "Un pequeño empujón hacia el verde",
+        "text": [
+          "El modelo quería \"rápido\" (45%) o \"sostenidamente\" (35%). La marca de agua le da un pequeño <b>impulso</b> a cada palabra verde, así que \"sostenidamente\" sube a cerca de 65%. Sigue siendo una tirada de dados, y la frase sigue sonando natural.",
+          "Repetido en 300 tokens, cerca del 80% del ensayo termina en verde, en vez del 50% que daría el azar."
+        ],
+        "subs": {
+          "model": "\"sostenidamente\" 35% → ≈65%",
+          "essay": "300 tokens · ≈80% verde"
+        },
+        "metrics": [
+          {
+            "label": "% verde",
+            "value": "≈80%"
+          },
+          {
+            "label": "Por azar",
+            "value": "50%"
+          }
+        ],
+        "flows": [
+          "sostenid. +",
+          "rápido",
+          "sostenid."
+        ],
+        "callout": "\"…el nivel del mar está subiendo sostenidamente…\""
+      },
+      {
+        "title": "El detector cuenta tokens verdes",
+        "text": [
+          "El <b>detector</b> tiene la misma clave. Reconstruye la lista verde en cada posición a partir del token anterior y cuenta cuántos tokens cayeron en verde. No necesita el modelo ni el prompt.",
+          "Este ensayo: 240 de 300 tokens son verdes. Un ensayo humano del mismo largo saca unos 150, la mitad, porque las personas no conocen la lista."
+        ],
+        "subs": {
+          "score": "240 / 300 verdes (80%)"
+        },
+        "metrics": [
+          {
+            "label": "Ensayo humano",
+            "value": "≈150 / 300"
+          },
+          {
+            "label": "Este ensayo",
+            "value": "240 / 300"
+          }
+        ],
+        "flows": [
+          "300 tokens",
+          "clave",
+          "240 verdes"
+        ]
+      },
+      {
+        "title": "¿Qué tan seguro? El z-score",
+        "text": [
+          "En texto humano, 300 tokens dan 150 verdes, más o menos 9. El <b>z-score</b> dice cuántos de esos \"más o menos\" estás por encima de 150: (240 − 150) / 8.7 ≈ 10.",
+          "Un umbral común es z mayor que 4, que un ensayo humano alcanza por suerte más o menos 1 vez en 30,000. Con z ≈ 10, tiene marca de agua."
+        ],
+        "takeaway": "Detectar es estadística: más verde del que permite el azar, en suficientes tokens.",
+        "subs": {
+          "score": "80% verde · z ≈ 10"
+        },
+        "metrics": [
+          {
+            "label": "Esperado (humano)",
+            "value": "150 ± 9"
+          },
+          {
+            "label": "z-score",
+            "value": "≈10"
+          },
+          {
+            "label": "Umbral",
+            "value": "z > 4"
+          }
+        ],
+        "flows": [
+          "z ≈ 10"
+        ]
+      },
+      {
+        "title": "El texto corto o reescrito la borra",
+        "text": [
+          "Un estudiante pasa el ensayo por un <b>parafraseador</b>, o lo traduce y lo vuelve a traducir. La mayoría de los tokens cambian, y cada uno nuevo es verde solo por azar: la proporción baja a cerca de 58%, z ≈ 2.8. No se marca.",
+          "El texto corto también falla: un párrafo de 40 tokens con 70% verde solo llega a z ≈ 2.5. Muy poca evidencia en cualquier sentido."
+        ],
+        "subs": {
+          "score": "≈58% verde · z ≈ 2.8",
+          "essay": "300 tokens"
+        },
+        "metrics": [
+          {
+            "label": "Tras parafrasear",
+            "value": "z ≈ 2.8"
+          },
+          {
+            "label": "Texto de 40 tokens",
+            "value": "z ≈ 2.5"
+          }
+        ],
+        "flows": [
+          "ensayo",
+          "reescrito",
+          "z ≈ 2.8"
+        ]
+      },
+      {
+        "title": "Lo que le prometes a la universidad",
+        "text": [
+          "Puedes prometer: el texto largo y sin editar de un proveedor que pone marcas de agua y comparte su clave (o una API de detección) se detecta, con muy pocas falsas alarmas.",
+          "No puedes prometer lo contrario. Otros modelos y el texto reescrito no llevan marca: <b>sin marca de agua ≠ humano</b>. Trata el score como evidencia junto a borradores y una conversación, nunca como el veredicto."
+        ],
+        "takeaway": "Una marca de agua puede mostrar \"lo escribió este proveedor\", nunca \"lo escribió un humano\".",
+        "subs": {
+          "score": "evidencia, no veredicto"
+        },
+        "metrics": [
+          {
+            "label": "Se puede prometer",
+            "value": "largo, sin editar, con clave"
+          },
+          {
+            "label": "No se puede",
+            "value": "prueba de humano"
+          }
+        ],
+        "flows": [
+          "clave",
+          "evidencia"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Una editorial analiza un texto de 2,000 palabras con el detector de marcas de agua de un proveedor. Saca 51% verde, z ≈ 0.4. El editor dice: \"Genial, lo escribió un humano.\" ¿Qué le dices?",
+        "options": [
+          "Correcto: un z-score cercano a 0 prueba que el texto es humano",
+          "El texto es demasiado largo para que funcione el detector",
+          "Solo muestra que falta la marca de agua de ese proveedor; otro modelo o un borrador reescrito sacaría lo mismo",
+          "Baja el umbral a z > 0.3 y quedará marcado"
+        ],
+        "why": "Un detector solo puede confirmar la señal de su propia clave. Que falte la señal significa \"no es de este proveedor sin editar\", no \"lo escribió una persona\"."
+      },
+      {
+        "q": "Un banco quiere marcar reclamos de clientes escritos por IA. El reclamo promedio tiene 35 tokens. ¿Qué deberías esperar de un detector de marcas de agua?",
+        "options": [
+          "Scores mayormente no concluyentes: 35 tokens es muy poca evidencia, así que evalúa textos más largos o usa otras señales",
+          "Resultados claros, porque cada token se compara con la lista verde",
+          "Mejor precisión si bajas el umbral a z > 1"
+        ],
+        "why": "El z-score crece con la cantidad de tokens. Los textos cortos no pueden alejarse con confianza del 50% verde, y un umbral más bajo marca humanos por azar."
+      }
+    ]
   }
 });

@@ -170,6 +170,274 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "embedding-models-ann-hnsw": {
+    "title": "Modelos de embeddings y búsqueda vectorial rápida (ANN, HNSW)",
+    "summary": "Una cadena de reparación de celulares busca en 5 millones de chunks con texto o con una foto: cómo aprendió su espacio el modelo de embeddings, y cómo HNSW encuentra los chunks más cercanos en 5 ms en vez de 400.",
+    "nodes": {
+      "pairs": {
+        "label": "Pares que coinciden",
+        "sub": "pregunta ↔ su respuesta",
+        "tag": "datos de entrenamiento"
+      },
+      "q": {
+        "label": "Técnico",
+        "sub": "\"líneas verdes tras caída\""
+      },
+      "photo": {
+        "label": "Foto del celular",
+        "sub": "pantalla rota, sin texto",
+        "tag": "query con foto"
+      },
+      "enc": {
+        "label": "Modelo de embeddings",
+        "sub": "encoder · 1 vector c/u"
+      },
+      "vdb": {
+        "label": "Base vectorial",
+        "sub": "5,000,000 vectores",
+        "tag": "vector db"
+      },
+      "a2": {
+        "label": "Punto de entrada",
+        "sub": "\"reparar celulares\"",
+        "tag": "vector"
+      },
+      "b2": {
+        "label": "Hub de pantallas",
+        "sub": "\"fallas de display\"",
+        "tag": "vector"
+      },
+      "b1": {
+        "label": "Hub de pantallas",
+        "sub": "el mismo vector",
+        "tag": "vector"
+      },
+      "c1": {
+        "label": "Fallas OLED",
+        "sub": "\"líneas, parpadeo\"",
+        "tag": "vector"
+      },
+      "c0": {
+        "label": "Fallas OLED",
+        "sub": "enlaces cortos",
+        "tag": "vector"
+      },
+      "d0": {
+        "label": "Guía 4471",
+        "sub": "cambiar el panel OLED",
+        "tag": "más cercano"
+      },
+      "knobs": {
+        "label": "Ajustes del índice",
+        "sub": "M 16 · ef 100"
+      }
+    },
+    "edges": {
+      "a-b": "salto largo",
+      "b-c": "salto",
+      "c-d": "paso fino"
+    },
+    "groups": {
+      "l2": "Capa 2 · dispersa, saltos largos",
+      "l1": "Capa 1 · más densa",
+      "l0": "Capa 0 · completa"
+    },
+    "steps": [
+      {
+        "title": "5 millones de chunks, una pregunta",
+        "text": [
+          "Una cadena de reparación de celulares quiere que sus 600 tiendas busquen en 5 millones de chunks de guías de reparación y tickets viejos. Un técnico escribe \"líneas verdes tras una caída\".",
+          "Viste los vectores en el Paso 2. La máquina que los produce es un <b>encoder</b>: un transformer que lee todo el texto y devuelve un vector, 1,024 números, por chunk o query."
+        ],
+        "metrics": [
+          {
+            "label": "Chunks",
+            "value": "5,000,000"
+          },
+          {
+            "label": "Números por vector",
+            "value": "1,024"
+          }
+        ],
+        "flows": [
+          "texto",
+          "1,024 números"
+        ]
+      },
+      {
+        "title": "Cómo aprendió: pares que coinciden",
+        "text": [
+          "Nadie fijó esos números a mano. El encoder se entrenó con millones de pares que coinciden, como una pregunta y el artículo que la responde. Este <b>entrenamiento contrastivo</b> acerca cada par y aleja los que no coinciden.",
+          "Por eso queries y chunks deben usar el mismo modelo: otro modelo tiene otro espacio. Cambiar de modelo obliga a volver a embeber los 5 millones de chunks."
+        ],
+        "takeaway": "Un solo modelo para chunks y queries. Si lo cambias, vuelves a embeber todo.",
+        "flows": [
+          "coincide → cerca",
+          "no coincide → lejos"
+        ],
+        "callout": "\"líneas en pantalla tras caída\" ↔ \"cambio de panel OLED\""
+      },
+      {
+        "title": "Una foto puede ser la query",
+        "text": [
+          "Ahora el técnico solo le toma una foto al celular roto. Un modelo de <b>embeddings de imágenes</b>, entrenado con fotos y sus descripciones, pone imágenes y texto en un mismo espacio.",
+          "El vector de la foto cae junto al texto de la Guía 4471, \"cambiar el panel OLED\", así que la guía correcta aparece sin escribir una palabra."
+        ],
+        "metrics": [
+          {
+            "label": "Query",
+            "value": "foto"
+          },
+          {
+            "label": "Primer resultado",
+            "value": "Guía 4471"
+          }
+        ],
+        "flows": [
+          "foto",
+          "vector"
+        ],
+        "callout": "Primer resultado: Guía 4471, cambiar el panel OLED"
+      },
+      {
+        "title": "La búsqueda exacta lee cada vector",
+        "text": [
+          "\"Más cercano\" esconde un costo. La <b>búsqueda exacta</b> (fuerza bruta) compara la query con los 5 millones de vectores: unas 5 mil millones de multiplicaciones, en cada query.",
+          "El resultado es perfecto y tarda unos 400 ms. Con 600 tiendas buscando a la vez, las solicitudes se acumulan y el asistente se siente lento."
+        ],
+        "subs": {
+          "vdb": "revisa los 5,000,000"
+        },
+        "metrics": [
+          {
+            "label": "Vectores revisados",
+            "value": "5,000,000"
+          },
+          {
+            "label": "Latencia",
+            "value": "≈ 400 ms"
+          },
+          {
+            "label": "Recall",
+            "value": "100 %"
+          }
+        ],
+        "flows": [
+          "query"
+        ],
+        "callout": "5,000,000 × 1,024 ≈ 5 mil millones de multiplicaciones"
+      },
+      {
+        "title": "Aproximada: sáltate casi todo",
+        "text": [
+          "La búsqueda de <b>vecinos más cercanos aproximada</b> (ANN) construye un índice una vez y luego revisa solo unos pocos miles de vectores prometedores por query.",
+          "Puede perderse un vecino real: del top 100 verdadero encuentra unos 98. A cambio, una búsqueda tarda unos 5 ms en vez de 400. Para un asistente de reparación, el trato es fácil."
+        ],
+        "takeaway": "ANN cede un poco de recall a cambio de mucha velocidad.",
+        "subs": {
+          "vdb": "índice ANN · revisa ≈ 2,000"
+        },
+        "metrics": [
+          {
+            "label": "Vectores revisados",
+            "value": "≈ 2,000"
+          },
+          {
+            "label": "Latencia",
+            "value": "≈ 5 ms"
+          },
+          {
+            "label": "Recall",
+            "value": "≈ 98 %"
+          }
+        ],
+        "flows": [
+          "query"
+        ]
+      },
+      {
+        "title": "HNSW: acércate capa por capa",
+        "text": [
+          "El índice ANN más común es <b>HNSW</b>, un grafo en capas. La capa de arriba, dispersa, une pocos vectores con saltos largos; la de abajo tiene los 5 millones con enlaces cortos.",
+          "La query empieza en el punto de entrada, salta al vecino que esté más cerca y baja una capa cuando ninguno lo está. Cada capa acota la búsqueda."
+        ],
+        "takeaway": "Saltos largos arriba, pasos finos abajo.",
+        "metrics": [
+          {
+            "label": "Vectores revisados",
+            "value": "≈ 2,000"
+          },
+          {
+            "label": "Latencia",
+            "value": "≈ 5 ms"
+          }
+        ],
+        "flows": [
+          "query",
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "title": "Ajústalo con las queries del cliente",
+        "text": [
+          "Dos perillas fijan el trato: <code>M</code>, enlaces por vector (más memoria, mejores caminos), y <code>ef</code>, candidatos que se guardan al buscar (más lento, más recall).",
+          "Mide el <b>recall@k</b>: del top 10 exacto, ¿cuántos devolvió HNSW? Corre 500 queries reales de las dos formas y elige el <code>ef</code> más chico que alcance la meta, aquí 97 %."
+        ],
+        "takeaway": "Nunca uses los valores por defecto del índice: mide recall@k con queries reales y elige el ajuste.",
+        "subs": {
+          "knobs": "M 16 · ef 100 → recall@10 98 %"
+        },
+        "metrics": [
+          {
+            "label": "ef 40",
+            "value": "91 % · 2 ms"
+          },
+          {
+            "label": "ef 100",
+            "value": "98 % · 5 ms"
+          },
+          {
+            "label": "ef 400",
+            "value": "99.6 % · 14 ms"
+          }
+        ],
+        "flows": [
+          "ef 100",
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Un banco conserva sus 2 millones de vectores guardados, pero empieza a embeber las queries con un modelo más nuevo y mejor. ¿Qué pasa con la búsqueda?",
+        "options": [
+          "Los resultados mejoran, porque el modelo de queries es mejor",
+          "Solo cambia la latencia; los resultados siguen iguales",
+          "Los resultados se vuelven casi todos irrelevantes: los vectores de queries y chunks ya no comparten espacio",
+          "El recall@10 sube porque ANN es aproximado de todos modos"
+        ],
+        "why": "Cada modelo tiene sus propias coordenadas. Queries y chunks deben salir del mismo modelo, así que cambiar de modelo obliga a volver a embeber toda la colección."
+      },
+      {
+        "q": "La búsqueda HNSW de un retailer responde en 3 ms, pero el recall@10 en 500 queries de prueba es 88 %. La meta es 97 % y la latencia puede subir hasta 20 ms. ¿Qué pruebas primero?",
+        "options": [
+          "Subir ef y medir de nuevo el recall@10",
+          "Pasar a búsqueda exacta sobre todos los vectores",
+          "Volver a dividir cada documento en chunks más chicos",
+          "Devolver el top 5 en vez del top 10"
+        ],
+        "why": "ef fija cuántos candidatos guarda la búsqueda. Sobra margen de latencia, así que cambia parte de ese margen por recall y confírmalo con las mismas queries de prueba."
+      }
+    ]
+  },
   "chunking-strategies": {
     "title": "Chunking: cómo divides decide qué encuentras",
     "summary": "Arregla un asistente bancario que cita las tarifas de la tarjeta equivocada cambiando cómo se cortan los documentos.",
@@ -351,6 +619,265 @@ Object.assign(FR_I18N.lessons, {
           "Devolver los 20 mejores chunks en vez de los 5 mejores"
         ],
         "why": "Al chunk mismo le falta la información que lo identifica. El chunking por estructura y el contextual retrieval devuelven esa información al chunk."
+      }
+    ]
+  },
+  "inverted-index-colbert": {
+    "title": "Dos formas más de buscar: índice invertido y ColBERT",
+    "summary": "Un retailer de autopartes encuentra SKUs exactos en milisegundos con un índice invertido, y preguntas difusas con vectores por token, a cambio de almacenamiento.",
+    "nodes": {
+      "clerk": {
+        "label": "Vendedor",
+        "sub": "\"BP-7731 pastillas traseras\""
+      },
+      "store": {
+        "label": "Todos los chunks",
+        "sub": "5,000,000 chunks"
+      },
+      "t1": {
+        "label": "bp-7731",
+        "sub": "3 ids: 18802, 55410, 90233",
+        "tag": "posting list"
+      },
+      "t2": {
+        "label": "traseras",
+        "sub": "410,000 ids",
+        "tag": "posting list"
+      },
+      "t3": {
+        "label": "pastillas",
+        "sub": "96,000 ids",
+        "tag": "posting list"
+      },
+      "res": {
+        "label": "Coincidencias",
+        "sub": "chunks 18802, 90233"
+      },
+      "mech": {
+        "label": "Mecánico",
+        "sub": "\"pastillas que no chillen\""
+      },
+      "vec": {
+        "label": "Chunk 4021",
+        "sub": "380 tokens → 1 vector"
+      },
+      "qt1": {
+        "label": "traseras",
+        "sub": "128 números",
+        "tag": "token query"
+      },
+      "qt2": {
+        "label": "pastillas",
+        "sub": "128 números",
+        "tag": "token query"
+      },
+      "qt3": {
+        "label": "chillido",
+        "sub": "128 números",
+        "tag": "token query"
+      },
+      "dt1": {
+        "label": "traseras",
+        "sub": "128 números",
+        "tag": "token chunk"
+      },
+      "dt2": {
+        "label": "pastillas",
+        "sub": "128 números",
+        "tag": "token chunk"
+      },
+      "dt3": {
+        "label": "cerámica",
+        "sub": "128 números",
+        "tag": "token chunk"
+      },
+      "dt4": {
+        "label": "ruido",
+        "sub": "128 números",
+        "tag": "token chunk"
+      },
+      "score": {
+        "label": "Score del chunk",
+        "sub": "0.97 + 0.95 + 0.81 = 2.73"
+      },
+      "disk": {
+        "label": "Tamaño del índice",
+        "sub": "≈ 380 GB sin comprimir"
+      }
+    },
+    "edges": {
+      "c-s": "leer cada chunk",
+      "c-2": "buscar",
+      "2-r": "intersecar",
+      "m-v": "coseno 0.62",
+      "x1": "0.97",
+      "x2": "0.95",
+      "x3": "0.81"
+    },
+    "groups": {
+      "qg": "Query · 3 vectores",
+      "dg": "Chunk 4021 · 380 vectores"
+    },
+    "steps": [
+      {
+        "title": "Leer 5 millones de chunks por pregunta",
+        "text": [
+          "Un retailer de autopartes indexa 5 millones de chunks de catálogos y guías de compatibilidad. Un vendedor escribe \"BP-7731 pastillas traseras\".",
+          "La forma ingenua de encontrar palabras exactas es leer cada chunk y revisarlo. Eso tarda unos 4 segundos por búsqueda, y en el mostrador hay fila. La búsqueda por palabras clave debe hacer algo más listo."
+        ],
+        "metrics": [
+          {
+            "label": "Chunks",
+            "value": "5,000,000"
+          },
+          {
+            "label": "Escaneo total",
+            "value": "≈ 4 s"
+          }
+        ],
+        "flows": [
+          "escaneo"
+        ]
+      },
+      {
+        "title": "Dale la vuelta: palabra → lista de chunks",
+        "text": [
+          "Al indexar, construye un <b>índice invertido</b>: un diccionario que va de cada palabra a los ids de los chunks que la contienen. Es el índice al final del libro, no el libro.",
+          "Ahora la query hace tres búsquedas en el diccionario, una por palabra, y nunca abre un chunk."
+        ],
+        "metrics": [
+          {
+            "label": "Búsquedas",
+            "value": "3"
+          },
+          {
+            "label": "Chunks abiertos",
+            "value": "0"
+          }
+        ],
+        "flows": [
+          "bp-7731",
+          "traseras",
+          "pastillas"
+        ]
+      },
+      {
+        "title": "Interseca las listas, empezando por la más corta",
+        "text": [
+          "La lista de ids de cada palabra es su <b>posting list</b>. \"bp-7731\" tiene solo 3 ids, así que revisas solo esos 3 contra las listas de \"traseras\" y \"pastillas\". Sobreviven dos: los chunks 18802 y 90233.",
+          "Explícale al cliente: por eso BM25 acierta SKUs, códigos y nombres en unos 3 ms."
+        ],
+        "takeaway": "IDs exactos, códigos, nombres: un índice invertido los encuentra rápido y nunca se salta una coincidencia.",
+        "metrics": [
+          {
+            "label": "Escaneo total",
+            "value": "≈ 4 s"
+          },
+          {
+            "label": "Búsqueda en índice",
+            "value": "≈ 3 ms"
+          }
+        ],
+        "flows": [
+          "3 ids",
+          null,
+          null
+        ]
+      },
+      {
+        "title": "\"Que no chillen\": ninguna palabra en común",
+        "text": [
+          "Un mecánico pide \"pastillas traseras que no chillen\". El chunk correcto dice \"el compuesto cerámico reduce el ruido de frenos en ejes traseros\": no dice \"chillido\" en ningún lado, así que las palabras clave no lo encuentran.",
+          "La búsqueda vectorial lo intenta, pero el chunk 4021 está comprimido en un <b>solo vector</b> para sus 380 tokens. El detalle del ruido se diluye entre los temas, y queda en el puesto 23."
+        ],
+        "metrics": [
+          {
+            "label": "Puesto del chunk 4021",
+            "value": "#23"
+          }
+        ],
+        "flows": [
+          "vector query"
+        ],
+        "callout": "\"...el compuesto cerámico reduce el ruido de frenos en ejes traseros...\""
+      },
+      {
+        "title": "Guarda un vector por token",
+        "text": [
+          "ColBERT conserva el detalle: guarda un vector chico (128 números) por cada token del chunk, moldeado por las palabras de alrededor. La query también recibe uno por token.",
+          "Query y chunk siguen separados hasta el momento de buscar. Eso es <b>late interaction</b>: solo se encuentran al final."
+        ],
+        "metrics": [
+          {
+            "label": "Vectores del chunk 4021",
+            "value": "1 → 380"
+          }
+        ]
+      },
+      {
+        "title": "Cada token de la query busca su mejor pareja",
+        "text": [
+          "Para cada token de la query, toma su mayor similitud con cualquier token del chunk. Eso es <b>MaxSim</b>. \"chillido\" saca 0.81 contra \"ruido\", su mejor pareja, y solo 0.41 contra \"cerámica\".",
+          "Suma los tres mejores scores: 2.73. Cada palabra de la pregunta tiene que estar cubierta en algún lado, así que el chunk 4021 sube del #23 al #2."
+        ],
+        "takeaway": "Late interaction: score = suma, por cada token de la query, del token del chunk que mejor coincide.",
+        "metrics": [
+          {
+            "label": "Score del chunk",
+            "value": "2.73"
+          },
+          {
+            "label": "Puesto del chunk 4021",
+            "value": "#23 → #2"
+          }
+        ]
+      },
+      {
+        "title": "La cuenta del almacenamiento",
+        "text": [
+          "La precisión tiene precio. Un vector por chunk son unos 20 GB para 5M de chunks. Uno por token, con unos 300 tokens por chunk, son unos 380 GB. La <b>compresión</b> de los vectores por token lo baja a unos 60 GB.",
+          "Tu consejo: índice invertido para IDs exactos, late interaction donde el matiz vale la pena, un solo vector cuando manda el presupuesto."
+        ],
+        "takeaway": "Códigos → índice invertido; matices → late interaction; siempre calcula el costo del índice antes de prometerlo.",
+        "subs": {
+          "disk": "≈ 380 GB sin comprimir · ≈ 60 GB comprimido"
+        },
+        "metrics": [
+          {
+            "label": "1 vector / chunk",
+            "value": "≈ 20 GB"
+          },
+          {
+            "label": "1 vector / token",
+            "value": "≈ 380 GB"
+          },
+          {
+            "label": "Comprimido",
+            "value": "≈ 60 GB"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Una cadena de farmacias busca en 2 millones de chunks códigos exactos de medicamentos como \"NDC 0093-7146\". Las respuestas suelen traer un código parecido pero equivocado. ¿Qué agregas primero?",
+        "options": [
+          "ColBERT, porque es más preciso que un solo vector",
+          "Un modelo de embeddings más grande",
+          "Un índice invertido (búsqueda por palabras clave) sobre los chunks",
+          "Más solapamiento entre chunks"
+        ],
+        "why": "Los identificadores exactos son justo para lo que existe un índice invertido: la posting list de ese código tiene exactamente los chunks que lo contienen, nada parecido."
+      },
+      {
+        "q": "El índice de un solo vector de una aseguradora pesa 40 GB. Piden pasar a late interaction \"para mejor recall\". ¿Qué les dices primero?",
+        "options": [
+          "El almacenamiento crece unas 10–100×, así que mide la ganancia de recall y calcula el costo del índice primero",
+          "Será más chico, porque cada vector por token es más corto",
+          "No cambia nada salvo la calidad de búsqueda",
+          "Solo funciona con queries de palabras clave"
+        ],
+        "why": "Los vectores por token multiplican el número de vectores por los tokens de cada chunk. La compresión ayuda, pero sigue siendo un costo real que hay que justificar con ganancias medidas."
       }
     ]
   },
@@ -705,6 +1232,468 @@ Object.assign(FR_I18N.lessons, {
           "Necesita fine-tuning"
         ],
         "why": "Cada plan, decisión de búsqueda y verificación es otra llamada al modelo; por eso las preguntas simples deben ir por el camino más barato."
+      }
+    ]
+  },
+  "graphrag-vectorless-rag": {
+    "title": "GraphRAG y RAG sin vectores",
+    "summary": "Preguntas de un fabricante que la búsqueda vectorial top 5 no puede responder: sigue un grafo de conocimiento, o lee el índice del documento.",
+    "nodes": {
+      "team": {
+        "label": "Equipo de ops",
+        "sub": "hace las preguntas"
+      },
+      "vec": {
+        "label": "Búsqueda vectorial",
+        "sub": "top 5 chunks",
+        "tag": "vector db"
+      },
+      "docs": {
+        "label": "Documentos de ops",
+        "sub": "4,200 archivos",
+        "tag": "datos del cliente"
+      },
+      "ext": {
+        "label": "Extractor LLM",
+        "sub": "una pasada por doc"
+      },
+      "kg": {
+        "label": "Grafo de conocimiento",
+        "sub": "≈ 50,000 entidades",
+        "tag": "grafo"
+      },
+      "ship": {
+        "label": "Envíos atrasados",
+        "sub": "12 este mes"
+      },
+      "po": {
+        "label": "Pedidos",
+        "sub": "31 vinculados"
+      },
+      "sup": {
+        "label": "Proveedores",
+        "sub": "4 encontrados"
+      },
+      "comm": {
+        "label": "Comunidades",
+        "sub": "7 clusters, resumidos",
+        "tag": "grafo"
+      },
+      "toc": {
+        "label": "Contrato de suministro",
+        "sub": "280 páginas",
+        "tag": "datos del cliente"
+      },
+      "sec": {
+        "label": "Sección 14",
+        "sub": "Entregas"
+      },
+      "page": {
+        "label": "Página 212",
+        "sub": "§14.3 multa por atraso",
+        "tag": "página"
+      }
+    },
+    "edges": {
+      "t-v": "pregunta",
+      "d-x": "cada doc",
+      "x-k": "hechos",
+      "k-s": "empieza aquí",
+      "s-p": "lleva",
+      "p-u": "pedido a",
+      "u-t": "respuesta",
+      "k-c": "agrupar",
+      "c-t": "resúmenes",
+      "t-c": "leer índice",
+      "c-s": "elegir §14",
+      "s-pg": "abrir p. 212"
+    },
+    "steps": [
+      {
+        "title": "\"¿Qué proveedores están detrás de los envíos atrasados?\"",
+        "text": [
+          "El equipo de operaciones de un fabricante tiene 4,200 documentos: registros de envíos, órdenes de compra, correos de proveedores. Preguntan qué proveedores están ligados a los 12 envíos atrasados de este mes.",
+          "La búsqueda vectorial devuelve los 5 chunks que más suenan a \"envío atrasado\": todos registros de envíos. Los nombres de proveedores están en las órdenes de compra, así que solo aparece 1 de 4 proveedores."
+        ],
+        "metrics": [
+          {
+            "label": "Proveedores encontrados",
+            "value": "1 de 4"
+          }
+        ],
+        "flows": [
+          "P"
+        ],
+        "callout": "Top 5: cinco registros de envíos, un solo proveedor nombrado"
+      },
+      {
+        "title": "Indexa una vez: un LLM anota los hechos",
+        "text": [
+          "En <b>GraphRAG</b>, un LLM lee cada documento una vez y extrae entidades y cómo se conectan: el envío SH-1042 lleva el pedido PO-77, PO-77 se pidió a Nordbolt. Esos hechos forman un grafo de conocimiento.",
+          "Este es el precio: unas 4,200 llamadas al LLM y varias horas, ≈ $300, donde solo embeber cuesta ≈ $5."
+        ],
+        "takeaway": "GraphRAG paga por adelantado: una pasada del LLM sobre cada documento.",
+        "metrics": [
+          {
+            "label": "Índice de grafo",
+            "value": "≈ $300"
+          },
+          {
+            "label": "Solo embeber",
+            "value": "≈ $5"
+          }
+        ],
+        "flows": [
+          "doc",
+          "hechos"
+        ],
+        "callout": "PO-77 → pedido a → Nordbolt"
+      },
+      {
+        "title": "Sigue las aristas, no la similitud",
+        "text": [
+          "Ahora la pregunta es un recorrido por el grafo: empieza en los 12 envíos atrasados, sigue \"lleva\" hasta 31 pedidos, sigue \"pedido a\" hasta 4 proveedores.",
+          "Es una pregunta <b>multi-hop</b>: la respuesta une hechos de tres tipos de documentos. No hace falta suerte en el ranking; se encuentra cada proveedor que está en un camino."
+        ],
+        "takeaway": "Las preguntas que conectan hechos entre documentos siguen aristas, no la similitud del top 5.",
+        "metrics": [
+          {
+            "label": "Proveedores encontrados",
+            "value": "4 de 4"
+          }
+        ],
+        "flows": [
+          "12",
+          "31",
+          "4",
+          null
+        ]
+      },
+      {
+        "title": "\"¿Cuáles son nuestros principales riesgos de suministro?\"",
+        "text": [
+          "El COO hace una pregunta de panorama general. Ningún grupo de 5 chunks tiene esa respuesta. Al indexar, GraphRAG agrupa las entidades muy conectadas en 7 clusters y le pide a un LLM que escriba <b>resúmenes de comunidad</b> para cada uno.",
+          "La respuesta se arma con esos 7 resúmenes, así que cubre toda la colección, no una muestra con suerte."
+        ],
+        "flows": [
+          "7",
+          "resúmenes"
+        ],
+        "callout": "\"Acero báltico: 3 proveedores, 9 de los 12 envíos atrasados\""
+      },
+      {
+        "title": "Sin vectores: lee el índice como una persona",
+        "text": [
+          "Siguiente: \"¿Cuál es la multa por entrega tardía de Nordbolt?\" Está en un contrato de 280 páginas. En el <b>RAG sin vectores</b> no hay embeddings ni base vectorial: el LLM lee el índice, elige la sección 14 y luego abre la página 212.",
+          "Tres llamadas chicas al LLM, y la cita es un número de página real."
+        ],
+        "metrics": [
+          {
+            "label": "Embeddings",
+            "value": "0"
+          },
+          {
+            "label": "Llamadas al LLM",
+            "value": "3"
+          }
+        ],
+        "flows": [
+          "índice",
+          "§14",
+          "p. 212"
+        ],
+        "callout": "§14.3: 0.5 % del valor del pedido por día de atraso, máx. 10 %"
+      },
+      {
+        "title": "Elige el retrieval según la pregunta",
+        "text": [
+          "Lo que le dices al cliente: los vectores son una herramienta, no un requisito. Búsquedas en texto desordenado: vectores. Vínculos entre muchos documentos: un grafo. Manuales y contratos largos y bien estructurados: navega la estructura. IDs y números exactos: <b>búsqueda por palabras clave o SQL</b>."
+        ],
+        "takeaway": "Pregúntate \"¿qué tipo de pregunta es esta?\" antes de recurrir a embeddings.",
+        "metrics": [
+          {
+            "label": "Multi-hop",
+            "value": "grafo"
+          },
+          {
+            "label": "Panorama",
+            "value": "resúmenes"
+          },
+          {
+            "label": "Un doc largo",
+            "value": "índice"
+          }
+        ],
+        "flows": [
+          "temas",
+          "cláusula"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Una inmobiliaria pregunta: \"¿Qué dice la cláusula 9.2 de este contrato de arriendo de 400 páginas sobre el subarriendo?\" ¿Qué retrieval encaja mejor?",
+        "options": [
+          "Construir un índice GraphRAG sobre todos sus contratos",
+          "Dejar que el LLM siga el índice del contrato hasta la cláusula 9.2",
+          "Dividir y embeber el contrato, y luego enviar los 5 mejores chunks",
+          "Hacer fine-tuning de un modelo con el contrato"
+        ],
+        "why": "Un documento largo y bien estructurado, y un número de cláusula conocido: seguir su estructura lleva a la sección exacta y la cita, sin construir ningún índice."
+      },
+      {
+        "q": "Una farmacéutica pregunta, sobre 9,000 reportes: \"¿Qué centros de ensayo comparten un investigador con centros que reportaron desviaciones del protocolo?\" ¿Qué ayuda más?",
+        "options": [
+          "Subir el top-k de 5 a 50",
+          "Navegar el índice de cada reporte",
+          "Usar un modelo de embeddings más grande",
+          "Extraer centros, investigadores y desviaciones a un grafo de conocimiento y seguir los vínculos"
+        ],
+        "why": "La respuesta es una cadena de vínculos repartida en muchos documentos. Un grafo sigue los vínculos; la búsqueda por similitud solo encuentra pasajes que suenan parecido."
+      }
+    ]
+  },
+  "embedding-semantic-cache": {
+    "title": "Dos cachés que hacen RAG más barato y rápido",
+    "summary": "El bot de soporte de un retailer deja de volver a embeber texto que no cambió y de responder otra vez la misma pregunta, y aprende dónde puede mentir un caché semántico.",
+    "nodes": {
+      "reindex": {
+        "label": "Re-indexado nocturno",
+        "sub": "200,000 chunks"
+      },
+      "ecache": {
+        "label": "Caché de embeddings",
+        "sub": "hash(texto + modelo) → vector",
+        "tag": "caché"
+      },
+      "embed": {
+        "label": "Modelo de embeddings",
+        "sub": "embed-v3 · pago por llamada"
+      },
+      "user": {
+        "label": "Comprador",
+        "sub": "\"¿Dónde está mi pedido?\"",
+        "tag": "cliente"
+      },
+      "app": {
+        "label": "Servicio RAG",
+        "sub": "tu código"
+      },
+      "rag": {
+        "label": "Retrieval + LLM",
+        "sub": "≈ 2 s · ≈ $0.01 por pregunta"
+      },
+      "scache": {
+        "label": "Caché semántico",
+        "sub": "vector query → respuesta",
+        "tag": "caché"
+      },
+      "rules": {
+        "label": "Reglas del caché",
+        "sub": "umbral ajustado con logs · claves por usuario · TTL 24 h · sin acciones"
+      }
+    },
+    "edges": {
+      "r-e": "buscar",
+      "e-m": "solo si falla",
+      "u-a": "pregunta",
+      "a-u": "respuesta",
+      "a-r": "RAG completo",
+      "a-e": "embeber",
+      "a-s": "¿parecida?",
+      "s-a": "respuesta guardada"
+    },
+    "steps": [
+      {
+        "title": "\"Nuestro bot es lento y la cuenta no para de crecer\"",
+        "text": [
+          "El bot de soporte de una tienda online responde 40,000 preguntas al día. Cada una se embebe, se busca y la responde el LLM: unos 2 segundos y unos $0.01.",
+          "Cada noche, además, un job vuelve a embeber todo el centro de ayuda: 200,000 chunks. Casi todo ese trabajo repite lo que se hizo ayer."
+        ],
+        "metrics": [
+          {
+            "label": "Preguntas / día",
+            "value": "40,000"
+          },
+          {
+            "label": "Latencia",
+            "value": "≈ 2 s"
+          },
+          {
+            "label": "Costo LLM / día",
+            "value": "≈ $400"
+          }
+        ],
+        "flows": [
+          "P",
+          "P",
+          null,
+          "respuesta"
+        ]
+      },
+      {
+        "title": "Re-indexa sin volver a embeber",
+        "text": [
+          "Agrega un <b>caché de embeddings</b>: antes de llamar al modelo, busca el hash del texto del chunk más el nombre del modelo. Mismo texto, mismo modelo, mismo vector.",
+          "Anoche solo se editaron 1,200 chunks. Esos fallan en el caché y se embeben; los otros 198,800 salen directo del caché."
+        ],
+        "takeaway": "Texto sin cambios + modelo sin cambios = ninguna llamada nueva de embedding.",
+        "subs": {
+          "reindex": "200,000 chunks · 1,200 editados"
+        },
+        "metrics": [
+          {
+            "label": "Llamadas embed / noche",
+            "value": "200,000 → 1,200"
+          }
+        ],
+        "flows": [
+          "chunk",
+          "falla"
+        ]
+      },
+      {
+        "title": "Las preguntas repetidas también se saltan el embed",
+        "text": [
+          "El mismo caché sirve a las queries en vivo. \"¿Dónde está mi pedido?\" llega unas 3,000 veces al día, palabra por palabra. Después de la primera vez, su vector es un <b>cache hit</b>: una búsqueda de 1 ms en vez de una llamada por red.",
+          "El paso de embed es chico, pero está en cada solicitud."
+        ],
+        "metrics": [
+          {
+            "label": "Misma frase / día",
+            "value": "≈ 3,000"
+          },
+          {
+            "label": "Embed con hit",
+            "value": "≈ 1 ms"
+          }
+        ],
+        "flows": [
+          "P",
+          "hash",
+          "vector"
+        ],
+        "callout": "hash(\"¿dónde está mi pedido?\" + embed-v3) → hit"
+      },
+      {
+        "title": "¿Nuevo modelo de embeddings? Empieza de cero",
+        "text": [
+          "El equipo sube a embed-v4. Sus vectores viven en otro espacio, así que mezclarlos con los viejos de v3 rompería la búsqueda en silencio.",
+          "Como el nombre del modelo es parte de la clave, cada búsqueda falla y el índice se reconstruye una vez. Eso es <b>invalidación</b>: el caché se vacía solo, por la razón correcta."
+        ],
+        "takeaway": "Pon el nombre del modelo en la clave del caché, o los vectores viejos se cuelan en un índice nuevo.",
+        "subs": {
+          "embed": "embed-v4 · nuevo espacio vectorial"
+        },
+        "metrics": [
+          {
+            "label": "Llamadas embed hoy",
+            "value": "200,000"
+          }
+        ],
+        "flows": [
+          "chunk",
+          "falla"
+        ]
+      },
+      {
+        "title": "Mismo significado, misma respuesta, sin LLM",
+        "text": [
+          "Ahora la ganancia grande. Un <b>caché semántico</b> guarda el vector de cada pregunta junto a la respuesta final. \"¿Dónde anda mi paquete?\" saca 0.97 contra el \"¿Dónde está mi pedido?\" guardado.",
+          "Eso supera el umbral de 0.95, así que la respuesta guardada vuelve en unos 20 ms, sin retrieval y sin llamar al LLM."
+        ],
+        "subs": {
+          "user": "\"¿Dónde anda mi paquete?\""
+        },
+        "metrics": [
+          {
+            "label": "Latencia",
+            "value": "2 s → 20 ms"
+          },
+          {
+            "label": "Costo con hit",
+            "value": "$0"
+          }
+        ],
+        "flows": [
+          "P",
+          "vector",
+          "0.97 ✓",
+          "respuesta"
+        ]
+      },
+      {
+        "title": "Parecido no es lo mismo",
+        "text": [
+          "Un comprador escribe \"No cancelen mi pedido\". Saca 0.96 contra el \"Cancelen mi pedido\" guardado, porque las palabras son casi idénticas. El caché devuelve la respuesta de cancelación. Eso es un <b>falso hit</b>.",
+          "Las respuestas personales se filtran igual: el número de rastreo de Ana nunca debe llegarle a Beto."
+        ],
+        "subs": {
+          "user": "\"No cancelen mi pedido\""
+        },
+        "metrics": [
+          {
+            "label": "Similitud",
+            "value": "0.96"
+          }
+        ],
+        "flows": [
+          "P",
+          "0.96 ✗",
+          "errónea"
+        ],
+        "callout": "Guardada: \"Tu pedido fue cancelado.\""
+      },
+      {
+        "title": "Vende el ahorro, muestra el riesgo",
+        "text": [
+          "Fija las reglas antes de activarlo: ajusta el umbral con pares reales de los logs, usa claves por usuario para respuestas personales, sáltate el caché en acciones como cancelar o reembolsar, y dale a cada entrada un <b>TTL</b> (24 horas) para que las respuestas viejas expiren.",
+          "Luego muéstrale al cliente ambos números: tasa de hits y dinero ahorrado, junto a la tasa de hits erróneos."
+        ],
+        "takeaway": "Cachea vectores sin miedo; cachea respuestas con cuidado, y reporta la tasa de hits junto a la de hits erróneos.",
+        "subs": {
+          "user": "\"¿Dónde está mi pedido?\""
+        },
+        "metrics": [
+          {
+            "label": "Tasa de hits",
+            "value": "30 %"
+          },
+          {
+            "label": "Ahorro / día",
+            "value": "≈ $120"
+          },
+          {
+            "label": "Hits erróneos",
+            "value": "≈ 0.2 %"
+          }
+        ],
+        "flows": [
+          "vector",
+          "hit"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Un banco agrega un caché semántico a su bot de FAQ. Un cliente escribe \"Por favor NO cierren mi cuenta\" y recibe \"Se inició el cierre de tu cuenta.\" ¿Cuál es la mejor solución?",
+        "options": [
+          "Bajar el umbral de 0.95 a 0.85 para que más preguntas den hit",
+          "Acortar el TTL de 24 horas a 1 hora",
+          "Saltarse el caché en solicitudes de acción y ajustar el umbral con pares reales de preguntas de los logs",
+          "Quitar también el caché de embeddings"
+        ],
+        "why": "Las negaciones casi no mueven un embedding, así que dos frases casi iguales pueden significar lo opuesto. Las acciones deben saltarse el caché, y el umbral debe salir de pares reales, no de una suposición."
+      },
+      {
+        "q": "Un equipo cambia a un nuevo modelo de embeddings, pero la clave de su caché de embeddings es solo el hash del texto del chunk. ¿Qué pasa en el siguiente re-indexado?",
+        "options": [
+          "Cada chunk se vuelve a embeber con el nuevo modelo",
+          "Se reutilizan vectores del modelo viejo junto a vectores de queries del nuevo, y la calidad de búsqueda cae sin ningún error",
+          "La base vectorial rechaza los vectores viejos",
+          "Nada: los embeddings del mismo texto son idénticos entre modelos"
+        ],
+        "why": "Cada modelo tiene su propio espacio vectorial. Sin el nombre del modelo en la clave, el caché sigue sirviendo vectores del espacio viejo."
       }
     ]
   }
