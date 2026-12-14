@@ -1,5 +1,434 @@
 // Italiano: lessons for roadmap step 1. Translated from lessons/step01.js; see scripts/i18n.js (course fde).
 Object.assign(FR_I18N.lessons, {
+  "machine-learning-three-ways": {
+    "title": "Il machine learning e i tre modi in cui le macchine imparano",
+    "summary": "Un assicuratore sostituisce una regola antifrode scritta a mano con una imparata dagli esempi, poi scopre l'apprendimento supervisionato, non supervisionato e per rinforzo.",
+    "nodes": {
+      "claims": {
+        "label": "Nuovi sinistri",
+        "sub": "uno da $14,200"
+      },
+      "rule": {
+        "label": "Regola a mano",
+        "sub": "importo > $10,000",
+        "tag": "il tuo codice"
+      },
+      "labeled": {
+        "label": "Sinistri etichettati",
+        "sub": "100,000 sinistri passati",
+        "tag": "esempi"
+      },
+      "model": {
+        "label": "Modello antifrode",
+        "sub": "trova la sua regola"
+      },
+      "queue": {
+        "label": "Coda di verifica",
+        "sub": "sinistri da indagare"
+      },
+      "unlabeled": {
+        "label": "Sinistri senza label",
+        "sub": "2 milioni, senza risposte"
+      },
+      "cluster": {
+        "label": "Clustering",
+        "sub": "raggruppa sinistri simili",
+        "tag": "non supervisionato"
+      },
+      "groups": {
+        "label": "Gruppi trovati",
+        "sub": "4 gruppi"
+      },
+      "bot": {
+        "label": "Chatbot sinistri",
+        "sub": "scrive 2 risposte",
+        "tag": "rinforzo"
+      },
+      "raters": {
+        "label": "Valutatori umani",
+        "sub": "scelgono la migliore"
+      },
+      "ask": {
+        "label": "Ci sono le label?",
+        "sub": "sì → supervisionato · no → non supervisionato · un punteggio → rinforzo"
+      }
+    },
+    "edges": {
+      "c-r": "controlla",
+      "r-q": "segnala",
+      "l-m": "impara",
+      "m-q": "segnala",
+      "u-c": "senza label",
+      "c-g": "gruppi",
+      "b-h": "risposte",
+      "h-b": "reward"
+    },
+    "steps": [
+      {
+        "title": "Il vecchio modo: la regola la scrivi tu",
+        "text": [
+          "Il team antifrode di un assicuratore ha scritto una <b>regola a mano</b>: segnala ogni sinistro sopra i $10,000. Guarda un sinistro che la attraversa.",
+          "È facile da spiegare, ma i truffatori hanno imparato a restare a $9,800. La regola cattura circa il 35% delle frodi, e ogni nuovo trucco richiede che qualcuno scriva un'altra regola."
+        ],
+        "metrics": [
+          {
+            "label": "Frodi trovate",
+            "value": "≈35%"
+          }
+        ],
+        "flows": [
+          "$14,200",
+          "segnala"
+        ],
+        "callout": "if amount > 10000: flag()"
+      },
+      {
+        "title": "Il modo ML: mostri esempi, ottieni la regola",
+        "text": [
+          "Ora dai a un modello 100,000 sinistri passati, ognuno marcato come frode o legittimo dagli investigatori. Nessuno scrive la regola: il modello la ricava dagli esempi. Questo è il <b>machine learning</b>.",
+          "Coglie schemi che nessuno aveva pensato di programmare, come polizza nuova più incidente nel weekend più una sola carrozzeria. Ora cattura circa il 70%."
+        ],
+        "takeaway": "Le regole vengono dalle persone; il ML impara la regola dagli esempi.",
+        "metrics": [
+          {
+            "label": "Regola",
+            "value": "≈35%"
+          },
+          {
+            "label": "Imparato",
+            "value": "≈70%"
+          }
+        ],
+        "flows": [
+          "esempi",
+          "segnala"
+        ]
+      },
+      {
+        "title": "Modo 1: supervisionato, ogni esempio ha la risposta",
+        "text": [
+          "Ognuno di quei sinistri aveva la risposta giusta allegata: frode o legittimo. Imparare da esempi che portano la risposta è l'<b>apprendimento supervisionato</b>.",
+          "È il tipo più comune che metterai in produzione: smistare i ticket di supporto al team giusto, valutare prestiti, riconoscere lo spam. Il problema: qualcuno ha dovuto produrre prima quelle risposte."
+        ],
+        "takeaway": "Supervisionato = esempi con label in ingresso, un predittore in uscita.",
+        "subs": {
+          "model": "supervisionato · frode o no"
+        },
+        "flows": [
+          "sinistro + risposta"
+        ],
+        "callout": "sinistro #8812 → \"frode\""
+      },
+      {
+        "title": "Modo 2: non supervisionato, trova gruppi senza risposte",
+        "text": [
+          "L'assicuratore ha anche 2 milioni di sinistri mai esaminati. Niente label, quindi non c'è nulla da predire. L'<b>apprendimento non supervisionato</b> cerca invece una struttura: mette insieme i sinistri simili.",
+          "Trova 4 gruppi. Un piccolo gruppo di 300 sinistri condivide un numero di telefono e una carrozzeria. Il modello non può dire \"frode\", ma ora gli investigatori sanno dove guardare."
+        ],
+        "subs": {
+          "groups": "4 gruppi · 1 strano: 300"
+        },
+        "metrics": [
+          {
+            "label": "Label",
+            "value": "nessuna"
+          },
+          {
+            "label": "Gruppo strano",
+            "value": "300 sinistri"
+          }
+        ],
+        "flows": [
+          "2M sinistri",
+          "4 gruppi"
+        ]
+      },
+      {
+        "title": "Modo 3: rinforzo, agisci, ricevi un reward, migliora",
+        "text": [
+          "Il chatbot dell'assicuratore scrive due risposte alla domanda di un cliente. Un valutatore umano sceglie la migliore, e quella scelta diventa un reward che spinge il bot nella direzione giusta. Quel ciclo è l'<b>apprendimento per rinforzo</b>.",
+          "I chatbot si affinano così (RLHF), e anche i robot e i giocatori artificiali: nessuno dà la mossa giusta, solo un punteggio per ciò che hanno fatto."
+        ],
+        "takeaway": "Rinforzo = prova, ricevi un punteggio, fai di più ciò che ha ottenuto un buon punteggio.",
+        "subs": {
+          "bot": "impara dai reward"
+        },
+        "flows": [
+          "A · B",
+          "+1 per B"
+        ]
+      },
+      {
+        "title": "La tua prima domanda: \"Avete le label?\"",
+        "text": [
+          "Sono i dati del cliente a scegliere il metodo, e il fatto decisivo sono le <b>label</b>. Ticket passati già assegnati a un team? Supervisionato. Montagne di record che nessuno ha etichettato? Parti dal non supervisionato per trovare gruppi che vale la pena etichettare. Un agente che agisce e può ricevere un punteggio? Rinforzo.",
+          "Chiedilo alla prima riunione: decide il piano e il costo."
+        ],
+        "takeaway": "Guarda i dati prima dell'algoritmo: label, nessuna label o reward.",
+        "metrics": [
+          {
+            "label": "Label",
+            "value": "supervisionato"
+          },
+          {
+            "label": "Senza label",
+            "value": "non supervisionato"
+          },
+          {
+            "label": "Reward",
+            "value": "rinforzo"
+          }
+        ],
+        "flows": [
+          "label",
+          "sinistri grezzi",
+          "reward"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Un'azienda di logistica ha 50,000 ticket di supporto passati, ognuno marcato con il team che l'ha risolto. Vuole smistare in automatico i nuovi ticket. Cosa è adatto?",
+        "options": [
+          "Apprendimento non supervisionato, per raggruppare i ticket",
+          "Apprendimento per rinforzo, premiando gli smistamenti corretti",
+          "Apprendimento supervisionato sui ticket marcati",
+          "Una regola a mano con parole chiave per ogni team"
+        ],
+        "why": "I tag passati sono label: esempi con la risposta giusta. È esattamente ciò che serve all'apprendimento supervisionato."
+      },
+      {
+        "q": "Un retailer ha 3 milioni di transazioni e nessun dato su quali fossero frodi. Qual è un primo passo sensato?",
+        "options": [
+          "Addestrare un modello antifrode supervisionato su tutti i 3 milioni",
+          "Fare clustering delle transazioni e far esaminare agli analisti i gruppi strani",
+          "Usare l'apprendimento per rinforzo, premiando il modello per ogni frode trovata",
+          "Aspettare che le frodi siano etichettate prima di fare qualsiasi cosa"
+        ],
+        "why": "Senza label non c'è ancora niente da predire. Il raggruppamento non supervisionato trova le sacche sospette, e quelle esaminate diventano in seguito label per un modello supervisionato."
+      }
+    ]
+  },
+  "feature-engineering-one-hot": {
+    "title": "Feature: trasformare un sinistro in numeri",
+    "summary": "I sinistri grezzi di un assicuratore diventano numeri utili a un modello antifrode, e le categorie diventano colonne 0/1 senza inventare un ordine falso.",
+    "nodes": {
+      "claim": {
+        "label": "Sinistro grezzo",
+        "sub": "Sab 02:47 · $4,800 · web · nota",
+        "tag": "dati cliente"
+      },
+      "time": {
+        "label": "Feature orarie",
+        "sub": "ora 2 · weekend 1",
+        "tag": "feature"
+      },
+      "amt": {
+        "label": "Rapporto importo",
+        "sub": "sinistro ÷ media = 6.0",
+        "tag": "feature"
+      },
+      "note": {
+        "label": "Lunghezza nota",
+        "sub": "212 caratteri",
+        "tag": "feature"
+      },
+      "chan": {
+        "label": "Canale",
+        "sub": "web = 1 · app = 2 · tel = 3",
+        "tag": "categoria"
+      },
+      "model": {
+        "label": "Modello antifrode",
+        "sub": "legge solo numeri"
+      },
+      "zip": {
+        "label": "CAP",
+        "sub": "10,000 valori → 10,000 colonne",
+        "tag": "categoria"
+      }
+    },
+    "edges": {
+      "c-m": "colonne grezze"
+    },
+    "steps": [
+      {
+        "title": "Il modello legge solo numeri",
+        "text": [
+          "L'assicuratore vuole un modello antifrode su 100,000 sinistri passati. Ma un sinistro è un timestamp, un importo in dollari, un canale e una nota a testo libero, e un modello sa fare calcoli solo sui numeri.",
+          "Ogni numero che gli dai è una <b>feature</b>. Con le colonne grezze può usare davvero solo l'importo, e cattura circa il 38% delle frodi."
+        ],
+        "takeaway": "Un modello non vede mai \"un sinistro\". Vede i numeri che hai scelto per lui.",
+        "metrics": [
+          {
+            "label": "Sinistri",
+            "value": "100,000"
+          },
+          {
+            "label": "Frodi trovate",
+            "value": "≈ 38%"
+          }
+        ],
+        "flows": [
+          "$4,800"
+        ]
+      },
+      {
+        "title": "Timestamp → ora e weekend",
+        "text": [
+          "\"2025-03-08 02:47\" come stringa non significa nulla. Dividilo in ciò che interessa a un investigatore: l'ora del giorno (2) e un flag weekend (1). I sinistri aperti alle 2 di notte di sabato sono più rari e più rischiosi.",
+          "Trasformare i campi grezzi in numeri utili è il <b>feature engineering</b>. Le frodi trovate salgono a circa il 52%."
+        ],
+        "metrics": [
+          {
+            "label": "Feature",
+            "value": "3"
+          },
+          {
+            "label": "Frodi trovate",
+            "value": "≈ 52%"
+          }
+        ],
+        "flows": [
+          "02:47 sab",
+          "2 · 1"
+        ]
+      },
+      {
+        "title": "Importo → rapporto, nota → lunghezza",
+        "text": [
+          "$4,800 è normale per un cliente e assurdo per un altro. Dividi per il sinistro medio di questo cliente ($800): un <b>rapporto</b> di 6.0 dice \"insolito per lui\".",
+          "La nota a testo libero diventa la sua lunghezza, 212 caratteri. Storie lunghe e troppo spiegate si rivelano un segnale di frode. Frodi trovate: circa il 66%."
+        ],
+        "takeaway": "Le buone feature codificano ciò che un esperto sa già.",
+        "metrics": [
+          {
+            "label": "Feature",
+            "value": "5"
+          },
+          {
+            "label": "Frodi trovate",
+            "value": "≈ 66%"
+          }
+        ],
+        "flows": [
+          "$4,800",
+          "nota",
+          "6.0",
+          "212"
+        ]
+      },
+      {
+        "title": "\"Compriamo un modello più sofisticato?\"",
+        "text": [
+          "Il cliente chiede di una deep neural network. La provi sulle colonne grezze: circa il 44% di frodi trovate. Il modello semplice con le tue 5 feature arriva al 66%.",
+          "Il modello trova solo gli schemi presenti nei suoi input. Un buon <b>segnale</b> nei dati batte quasi sempre qualche layer in più, ed è più facile da spiegare."
+        ],
+        "takeaway": "Feature migliori di solito battono un modello più sofisticato.",
+        "subs": {
+          "model": "modello semplice · 5 feature"
+        },
+        "metrics": [
+          {
+            "label": "Deep, dati grezzi",
+            "value": "≈ 44%"
+          },
+          {
+            "label": "Semplice, 5 feature",
+            "value": "≈ 66%"
+          }
+        ]
+      },
+      {
+        "title": "Canale: web = 1, app = 2, telefono = 3?",
+        "text": [
+          "Il canale è una <b>categoria</b>: web, app o telefono. La soluzione veloce è numerarli 1, 2, 3.",
+          "Ora il modello crede che il telefono valga \"tre volte il web\" e che l'app stia esattamente a metà tra i due. Quell'ordine è falso: l'hai inventato tu, e il modello ci imparerà sopra senza problemi."
+        ],
+        "flows": [
+          "tel",
+          "3"
+        ],
+        "callout": "Imparato: tel (3) = 3 × web (1), app a metà"
+      },
+      {
+        "title": "One-hot: una colonna 0/1 per valore",
+        "text": [
+          "Invece, dai a ogni canale una sua colonna e metti a 1 esattamente una di esse. Un sinistro telefonico diventa web 0, app 0, tel 1. Questo è il <b>one-hot encoding</b>.",
+          "Nessun valore è \"più grande\" di un altro, quindi il modello impara un effetto separato per ogni canale. Frodi trovate: circa il 69%."
+        ],
+        "takeaway": "Le categorie senza un ordine naturale diventano colonne one-hot, non numeri.",
+        "subs": {
+          "chan": "web 0 · app 0 · tel 1",
+          "model": "modello semplice · 8 feature"
+        },
+        "metrics": [
+          {
+            "label": "Feature",
+            "value": "8"
+          },
+          {
+            "label": "Frodi trovate",
+            "value": "≈ 69%"
+          }
+        ],
+        "flows": [
+          "tel",
+          "0 · 0 · 1"
+        ]
+      },
+      {
+        "title": "La trappola: 10,000 CAP",
+        "text": [
+          "Fai il one-hot del CAP e aggiungi 10,000 colonne, quasi tutte a 0. Con 100,000 sinistri, ogni CAP ha circa 10 esempi, troppo pochi per imparare. Questa è l'<b>alta cardinalità</b>.",
+          "Di' al cliente la soluzione: tieni i 100 CAP più frequenti più \"altro\", oppure usa una zona più ampia."
+        ],
+        "takeaway": "Il one-hot funziona con pochi valori; con migliaia di categorie raggruppa o sostituisci.",
+        "subs": {
+          "zip": "top 100 + \"altro\" = 101 col"
+        },
+        "metrics": [
+          {
+            "label": "CAP one-hot",
+            "value": "10,000 col"
+          },
+          {
+            "label": "Sinistri per CAP",
+            "value": "≈ 10"
+          },
+          {
+            "label": "Top 100 + altro",
+            "value": "101 col"
+          }
+        ],
+        "flows": [
+          "0 0 … 1 … 0"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Il modello di churn di una banca ha una colonna \"metodo di pagamento\": carta, bonifico, PayPal o fattura. Come deve entrare nel modello?",
+        "options": [
+          "Come 1, 2, 3, 4 in ordine alfabetico",
+          "Come quattro colonne 0/1, una per metodo",
+          "Come 1, 2, 3, 4 in ordine di popolarità del metodo",
+          "Eliminarla: i modelli non possono usare testo"
+        ],
+        "why": "I metodi di pagamento non hanno un ordine naturale, quindi qualsiasi numerazione ne inventa uno. Il one-hot dà a ogni metodo la sua colonna e il suo effetto."
+      },
+      {
+        "q": "Un retailer ha 200,000 ordini e una colonna ID prodotto con 40,000 prodotti distinti. Un collega vuole farne il one-hot. Cosa gli dici?",
+        "options": [
+          "Buona idea: più colonne significa più informazione",
+          "Meglio numerare i prodotti da 1 a 40,000",
+          "Usare un modello più grande che regga 40,000 colonne",
+          "Raggrupparli: one-hot della categoria di prodotto, o dei prodotti principali più \"altro\""
+        ],
+        "why": "Con circa 5 ordini per prodotto, la maggior parte delle colonne è quasi vuota e il modello non può impararci nulla. Prima riduci la cardinalità."
+      }
+    ]
+  },
   "train-validation-test-split": {
     "title": "Perché dividiamo i dati in tre parti",
     "summary": "Training, validation e test set: come ottenere un punteggio di cui il cliente si può fidare.",
@@ -574,6 +1003,489 @@ Object.assign(FR_I18N.lessons, {
           "80,000"
         ],
         "why": "80,000 ÷ 400 = 200 iterazioni per epoca, per 5 epoche = 1,000 aggiornamenti."
+      }
+    ]
+  },
+  "epochs-batches-iterations": {
+    "title": "Epoche, batch e iterazioni",
+    "summary": "Un team di supporto fa il fine-tuning di un classificatore di ticket: guarda 10,000 ticket passare a batch, i contatori avanzare e la loss scendere, poi impara quando fermarti.",
+    "nodes": {
+      "cfg": {
+        "label": "Config del job",
+        "sub": "n_epochs: 6 · batch_size: 100"
+      },
+      "data": {
+        "label": "Ticket",
+        "sub": "10,000 etichettati · 5 code"
+      },
+      "batch": {
+        "label": "Batch",
+        "sub": "100 ticket"
+      },
+      "model": {
+        "label": "Classificatore",
+        "sub": "0 aggiornamenti finora"
+      },
+      "log": {
+        "label": "Log di training",
+        "sub": "epoca 0 · step 0"
+      },
+      "gpu": {
+        "label": "Memoria GPU",
+        "sub": "24 GB"
+      },
+      "val": {
+        "label": "Validation set",
+        "sub": "1,500 ticket tenuti da parte"
+      }
+    },
+    "edges": {
+      "b-m": "1 aggiornamento",
+      "m-l": "loss",
+      "g-b": "deve starci",
+      "v-l": "val loss"
+    },
+    "steps": [
+      {
+        "title": "\"Cosa significano questi due numeri?\"",
+        "text": [
+          "Un team di supporto ti dà 10,000 ticket, ognuno etichettato con la coda giusta (fatturazione, bug, rimborsi…), e vuole un classificatore addestrato con fine-tuning su di essi. La config del job chiede due impostazioni prima di partire.",
+          "Le impostazioni che scegli tu invece di farle imparare al modello sono gli <b>iperparametri</b>. Questi due decidono come i dati entrano nel ciclo di discesa del gradiente che hai appena visto."
+        ],
+        "takeaway": "Due manopole controllano come i dati arrivano al modello.",
+        "metrics": [
+          {
+            "label": "Ticket",
+            "value": "10,000"
+          },
+          {
+            "label": "Batch size",
+            "value": "100"
+          },
+          {
+            "label": "Epoche",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "title": "Taglia i dati in batch",
+        "text": [
+          "I ticket vengono mescolati e tagliati in blocchi da 100. La <b>batch size</b> è quanti esempi il modello guarda prima di cambiare i suoi pesi.",
+          "10,000 ÷ 100 = 100 batch. Il modello non vede mai tutti i 10,000 insieme."
+        ],
+        "subs": {
+          "data": "10,000 → 100 batch",
+          "batch": "ticket 1–100"
+        },
+        "metrics": [
+          {
+            "label": "Batch",
+            "value": "100"
+          }
+        ],
+        "flows": [
+          "100"
+        ]
+      },
+      {
+        "title": "Un batch, un aggiornamento",
+        "text": [
+          "Passa il primo batch: 100 predizioni, la loss media, un gradiente, una spinta ai pesi. Quel singolo aggiornamento è un'<b>iterazione</b> (nei log spesso si chiama \"step\").",
+          "Il log scrive la sua prima riga. Tirare a indovinare tra 5 code parte da una loss di circa 1.61."
+        ],
+        "takeaway": "Iterazione = un batch in ingresso, un aggiornamento dei pesi in uscita.",
+        "subs": {
+          "model": "1 aggiornamento finora",
+          "log": "epoca 1 · step 1/100"
+        },
+        "metrics": [
+          {
+            "label": "Iterazione",
+            "value": "1 / 100"
+          },
+          {
+            "label": "Loss",
+            "value": "1.61"
+          }
+        ],
+        "flows": [
+          "batch 1",
+          "1.61"
+        ]
+      },
+      {
+        "title": "Guarda i contatori avanzare",
+        "text": [
+          "Batch 2, batch 3… batch 100. Ora ogni ticket è stato usato esattamente una volta: quel passaggio completo è un'<b>epoca</b>. La loss è scesa da 1.61 a 0.62.",
+          "All'epoca successiva i ticket vengono rimescolati e ritagliati. Quasi tutti i log continuano a contare gli step (101, 102…), quindi 6 epoche finiscono allo step 600."
+        ],
+        "takeaway": "Epoca = ogni esempio visto una volta. Iterazioni per epoca = esempi ÷ batch size.",
+        "subs": {
+          "batch": "ticket 9,901–10,000",
+          "model": "100 aggiornamenti finora",
+          "log": "epoca 1 finita · loss 0.62"
+        },
+        "metrics": [
+          {
+            "label": "Iterazione",
+            "value": "100 / 100"
+          },
+          {
+            "label": "Epoca",
+            "value": "1 / 6"
+          },
+          {
+            "label": "Loss",
+            "value": "1.61 → 0.62"
+          }
+        ]
+      },
+      {
+        "title": "Batch più grandi o più piccoli?",
+        "text": [
+          "L'intero batch deve stare tutto insieme nella <b>memoria GPU</b>. Batch da 1,000: solo 10 aggiornamenti regolari per epoca, ma potrebbe non starci. Batch da 10: ci sta facilmente, 1,000 aggiornamenti per epoca, ma ognuno si basa su soli 10 ticket, quindi la loss va a zig-zag.",
+          "Qui 100 è la via di mezzo."
+        ],
+        "takeaway": "Batch più grande: più regolare, meno aggiornamenti, più memoria.",
+        "subs": {
+          "gpu": "24 GB · batch 100 ci sta"
+        },
+        "metrics": [
+          {
+            "label": "Batch 10",
+            "value": "1,000 step rumorosi"
+          },
+          {
+            "label": "Batch 100",
+            "value": "100 step"
+          },
+          {
+            "label": "Batch 1,000",
+            "value": "memoria esaurita"
+          }
+        ]
+      },
+      {
+        "title": "Più epoche non è sempre meglio",
+        "text": [
+          "Dopo ogni epoca il modello valuta anche 1,500 ticket tenuti da parte, il validation set della lezione sullo split. La loss di training continua a scendere fino a 0.09 all'epoca 6. La loss di validation tocca il minimo di 0.52 all'epoca 3, poi risale a 0.68.",
+          "Dall'epoca 4 in poi il modello sta memorizzando i ticket: <b>overfitting</b>."
+        ],
+        "takeaway": "Loss di training giù, loss di validation su: hai addestrato troppo a lungo.",
+        "subs": {
+          "model": "600 aggiornamenti · epoca 6",
+          "log": "val migliore: epoca 3"
+        },
+        "metrics": [
+          {
+            "label": "Train loss",
+            "value": "0.62 → 0.09"
+          },
+          {
+            "label": "Val loss",
+            "value": "0.52 → 0.68"
+          },
+          {
+            "label": "Epoca migliore",
+            "value": "3"
+          }
+        ],
+        "flows": [
+          "train 0.09",
+          "val 0.68"
+        ]
+      },
+      {
+        "title": "Leggere il log per il cliente",
+        "text": [
+          "Il cliente è entusiasta di \"loss 0.09\". Tu invece indichi la colonna di validation e imposti <code>n_epochs: 3</code>: 300 iterazioni invece di 600, metà del costo GPU e un modello che generalizza meglio.",
+          "Oppure tieni le 6 epoche, salva un <b>checkpoint</b> dopo ognuna e rilascia l'epoca 3."
+        ],
+        "takeaway": "In un log di training, leggi la loss di validation per epoca, non l'ultima loss di training.",
+        "subs": {
+          "cfg": "n_epochs: 3 · batch_size: 100",
+          "model": "300 aggiornamenti · epoca 3",
+          "log": "epoca 3 · train 0.30 · val 0.52"
+        },
+        "metrics": [
+          {
+            "label": "Iterazioni",
+            "value": "600 → 300"
+          },
+          {
+            "label": "Val loss",
+            "value": "0.52"
+          }
+        ],
+        "callout": "epoch 3 · step 300 · train_loss 0.30 · val_loss 0.52"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Un job di fine-tuning ha 24,000 esempi, batch size 32 e 3 epoche. Il log mostra \"step 1500\". A che punto è il training?",
+        "options": [
+          "Verso la fine dell'epoca 3",
+          "Ha appena finito l'epoca 2",
+          "L'epoca 1 non è ancora finita",
+          "Ha già finito"
+        ],
+        "why": "24,000 ÷ 32 = 750 iterazioni per epoca, quindi lo step 1,500 è la fine dell'epoca 2. In totale sono 2,250 step."
+      },
+      {
+        "q": "Un job si blocca con \"CUDA out of memory\" al primo step. Qual è la prima correzione più economica?",
+        "options": [
+          "Ridurre il numero di epoche",
+          "Aggiungere altri dati di training",
+          "Alzare il learning rate",
+          "Ridurre la batch size"
+        ],
+        "why": "La memoria usata cresce con quanti esempi vengono elaborati insieme. Le epoche cambiano quanto dura il training, non quanto deve stare in memoria."
+      }
+    ]
+  },
+  "activation-functions-softmax": {
+    "title": "Funzioni di attivazione e softmax",
+    "summary": "Perché ogni neurone ha bisogno di una curva (sigmoide, tanh, ReLU), e come la softmax trasforma punteggi grezzi in probabilità che sommano al 100%.",
+    "nodes": {
+      "msg": {
+        "label": "Chat di supporto",
+        "sub": "\"La bolletta è raddoppiata\""
+      },
+      "neuron": {
+        "label": "Un neurone",
+        "sub": "z = w·x + b"
+      },
+      "sig": {
+        "label": "Sigmoide",
+        "sub": "comprime in 0…1"
+      },
+      "tanh": {
+        "label": "Tanh",
+        "sub": "comprime in −1…1"
+      },
+      "relu": {
+        "label": "ReLU",
+        "sub": "negativi → 0"
+      },
+      "logits": {
+        "label": "Output layer",
+        "sub": "3 punteggi grezzi (logit)"
+      },
+      "soft": {
+        "label": "Softmax",
+        "sub": "punteggi → probabilità"
+      }
+    },
+    "edges": {
+      "m-n": "feature",
+      "r-l": "hidden layer",
+      "l-s": "logit"
+    },
+    "steps": [
+      {
+        "title": "Rette sovrapposte restano una retta",
+        "text": [
+          "Ora la compagnia telefonica vuole smistare le chat di supporto verso fatturazione, disdette o assistenza tecnica. Ogni neurone moltiplica gli input per i pesi e li somma: una <b>somma pesata</b>, qui z = −1.5.",
+          "Impila tre layer fatti solo di questo e collassano: ×2, poi ×3, poi ×0.5 è solo ×3. La profondità non ti darebbe nulla."
+        ],
+        "takeaway": "Senza una curva, 50 layer fanno il lavoro di uno.",
+        "subs": {
+          "neuron": "z = w·x + b = −1.5"
+        },
+        "metrics": [
+          {
+            "label": "Somma pesata z",
+            "value": "−1.5"
+          }
+        ],
+        "flows": [
+          "x"
+        ],
+        "callout": "×2, poi ×3, poi ×0.5 = solo ×3"
+      },
+      {
+        "title": "Sigmoide: piegala in 0…1",
+        "text": [
+          "Così ogni neurone passa z attraverso una <b>funzione di attivazione</b>, una curva invece di una retta. È quella curva che permette ai layer di costruire schemi curvi, come nel mondo reale.",
+          "Hai visto la sigmoide sull'output del modello di churn: comprime qualsiasi numero in 0…1. Qui −1.5 diventa 0.18."
+        ],
+        "subs": {
+          "sig": "−1.5 → 0.18"
+        },
+        "metrics": [
+          {
+            "label": "z",
+            "value": "−1.5"
+          },
+          {
+            "label": "sigmoide",
+            "value": "0.18"
+          }
+        ],
+        "flows": [
+          "−1.5"
+        ]
+      },
+      {
+        "title": "Tanh: la stessa S, centrata sullo zero",
+        "text": [
+          "La <b>tanh</b> ha la stessa forma a S ma va da −1 a 1, quindi gli input negativi restano chiaramente negativi: −1.5 diventa −0.91.",
+          "Entrambe le curve diventano piatte agli estremi. Dagli un numero grande e una spinta al peso cambia appena l'output, quindi il gradiente svanisce e l'apprendimento nelle reti profonde rallenta."
+        ],
+        "subs": {
+          "tanh": "−1.5 → −0.91"
+        },
+        "metrics": [
+          {
+            "label": "z",
+            "value": "−1.5"
+          },
+          {
+            "label": "sigmoide",
+            "value": "0.18"
+          },
+          {
+            "label": "tanh",
+            "value": "−0.91"
+          }
+        ],
+        "flows": [
+          "−1.5"
+        ]
+      },
+      {
+        "title": "ReLU: i negativi diventano 0",
+        "text": [
+          "La <b>ReLU</b> è la curva più semplice: tiene i positivi, trasforma i negativi in 0. Il nostro −1.5 diventa 0; un +2.0 resterebbe 2.0.",
+          "È economica da calcolare e non si appiattisce sui valori positivi, quindi è la scelta predefinita negli hidden layer. Sigmoide e tanh oggi compaiono soprattutto negli output e in punti speciali."
+        ],
+        "takeaway": "Hidden layer: ReLU di default.",
+        "subs": {
+          "relu": "−1.5 → 0 · +2.0 → 2.0"
+        },
+        "metrics": [
+          {
+            "label": "sigmoide",
+            "value": "0.18"
+          },
+          {
+            "label": "tanh",
+            "value": "−0.91"
+          },
+          {
+            "label": "ReLU",
+            "value": "0"
+          }
+        ],
+        "flows": [
+          "−1.5"
+        ]
+      },
+      {
+        "title": "L'output layer dà tre punteggi grezzi",
+        "text": [
+          "Dopo gli hidden layer con ReLU, l'<b>output layer</b> dà un punteggio grezzo per ogni destinazione. Hai visto questi logit nel modello di churn: qualsiasi grandezza, qualsiasi segno, non ancora probabilità.",
+          "Per questa chat: fatturazione 2.0, disdetta 1.0, tecnica 0.1. Vince la fatturazione, ma di quanto?"
+        ],
+        "subs": {
+          "logits": "fattura 2.0 · disdetta 1.0 · tecnica 0.1"
+        },
+        "metrics": [
+          {
+            "label": "fattura",
+            "value": "2.0"
+          },
+          {
+            "label": "disdetta",
+            "value": "1.0"
+          },
+          {
+            "label": "tecnica",
+            "value": "0.1"
+          }
+        ],
+        "flows": [
+          "h"
+        ]
+      },
+      {
+        "title": "Softmax: i punteggi diventano probabilità che sommano al 100%",
+        "text": [
+          "La <b>softmax</b> eleva e a ogni punteggio e divide per il totale: 7.4, 2.7 e 1.1 su 11.2. Risultato: fatturazione 66%, disdetta 24%, tecnica 10%, sempre per un totale del 100%.",
+          "Un LLM fa esattamente questo su ~100,000 token per ottenere le probabilità del token successivo, come vedrai nello step 2."
+        ],
+        "takeaway": "Softmax: entrano punteggi qualsiasi, escono probabilità che sommano al 100%.",
+        "subs": {
+          "soft": "fattura 66% · disdetta 24% · tecnica 10%"
+        },
+        "metrics": [
+          {
+            "label": "fattura",
+            "value": "66%"
+          },
+          {
+            "label": "disdetta",
+            "value": "24%"
+          },
+          {
+            "label": "tecnica",
+            "value": "10%"
+          }
+        ],
+        "flows": [
+          "2.0 · 1.0 · 0.1"
+        ]
+      },
+      {
+        "title": "\"Confidence 0.97\" è una softmax, non una promessa",
+        "text": [
+          "Quando il modello di un cliente dice \"confidence 0.97\", quel numero è un output della softmax. Somma bene, ma nessuno l'ha confrontato con la realtà. Molti modelli sono troppo sicuri di sé.",
+          "Prima che qualcuno ci metta sopra una soglia, misura la <b>calibrazione</b>: delle chat con punteggio ≈ 0.97, quante erano davvero giuste? Se sono l'85%, dillo."
+        ],
+        "takeaway": "La softmax dà la forma di una probabilità, non una verità calibrata. Misurala.",
+        "subs": {
+          "soft": "fattura 0.97 · verificato: ≈ 85% giuste"
+        },
+        "metrics": [
+          {
+            "label": "Il modello dice",
+            "value": "0.97"
+          },
+          {
+            "label": "Davvero giuste",
+            "value": "≈ 85%"
+          }
+        ],
+        "flows": [
+          "x",
+          null,
+          null,
+          "0.97"
+        ],
+        "callout": "Dice 97% di certezza. Giusto ≈ 85% delle volte."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Per velocizzare, un collega toglie tutte le funzioni di attivazione da una rete a 10 layer. Cosa succede?",
+        "options": [
+          "Collassa in un'unica formula lineare e non può più imparare schemi curvi",
+          "Si addestra più in fretta e funziona altrettanto bene",
+          "I suoi output diventano probabilità che sommano a 1",
+          "Servono più epoche ma raggiunge la stessa accuratezza"
+        ],
+        "why": "Layer lineari impilati restano un solo layer lineare. Sono le curve tra un layer e l'altro a rendere utile la profondità."
+      },
+      {
+        "q": "Il classificatore di documenti di un assicuratore marca una pagina come \"sinistro medico, confidence 0.99\" e sbaglia. Il cliente chiede come 0.99 possa essere sbagliato. Cosa gli dici?",
+        "options": [
+          "Gli output della softmax sommano a 1, quindi 0.99 significa che il modello è certo",
+          "Alza la soglia a 0.999 e gli errori spariscono",
+          "Lo 0.99 è una softmax su punteggi grezzi, non una probabilità verificata; prima misura la calibrazione su pagine etichettate",
+          "Il modello è rotto e va riaddestrato da zero"
+        ],
+        "why": "La softmax produce sempre numeri che sembrano probabilità. Se 0.99 significhi \"giusto il 99% delle volte\" è una questione empirica, a cui rispondi con dati etichettati."
       }
     ]
   }

@@ -571,5 +571,244 @@ Object.assign(FR_I18N.lessons, {
         "why": "Tieni il risparmio dove il modello piccolo è bravo, intercetta i suoi casi dubbi con un fallback e correggi il router con le domande che ha sbagliato."
       }
     ]
+  },
+  "multimodal-vlm": {
+    "title": "Come un modello legge una foto: i vision-language model",
+    "summary": "Un assicuratore vuole che l'AI guardi le foto dei danni alle auto e le fatture scansionate: segui una foto dai pixel ai token, conta quanto costa e scopri quando il semplice OCR è la scelta migliore.",
+    "nodes": {
+      "photo": {
+        "label": "Foto del sinistro",
+        "sub": "auto ammaccata · 448×448 px",
+        "tag": "immagine"
+      },
+      "prompt": {
+        "label": "Domanda del perito",
+        "sub": "\"Cosa è danneggiato?\" · 15 token",
+        "tag": "testo"
+      },
+      "patches": {
+        "label": "Patch",
+        "sub": "griglia 28 × 28 di quadrati 16×16 px"
+      },
+      "enc": {
+        "label": "Vision encoder",
+        "sub": "ogni patch → 1,024 numeri"
+      },
+      "proj": {
+        "label": "Projector",
+        "sub": "1,024 → 4,096 numeri"
+      },
+      "llm": {
+        "label": "Modello linguistico",
+        "sub": "legge solo token di testo"
+      },
+      "ans": {
+        "label": "Risposta",
+        "sub": "in attesa",
+        "tag": "testo in uscita"
+      },
+      "inv": {
+        "label": "Fattura scansionata",
+        "sub": "fattura officina · 1 pagina",
+        "tag": "documento"
+      },
+      "ocr": {
+        "label": "OCR",
+        "sub": "immagine → testo · ≈ 400 token"
+      },
+      "rule": {
+        "label": "Scegli per documento",
+        "sub": "testo stampato: OCR · foto, tabelle, scrittura a mano: VLM"
+      }
+    },
+    "edges": {
+      "p-l": "pixel?",
+      "q-l": "token di testo",
+      "j-l": "token immagine",
+      "o-l": "testo"
+    },
+    "steps": [
+      {
+        "title": "\"L'AI può guardare le foto?\"",
+        "text": [
+          "Un assicuratore auto riceve 8,000 sinistri al giorno, ognuno con circa 6 foto del danno. I periti vogliono una prima lettura: cosa è rotto, e corrisponde al racconto?",
+          "Un modello solo testo non può nemmeno ricevere la foto. Legge solo <b>token di testo</b>, quindi i pixel non hanno dove andare."
+        ],
+        "metrics": [
+          {
+            "label": "Sinistri",
+            "value": "8,000 / giorno"
+          },
+          {
+            "label": "Foto",
+            "value": "≈ 6 per sinistro"
+          }
+        ],
+        "flows": [
+          "domanda",
+          "foto"
+        ],
+        "callout": "Input non supportato: immagine"
+      },
+      {
+        "title": "Passo 1: taglia la foto in patch",
+        "text": [
+          "Un vision-language model (VLM) aggiunge un front end per le immagini. Prima ridimensiona la foto, qui a 448×448 pixel, e la taglia in una griglia di piccoli quadrati chiamati <b>patch</b>, da 16×16 pixel ciascuno.",
+          "448 ÷ 16 = 28, quindi la foto diventa 28 × 28 = 784 patch."
+        ],
+        "metrics": [
+          {
+            "label": "Griglia",
+            "value": "28 × 28"
+          },
+          {
+            "label": "Patch",
+            "value": "784"
+          }
+        ],
+        "flows": [
+          "448×448 px"
+        ]
+      },
+      {
+        "title": "Passo 2: trasforma ogni patch in numeri",
+        "text": [
+          "Il <b>vision encoder</b> è un transformer addestrato su milioni di immagini con didascalia. Trasforma ogni patch in un vettore di circa 1,024 numeri.",
+          "Poiché le patch si guardano a vicenda, il vettore di una patch di lamiera accartocciata \"sa\" di trovarsi accanto a un faro. Bordi, colori e forme diventano significato."
+        ],
+        "subs": {
+          "enc": "784 vettori × 1,024 numeri"
+        },
+        "metrics": [
+          {
+            "label": "Vettori",
+            "value": "784"
+          },
+          {
+            "label": "Dimensione",
+            "value": "≈ 1,024"
+          }
+        ],
+        "flows": [
+          "patch"
+        ]
+      },
+      {
+        "title": "Passo 3: traduci nella lingua del modello",
+        "text": [
+          "Quei vettori sono nella \"lingua\" dell'encoder, non in quella dell'LLM. Un piccolo <b>projector</b> porta ciascuno nello stesso spazio degli embedding delle parole dell'LLM, qui 4,096 numeri.",
+          "Ora ogni patch sembra all'LLM un token in più: un token immagine."
+        ],
+        "takeaway": "Per l'LLM, un'immagine è solo una lunga serie di token in più.",
+        "subs": {
+          "llm": "legge token immagine + testo"
+        },
+        "flows": [
+          "vettori",
+          "784 token"
+        ]
+      },
+      {
+        "title": "Passo 4: legge entrambi, risponde in testo",
+        "text": [
+          "L'LLM legge i 784 token immagine e i 15 token della domanda come un'unica sequenza, con la stessa attention che usa per le parole. Poi scrive la risposta come testo normale.",
+          "Tutta questa pila è un <b>vision-language model</b>. Alla fine non c'è un nuovo tipo di modello: la parte \"vision\" è solo il front end che hai appena costruito."
+        ],
+        "takeaway": "Immagine → patch → encoder → projector → LLM → testo.",
+        "subs": {
+          "ans": "paraurti anteriore crepato, faro sinistro rotto"
+        },
+        "flows": [
+          null,
+          null,
+          null,
+          null,
+          "domanda",
+          null
+        ],
+        "callout": "Danno compatibile con un tamponamento a bassa velocità."
+      },
+      {
+        "title": "Le foto sono la parte costosa del prompt",
+        "text": [
+          "I <b>token immagine</b> si pagano come i token di testo. Una foto ≈ 784 token; 6 foto ≈ 4,700 per sinistro, contro 15 per la domanda. Immagini più grandi o la modalità high-detail possono portare una foto oltre 1,500.",
+          "8,000 sinistri × 4,700 ≈ 38M token al giorno. Dillo al cliente: ridimensiona o ritaglia le foto a ciò che serve al compito."
+        ],
+        "takeaway": "I token immagine dominano il conto: dimensiona le immagini di proposito.",
+        "subs": {
+          "photo": "6 foto per sinistro"
+        },
+        "labels": {
+          "j-l": "≈ 4,700 token"
+        },
+        "metrics": [
+          {
+            "label": "Per foto",
+            "value": "≈ 784 token"
+          },
+          {
+            "label": "Per sinistro",
+            "value": "≈ 4,700"
+          },
+          {
+            "label": "Al giorno",
+            "value": "≈ 38M token"
+          }
+        ],
+        "flows": [
+          null,
+          "domanda"
+        ]
+      },
+      {
+        "title": "Fatture: VLM oppure OCR + LLM di testo?",
+        "text": [
+          "Per le fatture stampate dell'officina, un semplice <b>OCR</b> estrae il testo, ≈ 400 token invece di ≈ 1,500 per la pagina come immagine, e un LLM di testo lo legge bene e a basso costo.",
+          "Ma l'OCR mescola le colonne delle tabelle e legge male le note scritte a mano; un VLM vede il layout. Prova entrambi su 100 documenti reali e scegli per tipo di documento."
+        ],
+        "takeaway": "OCR per testo stampato pulito; VLM per foto, tabelle complesse e scrittura a mano. Fai decidere a un test set.",
+        "subs": {
+          "llm": "qui basta un LLM di testo",
+          "ans": "ricambi €1,240 · manodopera €380"
+        },
+        "metrics": [
+          {
+            "label": "OCR + LLM",
+            "value": "≈ 400 token"
+          },
+          {
+            "label": "VLM",
+            "value": "≈ 1,500 token"
+          }
+        ],
+        "flows": [
+          "pagina",
+          "400 token",
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Un'azienda di logistica vuole leggere 50,000 etichette di spedizione pulite e stampate al giorno ed estrarre il numero di tracking. Miglior primo approccio?",
+        "options": [
+          "Mandare ogni immagine di etichetta al VLM più grande",
+          "OCR dell'etichetta, poi un piccolo modello di testo o una regex",
+          "Addestrare un nuovo vision encoder",
+          "Un reasoning model con l'immagine"
+        ],
+        "why": "Il testo stampato pulito è ciò che l'OCR fa bene e a basso costo. Paga i token immagine solo quando layout, foto o scrittura a mano richiedono una vera comprensione visiva."
+      },
+      {
+        "q": "Una chiamata a un VLM con 10 foto ad alta risoluzione è lenta e costosa. Qual è la soluzione più diretta?",
+        "options": [
+          "Accorciare il prompt di testo",
+          "Abbassare la temperature",
+          "Passare a un modello solo testo",
+          "Ridimensionare o ritagliare le foto, così ognuna diventa meno patch e meno token"
+        ],
+        "why": "I token immagine crescono con il numero di patch, quindi immagini più piccole o ritagliate riducono token, costi e latenza. Il prompt di testo è una quota minima."
+      }
+    ]
   }
 });
