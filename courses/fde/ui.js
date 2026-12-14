@@ -65,3 +65,16 @@ FR_I18N.courseUi["ja"] = {   // 日本語
   "land.steps.lede": "ロードマップを順番に進めても、今週顧客に必要なところから始めても構いません。各ステップに短いアニメーションレッスンと参考資料があります。",
   "land.credit": "Amit Shekhar / Outcome School による {roadmap} をもとに作成 (Apache-2.0)。",
 };
+
+FR_I18N.courseUi["fr"] = {   // Français
+  "site.title": "{site} · La roadmap FDE en leçons animées",
+  "brand.sub": "Roadmap FDE, animée",
+  "roadmap.name": "Roadmap FDE",
+  "land.kicker": "La roadmap FDE · {n} leçons animées",
+  "land.title": "De la démo à la production, une étape à la fois",
+  "land.lede": "Découvrez ce que fait vraiment un Forward Deployed Engineer : livrer de l'IA au cœur des systèmes, des données et des workflows réels d'un client. {steps} étapes, {n} diagrammes animés et une vérification rapide après chaque leçon.",
+  "land.art": "Une fenêtre d'application où une requête passe d'un client à un agent, un modèle et une base de données",
+  "land.steps.title": "{n} étapes de la démo à la production",
+  "land.steps.lede": "Suivez la roadmap dans l'ordre ou allez directement à ce dont votre client a besoin cette semaine. Chaque étape propose de courtes leçons animées et une liste de lectures.",
+  "land.credit": "D'après la {roadmap} d'Amit Shekhar / Outcome School (Apache-2.0).",
+};
