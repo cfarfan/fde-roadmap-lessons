@@ -1,4 +1,4 @@
-/* Field Ready icon set: 24×24 line icons drawn for this app (stroke 2, round caps).
+/* Icon set: 24×24 line icons drawn for this app (stroke 2, round caps).
  * Shapes with class "d" get a soft fill for a duotone look.
  * window.ICONS[name] = SVG markup; window.pickIcon(node) chooses one for a diagram node. */
 window.ICONS = {

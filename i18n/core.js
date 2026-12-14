@@ -1,10 +1,14 @@
-/* Field Ready i18n: picks the language, loads its files, and overlays translations on the English content.
+/* Loader and i18n: picks the course and the language, loads the course's files, and overlays translations
+ * on the English content.
  *
- * English is the source. A translation never copies structure, only text:
- *   i18n/ui.js                       interface strings for every language
- *   content/i18n/<lang>/roadmap.js   step titles, phases and intros   -> Object.assign(FR_I18N.roadmap, {...})
- *   content/i18n/<lang>/stepNN.js    lesson text, keyed by lesson id   -> Object.assign(FR_I18N.lessons, {...})
- * Anything missing falls back to English. See CONTENT.md, "Translations".
+ * Course: index.html?course=<id> (ids in courses/index.js), else the first course. Its folder courses/<id>/ holds
+ * course.js, ui.js, roadmap.js, lessons/stepNN.js and i18n/<lang>/. English is the source. A translation never
+ * copies structure, only text:
+ *   i18n/ui.js                          shared interface strings for every language   -> FR_I18N.ui[lang]
+ *   courses/<id>/ui.js                  the course's own strings (landing copy, title) -> FR_I18N.courseUi[lang]
+ *   courses/<id>/i18n/<lang>/roadmap.js step titles, phases and intros   -> Object.assign(FR_I18N.roadmap, {...})
+ *   courses/<id>/i18n/<lang>/stepNN.js  lesson text, keyed by lesson id   -> Object.assign(FR_I18N.lessons, {...})
+ * Anything missing falls back to English. See CONTENT.md, "Translations" and "Adding a course".
  */
 (function (root) {
   'use strict';
@@ -15,7 +19,6 @@
     { code: 'de', name: 'Deutsch' },
     { code: 'ja', name: '日本語' },
   ];
-  const STEP_FILES = 15;
 
   function pick() {                               // saved choice, else the browser's languages, else English
     let saved = null;
@@ -98,13 +101,14 @@
     return o;
   }
 
-  const I = root.FR_I18N = { LANGS, STEP_FILES, ui: {}, roadmap: {}, lessons: {}, applyLesson, extractLesson, applyRoadmap, extractRoadmap };
+  const I = root.FR_I18N = { LANGS, ui: {}, courseUi: {}, roadmap: {}, lessons: {}, applyLesson, extractLesson, applyRoadmap, extractRoadmap };
   I.lang = root.document ? pick() : 'en';
 
   // translate an interface string: t('key', {n: 3}); plural keys are objects {one, other}
   I.t = function (key, vars) {
-    const table = I.ui[I.lang] || {}, en = I.ui.en || {};
-    let s = key in table ? table[key] : key in en ? en[key] : key;
+    const look = [I.courseUi[I.lang], I.ui[I.lang], I.courseUi.en, I.ui.en];   // course text first, then shared
+    const tab = look.find(x => x && key in x);
+    let s = tab ? tab[key] : key;
     if (s && typeof s === 'object') {
       const form = new Intl.PluralRules(I.lang).select(vars && vars.n != null ? vars.n : 1);
       s = s[form] || s.other;
@@ -112,12 +116,36 @@
     return String(s).replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? vars[k] : m));
   };
 
-  // In the browser, load the chosen language's content files now, in order, before the app runs.
-  if (root.document && I.lang !== 'en') {
-    const base = 'content/i18n/' + I.lang + '/';
-    const files = ['roadmap.js'];
-    for (let n = 0; n < STEP_FILES; n++) files.push('step' + String(n).padStart(2, '0') + '.js');
-    root.document.write(files.map(f => '<script src="' + base + f + '"><\/script>').join(''));
+  // Which course: ?course=<id>, else the first one listed in courses/index.js.
+  I.pickCourse = function (site, search) {
+    const ids = ((site && site.courses) || []).map(c => c.id);
+    let want = null;
+    try { want = new URLSearchParams(search || '').get('course'); } catch (e) { /* old browser */ }
+    return ids.includes(want) ? want : ids[0];
+  };
+  // The files of a course, in load order. lang 'en' (or a language the course has no translation for) loads English only.
+  I.courseFiles = function (course, lang) {
+    const step = n => 'step' + String(n).padStart(2, '0') + '.js';
+    const files = [];
+    for (let n = 0; n < course.stepFiles; n++) files.push('lessons/' + step(n));
+    if (lang !== 'en' && (course.translations || []).includes(lang)) {
+      files.push('i18n/' + lang + '/roadmap.js');
+      for (let n = 0; n < course.stepFiles; n++) files.push('i18n/' + lang + '/' + step(n));
+    }
+    return files;
+  };
+
+  // In the browser, load the course now, in order, before the app runs: course.js first (it says how many
+  // lesson files there are), then the rest from a second write once course.js has run.
+  if (root.document) {
+    I.course = I.pickCourse(root.FR_SITE, root.location && root.location.search);
+    I.base = 'courses/' + I.course + '/';
+    root.LESSONS = [];
+    const tag = src => '<script src="' + I.base + src + '"><\/script>';
+    I.loadCourse = function () {
+      root.document.write(I.courseFiles(root.COURSE, I.lang).map(tag).join(''));
+    };
+    root.document.write(['course.js', 'ui.js', 'roadmap.js'].map(tag).join('') + '<script>FR_I18N.loadCourse()<\/script>');
   }
   if (root.document) root.document.documentElement.lang = I.lang;
 })(typeof window !== 'undefined' ? window : globalThis);

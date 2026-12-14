@@ -1,6 +1,6 @@
 # Writing lessons
 
-Each roadmap step has one file, `content/lessons/stepNN.js`, that pushes lesson objects onto
+Each roadmap step has one file, `courses/<course>/lessons/stepNN.js`, that pushes lesson objects onto
 `window.LESSONS`. Files are plain scripts (no modules, no build) so the app runs from `file://`.
 
 ```js
@@ -59,7 +59,7 @@ Override the tag text with `tag: 'vector db'` (or `tag: ''` to hide it).
 - Text per step: 2–4 short sentences. Plain words. Say what the FDE would say to the customer.
 - Keep nodes inside the canvas with ≥ 20 px margins; leave ≥ 30 px between boxes.
 - End with 1–2 quiz questions whose wrong answers are plausible.
-- `readMore` links come from the roadmap's reading list for that step (`content/roadmap.js`).
+- `readMore` links come from the roadmap's reading list for that step (`courses/<course>/roadmap.js`).
 
 ## Translations
 
@@ -67,22 +67,44 @@ English is the source. The app ships Spanish (`es`), Brazilian Portuguese (`pt-B
 the language comes from the picker at the bottom of the sidebar, else from the browser's languages.
 
 - `i18n/core.js` picks the language, loads its files and overlays translated text on the English lessons and roadmap.
-- `i18n/ui.js` holds the interface strings for every language, including the default node tags (`kind.*`).
-- `content/i18n/<lang>/roadmap.js` translates step titles, phases and intros. Reading-list titles stay in English
+- `i18n/ui.js` holds the interface strings shared by every course, including the default node tags (`kind.*`).
+- `courses/<course>/ui.js` holds the course's own strings (tab title, sidebar subtitle, landing copy); a key there
+  overrides the shared one for that course.
+- `courses/<course>/i18n/<lang>/roadmap.js` translates step titles, phases and intros. Reading-list titles stay in English
   because the posts and videos they link to are in English.
-- `content/i18n/<lang>/stepNN.js` translates the lessons in `content/lessons/stepNN.js`, keyed by lesson id.
+- `courses/<course>/i18n/<lang>/stepNN.js` translates the lessons in `courses/<course>/lessons/stepNN.js`, keyed by lesson id.
 
 A translation holds text only, never structure. Get the English source of a file, in exactly the shape its
-translation uses, with `node scripts/i18n.js source step05` (or `source roadmap`), translate the values, and keep
+translation uses, with `node scripts/i18n.js fde source step05` (or `fde source roadmap`), translate the values, and keep
 every key, id, list length, `null` and HTML tag. Anything missing falls back to English.
 
 When you change an English lesson, update its translations too, then run:
 
 ```
-node scripts/i18n.js check        # every language: same shape, tags, links and placeholders as English
-node scripts/validate.js          # layout checks in every language (translated text can make boxes taller)
+node scripts/i18n.js check        # every course and language: same shape, tags, links and placeholders as English
+node scripts/validate.js          # layout checks in every course and language (translated text can make boxes taller)
 ```
 
-To add a language, add it to `LANGS` in `i18n/core.js`, add its strings to `i18n/ui.js`, and create
-`content/i18n/<code>/`. Keep diagram text short in every language; Japanese and other CJK text wraps per character
+To add a language, add it to `LANGS` in `i18n/core.js`, add its strings to `i18n/ui.js` and to each course's `ui.js`,
+then create `courses/<course>/i18n/<code>/` and list the code in that course's `translations`. Keep diagram text short in every language; Japanese and other CJK text wraps per character
 and counts about twice the width of a Latin letter.
+
+## Adding a course
+
+A course is a folder under `courses/`; the engine, themes, icons and shared interface strings are reused as they are.
+
+1. Create `courses/<id>/` (short, kebab-case, e.g. `crypto`) with:
+   - `course.js`: `window.COURSE = { id, stepFiles, translations, badge, art, stepIcons }`. `stepFiles` is the number
+     of lesson files (`lessons/step00.js` …). `badge` is the short word on the block in the landing picture, `art`
+     lists up to four `[icon, label key]` boxes for that picture, and `stepIcons` gives one icon per step (names from
+     `icons.js`). Copy `courses/fde/course.js` and change the values.
+   - `ui.js`: the course's text in every language: `site.title` (use `{site}` for the site name), `brand.sub`,
+     `roadmap.name` and the `land.*` landing copy. Copy `courses/fde/ui.js`.
+   - `roadmap.js`: `window.ROADMAP = { source, steps: [{ number, id: 'step-N', phase, title, intro: [...], links:
+     [{ title, url }] }] }`. Steps are numbered from 0; consecutive steps with the same `phase` share a label.
+   - `lessons/stepNN.js`: lessons as described above, with lesson ids unique within the course.
+   - `i18n/<lang>/`: translations, when you have them (list them in `translations`).
+2. Add `{ id, name }` to `courses` in `courses/index.js`. The first entry opens by default; the landing page shows a
+   course picker once there are two or more.
+3. Open `index.html?course=<id>` and run `node scripts/validate.js <id>` and `node scripts/i18n.js <id> check`.
+   Credit the course's source in its `ui.js` (`land.credit`), in the README and, if its license asks, in `NOTICE`.

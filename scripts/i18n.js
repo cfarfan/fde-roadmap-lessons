@@ -1,43 +1,52 @@
 #!/usr/bin/env node
-// Translation tooling. Run from the repo root.
-//   node scripts/i18n.js source step05     English text of one lesson file, in the shape a translation uses
-//   node scripts/i18n.js source roadmap    English step titles, phases and intros
-//   node scripts/i18n.js check [lang]      check translations: every lesson and step present, same shape as English,
-//                                           same HTML tags, links and placeholders; warns on text left in English
+// Translation tooling. Run from the repo root. <course> is a folder under courses/; leave it out to use the first
+// course (source) or every course (check).
+//   node scripts/i18n.js [course] source step05   English text of one lesson file, in the shape a translation uses
+//   node scripts/i18n.js [course] source roadmap  English step titles, phases and intros
+//   node scripts/i18n.js [course] check [lang]    check translations: every lesson and step present, same shape as
+//                                                 English, same HTML tags, links and placeholders; interface strings
+//                                                 complete; warns on text left in English
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const root = path.join(__dirname, '..');
+const { root, site, forEachCourse } = require('./course');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const ids = site().courses.map(c => c.id);
+let args = process.argv.slice(2);
+if (!ids.includes(args[0])) {
+  if (args[0] === 'check') forEachCourse(__filename, args);  // every course, then exit
+  args = [ids[0], ...args];
+}
+const course = args[0], cdir = `courses/${course}`;
 
 // lesson files reference window.LESSONS / window.ROADMAP; core.js writes FR_I18N onto the global object
 function load() {
   const ctx = {}; ctx.window = ctx; vm.createContext(ctx);
   const run = f => vm.runInContext(read(f), ctx, { filename: f });
-  run('i18n/core.js'); run('i18n/ui.js'); run('content/roadmap.js');
+  run('i18n/core.js'); run('i18n/ui.js'); run(`${cdir}/course.js`); run(`${cdir}/ui.js`); run(`${cdir}/roadmap.js`);
   ctx.LESSONS = [];
   const byFile = {};
-  for (let n = 0; n < 15; n++) {
-    const f = `step${String(n).padStart(2, '0')}`, before = ctx.LESSONS.length;
-    run(`content/lessons/${f}.js`);
+  for (const file of ctx.FR_I18N.courseFiles(ctx.COURSE, 'en')) {
+    const f = path.basename(file, '.js'), before = ctx.LESSONS.length;
+    run(`${cdir}/${file}`);
     byFile[f] = ctx.LESSONS.slice(before);
   }
   return { ctx, I: ctx.FR_I18N, R: ctx.ROADMAP, byFile };
 }
 
-const [cmd, arg] = process.argv.slice(2);
+const [, cmd, arg] = args;
 const { ctx, I, R, byFile } = load();
 
 if (cmd === 'source') {
   if (arg === 'roadmap') { console.log(JSON.stringify(I.extractRoadmap(R), null, 2)); process.exit(0); }
   const ls = byFile[arg];
-  if (!ls) { console.error('usage: node scripts/i18n.js source step00..step14 | roadmap'); process.exit(2); }
+  if (!ls) { console.error(`usage: node scripts/i18n.js [course] source <${Object.keys(byFile)[0]}..${Object.keys(byFile).pop()}|roadmap>`); process.exit(2); }
   const out = {}; ls.forEach(l => { out[l.id] = I.extractLesson(l); });
   console.log(JSON.stringify(out, null, 2));
   process.exit(0);
 }
 
-if (cmd !== 'check') { console.error('usage: node scripts/i18n.js source <step00..step14|roadmap> | check [lang]'); process.exit(2); }
+if (cmd !== 'check') { console.error('usage: node scripts/i18n.js [course] source <stepNN|roadmap> | [course] check [lang]'); process.exit(2); }
 
-const langs = arg ? [arg] : I.LANGS.map(l => l.code).filter(c => c !== 'en');
+const langs = arg ? [arg] : (ctx.COURSE.translations || []);
 let errors = 0, warnings = 0;
 const tags = s => (String(s).match(/<\/?[a-z]+[^>]*>/gi) || []).map(x => x.replace(/\s.*?>/, '>').toLowerCase()).sort().join(' ');
 const urls = s => (String(s).match(/\]\((https?:[^)]+)\)/g) || []).sort().join(' ');
@@ -68,10 +77,10 @@ function compare(en, tr, where, err, warn) {
 }
 
 for (const lang of langs) {
-  const dir = path.join(root, 'content/i18n', lang);
+  const dir = path.join(root, cdir, 'i18n', lang);
   const err = m => { errors++; console.log(`ERROR  [${lang}] ${m}`); };
   const warn = m => { warnings++; console.log(`warn   [${lang}] ${m}`); };
-  if (!fs.existsSync(dir)) { err(`no folder content/i18n/${lang}`); continue; }
+  if (!fs.existsSync(dir)) { err(`no folder ${cdir}/i18n/${lang}`); continue; }
   // a fresh, empty translation table for this language
   I.roadmap = {}; I.lessons = {};
   const run = f => { try { vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: `${lang}/${f}` }); return true; } catch (e) { err(`${f} does not load: ${e.message}`); return false; } };
@@ -87,7 +96,10 @@ for (const lang of langs) {
   }
   // interface strings
   const ui = I.ui[lang] || {}, en = I.ui.en || {};
-  for (const k of Object.keys(en)) if (!(k in ui)) err(`ui: missing ${k}`);
+  for (const k of Object.keys(en)) if (!(k in ui)) err(`i18n/ui.js: missing ${k}`);
+  const cui = I.courseUi[lang] || {}, cen = I.courseUi.en || {};
+  for (const k of Object.keys(cen)) if (!(k in cui)) err(`${cdir}/ui.js: missing ${k}`);
+  for (const k of Object.keys(cen)) if (k in cui) compare(cen[k], cui[k], `${cdir}/ui.js ${k}`, err, warn);
 }
-console.log(`\ntranslations ${langs.join(', ')} · ${errors} errors · ${warnings} warnings`);
+console.log(`\n${course} translations ${langs.join(', ')} · ${errors} errors · ${warnings} warnings`);
 process.exit(errors ? 1 : 0);
