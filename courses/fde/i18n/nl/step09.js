@@ -470,5 +470,249 @@ Object.assign(FR_I18N.lessons, {
         "why": "Poisoning werkt door slechte inhoud vertrouwd te laten worden. Bepalen wie vertrouwde bronnen mag wijzigen, en het snel kunnen terugdraaien, snijdt dat af."
       }
     ]
+  },
+  "llm-watermarking": {
+    "title": "Watermarking van LLM-tekst: een verborgen signaal van groene tokens",
+    "summary": "Een universiteit vraagt of ze door AI geschreven essays kan herkennen: zie hoe een geheime sleutel de woordkeuze naar een \"groene lijst\" duwt, hoe een detector dat telt, en waar het breekt.",
+    "nodes": {
+      "prev": {
+        "label": "Vorig token",
+        "sub": "\"stijgt\"",
+        "tag": "context"
+      },
+      "key": {
+        "label": "Geheime sleutel",
+        "sub": "alleen provider",
+        "tag": "sleutel"
+      },
+      "split": {
+        "label": "Vocab splitsen",
+        "sub": "sleutel + vorig token"
+      },
+      "green": {
+        "label": "Groene lijst",
+        "sub": "\"gestaag\"…",
+        "tag": "helft"
+      },
+      "red": {
+        "label": "Rode lijst",
+        "sub": "\"snel\"…",
+        "tag": "andere helft"
+      },
+      "model": {
+        "label": "LLM",
+        "sub": "kiest volgend token"
+      },
+      "essay": {
+        "label": "Essay",
+        "sub": "300 tokens",
+        "tag": "output"
+      },
+      "para": {
+        "label": "Parafraseerder",
+        "sub": "herformuleert"
+      },
+      "det": {
+        "label": "Detector",
+        "sub": "zelfde sleutel, telt groen"
+      },
+      "score": {
+        "label": "Score",
+        "sub": "aandeel groen · z"
+      }
+    },
+    "edges": {
+      "p-m": "context",
+      "m-e": "token"
+    },
+    "steps": [
+      {
+        "title": "\"Kunnen we zien of een AI dit essay schreef?\"",
+        "text": [
+          "Een universiteit beoordeelt zo'n 30.000 essays per semester en stelt jou die vraag. Begin bij hoe de tekst ontstaat: het LLM schrijft één token tegelijk, elk gekozen op basis van de context tot dan toe.",
+          "Een <b>watermark</b> verstopt een signaal in die keuzes terwijl het model schrijft. Het is geen zichtbaar stempel: niets in het essay ziet er anders uit."
+        ],
+        "metrics": [
+          {
+            "label": "Essays / semester",
+            "value": "≈30.000"
+          },
+          {
+            "label": "Zichtbaar merk",
+            "value": "geen"
+          }
+        ],
+        "flows": [
+          "\"stijgt\"",
+          "volgende"
+        ]
+      },
+      {
+        "title": "Een geheime sleutel splitst de woordenschat",
+        "text": [
+          "Vóór elk token mengt de provider zijn geheime sleutel met het vorige token (\"stijgt\") als seed voor een willekeurige splitsing van de woordenschat: de helft van de woorden komt op een <b>groene lijst</b>, de helft op een rode.",
+          "Het volgende token krijgt een nieuwe splitsing, met een ander vorig token als seed. Zonder de sleutel kan niemand zien welke woorden groen zijn."
+        ],
+        "takeaway": "Sleutel + vorig token = een nieuwe geheime groene lijst voor elk token.",
+        "flows": [
+          "\"stijgt\"",
+          "sleutel",
+          "groen",
+          "rood"
+        ]
+      },
+      {
+        "title": "Een klein duwtje richting groen",
+        "text": [
+          "Het model wilde \"snel\" (45%) of \"gestaag\" (35%). De watermark geeft elk groen woord een kleine <b>boost</b>, dus \"gestaag\" stijgt naar zo'n 65%. Het blijft een dobbelsteenworp, en de zin leest nog steeds natuurlijk.",
+          "Herhaald over 300 tokens is uiteindelijk zo'n 80% van het essay groen, in plaats van de 50% die toeval zou geven."
+        ],
+        "subs": {
+          "model": "\"gestaag\" 35% → ≈65%",
+          "essay": "300 tokens · ≈80% groen"
+        },
+        "metrics": [
+          {
+            "label": "Aandeel groen",
+            "value": "≈80%"
+          },
+          {
+            "label": "Bij toeval",
+            "value": "50%"
+          }
+        ],
+        "flows": [
+          "gestaag +",
+          "snel",
+          "gestaag"
+        ],
+        "callout": "\"…de zeespiegel stijgt gestaag…\""
+      },
+      {
+        "title": "De detector telt groene tokens",
+        "text": [
+          "De <b>detector</b> heeft dezelfde sleutel. Hij bouwt op elke positie de groene lijst opnieuw op uit het vorige token, en telt hoeveel tokens op groen terechtkwamen. Hij heeft het model en de prompt niet nodig.",
+          "Dit essay: 240 van de 300 tokens zijn groen. Een menselijk essay van dezelfde lengte scoort zo'n 150, de helft, omdat mensen de lijst niet kennen."
+        ],
+        "subs": {
+          "score": "240 / 300 groen (80%)"
+        },
+        "metrics": [
+          {
+            "label": "Menselijk essay",
+            "value": "≈150 / 300"
+          },
+          {
+            "label": "Dit essay",
+            "value": "240 / 300"
+          }
+        ],
+        "flows": [
+          "300 tokens",
+          "sleutel",
+          "240 groen"
+        ]
+      },
+      {
+        "title": "Hoe zeker? De z-score",
+        "text": [
+          "Bij menselijke tekst geven 300 tokens 150 groen, plus of min zo'n 9. De <b>z-score</b> zegt hoeveel van die \"plus of min\"-stappen je boven de 150 zit: (240 − 150) / 8,7 ≈ 10.",
+          "Een gangbare drempel is z boven 4, wat een menselijk essay bij toeval ongeveer 1 op de 30.000 keer haalt. Bij z ≈ 10 heeft dit een watermark."
+        ],
+        "takeaway": "Detectie is statistiek: meer groen dan toeval toelaat, over genoeg tokens.",
+        "subs": {
+          "score": "80% groen · z ≈ 10"
+        },
+        "metrics": [
+          {
+            "label": "Verwacht (mens)",
+            "value": "150 ± 9"
+          },
+          {
+            "label": "z-score",
+            "value": "≈10"
+          },
+          {
+            "label": "Drempel",
+            "value": "z > 4"
+          }
+        ],
+        "flows": [
+          "z ≈ 10"
+        ]
+      },
+      {
+        "title": "Korte of herschreven tekst wast het weg",
+        "text": [
+          "Een student haalt het essay door een <b>parafraseerder</b>, of vertaalt het heen en terug. De meeste tokens veranderen, en elk nieuw token is alleen bij toeval groen: het aandeel zakt naar zo'n 58%, z ≈ 2,8. Niet gemarkeerd.",
+          "Korte tekst faalt ook: een alinea van 40 tokens die 70% groen is, haalt maar z ≈ 2,5. Te weinig bewijs, welke kant dan ook."
+        ],
+        "subs": {
+          "score": "≈58% groen · z ≈ 2,8",
+          "essay": "300 tokens"
+        },
+        "metrics": [
+          {
+            "label": "Na parafrase",
+            "value": "z ≈ 2,8"
+          },
+          {
+            "label": "Tekst van 40 tokens",
+            "value": "z ≈ 2,5"
+          }
+        ],
+        "flows": [
+          "essay",
+          "herschreven",
+          "z ≈ 2,8"
+        ]
+      },
+      {
+        "title": "Wat je de universiteit belooft",
+        "text": [
+          "Je kunt beloven: lange, onbewerkte tekst van een provider die een watermark gebruikt en zijn sleutel deelt (of een detectie-API) wordt betrapt, met heel weinig vals alarm.",
+          "Het omgekeerde kun je niet beloven. Andere modellen en herschreven tekst dragen geen merk: <b>geen watermark ≠ mens</b>. Behandel de score als bewijs naast conceptversies en een gesprek, nooit als het oordeel."
+        ],
+        "takeaway": "Een watermark kan laten zien \"deze provider schreef het\", nooit \"een mens schreef het\".",
+        "subs": {
+          "score": "bewijs, geen oordeel"
+        },
+        "metrics": [
+          {
+            "label": "Kan beloven",
+            "value": "lang, onbewerkt, met sleutel"
+          },
+          {
+            "label": "Kan niet",
+            "value": "bewijs van mens"
+          }
+        ],
+        "flows": [
+          "sleutel",
+          "bewijs"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Een uitgever scant een inzending van 2.000 woorden met de watermarkdetector van één provider. Die scoort 51% groen, z ≈ 0,4. De redacteur zegt: \"Mooi, een mens heeft het geschreven.\" Wat zeg je?",
+        "options": [
+          "Klopt: een z-score rond 0 bewijst dat de tekst menselijk is",
+          "De tekst is te lang voor de detector",
+          "Het laat alleen zien dat de watermark van die provider ontbreekt; een ander model of een herschreven versie zou hetzelfde scoren",
+          "Verlaag de drempel naar z > 0,3 en hij wordt gemarkeerd"
+        ],
+        "why": "Een detector kan alleen het signaal van zijn eigen sleutel bevestigen. Geen signaal betekent \"niet deze provider, onbewerkt\", niet \"door een mens geschreven\"."
+      },
+      {
+        "q": "Een bank wil door AI geschreven klachten van klanten markeren. Een gemiddelde klacht is 35 tokens. Wat mag je van een watermarkdetector verwachten?",
+        "options": [
+          "Vooral onbesliste scores: 35 tokens is te weinig bewijs, dus beoordeel langere teksten of gebruik andere signalen",
+          "Duidelijke resultaten, want elk token wordt tegen de groene lijst gecheckt",
+          "Betere nauwkeurigheid als je de drempel verlaagt naar z > 1"
+        ],
+        "why": "De z-score groeit met het aantal tokens. Korte teksten kunnen niet met zekerheid ver van 50% groen afwijken, en een lagere drempel markeert mensen bij toeval."
+      }
+    ]
   }
 });

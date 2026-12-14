@@ -371,6 +371,471 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "inference-optimization-tricks": {
+    "title": "Vier hendels voor snellere, goedkopere inference",
+    "summary": "Het zelf gehoste model van een reisbureau is traag en duur; trek één voor één aan vier hendels en zie welke meter elk ervan beweegt.",
+    "nodes": {
+      "app": {
+        "label": "Support-app",
+        "sub": "8k in, 300 uit"
+      },
+      "model": {
+        "label": "70B-model",
+        "sub": "16-bit op 2 GPU's"
+      },
+      "lat": {
+        "label": "Latency",
+        "sub": "TTFT 1,5 s, totaal 10,5 s"
+      },
+      "cost": {
+        "label": "Kosten",
+        "sub": "2 GPU's ≈ $3.600/mnd"
+      },
+      "quant": {
+        "label": "Quantization",
+        "sub": "16 → 4 bits",
+        "tag": "hendel 1"
+      },
+      "spec": {
+        "label": "Draftmodel",
+        "sub": "speculative decoding",
+        "tag": "hendel 2"
+      },
+      "flash": {
+        "label": "FlashAttention",
+        "sub": "tegels in on-chip geheugen",
+        "tag": "hendel 3"
+      },
+      "prefix": {
+        "label": "Prefix cache",
+        "sub": "prompt van 3.000 tokens hergebruikt",
+        "tag": "hendel 4"
+      }
+    },
+    "edges": {
+      "a-m": "request",
+      "m-l": "snelheid",
+      "m-c": "rekening",
+      "q-m": "4-bit gewichten",
+      "s-m": "gokken",
+      "f-m": "attention in tegels",
+      "p-m": "KV hergebruikt"
+    },
+    "steps": [
+      {
+        "title": "\"Te traag, en te duur\"",
+        "text": [
+          "Een reisbureau draait een open 70B-model op twee eigen GPU's. Elk request stuurt een prompt van 8.000 tokens en krijgt een antwoord van 300 tokens. Medewerkers wachten 10,5 seconden; finance ziet $3.600 per maand.",
+          "Je hebt vier <b>hendels</b>, en elk beweegt een andere meter. Vraag eerst welk getal pijn doet."
+        ],
+        "takeaway": "Benoem het getal dat pijn doet: eerste token, totale tijd of kosten.",
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "1,5 s"
+          },
+          {
+            "label": "Totaal",
+            "value": "10,5 s"
+          },
+          {
+            "label": "Kosten",
+            "value": "$3.600/mnd"
+          }
+        ],
+        "flows": [
+          "req",
+          "10,5 s",
+          "$"
+        ]
+      },
+      {
+        "title": "Hendel 1: quantization verkleint de rekening",
+        "text": [
+          "<b>Quantization</b> zag je in de les over zelf hosten: gewichten van 16 bit worden 4 bit, dus 140 GB krimpt tot zo'n 35 GB en het model past op één GPU. De rekening halveert.",
+          "Decode wordt ook sneller (30 → 20 ms per token), omdat elk token minder bytes leest. Draai de evals opnieuw: de kwaliteit zakt een beetje."
+        ],
+        "subs": {
+          "model": "4-bit op 1 GPU",
+          "cost": "1 GPU ≈ $1.800/mnd",
+          "lat": "TTFT 1,5 s, totaal 7,5 s"
+        },
+        "metrics": [
+          {
+            "label": "Gewichten",
+            "value": "140 → ≈ 35 GB"
+          },
+          {
+            "label": "Totaal",
+            "value": "7,5 s"
+          },
+          {
+            "label": "Kosten",
+            "value": "$1.800/mnd"
+          }
+        ],
+        "flows": [
+          "4-bit",
+          "$"
+        ]
+      },
+      {
+        "title": "Hendel 2: een klein model gokt, het grote checkt",
+        "text": [
+          "Bij <b>speculative decoding</b> gokt een klein draftmodel de volgende 4 tokens. Het 70B-model checkt alle 4 in één pass, houdt het juiste begin en verbetert zelf de eerste misser.",
+          "Hier raken zo'n 3 van de 4 gokken, dus decode loopt ≈ 2× sneller. De tekst is identiek aan wat het grote model alleen zou schrijven."
+        ],
+        "subs": {
+          "lat": "TTFT 1,5 s, totaal 4,5 s"
+        },
+        "metrics": [
+          {
+            "label": "Per token",
+            "value": "20 → 10 ms"
+          },
+          {
+            "label": "Totaal",
+            "value": "4,5 s"
+          }
+        ],
+        "flows": [
+          "4 gokken",
+          "houd 3 + 1"
+        ],
+        "callout": "\"je vlucht naar Lissabon\" ✓✓✓ ✗ → houd 3, verbeter 1"
+      },
+      {
+        "title": "Hendel 3: FlashAttention houdt attention op de chip",
+        "text": [
+          "Attention vergelijkt elk prompttoken met elk ander: 8.000 tokens betekent 64 miljoen scores per head. Gewone code schrijft ze allemaal naar GPU-geheugen en leest ze weer terug.",
+          "<b>FlashAttention</b> berekent ze in kleine tegels in snel on-chip geheugen en slaat nooit de volledige tabel op. Zelfde wiskunde, veel minder geheugenverkeer, dus prefill wordt sneller."
+        ],
+        "subs": {
+          "lat": "TTFT 1,0 s, totaal 4,0 s"
+        },
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "1,5 → 1,0 s"
+          },
+          {
+            "label": "Totaal",
+            "value": "4,0 s"
+          }
+        ],
+        "flows": [
+          "tegel",
+          "1,0 s"
+        ]
+      },
+      {
+        "title": "Hendel 4: lees de gedeelde prompt nooit opnieuw",
+        "text": [
+          "De eerste 3.000 tokens van elke prompt zijn dezelfde boekingsregels. Met <b>prefix caching</b> bewaart de server hun KV-cache na het eerste request, en latere requests verwerken alleen de 5.000 nieuwe tokens.",
+          "Op je eigen server bedient één gecachte kopie de hele dag elke medewerker."
+        ],
+        "takeaway": "Zelfde prefix bij elk request? Cache hem één keer.",
+        "subs": {
+          "lat": "TTFT 0,6 s, totaal 3,6 s"
+        },
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "0,6 s"
+          },
+          {
+            "label": "Totaal",
+            "value": "3,6 s"
+          }
+        ],
+        "flows": [
+          "req",
+          "KV 3k"
+        ]
+      },
+      {
+        "title": "Welke hendel bij welke klacht",
+        "text": [
+          "\"De rekening is te hoog\" of \"het past niet\": quantization. \"Antwoorden verschijnen traag\": speculative decoding. \"Lange documenten zijn traag\": FlashAttention. \"Het eerste woord duurt eeuwen\" met een gedeelde prompt: prefix caching.",
+          "Engines zoals vLLM bieden alle vier. Jouw taak: <b>eerst meten</b>, dan aan de juiste trekken."
+        ],
+        "takeaway": "Meet TTFT, totale tijd en kosten, en trek dan aan de hendel die het getal beweegt dat pijn doet.",
+        "metrics": [
+          {
+            "label": "Totaal",
+            "value": "10,5 → 3,6 s"
+          },
+          {
+            "label": "TTFT",
+            "value": "1,5 → 0,6 s"
+          },
+          {
+            "label": "Kosten",
+            "value": "$3.600 → $1.800/mnd"
+          }
+        ],
+        "flows": [
+          "4-bit",
+          "4 gokken",
+          "tegel",
+          "KV 3k"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Het zelf gehoste model van een advocatenkantoor toont het eerste woord na 0,3 s, maar samenvattingen van contracten van 600 tokens zijn pas na 15 s klaar. Het GPU-budget is prima. Welke hendel eerst?",
+        "options": [
+          "Prefix caching",
+          "FlashAttention",
+          "Speculative decoding",
+          "Een langere system prompt"
+        ],
+        "why": "De tijd zit in decode, één token per pass. Speculative decoding haalt meerdere tokens per pass van het grote model, met dezelfde output."
+      },
+      {
+        "q": "De 50 interne bots van een bank beginnen allemaal met dezelfde compliance-prompt van 5.000 tokens, en het eerste token duurt 2 s. Wat helpt het meest?",
+        "options": [
+          "Prefix caching",
+          "Quantization naar 4-bit",
+          "Speculative decoding",
+          "Om kortere antwoorden vragen"
+        ],
+        "why": "Een traag eerste token plus een identieke lange prefix betekent herhaald prefill-werk. De KV van de prefix cachen slaat dat bij elk request over."
+      }
+    ]
+  },
+  "inference-engines": {
+    "title": "Kies de inference engine op basis van waar hij draait",
+    "summary": "Een energiebedrijf serveert één 8B-model op drie manieren: llama.cpp op een offline laptop, SGLang voor agents die een prompt delen, TensorRT-LLM voor het verkeer tijdens een stormnacht.",
+    "nodes": {
+      "rule": {
+        "label": "Vraag eerst",
+        "sub": "Hardware? Verkeer? Kennis team?"
+      },
+      "model": {
+        "label": "Grid-assist 8B",
+        "sub": "gefinetuned · 16 GB op 16-bit"
+      },
+      "build": {
+        "label": "Engine-build",
+        "sub": "voegt kernels samen, FP8",
+        "tag": "compileerstap"
+      },
+      "llama": {
+        "label": "llama.cpp",
+        "sub": "4-bit GGUF · 4,9 GB",
+        "tag": "engine"
+      },
+      "sglang": {
+        "label": "SGLang",
+        "sub": "RadixAttention-prefixcache",
+        "tag": "engine"
+      },
+      "trt": {
+        "label": "TensorRT-LLM",
+        "sub": "gebouwd voor H100 · FP8",
+        "tag": "engine"
+      },
+      "tech": {
+        "label": "Storingsmonteur",
+        "sub": "laptop, geen internet",
+        "tag": "offline"
+      },
+      "agents": {
+        "label": "Agentplatform",
+        "sub": "40 agents, zelfde 3k-prompt",
+        "tag": "intern"
+      },
+      "pub": {
+        "label": "Storingschat",
+        "sub": "stormpieken: 2.000 gebruikers",
+        "tag": "publiek"
+      }
+    },
+    "edges": {
+      "d-tech": "offline",
+      "d-ag": "veel agents",
+      "d-pub": "pieken",
+      "m-l": "GGUF, 4,9 GB",
+      "m-s": "gewichten",
+      "b-t": "engine"
+    },
+    "steps": [
+      {
+        "title": "Eén model, drie plekken om het te draaien",
+        "text": [
+          "Een energiebedrijf heeft een 8B-model gefinetuned op zijn reparatiehandleidingen. Het wil het op drie plekken: laptops van monteurs bij onderstations zonder bereik, 40 interne agents, en een publieke storingschat die piekt tijdens stormen.",
+          "De <b>inference engine</b> is de software die de gewichten laadt en tokens serveert. Geen enkele engine past bij alle drie."
+        ],
+        "takeaway": "Zelfde gewichten, verschillende engines: kies op basis van waar hij draait.",
+        "metrics": [
+          {
+            "label": "Model",
+            "value": "8B · 16 GB"
+          },
+          {
+            "label": "Deployments",
+            "value": "3"
+          }
+        ],
+        "flows": [
+          "?",
+          "?",
+          "?"
+        ]
+      },
+      {
+        "title": "Laptop, geen internet: llama.cpp",
+        "text": [
+          "Bij het onderstation is er geen cloud. llama.cpp draait op de CPU of Apple silicon van de laptop vanuit één <b>GGUF</b>-bestand: de gewichten gequantized naar 4 bits, van 16 GB naar zo'n 4,9 GB.",
+          "Eén monteur krijgt zo'n 25 tokens per seconde, volledig offline. Perfect voor één gebruiker, niet gebouwd voor honderden."
+        ],
+        "subs": {
+          "tech": "≈ 25 tok/s · 1 gebruiker"
+        },
+        "metrics": [
+          {
+            "label": "Snelheid",
+            "value": "≈ 25 tok/s"
+          },
+          {
+            "label": "Gebruikers",
+            "value": "1"
+          },
+          {
+            "label": "Netwerk",
+            "value": "niet nodig"
+          }
+        ],
+        "flows": [
+          null,
+          "tok"
+        ],
+        "callout": "\"Hier is geen bereik, en hij antwoordt toch.\""
+      },
+      {
+        "title": "40 agents, één gedeelde prompt: SGLang",
+        "text": [
+          "Elke agent-call begint met dezelfde 3.000 tokens aan regels en toolschema's, plus zo'n 200 nieuwe. <b>RadixAttention</b> van SGLang bewaart prefixen in een boom van KV-cache, dus elke call hergebruikt de gedeelde 3.000 en doet prefill op alleen zijn eigen 200.",
+          "Zijn snelle constrained decoding houdt ook de JSON van de agents geldig."
+        ],
+        "takeaway": "Veel calls met een gedeelde prefix? Gebruik een engine die hem hergebruikt.",
+        "subs": {
+          "agents": "≈ 4.000 tok/s · 40 agents"
+        },
+        "metrics": [
+          {
+            "label": "Prefill per call",
+            "value": "3.200 → 200 tok"
+          },
+          {
+            "label": "Throughput",
+            "value": "≈ 4.000 tok/s"
+          }
+        ],
+        "flows": [
+          "req",
+          "JSON"
+        ],
+        "callout": "3.000 van de 3.200 tokens al gecachet"
+      },
+      {
+        "title": "Stormnacht: compileer met TensorRT-LLM",
+        "text": [
+          "Als er een storm toeslaat, springt de publieke chat naar 2.000 gebruikers op een vaste vloot van 4 H100-GPU's. TensorRT-LLM, de compiler van NVIDIA, doet een <b>engine-build</b> voor precies die GPU.",
+          "Hij voegt veel kleine GPU-operaties samen tot minder kernels en slaat de gewichten op in FP8, wat ze halveert tot zo'n 8 GB."
+        ],
+        "metrics": [
+          {
+            "label": "GPU's",
+            "value": "4 × H100"
+          },
+          {
+            "label": "Gewichten",
+            "value": "16 → 8 GB (FP8)"
+          }
+        ],
+        "flows": [
+          "gewichten",
+          "H100-engine"
+        ]
+      },
+      {
+        "title": "Hoogste throughput, meer werk voor ops",
+        "text": [
+          "De gecompileerde engine streamt zo'n 24.000 tokens per seconde naar 2.000 gebruikers, ongeveer 30% meer dan een standaardopzet op dezelfde kaarten.",
+          "De prijs: een nieuwe fine-tune, een nieuw GPU-type of een engine-upgrade betekent telkens een <b>rebuild</b> en een nieuwe test. Vertel de klant dat ze een team nodig hebben dat zich thuisvoelt in NVIDIA-tooling."
+        ],
+        "subs": {
+          "pub": "≈ 24.000 tok/s · 2.000 gebruikers"
+        },
+        "metrics": [
+          {
+            "label": "Throughput",
+            "value": "≈ 24.000 tok/s"
+          },
+          {
+            "label": "Werk voor ops",
+            "value": "hoog"
+          }
+        ],
+        "flows": [
+          "tok",
+          "v2"
+        ],
+        "callout": "Nieuwe gewichten of nieuwe GPU = rebuild"
+      },
+      {
+        "title": "Kies op hardware, verkeer en team",
+        "text": [
+          "Zelfde 8B-model, drie engines. Voordat je er een noemt, vraag je de klant naar <b>hardware, verkeer en team</b>: waarop het draait, hoeveel gebruikers en hoeveel gedeelde prompt, en wie het gaat beheren.",
+          "Als niets ergens bijzonders op wijst, is vLLM de gangbare standaard. Benchmark daarna op hun eigen prompts."
+        ],
+        "takeaway": "Kies de engine op basis van de hardware, het verkeer en het team dat hem gaat draaien.",
+        "metrics": [
+          {
+            "label": "Laptop",
+            "value": "25 tok/s · 1"
+          },
+          {
+            "label": "Agents",
+            "value": "4k tok/s · 40"
+          },
+          {
+            "label": "Publiek",
+            "value": "24k tok/s · 2.000"
+          }
+        ],
+        "flows": [
+          "25",
+          "4k",
+          "24k"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Een mijnbouwbedrijf wil zijn 8B-model op robuuste laptops diep in een mijn zonder netwerk, één inspecteur per laptop. Welke engine past?",
+        "options": [
+          "TensorRT-LLM op een H100-vloot",
+          "SGLang, voor hergebruik van prefixen",
+          "llama.cpp met een 4-bit GGUF-bestand",
+          "Elke engine, zolang hij streamt"
+        ],
+        "why": "Offline, één gebruiker, bescheiden hardware: llama.cpp draait een gequantized GGUF-model lokaal op een CPU of Apple silicon. Server-engines gaan uit van een GPU-machine en veel gebruikers."
+      },
+      {
+        "q": "Een advocatenkantoor draait 200 review-agents die allemaal met dezelfde instructies van 5.000 tokens beginnen, op gehuurde GPU's waarvan het type om de paar maanden verandert. Beste eerste keuze?",
+        "options": [
+          "SGLang, zodat de gedeelde prefix van 5.000 tokens wordt hergebruikt",
+          "TensorRT-LLM, voor de hoogste throughput",
+          "llama.cpp op de laptop van elke advocaat"
+        ],
+        "why": "De gedeelde prefix is de grote winst, en SGLang hergebruikt hem zonder build per GPU. Vaak van GPU-type wisselen zou frequente rebuilds van TensorRT-LLM betekenen."
+      }
+    ]
+  },
   "api-vs-self-host-cost": {
     "title": "API of zelf hosten? Kwantisatie en kosten per request",
     "summary": "Reken de kosten van één request uit en beslis dan wanneer kwantiseren en zelf een open model draaien de moeite waard is.",
@@ -511,7 +976,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kies de engine voor de klus",
         "text": [
-          "Voor veel gelijktijdige gebruikers gebruik je een serving engine gebouwd voor throughput: vLLM, SGLang of TensorRT-LLM, met paged attention en continuous batching.",
+          "Voor veel gelijktijdige gebruikers gebruik je een van de throughput-engines uit de vorige les, zoals vLLM.",
           "Voor een laptopdemo in een klantmeeting zonder internet draait Ollama een gekwantiseerd GGUF-bestand via llama.cpp op een CPU of kleine GPU. Geweldig voor één persoon, niet voor 2 miljoen requests."
         ],
         "takeaway": "Snoei eerst tokens; host zelf als volume of dataregels het rechtvaardigen; controleer altijd opnieuw de kwaliteit.",

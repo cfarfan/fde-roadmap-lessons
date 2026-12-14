@@ -403,6 +403,236 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "ai-accelerators": {
+    "title": "GPU, TPU, LPU: waarom hetzelfde model verschillend snel draait",
+    "summary": "De voice-agent van een verzekeraar voelt traag bij de ene provider en vlot bij de andere, met hetzelfde 70B-model. De chips verklaren waarom.",
+    "nodes": {
+      "cust": {
+        "label": "Voice-agent claims",
+        "sub": "bellers wachten op elk antwoord"
+      },
+      "w": {
+        "label": "Zelfde 70B-model",
+        "sub": "70 GB aan gewichten (8-bit)"
+      },
+      "ask": {
+        "label": "Vraag vóór je chips koopt",
+        "sub": "eerste token of tokens/s? · live of batch? · hoeveel bellers?"
+      },
+      "gpu": {
+        "label": "GPU-geheugen",
+        "sub": "80 GB, ≈ 3,35 TB/s",
+        "tag": "provider A"
+      },
+      "cores": {
+        "label": "CUDA-cores",
+        "sub": "≈ 17.000 kleine cores",
+        "tag": "GPU"
+      },
+      "tpu": {
+        "label": "TPU-pod",
+        "sub": "matrixchips van Google",
+        "tag": "provider B"
+      },
+      "sys": {
+        "label": "Systolic array",
+        "sub": "128 × 128 vermenigvuldigers",
+        "tag": "TPU"
+      },
+      "lpu": {
+        "label": "LPU-chips",
+        "sub": "≈ 230 MB SRAM per stuk",
+        "tag": "provider C"
+      },
+      "pipe": {
+        "label": "Gecompileerde pipeline",
+        "sub": "elke cyclus vooraf gepland",
+        "tag": "LPU"
+      }
+    },
+    "edges": {
+      "w-g": "laden",
+      "w-t": "laden",
+      "w-l": "splitsen"
+    },
+    "steps": [
+      {
+        "title": "\"Het moet sneller\"",
+        "text": [
+          "De claimlijn van een verzekeraar gebruikt een voice-agent. Elk antwoord is zo'n 120 tokens, en vandaag streamt het met zo'n 40 tokens per seconde: elke beurt een pauze van 3 seconden. Bellers hangen op.",
+          "Een concurrerende provider serveert <b>hetzelfde open 70B-model</b> met zo'n 250 tokens per seconde. Zelfde gewichten, dus waarom het verschil? Het antwoord zit in de chips eronder."
+        ],
+        "metrics": [
+          {
+            "label": "Vandaag",
+            "value": "≈ 40 tok/s"
+          },
+          {
+            "label": "Pauze per antwoord",
+            "value": "≈ 3 s"
+          },
+          {
+            "label": "Doel",
+            "value": "< 1 s"
+          }
+        ],
+        "flows": [
+          "120 tokens"
+        ]
+      },
+      {
+        "title": "Een GPU: duizenden kleine werkers",
+        "text": [
+          "Provider A laadt de gewichten in GPU-geheugen. Een GPU heeft zo'n 17.000 kleine cores die duizenden threads tegelijk draaien.",
+          "Een <b>CUDA-kernel</b> is de functie die over die cores wordt gestart: één grote matrixvermenigvuldiging wordt in tegels geknipt, en elk blok threads berekent parallel één tegel."
+        ],
+        "subs": {
+          "cores": "1 matmul → 64 tegels tegelijk"
+        },
+        "metrics": [
+          {
+            "label": "Cores",
+            "value": "≈ 17.000"
+          },
+          {
+            "label": "Tegels parallel",
+            "value": "64"
+          }
+        ],
+        "flows": [
+          "70 GB",
+          "tegels"
+        ]
+      },
+      {
+        "title": "De echte bottleneck: gewichten verplaatsen",
+        "text": [
+          "Om één token te schrijven moet de GPU alle 70 GB aan gewichten uit het geheugen lezen. Bij zo'n 3,35 TB/s kost dat ≈ 21 ms, dus één beller krijgt nooit meer dan ≈ 48 tokens/s.",
+          "De cores zijn snel klaar met rekenen en wachten dan. De grens is <b>geheugenbandbreedte</b>, niet rekenkracht."
+        ],
+        "takeaway": "Voor één gebruiker bepaalt hoe snel gewichten bewegen de tokensnelheid, niet hoe snel chips vermenigvuldigen.",
+        "subs": {
+          "cores": "meestal idle, wachten op data"
+        },
+        "metrics": [
+          {
+            "label": "Per token",
+            "value": "≈ 21 ms"
+          },
+          {
+            "label": "Plafond",
+            "value": "≈ 48 tok/s"
+          },
+          {
+            "label": "Cores bezig",
+            "value": "laag"
+          }
+        ],
+        "flows": [
+          "70 GB / token"
+        ]
+      },
+      {
+        "title": "Een TPU: data pulseert door een rooster",
+        "text": [
+          "Provider B gebruikt TPU's van Google. Hun kern is een <b>systolic array</b>: een rooster van 128 × 128 vermenigvuldigers. De gewichten zitten in het rooster; inputs pulseren er cel voor cel doorheen, als een hartslag.",
+          "Elk gewicht dat één keer geladen is, wordt door veel requests tegelijk hergebruikt. Top voor grote batches en lage kosten per token; één beller wacht nog steeds op het geheugen."
+        ],
+        "subs": {
+          "sys": "gewichten 64× hergebruikt per load"
+        },
+        "metrics": [
+          {
+            "label": "Kosten per token",
+            "value": "laag"
+          },
+          {
+            "label": "Snelheid per beller",
+            "value": "als GPU"
+          }
+        ],
+        "flows": [
+          "70 GB",
+          "batch van 64"
+        ]
+      },
+      {
+        "title": "Een LPU: houd elk gewicht op de chip",
+        "text": [
+          "Provider C gebruikt LPU's (in de stijl van Groq). Elke chip heeft maar ≈ 230 MB on-chip <b>SRAM</b>, dus het model van 70 GB wordt over zo'n 300 chips verdeeld. Geen ritjes naar extern geheugen.",
+          "Een compiler plant elke cyclus vooraf, dus tokens stromen erdoor als aan een lopende band: ≈ 250 tokens/s per beller. De prijs: honderden chips voor één model."
+        ],
+        "takeaway": "Een LPU koopt snelheid per gebruiker met veel chips. Daarom verschilt zijn prijs per token.",
+        "subs": {
+          "lpu": "≈ 300 chips voor 70 GB"
+        },
+        "metrics": [
+          {
+            "label": "Per beller",
+            "value": "≈ 250 tok/s"
+          },
+          {
+            "label": "Pauze per antwoord",
+            "value": "≈ 0,5 s"
+          },
+          {
+            "label": "Chips",
+            "value": "≈ 300"
+          }
+        ],
+        "flows": [
+          "300 stukken",
+          "token"
+        ]
+      },
+      {
+        "title": "Wat de FDE eerst vraagt",
+        "text": [
+          "\"Sneller\" heeft drie betekenissen. <b>Time to first token</b> (een lange prompt lezen, compute-bound), tokens per seconde voor één beller (memory-bound), of meer bellers tegelijk (batching).",
+          "Voor deze hotline wint snelheid per beller: een provider in LPU-stijl voor live gesprekken, goedkope GPU- of TPU-batches voor de claimsamenvattingen 's nachts."
+        ],
+        "takeaway": "Zelfde model, andere chips: vraag welk \"snel\" de klant bedoelt voordat je een provider kiest.",
+        "metrics": [
+          {
+            "label": "Live gesprekken",
+            "value": "≈ 250 tok/s"
+          },
+          {
+            "label": "Batchwerk",
+            "value": "laagste kosten"
+          }
+        ],
+        "flows": [
+          "live",
+          "gesprekken",
+          "nachtbatch",
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Een startup draait een 13B-model in 16-bit (26 GB aan gewichten) voor één gebruiker op een GPU met 2 TB/s geheugenbandbreedte. Wat is ongeveer de beste tokens/s die ze kunnen verwachten?",
+        "options": [
+          "Zo'n 2.000 tokens/s, één per GB/s",
+          "Zo'n 7 tokens/s",
+          "Zo'n 75 tokens/s",
+          "Dat hangt alleen af van hoeveel cores de GPU heeft"
+        ],
+        "why": "Elk token leest alle gewichten één keer: 26 GB ÷ 2 TB/s ≈ 13 ms, dus hooguit zo'n 75 tokens/s. Geheugenbandbreedte bepaalt het plafond, niet het aantal cores."
+      },
+      {
+        "q": "Een advocatenkantoor wil 2 miljoen gearchiveerde contracten in een weekend samenvatten tegen de laagste kosten. Niemand kijkt live naar de output. Wat raad je eerst aan?",
+        "options": [
+          "Een provider in LPU-stijl voor de hoogste tokens/s per request",
+          "Grote batches op GPU's of TPU's, waarbij elke load van de gewichten veel documenten bedient",
+          "Een groter model zodat elke samenvatting minder tokens nodig heeft",
+          "Het op de laptops van advocaten draaien om cloudkosten te vermijden"
+        ],
+        "why": "Batchjobs draait het om totale throughput en prijs, niet om snelheid per gebruiker. Batching hergebruikt elke load van de gewichten over veel requests, en dat doen GPU's en TPU's goedkoop."
+      }
+    ]
+  },
   "shadow-rollout-llmops": {
     "title": "Een nieuw model uitrollen: shadow, canary, LLMOps",
     "summary": "Test een goedkoper model op echt verkeer zonder dat een klant het ziet, en rol het daarna veilig uit.",

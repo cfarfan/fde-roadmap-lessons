@@ -1,5 +1,213 @@
 // Nederlands: lessons for roadmap step 7. Translated from lessons/step07.js; see scripts/i18n.js (course fde).
 Object.assign(FR_I18N.lessons, {
+  "chains-and-graphs": {
+    "title": "Chains vs graphs: een LLM-app bedraden",
+    "summary": "De pipeline van een verzekeraar voor claimmails begint als een vaste chain en wordt dan een graph met een retry-loop, een vertakking en een pauze voor menselijke goedkeuring.",
+    "nodes": {
+      "email": {
+        "label": "Claimmail",
+        "sub": "1.200 per dag"
+      },
+      "tpl": {
+        "label": "Prompttemplate",
+        "sub": "vult {email} in"
+      },
+      "llm": {
+        "label": "LLM",
+        "sub": "leest, extraheert"
+      },
+      "parser": {
+        "label": "Output parser",
+        "sub": "tekst → JSON-velden"
+      },
+      "claims": {
+        "label": "Claimsysteem",
+        "sub": "nieuwe claim ingediend"
+      },
+      "retr": {
+        "label": "Retriever",
+        "sub": "polisclausules"
+      },
+      "check": {
+        "label": "Check",
+        "sub": "alle velden aanwezig?"
+      },
+      "state": {
+        "label": "Gedeelde state",
+        "sub": "claim_id · bedrag · velden · pogingen"
+      },
+      "adj": {
+        "label": "Schadebehandelaar",
+        "sub": "keurt grote claims goed"
+      }
+    },
+    "edges": {
+      "e-t": "mail",
+      "t-m": "prompt",
+      "m-p": "tekst",
+      "p-cl": "velden",
+      "r-t": "clausules",
+      "p-c": "velden",
+      "c-m": "opnieuw",
+      "c-cl": "≤ €10k",
+      "c-a": "> €10k",
+      "a-cl": "goedgekeurd"
+    },
+    "steps": [
+      {
+        "title": "Een verzekeraar wil claimmails laten sorteren",
+        "text": [
+          "Een woonverzekeraar krijgt zo'n 1.200 claimmails per dag en wil van elke mail een ingediende claim maken. Het eerste stuk is een <b>prompttemplate</b>: vaste instructies met een plek waar elke mail in komt.",
+          "De ingevulde prompt gaat naar het model. Frameworks zoals LangChain geven je dit als kant-en-klaar bouwblok."
+        ],
+        "metrics": [
+          {
+            "label": "Mails / dag",
+            "value": "≈ 1.200"
+          }
+        ],
+        "flows": [
+          "mail",
+          "prompt"
+        ]
+      },
+      {
+        "title": "Parse het antwoord, geef het door",
+        "text": [
+          "Het model antwoordt in tekst. Een <b>output parser</b> maakt van die tekst velden waar de volgende stap iets mee kan: type, datum, bedrag. Met die velden wordt de claim ingediend.",
+          "Template, model, parser, volgende stap, altijd in die volgorde. Die vaste lijn is een chain: de output van elk stuk is de input van het volgende."
+        ],
+        "takeaway": "Een chain is een vaste lijn van stappen: output van de een, input van de volgende.",
+        "flows": [
+          "tekst",
+          "JSON"
+        ],
+        "callout": "{\"type\": \"waterschade\", \"amount\": 4200}"
+      },
+      {
+        "title": "Klik herbruikbare stukken erin",
+        "text": [
+          "Het model heeft de polis van de klant nodig om de dekking te beoordelen, dus zet je een <b>retriever</b> vóór de template: die vindt de 3 meest relevante polisclausules en voegt ze aan de prompt toe.",
+          "Tools en gespreksgeheugen zijn andere kant-en-klare stukken. Je wisselt ze in zonder de lijn te herschrijven."
+        ],
+        "metrics": [
+          {
+            "label": "Stappen in chain",
+            "value": "5, vast"
+          }
+        ],
+        "flows": [
+          "3 clausules",
+          "prompt"
+        ]
+      },
+      {
+        "title": "\"5% komt kapot terug. Kan hij het opnieuw proberen?\"",
+        "text": [
+          "Zo'n 5% van de antwoorden mist het bedrag, en een chain kan alleen vooruit. Dus bedraad je hem opnieuw als <b>graph</b>: elke stap is een node, elke overgang een edge, en een edge mag terugwijzen.",
+          "Een check-node stuurt een kapot antwoord nu terug naar het model, tot 2 keer opnieuw, tot alle velden er zijn."
+        ],
+        "takeaway": "Een loop nodig? Een chain kan het niet; een graph wel.",
+        "metrics": [
+          {
+            "label": "Kapotte antwoorden",
+            "value": "≈ 5% → 0,3%"
+          },
+          {
+            "label": "Max. pogingen",
+            "value": "2"
+          }
+        ],
+        "flows": [
+          "geen bedrag",
+          "opnieuw",
+          "tekst"
+        ]
+      },
+      {
+        "title": "Vertakking: grote claims gaan naar een mens",
+        "text": [
+          "Elke node leest en schrijft één <b>gedeelde state</b>: het claim-ID, het bedrag, de velden, het aantal pogingen. De check leest het bedrag en kiest een edge.",
+          "Tot €10.000 wordt de claim meteen ingediend. Daarboven, zo'n 8% van de claims, gaat hij naar een schadebehandelaar."
+        ],
+        "subs": {
+          "state": "claim #4471 · €18.500 · pogingen 1"
+        },
+        "metrics": [
+          {
+            "label": "Automatisch",
+            "value": "≈ 92%"
+          },
+          {
+            "label": "Naar behandelaar",
+            "value": "≈ 8%"
+          }
+        ],
+        "flows": [
+          "€4.200",
+          "€18.500"
+        ]
+      },
+      {
+        "title": "'s Nachts pauzeren, 's ochtends verder",
+        "text": [
+          "De schadebehandelaar is naar huis. De graph slaat een <b>checkpoint</b> op, een momentopname van de state, en de run stopt gewoon. Geen proces dat de hele nacht wacht.",
+          "Om 09:10 keurt ze claim #4471 goed. De run laadt het checkpoint en gaat verder bij de volgende edge: de claim wordt ingediend zonder iets opnieuw te berekenen."
+        ],
+        "subs": {
+          "state": "opgeslagen 17:40 · hervat 09:10"
+        },
+        "flows": [
+          "goedgekeurd"
+        ],
+        "callout": "Checkpoint: claim #4471, €18.500, wacht sinds 17:40"
+      },
+      {
+        "title": "Chain, graph of 100 regels code?",
+        "text": [
+          "Rechte lijn, geen retries, geen pauzes: een chain is genoeg. Loops, vertakkingen of menselijke goedkeuring: gebruik een graph.",
+          "Een <b>framework</b> geeft je checkpoints, tracing en kant-en-klare stukken, maar voegt een dependency en lagen om te debuggen toe. Voor een flow van deze omvang zijn zo'n 100 regels gewone code met een databaserij als state misschien makkelijker te onderhouden voor het team van de klant."
+        ],
+        "takeaway": "Kies de vorm die de flow nodig heeft, en kies dan framework of gewone code op basis van wie het onderhoudt.",
+        "metrics": [
+          {
+            "label": "Chain",
+            "value": "vaste lijn"
+          },
+          {
+            "label": "Graph",
+            "value": "loop · vertakking · pauze"
+          }
+        ],
+        "flows": [
+          "loop",
+          "hervatten"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "De pipeline van een bank vat elk supportticket samen en vertaalt de samenvatting dan naar het Spaans. Geen retries, geen goedkeuringen. Hoe bedraad je het?",
+        "options": [
+          "Een graph met checkpoints, voor het geval hij moet pauzeren",
+          "Een simpele chain, of een paar gewone functieaanroepen",
+          "Een autonome agent die zelf de stappen bepaalt",
+          "Twee aparte graphs, één per stap"
+        ],
+        "why": "Een vaste reeks die alleen vooruit gaat, is precies waar een chain voor is. Graph-machinerie loont pas als je loops, vertakkingen of pauzes nodig hebt."
+      },
+      {
+        "q": "De contractreview-flow van een juridisch team moet wachten op de goedkeuring van een advocaat, soms twee dagen, voordat er een redline uitgaat. Wat maakt dat mogelijk zonder een proces te laten draaien?",
+        "options": [
+          "Een langere timeout op de modelcall",
+          "Een groter context window",
+          "Een retry-loop op de check-node",
+          "Een checkpoint dat de state opslaat zodat de run na goedkeuring kan hervatten"
+        ],
+        "why": "Een checkpoint slaat de state van de run op bij de pauze. Als de goedkeuring binnenkomt, laadt de run hem opnieuw en gaat verder vanaf de volgende edge."
+      }
+    ]
+  },
   "agent-harness": {
     "title": "De harness: alles rond het model",
     "summary": "Bouw de lus, context, tools, permissies en checks op die van een LLM een betrouwbare agent maken.",
