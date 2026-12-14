@@ -18,6 +18,7 @@
     { code: 'pt-BR', name: 'Português (Brasil)' },
     { code: 'de', name: 'Deutsch' },
     { code: 'fr', name: 'Français' },
+    { code: 'it', name: 'Italiano' },
     { code: 'ja', name: '日本語' },
   ];
 
