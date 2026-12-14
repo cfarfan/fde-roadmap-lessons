@@ -355,6 +355,130 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'inference-engines',
+  step: 10,
+  title: 'Pick the inference engine by where it runs',
+  summary: 'A power utility serves one 8B model three ways: llama.cpp on an offline laptop, SGLang for agents that share a prompt, TensorRT-LLM for storm-night traffic.',
+  nodes: [
+    { id: 'rule', label: 'Ask first', sub: 'Hardware? Traffic? Team skills?', kind: 'note', x: 135, y: 95, w: 210, appear: 5 },
+    { id: 'model', label: 'Grid-assist 8B', sub: 'fine-tuned · 16 GB at 16-bit', kind: 'model', icon: 'brain', x: 120, y: 270, w: 190 },
+    { id: 'build', label: 'Engine build', sub: 'fuses kernels, FP8', kind: 'tool', tag: 'compile step', icon: 'terminal', x: 120, y: 445, w: 190, appear: 3 },
+    { id: 'llama', label: 'llama.cpp', sub: '4-bit GGUF · 4.9 GB', kind: 'service', tag: 'engine', icon: 'chip', x: 425, y: 100, w: 210, appear: 1 },
+    { id: 'sglang', label: 'SGLang', sub: 'RadixAttention prefix cache', kind: 'service', tag: 'engine', icon: 'network', x: 425, y: 270, w: 210, appear: 2 },
+    { id: 'trt', label: 'TensorRT-LLM', sub: 'built for H100 · FP8', kind: 'service', tag: 'engine', icon: 'gpu', x: 425, y: 445, w: 210, appear: 3 },
+    { id: 'tech', label: 'Field technician', sub: 'laptop, no internet', kind: 'user', tag: 'offline', icon: 'laptop', x: 790, y: 100, w: 200 },
+    { id: 'agents', label: 'Agent platform', sub: '40 agents, same 3k prompt', kind: 'agent', tag: 'internal', icon: 'bot', x: 790, y: 270, w: 200 },
+    { id: 'pub', label: 'Outage chat', sub: 'storm peaks: 2,000 users', kind: 'customer', tag: 'public', icon: 'users', x: 790, y: 445, w: 200 },
+  ],
+  edges: [
+    { id: 'd-tech', from: 'model', to: 'tech', label: 'offline', dashed: true, hide: 1 },
+    { id: 'd-ag', from: 'model', to: 'agents', label: 'many agents', dashed: true, hide: 2 },
+    { id: 'd-pub', from: 'model', to: 'pub', label: 'peaks', dashed: true, hide: 3 },
+    { id: 'm-l', from: 'model', to: 'llama', label: 'GGUF, 4.9 GB', appear: 1 },
+    { id: 'l-t', from: 'llama', to: 'tech', appear: 1 },
+    { id: 'm-s', from: 'model', to: 'sglang', label: 'weights', appear: 2 },
+    { id: 's-ag', from: 'sglang', to: 'agents', appear: 2 },
+    { id: 'm-b', from: 'model', to: 'build', appear: 3 },
+    { id: 'b-t', from: 'build', to: 'trt', label: 'engine', appear: 3 },
+    { id: 't-pub', from: 'trt', to: 'pub', appear: 3 },
+  ],
+  steps: [
+    {
+      title: 'One model, three places to run it',
+      text: [
+        'A power utility fine-tuned an 8B model on its repair manuals. It wants it in three places: technicians\' laptops at substations with no signal, 40 internal agents, and a public outage chat that spikes during storms.',
+        'The <b>inference engine</b> is the software that loads the weights and serves tokens. No single engine fits all three.',
+      ],
+      flows: [{ edge: 'd-tech', label: '?', tone: 'info' }, { edge: 'd-ag', label: '?', tone: 'info' }, { edge: 'd-pub', label: '?', tone: 'info' }],
+      states: { tech: 'pulse', agents: 'pulse', pub: 'pulse' },
+      metrics: [{ label: 'Model', value: '8B · 16 GB', tone: 'info' }, { label: 'Deployments', value: '3', tone: 'warn' }],
+      takeaway: 'Same weights, different engines: pick by where it runs.',
+    },
+    {
+      title: 'Laptop, no internet: llama.cpp',
+      text: [
+        'At the substation there is no cloud. llama.cpp runs on the laptop\'s CPU or Apple silicon from one <b>GGUF</b> file: the weights quantized to 4 bits, 16 GB down to about 4.9 GB.',
+        'One technician gets about 25 tokens per second, fully offline. Perfect for one user, not built for hundreds.',
+      ],
+      focus: ['model', 'llama', 'tech', 'm-l', 'l-t'],
+      flows: [{ edge: 'm-l', tone: 'info' }, { edge: 'l-t', label: 'tok', tone: 'good', delay: 0.8, count: 2 }],
+      states: { tech: 'good' },
+      subs: { tech: '≈ 25 tok/s · 1 user' },
+      metrics: [{ label: 'Speed', value: '≈ 25 tok/s', tone: 'good' }, { label: 'Users', value: '1', tone: 'info' }, { label: 'Network', value: 'none needed', tone: 'good' }],
+      callout: { node: 'tech', text: '"No signal here, and it still answers."', below: true },
+    },
+    {
+      title: '40 agents, one shared prompt: SGLang',
+      text: [
+        'Every agent call starts with the same 3,000 tokens of rules and tool schemas, plus about 200 new ones. SGLang\'s <b>RadixAttention</b> keeps prefixes in a tree of KV cache, so each call reuses the shared 3,000 and prefills only its 200.',
+        'Its fast constrained decoding also keeps the agents\' JSON valid.',
+      ],
+      focus: ['model', 'sglang', 'agents', 'm-s', 's-ag'],
+      flows: [{ edge: 's-ag', label: 'req', tone: 'info', reverse: true, count: 3 }, { edge: 's-ag', label: 'JSON', tone: 'good', delay: 1.2, count: 2 }],
+      states: { sglang: 'pulse', agents: 'good' },
+      subs: { agents: '≈ 4,000 tok/s · 40 agents' },
+      metrics: [{ label: 'Prefill per call', value: '3,200 → 200 tok', tone: 'good' }, { label: 'Throughput', value: '≈ 4,000 tok/s', tone: 'good' }],
+      callout: { node: 'sglang', text: '3,000 of 3,200 tokens already cached', below: true },
+      takeaway: 'Many calls with a shared prefix? Use an engine that reuses it.',
+    },
+    {
+      title: 'Storm night: compile with TensorRT-LLM',
+      text: [
+        'When a storm hits, the public chat jumps to 2,000 users on a fixed fleet of 4 H100 GPUs. TensorRT-LLM, NVIDIA\'s compiler, runs an <b>engine build</b> for that exact GPU.',
+        'It fuses many small GPU operations into fewer kernels and stores the weights in FP8, halving them to about 8 GB.',
+      ],
+      focus: ['model', 'build', 'trt', 'm-b', 'b-t'],
+      flows: [{ edge: 'm-b', label: 'weights', tone: 'info' }, { edge: 'b-t', label: 'H100 engine', delay: 0.9 }],
+      states: { build: 'pulse' },
+      metrics: [{ label: 'GPUs', value: '4 × H100', tone: 'info' }, { label: 'Weights', value: '16 → 8 GB (FP8)', tone: 'good' }],
+    },
+    {
+      title: 'Top throughput, more ops work',
+      text: [
+        'The compiled engine streams about 24,000 tokens per second to 2,000 users, roughly 30% more than a default setup on the same cards.',
+        'The price: a new fine-tune, a new GPU type or an engine upgrade each means a <b>rebuild</b> and a retest. Tell the customer they need a team at ease with NVIDIA tooling.',
+      ],
+      focus: ['model', 'build', 'trt', 'pub', 'm-b', 't-pub'],
+      flows: [{ edge: 't-pub', label: 'tok', tone: 'good', count: 3 }, { edge: 'm-b', label: 'v2', tone: 'warn', delay: 1.0 }],
+      states: { pub: 'good', build: 'warn' },
+      subs: { pub: '≈ 24,000 tok/s · 2,000 users' },
+      metrics: [{ label: 'Throughput', value: '≈ 24,000 tok/s', tone: 'good' }, { label: 'Ops effort', value: 'high', tone: 'warn' }],
+      callout: { node: 'trt', text: 'New weights or new GPU = rebuild', below: true },
+    },
+    {
+      title: 'Choose by hardware, traffic and team',
+      text: [
+        'Same 8B model, three engines. Before naming one, ask the customer about <b>hardware, traffic and team</b>: what it runs on, how many users and how much shared prompt, and who will operate it.',
+        'If nothing points anywhere special, vLLM is the common default. Then benchmark on their own prompts.',
+      ],
+      flows: [{ edge: 'l-t', label: '25', tone: 'good' }, { edge: 's-ag', label: '4k', tone: 'good', delay: 0.3 }, { edge: 't-pub', label: '24k', tone: 'good', delay: 0.6 }],
+      states: { tech: 'good', agents: 'good', pub: 'good', rule: 'pulse' },
+      metrics: [{ label: 'Laptop', value: '25 tok/s · 1', tone: 'good' }, { label: 'Agents', value: '4k tok/s · 40', tone: 'good' }, { label: 'Public', value: '24k tok/s · 2,000', tone: 'good' }],
+      takeaway: 'Pick the engine by the hardware, the traffic and the team that will run it.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A mining company wants its 8B model on rugged laptops deep in a mine with no network, one inspector per laptop. Which engine fits?',
+      options: ['TensorRT-LLM on an H100 fleet', 'SGLang, for prefix reuse', 'llama.cpp with a 4-bit GGUF file', 'Any engine, as long as it streams'],
+      answer: 2,
+      why: 'Offline, one user, modest hardware: llama.cpp runs a quantized GGUF model locally on a CPU or Apple silicon. Server engines assume a GPU box and many users.',
+    },
+    {
+      q: 'A law firm runs 200 review agents that all start with the same 5,000-token instructions, on rented GPUs whose type changes every few months. Best first choice?',
+      options: ['SGLang, so the shared 5,000-token prefix is reused', 'TensorRT-LLM, for the highest throughput', 'llama.cpp on each lawyer\'s laptop'],
+      answer: 0,
+      why: 'The shared prefix is the big win, and SGLang reuses it without a per-GPU build. Changing GPU types often would mean frequent TensorRT-LLM rebuilds.',
+    },
+  ],
+  readMore: [
+    { title: 'How does llama.cpp run LLMs on everyday hardware?', url: 'https://outcomeschool.com/blog/how-does-llama-cpp-run-llms-on-everyday-hardware' },
+    { title: 'How does SGLang work?', url: 'https://outcomeschool.com/blog/how-does-sglang-work' },
+    { title: 'How does TensorRT-LLM work?', url: 'https://outcomeschool.com/blog/how-does-tensorrt-llm-work' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'api-vs-self-host-cost',
   step: 10,
   title: 'API or self-hosted? Quantization and cost per request',
