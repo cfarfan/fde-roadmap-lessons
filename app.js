@@ -86,32 +86,125 @@
   }
 
   // ---------- views ----------
+  // ---------- landing (#/) ----------
+  const STEP_ICON = ['briefcase', 'brain', 'sparkles', 'scale', 'edit', 'search', 'bot', 'code', 'gauge', 'shield', 'clock', 'wrench', 'server', 'mic', 'target'];
+  const landIcon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${window.ICONS[name] || ''}</svg>`;
+  function heroArt() {           // an app window running a tiny live pipeline, an FDE block, a star, motion lines
+    const node = (cx, cy, icon, label) => `<g>
+        <rect class="o ink" x="${cx - 31}" y="${cy - 29}" width="68" height="68" rx="14"/>
+        <rect class="o wf" x="${cx - 36}" y="${cy - 34}" width="68" height="68" rx="14"/>
+        <g class="glyph" transform="translate(${cx - 20} ${cy - 20}) scale(1.67)">${window.ICONS[icon]}</g>
+        <text class="lbl" x="${cx - 2}" y="${cy + 60}">${esc(t('kind.' + label))}</text></g>`;
+    const tok = (path, begin) => `<circle class="tok" r="8" opacity="0">
+        <animateMotion dur="3s" begin="${begin}s" repeatCount="indefinite" path="${path}" keyPoints="0;1;1" keyTimes="0;.42;1" calcMode="linear"/>
+        <animate attributeName="opacity" dur="3s" begin="${begin}s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.42;.46;1"/></circle>`;
+    const p1 = 'M230 186 H290', p2 = 'M366 186 H426', p3 = 'M352 222 L432 288';
+    return `<svg class="land-art" viewBox="0 0 600 470" role="img" aria-label="${esc(t('land.art'))}">
+      <g class="zap"><path d="M532 78 L578 18"/><path d="M552 102 L598 80"/><path d="M512 58 L518 26"/></g>
+      <g transform="rotate(-3 330 230)">
+        <rect class="o ink" x="128" y="98" width="440" height="304" rx="8"/>
+        <rect class="o h3f" x="108" y="78" width="440" height="304" rx="8"/>
+        <path class="o" d="M108 116 H548"/>
+        <rect class="o h2f" x="128" y="89" width="92" height="17" rx="8.5"/>
+        <path class="o" d="M470 104 H484"/><rect class="o" x="494" y="91" width="14" height="13" fill="none"/>
+        <path class="o" d="M518 91 l13 13 M531 91 l-13 13"/>
+        <path class="edge" d="${p1}"/><path class="edge" d="${p2}"/><path class="edge" d="${p3}"/>
+        ${node(196, 186, 'user', 'customer')}${node(332, 186, 'bot', 'agent')}${node(468, 186, 'sparkles', 'model')}${node(468, 318, 'database', 'data')}
+        ${tok(p1, 0)}${tok(p2, 1)}${tok(p3, 2)}
+      </g>
+      <g class="cube" transform="translate(-34 6)">
+        <path class="o h2f" d="M50 200 L130 178 L158 162 L78 184 Z"/>
+        <path class="o h1f" d="M130 178 L158 162 L158 262 L130 278 Z"/>
+        <g transform="matrix(1 -0.275 0 1 50 200)"><rect class="o ink" width="80" height="100"/><text class="fde" x="40" y="62">FDE</text></g>
+      </g>
+      <g class="star">
+        <path class="ink" transform="translate(12 13)" d="${starPath(150, 382, 66, 30)}"/>
+        <path class="o h1f" d="${starPath(150, 382, 66, 30)}"/>
+      </g></svg>`;
+  }
+  function starPath(cx, cy, R, r) {
+    let d = '';
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r : R;
+      d += (i ? 'L' : 'M') + (cx + rad * Math.cos(a)).toFixed(1) + ' ' + (cy + rad * Math.sin(a)).toFixed(1);
+    }
+    return d + 'Z';
+  }
   function viewHome() {
     const last = lessonById.get(store.get('fr.last', null));
     const first = ordered[0];
-    const phases = [];
-    steps.forEach(s => { const p = phases.find(x => x.name === s.phase); p ? p.steps.push(s.number) : phases.push({ name: s.phase, steps: [s.number] }); });
-    main.innerHTML = `
-      <section class="hero">
-        <h1>${esc(t('home.title'))}</h1>
-        <p class="lede">${esc(t('home.lede', { n: ordered.length, links: steps.reduce((a, s) => a + s.links.length, 0), roadmap: '\u0000' }))
-          .replace('\u0000', `<a href="${R.source}" target="_blank" rel="noopener">${esc(t('roadmap.name'))}</a>`)}</p>
-        <div class="cta">
-          ${last ? `<a class="btn primary" href="#/l/${last.id}/${Math.max(1, lessonState(last.id).seen + 1)}">${esc(t('home.continue', { title: last.title }))}</a>` : ''}
-          ${first ? `<a class="btn ${last ? '' : 'primary'}" href="#/l/${first.id}/1">${esc(t('home.start'))}</a>` : ''}
+    const links = steps.reduce((a, s) => a + s.links.length, 0);
+    const startHref = last ? `#/l/${last.id}/${Math.max(1, lessonState(last.id).seen + 1)}` : first ? `#/l/${first.id}/1` : '#/';
+    const startText = last ? t('home.continue', { title: last.title }) : t('land.start');
+    const keys = esc(t('home.keys', { left: '\u0001', right: '\u0002', slash: '\u0003', theme: '\u0004' }))
+      .replace('\u0001', '<span class="kbd">←</span>').replace('\u0002', '<span class="kbd">→</span>').replace('\u0003', '<span class="kbd">/</span>')
+      .replace('\u0004', '<span class="kbd">Alt+T</span>');
+    const roadmapLink = `<a href="${R.source}" target="_blank" rel="noopener">${esc(t('roadmap.name'))}</a>`;
+    main.innerHTML = `<div class="land">
+      <section class="land-hero grain"><div class="land-wrap">
+        <header class="land-nav">
+          <a class="land-brand" href="#/"><i>FR</i>Field Ready</a>
+          <nav class="land-links" aria-label="${esc(t('land.nav'))}">
+            <button type="button" data-scroll="land-steps">${esc(t('land.nav.steps'))}</button>
+            <button type="button" data-scroll="land-how">${esc(t('land.nav.how'))}</button>
+            <a href="${R.source}" target="_blank" rel="noopener">${esc(t('roadmap.name'))} ↗</a>
+          </nav>
+          <div class="land-tools">
+            <label><span class="sr-only">${esc(t('language'))}</span><select class="land-lang">${I.LANGS.map(x =>
+              `<option value="${x.code}" ${x.code === I.lang ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
+            <button type="button" class="lghost land-theme" title="${esc(t('theme.hint'))}">${landIcon('bulb')}<span>${esc(themeName(currentTheme()))}</span></button>
+            <a class="lbtn sm" href="${startHref}">${esc(t('land.go'))}</a>
+          </div>
+        </header>
+        <div class="land-hero-grid">
+          <div>
+            <span class="land-kicker"><b></b>${esc(t('land.kicker', { n: ordered.length }))}</span>
+            <h1>${esc(t('land.title'))}</h1>
+            <p class="land-lede">${esc(t('land.lede', { n: ordered.length, steps: steps.length }))}</p>
+            <div class="land-cta">
+              <a class="lbtn" href="${startHref}">${esc(startText)}</a>
+              <button type="button" class="lbtn flat" data-scroll="land-steps">${esc(t('land.browse'))}</button>
+            </div>
+          </div>
+          ${heroArt()}
         </div>
-        <div class="lifecycle">${phases.map(p => `<div><b>${esc(p.name)}</b>${esc(t('steps.list', { n: p.steps.length, list: p.steps.join(', ') }))}</div>`).join('')}</div>
-      </section>
-      <h2>${esc(t('home.modules'))}</h2>
-      <div class="grid">${steps.map(s => {
-        const ls = byStep.get(s.number), d = stepDone(s);
-        return `<a class="card" href="#/m/${s.id}"><span class="num">${stepLabel(s)} · ${esc(s.phase)}</span><h3>${esc(s.title)}</h3>
-          <p>${esc(t('n.lessons', { n: ls.length }))} · ${esc(t('n.readings', { n: s.links.length }))}</p>
-          <div class="bar"><i style="width:${ls.length ? d / ls.length * 100 : 0}%"></i></div></a>`;
-      }).join('')}</div>
-      <p class="lede" style="margin-top:24px;font-size:13px">${esc(t('home.keys', { left: '\u0001', right: '\u0002', slash: '\u0003', theme: '\u0004' }))
-        .replace('\u0001', '<span class="kbd">←</span>').replace('\u0002', '<span class="kbd">→</span>').replace('\u0003', '<span class="kbd">/</span>')
-        .replace('\u0004', '<span class="kbd">Alt+T</span>')}</p>`;
+      </div></section>
+      <section class="land-dark" id="land-steps"><div class="land-wrap">
+        <h2>${esc(t('land.steps.title', { n: steps.length }))}</h2>
+        <p class="land-sub">${esc(t('land.steps.lede'))}</p>
+        <div class="land-stats">
+          <div><b>${ordered.length}</b><span>${esc(t('land.stat.lessons'))}</span></div>
+          <div><b>${steps.length}</b><span>${esc(t('land.stat.steps'))}</span></div>
+          <div><b>${links}</b><span>${esc(t('land.stat.readings'))}</span></div>
+          <div><b>${I.LANGS.length}</b><span>${esc(t('land.stat.langs'))}</span></div>
+        </div>
+        <div class="land-grid">${steps.map(s => {
+          const ls = byStep.get(s.number), d = stepDone(s), pct = ls.length ? d / ls.length * 100 : 0;
+          return `<a class="land-card ${ls.length && d === ls.length ? 'done' : ''}" href="#/m/${s.id}">
+            <div class="top"><span class="n">${String(s.number).padStart(2, '0')}</span><span class="ic">${landIcon(STEP_ICON[s.number] || 'book')}</span></div>
+            <span class="ph">${esc(s.phase)}</span>
+            <h3>${esc(s.title)}</h3>
+            <p>${esc(t('n.lessons', { n: ls.length }))} · ${esc(t('n.readings', { n: s.links.length }))}</p>
+            <div class="lbar" aria-label="${esc(t('land.done', { d, n: ls.length }))}"><i style="width:${pct}%"></i></div></a>`;
+        }).join('')}</div>
+      </div></section>
+      <section class="land-how grain" id="land-how"><div class="land-wrap">
+        <h2>${esc(t('land.how.title'))}</h2>
+        <p class="land-sub">${esc(t('land.how.lede'))}</p>
+        <div class="land-how-grid">${[['eye', 1], ['steps', 2], ['check', 3]].map(([ic, k]) => `<div class="land-how-card">
+          <span class="ic">${landIcon(ic)}</span><span class="k">0${k}</span>
+          <h3>${esc(t(`land.how.${k}.t`))}</h3><p>${esc(t(`land.how.${k}.d`))}</p></div>`).join('')}</div>
+        <div class="land-cta"><a class="lbtn ink" href="${startHref}">${esc(startText)}</a></div>
+      </div></section>
+      <footer class="land-foot"><div class="land-wrap">
+        <p>${keys}</p>
+        <p>${esc(t('land.credit', { roadmap: '\u0000' })).replace('\u0000', roadmapLink)}</p>
+      </div></footer></div>`;
+    main.querySelectorAll('[data-scroll]').forEach(b => b.onclick = () =>
+      document.getElementById(b.dataset.scroll).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+    $('.land-lang', main).onchange = e => { localStorage.setItem('fr.lang', e.target.value); location.reload(); };
+    $('.land-theme', main).onclick = () => cycleTheme(1);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('.land-art', main).pauseAnimations();
   }
 
   function viewStep(s) {
@@ -505,6 +598,7 @@
       const i = Math.min(Math.max(0, (parseInt(h[2], 10) || 1) - 1), l.steps.length - 1);
       const same = current && current.l === l;
       viewLesson(l, i);
+      document.body.classList.remove('home');
       if (!same) { document.title = `${l.title} · Field Ready`; main.focus({ preventScroll: true }); window.scrollTo(0, 0); }
       return;
     }
@@ -512,6 +606,7 @@
     const s = h[0] === 'm' && steps.find(x => x.id === h[1]);
     if (s) { viewStep(s); renderNav({ step: s }); document.title = `${stepLabel(s)}: ${s.title} · Field Ready`; }
     else { viewHome(); renderNav({}); document.title = t('site.title'); }
+    document.body.classList.toggle('home', !s);
     window.scrollTo(0, 0);
     $('#sidebar').classList.remove('open');
   }
@@ -543,6 +638,7 @@
     const b = $('#themeBtn');
     b.textContent = t('theme.button', { name: themeName(currentTheme()) });
     b.title = t('theme.hint');
+    const lb = $('.land-theme span'); if (lb) lb.textContent = themeName(currentTheme());
   }
   function setTheme(id) {
     root.dataset.theme = id;

@@ -25,6 +25,7 @@ xdg-open index.html            # or: python3 -m http.server and visit http://loc
 index.html, app.js, styles.css   the player (vanilla JS, SVG diagrams, hash routing)
 layout.js                        node text layout, shared by the app and the validator
 themes.css                       extra color themes (Alt+T cycles: light, dark, citrus, bubblegum, synthwave, volt, 8-bit)
+landing.css                      the home page (#/): hero, step cards, how-it-works; landing colors per theme
 assets/pixel-font.css            "Field Pixel", the 8-bit theme's font, embedded (built by scripts/make_pixel_font.py)
 icons.js                         the icon set and the rules that pick an icon for each node
 i18n/core.js, i18n/ui.js         language choice, translation overlay, interface strings
