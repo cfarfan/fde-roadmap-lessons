@@ -561,6 +561,140 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'greedy-vs-beam-search',
+  step: 2,
+  title: 'Greedy decoding vs beam search',
+  summary: 'The airline bot picks its next words two ways: greedy commits to the top token, beam search keeps a few replies alive and finds a likelier sentence.',
+  nodes: [
+    { id: 'prompt', label: 'Reply so far', sub: '"…to Denver has been delayed"', kind: 'user', tag: 'airline bot', icon: 'chat', x: 105, y: 270, w: 170 },
+    { id: 'by', label: '"by"', sub: '40%', kind: 'data', tag: 'token 1', icon: 'token', x: 320, y: 140, w: 140 },
+    { id: 'due', label: '"due"', sub: '35%', kind: 'data', tag: 'token 1', icon: 'token', x: 320, y: 270, w: 140 },
+    { id: 'until', label: '"until"', sub: '25%', kind: 'data', tag: 'token 1', icon: 'token', x: 320, y: 430, w: 140, hide: 3 },
+    { id: 'approx', label: '"approximately"', sub: '30%', kind: 'data', tag: 'token 2', icon: 'token', x: 580, y: 140, w: 190, appear: 1 },
+    { id: 'n45', label: '"45"', sub: '25%', kind: 'data', tag: 'token 2', icon: 'token', x: 580, y: 280, w: 190, appear: 3, hide: 4 },
+    { id: 'to', label: '"to"', sub: '95%', kind: 'data', tag: 'token 2', icon: 'token', x: 580, y: 420, w: 190, appear: 3 },
+    { id: 'gout', label: 'Greedy reply', sub: '"by approximately"', kind: 'app', tag: 'greedy', icon: 'answer', x: 840, y: 140, w: 190, appear: 4 },
+    { id: 'bout', label: 'Beam reply', sub: '"due to"', kind: 'app', tag: 'beam', icon: 'answer', x: 840, y: 420, w: 190, appear: 4 },
+    { id: 'rule', label: 'Which decoder?', sub: 'temp 0: extraction, labels · beam 3–5: older translation · sampling: chat', kind: 'note', x: 200, y: 470, w: 320, appear: 6 },
+  ],
+  edges: [
+    { id: 'p-by', from: 'prompt', to: 'by', label: '40%' },
+    { id: 'p-due', from: 'prompt', to: 'due', label: '35%' },
+    { id: 'p-until', from: 'prompt', to: 'until', label: '25%' },
+    { id: 'by-ap', from: 'by', to: 'approx', label: '30%', appear: 1 },
+    { id: 'by-45', from: 'by', to: 'n45', label: '25%', appear: 3 },
+    { id: 'due-to', from: 'due', to: 'to', label: '95%', appear: 3 },
+    { id: 'ap-g', from: 'approx', to: 'gout', appear: 4 },
+    { id: 'to-b', from: 'to', to: 'bout', appear: 4 },
+  ],
+  steps: [
+    {
+      title: 'Greedy: always take the top token',
+      text: [
+        'Our airline bot has written "Your flight to Denver has been delayed". The next-token odds: "by" 40%, "due" 35%, "until" 25%.',
+        '<b>Greedy decoding</b> takes the top token every time, no dice roll. Same input, same output, and it is what temperature 0 does.',
+      ],
+      focus: ['prompt', 'by', 'due', 'until', 'p-by', 'p-due', 'p-until'],
+      flows: [{ edge: 'p-by', tone: 'good' }],
+      states: { by: 'good' },
+      metrics: [{ label: 'Greedy picks', value: '"by" · 40%', tone: 'good' }, { label: 'Candidates kept', value: '1' }],
+      takeaway: 'Greedy = the single most likely token, every step.',
+    },
+    {
+      title: 'A strong first word, a weak phrase',
+      text: [
+        'After "by" the model is unsure: "approximately" tops the list at only 30%. Greedy takes it anyway.',
+        'The odds of the whole phrase are the product of each step: 40% × 30% = 12%. That <b>sequence probability</b> is what really matters, and greedy never looks back to check it.',
+      ],
+      focus: ['by', 'approx', 'by-ap'],
+      flows: [{ edge: 'by-ap', label: 'approx…', tone: 'warn' }],
+      subs: { approx: '30% · phrase: 12%' },
+      states: { approx: 'warn' },
+      metrics: [{ label: 'Greedy phrase', value: '40% × 30% = 12%', tone: 'warn' }],
+    },
+    {
+      title: 'Beam search: keep the best 2, not just 1',
+      text: [
+        'Beam search does not commit early. It keeps the top N partial replies; N is the <b>beam width</b>. With a width of 2 it keeps "by" and "due" and prunes "until".',
+        'We use 2 here so the tree fits; real systems typically use 3 to 5.',
+      ],
+      focus: ['prompt', 'by', 'due', 'until', 'p-by', 'p-due', 'p-until'],
+      flows: [{ edge: 'p-by', label: 'beam 1', tone: 'info' }, { edge: 'p-due', label: 'beam 2', tone: 'info', delay: 0.3 }, { edge: 'p-until', label: 'pruned', tone: 'bad', delay: 0.6 }],
+      states: { by: 'pulse', due: 'pulse', until: 'bad' },
+      subs: { until: '25% · pruned' },
+      metrics: [{ label: 'Beam width', value: '2', tone: 'info' }, { label: 'Kept', value: '"by", "due"' }],
+    },
+    {
+      title: 'Extend every beam, score the whole reply',
+      text: [
+        'Each kept reply is extended. Multiplying many small odds gives tiny numbers, so beam adds <b>log-probabilities</b> instead: closer to 0 means likelier.',
+        '"due to" scores −1.05 − 0.05 = −1.10. "by approximately" −2.12, "by 45" −2.31. The weakest of the three is pruned, back to 2.',
+      ],
+      focus: ['by', 'due', 'approx', 'n45', 'to', 'by-ap', 'by-45', 'due-to'],
+      flows: [{ edge: 'by-ap', label: '−2.12', tone: 'info' }, { edge: 'by-45', label: '−2.31', tone: 'bad', delay: 0.3 }, { edge: 'due-to', label: '−1.10', tone: 'good', delay: 0.6 }],
+      subs: { by: 'log −0.92', due: 'log −1.05', approx: 'sum −2.12 · 12%', n45: 'sum −2.31 · pruned', to: 'sum −1.10 · 33%' },
+      states: { n45: 'bad', to: 'good' },
+      metrics: [{ label: 'Best so far', value: '"due to" −1.10', tone: 'good' }, { label: 'Pruned', value: '"by 45"', tone: 'bad' }],
+      takeaway: 'Beam compares whole partial replies, not single tokens.',
+    },
+    {
+      title: 'Beam finds the likelier sentence',
+      text: [
+        'Same model, same odds, two answers. Greedy ends at "delayed by approximately" (12%). Beam ends at "delayed due to" (33%), a reply the model itself rates almost 3× likelier.',
+        'Greedy lost because it committed at the first word and walked into a <b>dead end</b>.',
+      ],
+      focus: ['approx', 'to', 'gout', 'bout', 'ap-g', 'to-b', 'by', 'due', 'by-ap', 'due-to'],
+      flows: [{ edge: 'ap-g', label: '12%', tone: 'warn' }, { edge: 'to-b', label: '33%', tone: 'good', delay: 0.4 }],
+      subs: { gout: '"by approximately" · 12%', bout: '"due to" · 33%' },
+      states: { gout: 'warn', bout: 'good' },
+      metrics: [{ label: 'Greedy', value: '−2.12 · 12%', tone: 'warn' }, { label: 'Beam (width 2)', value: '−1.10 · 33%', tone: 'good' }],
+      takeaway: 'Greedy can miss the best sentence; beam looks a few paths ahead.',
+    },
+    {
+      title: 'The price: N× the compute',
+      text: [
+        'Every kept reply runs through the model at every token, so width 2 costs about <b>2× compute</b>, width 5 about 5×. And no reply can stream until the beams finish competing.',
+        'Beam shone in older translation and summarization systems. Chat uses sampling instead: beam replies tend to come out bland and repetitive.',
+      ],
+      focus: ['prompt', 'by', 'due', 'approx', 'to', 'p-by', 'p-due', 'by-ap', 'due-to'],
+      flows: [{ edge: 'p-by', tone: 'info' }, { edge: 'p-due', tone: 'info', delay: 0 }, { edge: 'by-ap', label: 'pass 1', tone: 'info', delay: 0.9 }, { edge: 'due-to', label: 'pass 2', tone: 'info', delay: 0.9 }],
+      subs: { prompt: '2 beams = 2 passes per token' },
+      metrics: [{ label: 'Greedy', value: '1 pass / token', tone: 'good' }, { label: 'Beam 2', value: '2×', tone: 'warn' }, { label: 'Beam 5', value: '5×', tone: 'bad' }],
+    },
+    {
+      title: '"Can we get the same answer every time?"',
+      text: [
+        'For extraction and classification, set temperature 0: greedy, no dice. Hosted APIs can still drift slightly between runs (GPU batching), so also pin a <b>model snapshot</b> and store answers for audit.',
+        'Most chat APIs do not offer beam search; keep sampling for open-ended chat.',
+      ],
+      focus: ['rule', 'prompt', 'by', 'approx', 'gout', 'p-by', 'by-ap', 'ap-g'],
+      flows: [{ edge: 'p-by', tone: 'good' }, { edge: 'by-ap', tone: 'good', delay: 0.6 }, { edge: 'ap-g', label: 'temp 0', tone: 'good', delay: 1.2 }],
+      subs: { prompt: '"…to Denver has been delayed"', gout: 'same input → same reply' },
+      states: { gout: 'good', rule: 'pulse' },
+      metrics: [{ label: 'Repeatable', value: 'temp 0 + pinned model', tone: 'good' }, { label: 'Beam', value: 'N× cost', tone: 'warn' }],
+      takeaway: 'Repeatable output = temperature 0 + a pinned model + stored answers.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A bank tags each support email with one of 12 categories, and auditors want the same tag if the job is re-run. What do you set?',
+      options: ['Beam search with width 5', 'Temperature 1 with top-p 0.9', 'Temperature 0, a pinned model version, and stored results', 'A higher max_tokens'],
+      answer: 2,
+      why: 'Classification wants the single most likely answer every time: greedy decoding. Pinning the model and storing results covers the small run-to-run drift of hosted APIs.',
+    },
+    {
+      q: 'A team self-hosts a translation model with beam width 4 and wants to cut GPU cost. What happens if they switch to greedy?',
+      options: ['Roughly 4× less decoding compute, with some sentences a little less fluent', 'Outputs change randomly on every run', 'Same quality, but translations get longer', 'Cost stays the same; only latency improves'],
+      answer: 0,
+      why: 'Beam width N sends N candidates through the model per token. Greedy sends one and stays deterministic, but cannot recover from a weak first word.',
+    },
+  ],
+  readMore: [
+    { title: 'How do Greedy Decoding and Beam Search differ?', url: 'https://outcomeschool.com/blog/greedy-decoding-vs-beam-search' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'context-window-lost-in-middle',
   step: 2,
   title: 'The context window and the lost middle',
