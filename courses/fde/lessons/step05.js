@@ -465,3 +465,159 @@ window.LESSONS.push({
     { title: 'What is Agentic RAG?', url: 'https://outcomeschool.com/blog/agentic-rag' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'embedding-semantic-cache',
+  step: 5,
+  title: 'Two caches that make RAG cheaper and faster',
+  summary: 'A retailer\'s support bot stops re-embedding unchanged text and stops re-answering the same question, and learns where a semantic cache can lie.',
+  nodes: [
+    { id: 'reindex', label: 'Nightly re-index', sub: '200,000 chunks', kind: 'service', icon: 'clock', x: 135, y: 95, w: 210 },
+    { id: 'ecache', label: 'Embedding cache', sub: 'hash(text + model) → vector', kind: 'data', icon: 'key', tag: 'cache', x: 470, y: 95, w: 200, appear: 1 },
+    { id: 'embed', label: 'Embedding model', sub: 'embed-v3 · paid per call', kind: 'model', icon: 'vectors', x: 815, y: 95, w: 190 },
+    { id: 'user', label: 'Shopper', sub: '"Where is my order?"', kind: 'customer', icon: 'cart', tag: 'customer', x: 135, y: 285, w: 210 },
+    { id: 'app', label: 'RAG service', sub: 'your code', kind: 'app', icon: 'code', x: 470, y: 285, w: 200 },
+    { id: 'rag', label: 'Retrieve + LLM', sub: '≈ 2 s · ≈ $0.01 a question', kind: 'model', icon: 'sparkles', x: 815, y: 285, w: 190 },
+    { id: 'scache', label: 'Semantic cache', sub: 'query vector → answer', kind: 'data', icon: 'memory', tag: 'cache', x: 470, y: 470, w: 200, appear: 4 },
+    { id: 'rules', label: 'Cache rules', sub: 'threshold tuned on logs · per-user keys · TTL 24 h · skip actions', kind: 'note', x: 815, y: 470, w: 210, appear: 6 },
+  ],
+  edges: [
+    { id: 'r-e', from: 'reindex', to: 'ecache', label: 'lookup', appear: 1 },
+    { id: 'e-m', from: 'ecache', to: 'embed', label: 'miss only', dashed: true, appear: 1 },
+    { id: 'u-a', from: 'user', to: 'app', label: 'question', bend: -25 },
+    { id: 'a-u', from: 'app', to: 'user', label: 'answer', bend: -25 },
+    { id: 'a-r', from: 'app', to: 'rag', label: 'full RAG' },
+    { id: 'a-e', from: 'app', to: 'ecache', label: 'embed', appear: 2 },
+    { id: 'a-s', from: 'app', to: 'scache', label: 'similar?', bend: -30, appear: 4 },
+    { id: 's-a', from: 'scache', to: 'app', label: 'stored answer', bend: -30, appear: 4 },
+  ],
+  steps: [
+    {
+      title: '"Our bot is slow and the bill keeps growing"',
+      text: [
+        'An online retailer\'s support bot answers 40,000 questions a day. Each one is embedded, searched and answered by the LLM: about 2 seconds and about $0.01.',
+        'Every night, a job also re-embeds the whole help center: 200,000 chunks. Most of that work repeats what was done yesterday.',
+      ],
+      focus: ['user', 'app', 'rag', 'reindex', 'u-a', 'a-r', 'a-u'],
+      flows: [
+        { edge: 'u-a', label: 'Q' },
+        { edge: 'a-r', label: 'Q', delay: 0.6 },
+        { edge: 'a-r', tone: 'good', reverse: true, delay: 1.4 },
+        { edge: 'a-u', label: 'answer', tone: 'good', delay: 2.2 },
+      ],
+      metrics: [{ label: 'Questions / day', value: '40,000' }, { label: 'Latency', value: '≈ 2 s', tone: 'warn' }, { label: 'LLM cost / day', value: '≈ $400', tone: 'warn' }],
+    },
+    {
+      title: 'Re-index without re-embedding',
+      text: [
+        'Add an <b>embedding cache</b>: before calling the model, look up the hash of the chunk text plus the model name. Same text, same model, same vector.',
+        'Last night only 1,200 chunks were edited. Those miss and get embedded; the other 198,800 come straight from the cache.',
+      ],
+      focus: ['reindex', 'ecache', 'embed', 'r-e', 'e-m'],
+      flows: [
+        { edge: 'r-e', label: 'chunk', count: 3 },
+        { edge: 'e-m', label: 'miss', tone: 'warn', delay: 0.9 },
+      ],
+      subs: { reindex: '200,000 chunks · 1,200 edited' },
+      states: { ecache: 'good' },
+      metrics: [{ label: 'Embed calls / night', value: '200,000 → 1,200', tone: 'good' }],
+      takeaway: 'Unchanged text + unchanged model = no new embedding call.',
+    },
+    {
+      title: 'Repeated questions skip the embed call too',
+      text: [
+        'The same cache serves live queries. "Where is my order?" arrives about 3,000 times a day, word for word. After the first time, its vector is a <b>cache hit</b>: a lookup of about 1 ms instead of a network call.',
+        'The embed step is small, but it sits on every request.',
+      ],
+      focus: ['user', 'app', 'ecache', 'u-a', 'a-e'],
+      flows: [
+        { edge: 'u-a', label: 'Q' },
+        { edge: 'a-e', label: 'hash', delay: 0.6 },
+        { edge: 'a-e', label: 'vector', tone: 'good', reverse: true, delay: 1.4 },
+      ],
+      callout: { node: 'ecache', text: 'hash("where is my order?" + embed-v3) → hit', below: false },
+      metrics: [{ label: 'Same wording / day', value: '≈ 3,000', tone: 'info' }, { label: 'Embed on hit', value: '≈ 1 ms', tone: 'good' }],
+    },
+    {
+      title: 'New embedding model? Start over',
+      text: [
+        'The team upgrades to embed-v4. Its vectors live in a different space, so mixing them with old v3 vectors would quietly break search.',
+        'Because the model name is part of the key, every lookup misses and the index is rebuilt once. That is <b>invalidation</b>: the cache empties itself for the right reason.',
+      ],
+      focus: ['reindex', 'ecache', 'embed', 'r-e', 'e-m'],
+      flows: [
+        { edge: 'r-e', label: 'chunk', count: 3 },
+        { edge: 'e-m', label: 'miss', tone: 'bad', count: 3, delay: 0.6 },
+      ],
+      subs: { embed: 'embed-v4 · new vector space' },
+      states: { ecache: 'warn', embed: 'pulse' },
+      metrics: [{ label: 'Embed calls tonight', value: '200,000', tone: 'warn' }],
+      takeaway: 'Put the model name in the cache key, or old vectors leak into a new index.',
+    },
+    {
+      title: 'Same meaning, same answer, no LLM',
+      text: [
+        'Now the bigger win. A <b>semantic cache</b> stores each question\'s vector next to the final answer. "Where\'s my package?" scores 0.97 against the cached "Where is my order?".',
+        'That is above the 0.95 threshold, so the stored answer goes back in about 20 ms, with no retrieval and no LLM call.',
+      ],
+      focus: ['user', 'app', 'scache', 'u-a', 'a-s', 's-a', 'a-u'],
+      flows: [
+        { edge: 'u-a', label: 'Q' },
+        { edge: 'a-s', label: 'vector', delay: 0.6 },
+        { edge: 's-a', label: '0.97 ✓', tone: 'good', delay: 1.4 },
+        { edge: 'a-u', label: 'answer', tone: 'good', delay: 2.2 },
+      ],
+      subs: { user: '"Where\'s my package?"' },
+      states: { scache: 'good' },
+      metrics: [{ label: 'Latency', value: '2 s → 20 ms', tone: 'good' }, { label: 'Cost on hit', value: '$0', tone: 'good' }],
+    },
+    {
+      title: 'Similar is not the same',
+      text: [
+        'A shopper writes "Don\'t cancel my order". It scores 0.96 against the cached "Cancel my order", because the words are almost identical. The cache returns the cancellation answer. That is a <b>false hit</b>.',
+        'Personal answers leak the same way: Anna\'s tracking number must never be served to Ben.',
+      ],
+      focus: ['user', 'app', 'scache', 'u-a', 's-a', 'a-u'],
+      flows: [
+        { edge: 'u-a', label: 'Q' },
+        { edge: 's-a', label: '0.96 ✗', tone: 'bad', delay: 0.8 },
+        { edge: 'a-u', label: 'wrong', tone: 'bad', delay: 1.6 },
+      ],
+      subs: { user: '"Don\'t cancel my order"' },
+      states: { scache: 'bad', user: 'bad' },
+      callout: { node: 'user', text: 'Cached: "Your order has been cancelled."', below: true },
+      metrics: [{ label: 'Similarity', value: '0.96', tone: 'bad' }],
+    },
+    {
+      title: 'Sell the savings, show the risk',
+      text: [
+        'Set the rules before turning it on: tune the threshold on real logged pairs, key personal answers by user, skip the cache for actions like cancel or refund, and give every entry a <b>TTL</b> (24 hours) so stale answers expire.',
+        'Then show the customer both numbers: hit rate and money saved, next to the wrong-hit rate.',
+      ],
+      focus: ['scache', 'rules', 'ecache', 'app'],
+      states: { scache: 'good', ecache: 'good', app: 'good', rules: 'pulse' },
+      flows: [{ edge: 'a-s', label: 'vector' }, { edge: 's-a', label: 'hit', tone: 'good', delay: 0.8 }],
+      subs: { user: '"Where is my order?"' },
+      metrics: [{ label: 'Hit rate', value: '30 %', tone: 'good' }, { label: 'Saved / day', value: '≈ $120', tone: 'good' }, { label: 'Wrong hits', value: '≈ 0.2 %', tone: 'warn' }],
+      takeaway: 'Cache vectors freely; cache answers carefully, and report hit rate next to wrong-hit rate.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A bank adds a semantic cache to its FAQ bot. A customer types "Please do NOT close my account" and gets "Your account closure has started." What is the best fix?',
+      options: ['Lower the threshold from 0.95 to 0.85 so more questions hit', 'Shorten the TTL from 24 hours to 1 hour', 'Skip the cache for action requests and tune the threshold on real logged question pairs', 'Remove the embedding cache as well'],
+      answer: 2,
+      why: 'Negations barely move an embedding, so near-duplicates can mean the opposite. Actions should bypass the cache, and the threshold should be set from real pairs, not a guess.',
+    },
+    {
+      q: 'A team switches to a new embedding model but keys its embedding cache only by the hash of the chunk text. What happens at the next re-index?',
+      options: ['Every chunk is re-embedded with the new model', 'Old-model vectors are reused next to new-model query vectors, and search quality drops without any error', 'The vector database rejects the old vectors', 'Nothing: embeddings of the same text are identical across models'],
+      answer: 1,
+      why: 'Each model has its own vector space. Without the model name in the key, the cache keeps serving vectors from the old space.',
+    },
+  ],
+  readMore: [
+    { title: 'How does an Embedding Cache work?', url: 'https://outcomeschool.com/blog/how-does-an-embedding-cache-work' },
+    { title: 'How does Semantic Caching work?', url: 'https://outcomeschool.com/blog/how-does-semantic-caching-work' },
+  ],
+});
