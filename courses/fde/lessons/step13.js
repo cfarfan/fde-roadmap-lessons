@@ -1478,6 +1478,141 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'voice-telephony-features',
+  step: 13,
+  title: 'Phone-only features: keypad, outbound calls, voicemail',
+  summary: 'The dental clinics\' agent answers real numbers, takes card digits by keypad, calls patients with reminders inside the rules, and tells a person from a voicemail.',
+  nodes: [
+    { id: 'patient', label: 'Patient', sub: 'on a mobile', kind: 'user', icon: 'mobile', x: 95, y: 110, w: 150 },
+    { id: 'number', label: 'Clinic number', sub: 'on every ad', kind: 'data', tag: 'phone number', icon: 'phone', x: 325, y: 110, w: 170 },
+    { id: 'provider', label: 'Telephony provider', sub: 'owns the number', kind: 'external', tag: 'SIP trunk', icon: 'network', x: 575, y: 110, w: 180 },
+    { id: 'agent', label: 'Voice agent', sub: 'ASR · LLM · TTS', kind: 'agent', icon: 'bot', x: 860, y: 110, w: 160 },
+    { id: 'pay', label: 'Payment service', sub: 'PCI-certified', kind: 'tool', icon: 'card', x: 590, y: 295, w: 180, appear: 2 },
+    { id: 'rules', label: 'Dial rules', sub: 'consent · DNC · hours', kind: 'service', icon: 'shield', x: 855, y: 295, w: 170, appear: 3 },
+    { id: 'list', label: 'Reminder list', sub: '1,500 visits tomorrow', kind: 'data', icon: 'list', x: 855, y: 455, w: 170, appear: 3 },
+    { id: 'amd', label: 'Machine detector', sub: 'listens to the first ≈ 3 s', kind: 'model', tag: 'AMD', icon: 'wave', x: 345, y: 335, w: 180, appear: 4 },
+    { id: 'vm', label: 'Voicemail', sub: 'greeting + beep', kind: 'external', icon: 'inbox', x: 110, y: 465, w: 170, appear: 5 },
+  ],
+  edges: [
+    { id: 'c-n', from: 'patient', to: 'number' },
+    { id: 'n-p', from: 'number', to: 'provider', label: 'SIP' },
+    { id: 'p-a', from: 'provider', to: 'agent', label: 'media stream' },
+    { id: 'p-pay', from: 'provider', to: 'pay', label: 'card digits', appear: 2 },
+    { id: 'pay-a', from: 'pay', to: 'agent', label: 'result', appear: 2 },
+    { id: 'l-r', from: 'list', to: 'rules', label: 'patients', appear: 3 },
+    { id: 'r-a', from: 'rules', to: 'agent', label: 'OK to dial', appear: 3 },
+    { id: 'c-amd', from: 'patient', to: 'amd', label: 'first words', appear: 4 },
+    { id: 'amd-p', from: 'amd', to: 'provider', label: 'verdict', appear: 4 },
+    { id: 'vm-amd', from: 'vm', to: 'amd', label: 'greeting', appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'A patient dials the clinic',
+      text: [
+        'The dental chain wants its agent on the real clinic numbers. A patient dials one. The number lives at a telephony provider, which answers and opens a WebSocket <b>media stream</b> to your agent.',
+        'What reaches you: 8 kHz phone audio in 20 ms chunks, both ways. The SIP and RTP plumbing stays on the provider\'s side.',
+      ],
+      focus: ['patient', 'number', 'provider', 'agent', 'c-n', 'n-p', 'p-a'],
+      flows: [{ edge: 'c-n', label: 'ring' }, { edge: 'n-p', label: 'call', delay: 0.5 }, { edge: 'p-a', label: 'audio', tone: 'info', delay: 1, count: 2 }, { edge: 'p-a', label: 'reply', tone: 'good', reverse: true, delay: 1.8 }],
+      metrics: [{ label: 'Calls / week', value: '9,000' }, { label: 'Audio', value: '8 kHz · 20 ms', tone: 'info' }],
+    },
+    {
+      title: '"Press 2 to pay a bill"',
+      text: [
+        'The agent offers a shortcut: "Tell me what you need, or press 2 to pay a bill." The patient presses 2. That tone is not sent to ASR: the provider detects it and sends a <b>DTMF event</b> on the stream.',
+        'The agent gets a digit as data, not a guess. No "two" vs "too", no kitchen noise.',
+      ],
+      focus: ['patient', 'number', 'provider', 'agent', 'c-n', 'n-p', 'p-a'],
+      flows: [{ edge: 'c-n', label: 'key 2', tone: 'info' }, { edge: 'n-p', label: 'key 2', tone: 'info', delay: 0.5 }, { edge: 'p-a', label: 'event', tone: 'info', delay: 1 }],
+      states: { agent: 'good' },
+      callout: { node: 'agent', text: '{"event":"dtmf","digit":"2"}', below: true },
+      metrics: [{ label: 'Keypad digit', value: 'exact', tone: 'good' }, { label: 'ASR needed', value: 'no', tone: 'info' }],
+    },
+    {
+      title: 'Card digits skip the AI',
+      text: [
+        'The bill is $85. The agent says "Type your card number, then #." For those seconds the provider sends the keypad tones straight to a payment service: <b>secure capture</b>.',
+        'The LLM, the transcript and the recording only see "••••". The agent gets back "paid, card ending 4242". Tell the customer: the AI stays out of card-data audits.',
+      ],
+      focus: ['provider', 'pay', 'agent', 'p-pay', 'pay-a'],
+      flows: [{ edge: 'p-pay', label: '••••', tone: 'info', count: 3 }, { edge: 'pay-a', label: 'paid ✓', tone: 'good', delay: 1.4 }],
+      states: { pay: 'good' },
+      subs: { agent: 'sees: card ending 4242' },
+      metrics: [{ label: 'Bill', value: '$85' }, { label: 'Card digits in transcript', value: '0', tone: 'good' }],
+      takeaway: 'Secrets go by keypad, and keypad digits can bypass the model.',
+    },
+    {
+      title: 'Calling out, inside the rules',
+      text: [
+        'Next, the clinics want reminder calls the day before: 1,500 a day. Before each <b>outbound call</b> a rules check runs: the patient agreed to calls, is not on a do-not-call list, and it is 9 am–8 pm their time.',
+        'Today 120 numbers drop out. Laws differ by country, so the customer\'s legal team signs off on these rules.',
+      ],
+      focus: ['list', 'rules', 'agent', 'l-r', 'r-a'],
+      flows: [{ edge: 'l-r', label: '1,500', count: 2 }, { edge: 'r-a', label: '1,380 OK', tone: 'good', delay: 1 }],
+      states: { rules: 'pulse' },
+      subs: { agent: 'ASR · LLM · TTS', list: '1,500 · 120 blocked' },
+      metrics: [{ label: 'To call', value: '1,500' }, { label: 'Blocked', value: '120', tone: 'warn' }, { label: 'Dialed', value: '1,380', tone: 'good' }],
+    },
+    {
+      title: 'Person or machine? Decide in 3 seconds',
+      text: [
+        'The agent dials and someone picks up. <b>Answering machine detection</b> listens to the first ≈ 3 s. A person says a short "Hello?" and waits. A recording talks for 10 s or more without a pause, then beeps.',
+        'Here: "Hello?", then silence. Human, so the agent speaks right away; a long pause makes people hang up.',
+      ],
+      focus: ['patient', 'number', 'provider', 'agent', 'amd', 'c-n', 'n-p', 'p-a', 'c-amd', 'amd-p'],
+      flows: [{ edge: 'p-a', label: 'dial', reverse: true }, { edge: 'n-p', reverse: true, delay: 0.4 }, { edge: 'c-n', reverse: true, delay: 0.8 }, { edge: 'c-amd', label: '"Hello?"', tone: 'info', delay: 1.4 }, { edge: 'amd-p', label: 'human', tone: 'good', delay: 2 }],
+      states: { patient: 'good', amd: 'good' },
+      subs: { amd: 'short "Hello?" + pause' },
+      metrics: [{ label: 'Decision', value: '≈ 3 s', tone: 'info' }, { label: 'Verdict', value: 'human', tone: 'good' }],
+    },
+    {
+      title: 'Machine: wait for the beep, keep it short',
+      text: [
+        'About 1 call in 3 reaches voicemail. Talking over the greeting cuts the message, so the detector waits for the <b>beep</b>, then the agent leaves a 15-second message.',
+        'Anyone in the house may hear it: the time of the visit and a callback number, never the treatment.',
+      ],
+      focus: ['vm', 'amd', 'provider', 'vm-amd', 'amd-p'],
+      flows: [{ edge: 'vm-amd', label: 'greeting', tone: 'info' }, { edge: 'amd-p', label: 'machine', tone: 'warn', delay: 0.8 }, { edge: 'vm-amd', label: 'message', tone: 'good', reverse: true, delay: 1.6 }],
+      states: { amd: 'warn', vm: 'good' },
+      subs: { amd: '12 s greeting + beep', vm: '"Visit tomorrow 10:30, call us"' },
+      metrics: [{ label: 'Voicemail', value: '≈ 1 in 3', tone: 'info' }, { label: 'Message', value: '15 s' }],
+    },
+    {
+      title: 'One agent, every phone feature',
+      text: [
+        'Together: inbound calls arrive as a media stream, the keypad carries menus and card digits, reminders respect consent and hours, and voicemail gets a short, private message.',
+        'A month in, the clinics see no-shows drop from about 14% to 9%. That number, not the AI, is what you report to the customer.',
+      ],
+      focus: ['provider', 'agent', 'pay', 'rules', 'amd', 'vm', 'p-a', 'pay-a', 'r-a', 'amd-p', 'vm-amd'],
+      flows: [{ edge: 'p-a', label: 'audio', tone: 'info' }, { edge: 'pay-a', label: 'paid ✓', tone: 'good', delay: 0.4 }, { edge: 'r-a', label: 'dial', tone: 'good', delay: 0.8 }, { edge: 'vm-amd', label: 'message', tone: 'good', reverse: true, delay: 1.2 }],
+      states: { agent: 'good', pay: 'good', rules: 'good', amd: 'good', vm: 'good' },
+      metrics: [{ label: 'No-shows', value: '14% → 9%', tone: 'good' }, { label: 'Reminders dialed / day', value: '1,380', tone: 'info' }],
+      takeaway: 'Phones bring their own toolkit: a media stream in, DTMF for secrets, rules before dialing, AMD before speaking.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A utility\'s voice agent must check a caller\'s 6-digit account PIN. What should the FDE recommend?',
+      options: ['Ask the caller to say it; modern ASR is accurate enough', 'Have the caller type it on the keypad and send the digits to the verification service, outside the transcript', 'Ask the caller to say it twice and compare', 'Have the LLM read the PIN back to confirm it'],
+      answer: 1,
+      why: 'Keypad digits arrive exact, and they can be routed around the model so secrets never land in transcripts, recordings or prompts.',
+    },
+    {
+      q: 'A gym\'s agent calls 800 members about renewals. On many calls its pitch starts over a voicemail greeting and the saved message is cut off. What fixes it?',
+      options: ['Always wait 10 s before speaking, on every call', 'Shorten the pitch to 5 seconds', 'Detect person vs machine in the first seconds; on a machine, wait for the beep before speaking', 'Only call members who have no voicemail'],
+      answer: 2,
+      why: 'Answering machine detection lets the agent talk at once to people and leave a clean message after the beep on machines. A fixed long wait makes real people hang up.',
+    },
+  ],
+  readMore: [
+    { title: 'How does a voice AI agent answer a phone call?', url: 'https://outcomeschool.com/blog/phone-calls-in-voice-agents' },
+    { title: 'How does DTMF keypad input work in a voice agent?', url: 'https://outcomeschool.com/blog/dtmf-in-voice-agents' },
+    { title: 'How does an outbound calling voice agent work?', url: 'https://outcomeschool.com/blog/outbound-calling-voice-agent' },
+    { title: 'How does voicemail and answering machine detection work?', url: 'https://outcomeschool.com/blog/answering-machine-detection' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'voice-eval-debug',
   step: 13,
   title: 'Prove the voice agent works, then fix the bad call',
