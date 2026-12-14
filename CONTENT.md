@@ -79,7 +79,7 @@ from the browser's languages. Plural strings may use every form `Intl.PluralRule
 
 A translation holds text only, never structure. Get the English source of a file, in exactly the shape its
 translation uses, with `node scripts/i18n.js fde source step05` (or `fde source roadmap`), translate the values, and keep
-every key, id, list length, `null` and HTML tag. Anything missing falls back to English.
+every key, id, list length, `null` and HTML tag. Anything missing falls back to English; a lesson with no translation at all is a checker warning, not an error, so new lessons can ship before their translations.
 
 When you change an English lesson, update its translations too, then run:
 

@@ -92,7 +92,10 @@ for (const lang of langs) {
     if (!run(f + '.js')) continue;
     const added = Object.keys(I.lessons).filter(k => !before.has(k));
     for (const k of added) if (!ls.some(l => l.id === k)) err(`${f}.js: lesson ${k} does not belong to this file`);
-    for (const l of ls) compare(I.extractLesson(l), I.lessons[l.id], `${f}/${l.id}`, err, warn);
+    for (const l of ls) {
+      if (!(l.id in I.lessons)) { warn(`${f}/${l.id}: not translated yet (shows in English)`); continue; }
+      compare(I.extractLesson(l), I.lessons[l.id], `${f}/${l.id}`, err, warn);
+    }
   }
   // interface strings
   const ui = I.ui[lang] || {}, en = I.ui.en || {};
