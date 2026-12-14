@@ -9,8 +9,6 @@ window.COURSE = {
   id: 'fde',
   stepFiles: 15,                                  // lessons/step00.js .. step14.js
   translations: ['es', 'pt-BR', 'de', 'fr', 'it', 'nl', 'pl', 'tr', 'id', 'vi', 'el', 'uk', 'ru', 'ja'],      // folders in i18n/; other languages fall back to English text
-  // landing page
-  badge: 'FDE',                                   // the word on the block in the hero picture
-  art: [['user', 'kind.customer'], ['bot', 'kind.agent'], ['sparkles', 'kind.model'], ['database', 'kind.data']], // [icon, label key]
+  color: '#f7e52a',                               // the course's color: course home stripe, sidebar mark, its card on the hub
   stepIcons: ['briefcase', 'brain', 'sparkles', 'scale', 'edit', 'search', 'bot', 'code', 'gauge', 'shield', 'clock', 'wrench', 'server', 'mic', 'target'],
 };

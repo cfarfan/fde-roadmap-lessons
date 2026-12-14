@@ -105,10 +105,10 @@ Set the target in `courses/index.js` (`issues: '<repo>/issues/new'`); leave it o
 A course is a folder under `courses/`; the engine, themes, icons and shared interface strings are reused as they are.
 
 1. Create `courses/<id>/` (short, kebab-case, e.g. `crypto`) with:
-   - `course.js`: `window.COURSE = { id, stepFiles, translations, badge, art, stepIcons }`. `stepFiles` is the number
-     of lesson files (`lessons/step00.js` …). `badge` is the short word on the block in the landing picture, `art`
-     lists up to four `[icon, label key]` boxes for that picture, and `stepIcons` gives one icon per step (names from
-     `icons.js`). Copy `courses/fde/course.js` and change the values.
+   - `course.js`: `window.COURSE = { id, stepFiles, translations, color, stepIcons }`. `stepFiles` is the number
+     of lesson files (`lessons/step00.js` …). `color` is the course's own color (the stripe on the course home, the
+     sidebar mark, and its card on the hub at https://cfarfan.github.io/), and `stepIcons` gives one icon per step
+     (names from `icons.js`, shown on the step cards of the course home). Copy `courses/fde/course.js` and change the values.
    - `ui.js`: the course's text in every language: `site.title` (use `{site}` for the site name), `brand.sub`,
      `roadmap.name` and the `land.*` landing copy. Copy `courses/fde/ui.js`.
    - `roadmap.js`: `window.ROADMAP = { source, steps: [{ number, id: 'step-N', phase, title, intro: [...], links:
