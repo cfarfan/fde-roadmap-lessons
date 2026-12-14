@@ -344,6 +344,129 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'voice-pauses-unfinished-input',
+  step: 13,
+  title: 'Pauses and unfinished input: don\'t cut the caller off',
+  summary: 'Callers stop to think or read a number in chunks; learn when silence means "done" and when it means "still going".',
+  nodes: [
+    { id: 's1', label: 'Part 1', sub: '"Um… let me find it…"', kind: 'user', tag: 'caller says', icon: 'mic', x: 150, y: 105, w: 200 },
+    { id: 's2', label: 'Part 2', sub: '"…OK, it\'s—" (talked over)', kind: 'user', tag: 'caller says', icon: 'mic', x: 470, y: 105, w: 200 },
+    { id: 's3', label: 'Part 3', sub: '"0142."', kind: 'user', tag: 'caller says', icon: 'mic', x: 790, y: 105, w: 200, appear: 4 },
+    { id: 'd1', label: 'Gap 1: reply?', sub: '> 2 s quiet → reply', kind: 'agent', tag: 'decision', icon: 'clock', x: 310, y: 290, w: 210 },
+    { id: 'd2', label: 'Gap 2: reply?', sub: '6 of 10 digits → wait', kind: 'agent', tag: 'decision', icon: 'clock', x: 630, y: 290, w: 210, appear: 4 },
+    { id: 'agent', label: 'Agent voice', sub: '"Sorry, I didn\'t catch that."', kind: 'agent', icon: 'speaker', x: 830, y: 440, w: 210 },
+    { id: 'noise', label: 'Street noise', sub: 'speakerphone by a road', kind: 'external', icon: 'wave', x: 140, y: 440, w: 190, appear: 1, hide: 2 },
+    { id: 'rule', label: 'Endpointing rules', sub: 'filler at the end → no reply at 2 s', kind: 'note', x: 260, y: 450, w: 340, appear: 2 },
+  ],
+  edges: [
+    { id: 'g1', from: 's1', to: 's2', label: '3.5 s quiet' },
+    { id: 'g2', from: 's2', to: 's3', label: '2.2 s quiet', appear: 4 },
+    { id: 's1-d1', from: 's1', to: 'd1', label: 'silence', dashed: true },
+    { id: 's2-d2', from: 's2', to: 'd2', label: 'silence', dashed: true, appear: 4 },
+    { id: 'd1-a', from: 'd1', to: 'agent', label: 'reply', hide: 4 },
+    { id: 's3-a', from: 's3', to: 'agent', label: 'complete', appear: 4 },
+    { id: 'n-d1', from: 'noise', to: 'd1', appear: 1 },
+  ],
+  steps: [
+    {
+      title: 'Why the agent still cuts in',
+      text: [
+        'Back on the utility\'s billing line: the turn detector brought cut-offs down to 2%, about 100 calls a day. You listen to 40 of them. Most are callers updating their phone number or email.',
+        'Every wait still ends on a fixed <b>silence threshold</b>: at most 2 s of quiet, then the agent talks. "Um… let me find it…" plus 3.5 s of searching loses the turn.',
+      ],
+      focus: ['s1', 's2', 'd1', 'agent', 'g1', 's1-d1', 'd1-a'],
+      flows: [{ edge: 's1-d1', label: '2 s quiet', tone: 'warn' }, { edge: 'd1-a', label: 'reply', tone: 'bad', delay: 0.9 }],
+      states: { d1: 'bad', agent: 'bad', s2: 'bad' },
+      metrics: [{ label: 'Calls cut off', value: '2% ≈ 100 / day', tone: 'bad' }],
+    },
+    {
+      title: 'A noisy line makes it worse',
+      text: [
+        'Some callers are on speakerphone next to a busy road. To keep traffic from counting as speech, the voice detector\'s <b>sensitivity</b> was turned down.',
+        'Now a soft "hmm…" falls under it and counts as silence, so the 2 s clock starts early. On these calls cut-offs happen about three times as often.',
+      ],
+      focus: ['noise', 's1', 'd1', 'n-d1', 's1-d1'],
+      flows: [{ edge: 'n-d1', label: 'traffic', tone: 'bad' }, { edge: 's1-d1', label: '"hmm" = quiet', tone: 'warn', delay: 0.6 }],
+      states: { noise: 'warn', d1: 'bad' },
+      subs: { s1: '"Um… hmm… let me find it…"', d1: 'soft "hmm" heard as silence' },
+      metrics: [{ label: 'Cut-offs on noisy calls', value: '≈ 3× quiet calls', tone: 'bad' }],
+    },
+    {
+      title: '"Um" means "I\'m still talking"',
+      text: [
+        '"Um", "let me check", "hold on" are <b>filler words</b>: the caller is holding the turn, not handing it over. When the transcript ends in one, the 2 s rule does not apply: the agent keeps listening.',
+        'Check that your speech-to-text keeps fillers; some models drop them by default, and then this rule never fires.',
+      ],
+      focus: ['s1', 's2', 'd1', 'rule', 'g1', 's1-d1'],
+      flows: [{ edge: 's1-d1', label: 'um…', tone: 'good' }, { edge: 'g1', label: 'still talking', tone: 'good', delay: 0.7 }],
+      states: { d1: 'good', s2: 'good' },
+      subs: { s1: '"Um… let me find it…"', s2: '"…OK, here it is."', d1: 'filler → keep listening', agent: '(silent, listening)' },
+      metrics: [{ label: 'Reply after a filler', value: '2 s → not yet', tone: 'good' }],
+      takeaway: 'A filler at the end of a sentence is a "wait", not a "your turn".',
+    },
+    {
+      title: 'A long silence gets a nudge, not a takeover',
+      text: [
+        'Sometimes the search takes 7 seconds. At 6 s of quiet the agent plays a <b>soft prompt</b>: "Take your time, I\'m here." It asks nothing new and changes no topic, so the caller simply carries on.',
+        'Only after a second, longer silence does it ask "Are you still there?"',
+      ],
+      focus: ['s1', 'd1', 'agent', 'rule', 's1-d1', 'd1-a'],
+      flows: [{ edge: 's1-d1', label: '6 s quiet', tone: 'info' }, { edge: 'd1-a', label: 'nudge', tone: 'good', delay: 0.9 }],
+      states: { d1: 'good', agent: 'good' },
+      labels: { g1: '7 s quiet', 'd1-a': 'soft prompt' },
+      subs: { s2: '"Found it! It\'s…"', d1: '6 s quiet → soft prompt', agent: '"Take your time, I\'m here."', rule: 'filler → keep listening · 6 s quiet → soft prompt' },
+      metrics: [{ label: 'Nudge after', value: '6 s', tone: 'info' }],
+    },
+    {
+      title: 'Phone numbers arrive in chunks',
+      text: [
+        'The caller reads the new number off a screen: "415…" (2.5 s) "555…" (2.2 s) "0142." Each chunk sounds finished on its own.',
+        'But the agent asked for a US number, so it knows the <b>expected format</b>: 10 digits. With 3 or 6 it keeps listening; at 10 it replies.',
+      ],
+      focus: ['s1', 's2', 's3', 'd1', 'd2', 'agent', 'rule', 'g1', 'g2', 's1-d1', 's2-d2', 's3-a'],
+      flows: [{ edge: 'g1', label: '415' }, { edge: 'g2', label: '555', delay: 0.6 }, { edge: 's3-a', label: '10 / 10', tone: 'good', delay: 1.2 }],
+      states: { d1: 'good', d2: 'good', agent: 'good' },
+      labels: { g1: '2.5 s quiet', g2: '2.2 s quiet' },
+      subs: { s1: '"It\'s 415…"', s2: '"555…"', d1: '3 of 10 digits → wait', agent: '"415-555-0142, right?"', rule: 'filler → keep listening · 6 s quiet → soft prompt · format not complete → wait' },
+      metrics: [{ label: 'Digits heard', value: '10 / 10', tone: 'good' }],
+    },
+    {
+      title: 'Spelled emails: wait for the whole shape',
+      text: [
+        'Email works the same way. "j, o, n… at…" has no domain yet, and "gmail… dot…" has no ending. The agent waits through every pause until it has name, @ and ending.',
+        'Then it does a <b>read-back</b>: it spells the address out so the caller can fix a wrong letter before it is saved.',
+      ],
+      focus: ['s1', 's2', 's3', 'd1', 'd2', 'agent', 'rule', 'g1', 'g2', 's1-d1', 's2-d2', 's3-a'],
+      flows: [{ edge: 's1-d1', label: 'wait', tone: 'good' }, { edge: 's2-d2', label: 'wait', tone: 'good', delay: 0.5 }, { edge: 's3-a', label: 'read back', tone: 'good', delay: 1.1 }],
+      states: { s1: 'good', s2: 'good', s3: 'good', d1: 'good', d2: 'good', agent: 'good' },
+      labels: { g1: '2.4 s quiet', g2: '3 s quiet' },
+      subs: { s1: '"j, o, n… at…"', s2: '"gmail… dot…"', s3: '"com."', d1: 'no domain yet → wait', d2: 'no ending yet → wait', agent: '"j-o-n at gmail.com?"' },
+      metrics: [{ label: 'Calls cut off', value: '2% → ≈ 0.5%', tone: 'good' }],
+      takeaway: 'Silence is a hint, not a verdict: fillers hold the turn, the expected format says when input is done, long pauses get a gentle nudge.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A pharmacy agent asks for a 7-digit prescription number. The caller says "48… 21…" and goes quiet for 2.5 s while reading the label. What should the agent do?',
+      options: ['Reply "Sorry, that number is too short"', 'Lower the silence threshold so it reacts faster', 'Keep listening: it has 4 of 7 digits, so the input is not finished', 'Ask the caller to start again, more slowly'],
+      answer: 2,
+      why: 'When you know the expected format, an incomplete value means the caller is not done, however long the pause.',
+    },
+    {
+      q: 'A caller says "Hmm, let me grab my card…" and is silent for 8 seconds. What should the agent do at about 6 seconds?',
+      options: ['Stay silent for as long as it takes', 'Say "Take your time, I\'m here" and keep listening', 'Hang up: the line has probably dropped', 'Ask the next question to keep the call moving'],
+      answer: 1,
+      why: 'A soft prompt reassures the caller that the line is alive without taking the turn away from them.',
+    },
+  ],
+  readMore: [
+    { title: 'Why does a voice agent cut people off mid-sentence?', url: 'https://outcomeschool.com/blog/voice-agents-cutting-users-off' },
+    { title: 'How does a voice agent handle long pauses when the user is thinking?', url: 'https://outcomeschool.com/blog/long-pauses-in-voice-agents' },
+    { title: 'How does a voice agent know a phone number or email is not finished yet?', url: 'https://outcomeschool.com/blog/unfinished-input-in-voice-agents' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'voice-hide-latency',
   step: 13,
   title: 'Hiding latency: chunking, streaming TTS, fillers',
