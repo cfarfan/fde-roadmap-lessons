@@ -470,6 +470,139 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'epochs-batches-iterations',
+  step: 1,
+  title: 'Epochs, batches and iterations',
+  summary: 'A support team fine-tunes a ticket classifier: watch 10,000 tickets go through in batches, the counters tick, and the loss fall, then learn when to stop.',
+  nodes: [
+    { id: 'cfg', label: 'Job config', sub: 'n_epochs: 6 · batch_size: 100', kind: 'note', x: 135, y: 95, w: 210 },
+    { id: 'data', label: 'Tickets', sub: '10,000 labeled · 5 queues', kind: 'data', icon: 'ticket', x: 100, y: 270, w: 150 },
+    { id: 'batch', label: 'Batch', sub: '100 tickets', kind: 'data', icon: 'layers', x: 340, y: 270, w: 150, appear: 1 },
+    { id: 'model', label: 'Classifier', sub: '0 updates so far', kind: 'model', icon: 'brain', x: 590, y: 270, w: 150, appear: 2 },
+    { id: 'log', label: 'Training log', sub: 'epoch 0 · step 0', kind: 'metric', icon: 'chart', x: 845, y: 270, w: 170, appear: 2 },
+    { id: 'gpu', label: 'GPU memory', sub: '24 GB', kind: 'infra', icon: 'gpu', x: 340, y: 450, w: 160, appear: 4 },
+    { id: 'val', label: 'Validation set', sub: '1,500 held-out tickets', kind: 'data', icon: 'eye', x: 845, y: 450, w: 180, appear: 5 },
+  ],
+  edges: [
+    { id: 'd-b', from: 'data', to: 'batch', appear: 1 },
+    { id: 'b-m', from: 'batch', to: 'model', label: '1 update', appear: 2 },
+    { id: 'm-l', from: 'model', to: 'log', label: 'loss', appear: 2 },
+    { id: 'g-b', from: 'gpu', to: 'batch', label: 'must fit', dashed: true, appear: 4 },
+    { id: 'v-l', from: 'val', to: 'log', label: 'val loss', appear: 5 },
+  ],
+  steps: [
+    {
+      title: '"What do these two numbers mean?"',
+      text: [
+        'A support team gives you 10,000 tickets, each labeled with the right queue (billing, bugs, refunds…), and wants a classifier fine-tuned on them. The job config asks for two settings before anything runs.',
+        'Settings you choose rather than the model learns are <b>hyperparameters</b>. These two decide how the data is fed to the gradient-descent loop you just saw.',
+      ],
+      focus: ['cfg', 'data'],
+      states: { cfg: 'pulse' },
+      metrics: [{ label: 'Tickets', value: '10,000' }, { label: 'Batch size', value: '100', tone: 'info' }, { label: 'Epochs', value: '6', tone: 'info' }],
+      takeaway: 'Two dials control how the data reaches the model.',
+    },
+    {
+      title: 'Slice the data into batches',
+      text: [
+        'The tickets are shuffled and cut into chunks of 100. The <b>batch size</b> is how many examples the model looks at before it changes its weights.',
+        '10,000 ÷ 100 = 100 batches. The model never sees all 10,000 at once.',
+      ],
+      focus: ['data', 'batch', 'd-b'],
+      flows: [{ edge: 'd-b', label: '100', count: 3 }],
+      subs: { data: '10,000 → 100 batches', batch: 'tickets 1–100' },
+      metrics: [{ label: 'Batches', value: '100', tone: 'info' }],
+    },
+    {
+      title: 'One batch, one update',
+      text: [
+        'The first batch goes through: 100 predictions, the average loss, one gradient, one nudge to the weights. That single update is an <b>iteration</b> (logs often call it a "step").',
+        'The log writes its first line. A guess among 5 queues starts at a loss of about 1.61.',
+      ],
+      focus: ['batch', 'model', 'log', 'b-m', 'm-l'],
+      flows: [{ edge: 'b-m', label: 'batch 1' }, { edge: 'm-l', label: '1.61', tone: 'bad', delay: 0.8 }],
+      subs: { model: '1 update so far', log: 'epoch 1 · step 1/100' },
+      states: { log: 'bad' },
+      metrics: [{ label: 'Iteration', value: '1 / 100' }, { label: 'Loss', value: '1.61', tone: 'bad' }],
+      takeaway: 'Iteration = one batch in, one weight update out.',
+    },
+    {
+      title: 'Watch the counters tick',
+      text: [
+        'Batch 2, batch 3… batch 100. Every ticket has now been used exactly once: that full pass is one <b>epoch</b>. The loss has dropped from 1.61 to 0.62.',
+        'Next epoch, the tickets are reshuffled and sliced again. Most logs keep counting steps (101, 102…), so 6 epochs end at step 600.',
+      ],
+      focus: ['data', 'batch', 'model', 'log', 'd-b', 'b-m', 'm-l'],
+      flows: [
+        { edge: 'd-b', count: 3, duration: 1.2 },
+        { edge: 'b-m', count: 3, duration: 1.2, delay: 0.4 },
+        { edge: 'm-l', tone: 'good', count: 3, duration: 1.2, delay: 0.8 },
+      ],
+      subs: { batch: 'tickets 9,901–10,000', model: '100 updates so far', log: 'epoch 1 done · loss 0.62' },
+      states: { log: 'good' },
+      metrics: [{ label: 'Iteration', value: '100 / 100' }, { label: 'Epoch', value: '1 / 6' }, { label: 'Loss', value: '1.61 → 0.62', tone: 'good' }],
+      takeaway: 'Epoch = every example seen once. Iterations per epoch = examples ÷ batch size.',
+    },
+    {
+      title: 'Bigger or smaller batches?',
+      text: [
+        'The whole batch must sit in <b>GPU memory</b> at once. Batch 1,000: only 10 smooth updates per epoch, but it may not fit. Batch 10: fits easily, 1,000 updates per epoch, but each is based on just 10 tickets, so the loss zigzags.',
+        '100 is the middle ground here.',
+      ],
+      focus: ['gpu', 'batch', 'g-b'],
+      flows: [{ edge: 'g-b', tone: 'warn', count: 2 }],
+      states: { gpu: 'warn' },
+      subs: { gpu: '24 GB · batch 100 fits' },
+      metrics: [{ label: 'Batch 10', value: '1,000 noisy steps', tone: 'warn' }, { label: 'Batch 100', value: '100 steps', tone: 'good' }, { label: 'Batch 1,000', value: 'out of memory', tone: 'bad' }],
+      takeaway: 'Bigger batch: smoother, fewer updates, more memory.',
+    },
+    {
+      title: 'More epochs is not always better',
+      text: [
+        'After each epoch the model also scores 1,500 held-out tickets, the validation set from the split lesson. Training loss keeps falling to 0.09 by epoch 6. Validation loss bottoms out at 0.52 in epoch 3, then climbs to 0.68.',
+        'From epoch 4 on, the model is memorizing tickets: <b>overfitting</b>.',
+      ],
+      focus: ['model', 'log', 'val', 'm-l', 'v-l'],
+      flows: [{ edge: 'm-l', label: 'train 0.09', tone: 'good' }, { edge: 'v-l', label: 'val 0.68', tone: 'bad', delay: 0.6 }],
+      subs: { model: '600 updates · epoch 6', log: 'best val: epoch 3' },
+      states: { val: 'bad', log: 'warn' },
+      metrics: [{ label: 'Train loss', value: '0.62 → 0.09', tone: 'good' }, { label: 'Val loss', value: '0.52 → 0.68', tone: 'bad' }, { label: 'Best epoch', value: '3', tone: 'good' }],
+      takeaway: 'Train loss down, validation loss up: you have trained too long.',
+    },
+    {
+      title: 'Reading the log for the customer',
+      text: [
+        'The customer is thrilled by "loss 0.09". You point at the validation column instead and set <code>n_epochs: 3</code>: 300 iterations instead of 600, half the GPU bill, and a model that generalizes better.',
+        'Or keep the 6 epochs and save a <b>checkpoint</b> after each one, then ship epoch 3.',
+      ],
+      focus: ['cfg', 'log', 'val', 'model'],
+      subs: { cfg: 'n_epochs: 3 · batch_size: 100', model: '300 updates · epoch 3', log: 'epoch 3 · train 0.30 · val 0.52' },
+      states: { cfg: 'good', model: 'good', log: 'good', val: 'good' },
+      callout: { node: 'log', text: 'epoch 3 · step 300 · train_loss 0.30 · val_loss 0.52', below: false },
+      metrics: [{ label: 'Iterations', value: '600 → 300', tone: 'good' }, { label: 'Val loss', value: '0.52', tone: 'good' }],
+      takeaway: 'In a training log, read validation loss per epoch, not the last training loss.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A fine-tuning job has 24,000 examples, batch size 32 and 3 epochs. The log shows "step 1500". Where is training?',
+      options: ['Near the end of epoch 3', 'Just finished epoch 2', 'Epoch 1 is not finished yet', 'It is already done'],
+      answer: 1,
+      why: '24,000 ÷ 32 = 750 iterations per epoch, so step 1,500 is the end of epoch 2. Total is 2,250 steps.',
+    },
+    {
+      q: 'A job crashes with "CUDA out of memory" on the first step. What is the cheapest first fix?',
+      options: ['Lower the number of epochs', 'Add more training data', 'Raise the learning rate', 'Lower the batch size'],
+      answer: 3,
+      why: 'Memory use grows with how many examples are processed at once. Epochs change how long training runs, not how much has to fit in memory.',
+    },
+  ],
+  readMore: [
+    { title: 'Epoch, Batch, Batch Size, Iteration', url: 'https://www.youtube.com/watch?v=NFLlXE-6vno' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'activation-functions-softmax',
   step: 1,
   title: 'Activation functions and softmax',
