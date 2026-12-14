@@ -148,6 +148,144 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'bpe-tokenization',
+  step: 2,
+  title: 'How text becomes tokens: Byte Pair Encoding',
+  summary: 'Watch a tokenizer learn "delayed" one merge at a time, then see why names, code and other languages cost more tokens.',
+  nodes: [
+    { id: 'corpus', label: 'Training text', sub: 'billions of words, read as raw bytes', kind: 'data', icon: 'book', x: 120, y: 100, w: 190 },
+    { id: 'counter', label: 'Pair counter', sub: 'waiting for text', kind: 'service', icon: 'sum', x: 470, y: 100, w: 200, appear: 1 },
+    { id: 'merge', label: 'Merge step', sub: 'no merges yet', kind: 'service', icon: 'merge', x: 470, y: 275, w: 200, appear: 2 },
+    { id: 'vocab', label: 'Vocabulary', sub: '256 tokens, one per byte', kind: 'data', icon: 'list', x: 820, y: 100, w: 220 },
+    { id: 'word', label: '"delayed"', sub: 'd · e · l · a · y · e · d = 7 tokens', kind: 'data', icon: 'token', tag: 'one word', x: 820, y: 275, w: 220 },
+    { id: 'msg', label: 'Input text', sub: '"Your flight to Denver has been delayed 2 hours."', kind: 'app', icon: 'chat', tag: 'example', x: 120, y: 450, w: 200, appear: 4 },
+    { id: 'tok', label: 'Tokenizer', sub: 'replays the 100k merges', kind: 'service', icon: 'scissors', x: 470, y: 450, w: 200, appear: 4 },
+    { id: 'bill', label: 'Token count', sub: '10 tokens', kind: 'metric', icon: 'receipt', x: 820, y: 450, w: 220, appear: 4 },
+  ],
+  edges: [
+    { id: 'c-w', from: 'corpus', to: 'word', label: 'one word', hide: 1 },
+    { id: 'c-k', from: 'corpus', to: 'counter', label: 'count', appear: 1 },
+    { id: 'k-m', from: 'counter', to: 'merge', label: 'top pair', appear: 2 },
+    { id: 'm-v', from: 'merge', to: 'vocab', label: 'new token', appear: 2 },
+    { id: 'm-w', from: 'merge', to: 'word', label: 'apply', appear: 2 },
+    { id: 'm-c', from: 'merge', to: 'corpus', label: 'rewrite', dashed: true, appear: 3 },
+    { id: 'm-t', from: 'msg', to: 'tok', label: 'text', appear: 4 },
+    { id: 't-b', from: 'tok', to: 'bill', label: 'token IDs', appear: 4 },
+  ],
+  steps: [
+    {
+      title: 'Start with 256 tiny pieces',
+      text: [
+        'Your airline support bot will write "delayed" thousands of times a day. Before any model is trained, someone builds its tokenizer from a huge pile of text.',
+        'It starts from <b>bytes</b>: 256 possible values that can spell any character in any language. At this point "delayed" is 7 tokens, one per letter.',
+      ],
+      focus: ['corpus', 'vocab', 'word', 'c-w'],
+      flows: [{ edge: 'c-w', label: 'delayed' }],
+      metrics: [{ label: 'Vocabulary', value: '256' }, { label: '"delayed"', value: '7 tokens', tone: 'warn' }],
+    },
+    {
+      title: 'Count every pair of neighbors',
+      text: [
+        'The algorithm is called <b>Byte Pair Encoding</b> (BPE). It scans all the text and counts every pair of tokens that sit side by side.',
+        '"t" followed by "h" shows up 52 million times, "e" + "d" 31 million, "a" + "y" 9 million. Frequent pairs are the ones worth a token of their own.',
+      ],
+      focus: ['corpus', 'counter', 'c-k'],
+      flows: [{ edge: 'c-k', label: 'pairs', count: 3 }],
+      subs: { counter: 't+h 52M · e+d 31M · a+y 9M · …' },
+      states: { counter: 'pulse' },
+      metrics: [{ label: 'Top pair', value: 't + h', tone: 'info' }, { label: 'Seen', value: '52M times' }],
+    },
+    {
+      title: 'Merge the winner into a new token',
+      text: [
+        'The top pair becomes one new token: <b>merge</b> #1 is "t" + "h" → "th", token number 256. A few merges later, "e" + "d" → "ed" wins too.',
+        'Each merge is written down as a rule and added to the vocabulary. Apply them to "delayed" and it shrinks from 7 tokens to 6.',
+      ],
+      focus: ['counter', 'merge', 'vocab', 'word', 'k-m', 'm-v', 'm-w'],
+      flows: [{ edge: 'k-m', label: 'e+d' }, { edge: 'm-v', label: 'ed', tone: 'good', delay: 0.8 }, { edge: 'm-w', label: 'ed', tone: 'good', delay: 0.8 }],
+      subs: { merge: 'rule #12: e + d → ed', vocab: '268 tokens', word: 'd · e · l · a · y · ed = 6 tokens' },
+      metrics: [{ label: 'Vocabulary', value: '268' }, { label: '"delayed"', value: '6 tokens', tone: 'warn' }],
+      takeaway: 'A token is just a merged pair of smaller tokens.',
+    },
+    {
+      title: 'Repeat until the vocabulary is full',
+      text: [
+        'Rewrite the text with the new token, count pairs again, merge again. "a" + "y" → "ay", then "del", then "ayed", and finally "delayed" becomes one token.',
+        'The loop stops at a chosen <b>vocabulary size</b>, around 100,000 tokens for many modern models. Common words end up whole; rare ones stay in pieces.',
+      ],
+      focus: ['corpus', 'counter', 'merge', 'vocab', 'word', 'm-c', 'c-k', 'k-m', 'm-v', 'm-w'],
+      flows: [
+        { edge: 'm-c', tone: 'info' }, { edge: 'c-k', delay: 0.6 }, { edge: 'k-m', delay: 1.2 },
+        { edge: 'm-v', label: 'delayed', tone: 'good', delay: 1.8 }, { edge: 'm-w', tone: 'good', delay: 1.8 },
+      ],
+      subs: { counter: 'del+ayed 4M · …', merge: 'rule #4,812: del + ayed → delayed', vocab: '100,000 tokens: full', word: 'delayed = 1 token' },
+      states: { word: 'good', vocab: 'good' },
+      metrics: [{ label: 'Merges', value: '99,744' }, { label: 'Vocabulary', value: '100k', tone: 'good' }, { label: '"delayed"', value: '1 token', tone: 'good' }],
+      takeaway: 'BPE = count pairs, merge the top one, repeat until the vocabulary is full.',
+    },
+    {
+      title: 'Common English is cheap, codes are not',
+      text: [
+        'Now the bot\'s real reply goes through the finished tokenizer. 47 characters become 10 tokens, about 4.7 characters each. For English, <b>≈ 4 characters per token</b> is the rule of thumb for estimating cost.',
+        'Rare strings fare worse: the booking code K7Q2LM, a passenger\'s surname or a line of JSON split into many small pieces.',
+      ],
+      focus: ['msg', 'tok', 'bill', 'm-t', 't-b'],
+      flows: [{ edge: 'm-t', label: '47 chars' }, { edge: 't-b', label: '10 IDs', tone: 'good', delay: 0.8 }],
+      subs: { tok: 'Your · flight · to · Denver · has · been · delayed · 2 · hours · .' },
+      callout: { node: 'tok', text: 'K7Q2LM → K · 7 · Q · 2 · LM (5 tokens for 6 chars)', below: false },
+      metrics: [{ label: 'English', value: '10 tokens', tone: 'good' }, { label: 'Ratio', value: '4.7 chars / token' }],
+    },
+    {
+      title: '"Why is our Greek bill higher?"',
+      text: [
+        'The airline launches the bot in Athens. The same message in Greek comes out around 25 tokens, because the training text had far less Greek, so fewer Greek merges were learned.',
+        'Tokens per word is called <b>fertility</b>. Higher fertility means higher cost, slower replies and a context window that fills faster, for the very same conversation.',
+      ],
+      focus: ['msg', 'tok', 'bill', 'm-t', 't-b'],
+      flows: [{ edge: 'm-t', label: 'Greek' }, { edge: 't-b', label: '25 IDs', tone: 'bad', delay: 0.8, count: 2 }],
+      subs: { msg: '"Η πτήση σας για Ντένβερ καθυστερεί 2 ώρες."', tok: 'many 1–2 letter pieces', bill: '≈ 25 tokens (English: 10)' },
+      labels: { 'm-t': 'Greek text' },
+      states: { bill: 'bad', msg: 'warn' },
+      metrics: [{ label: 'English', value: '10 tokens', tone: 'good' }, { label: 'Greek', value: '≈ 25 tokens', tone: 'bad' }, { label: 'Cost & latency', value: '≈ 2.5×', tone: 'bad' }],
+      takeaway: 'Budget per language: measure tokens on real customer text, not English samples.',
+    },
+    {
+      title: 'Why models are bad at counting letters',
+      text: [
+        'Ask "How many r\'s in strawberry?" and a model may say 2. It never saw letters: it saw 3 <b>token IDs</b>, "str", "aw", "berry", each just a number.',
+        'Spelling, counting characters and reversing strings fight the tokenizer. Do them in code, or give the model a tool.',
+      ],
+      focus: ['msg', 'tok', 'bill', 'm-t', 't-b'],
+      flows: [{ edge: 'm-t', label: 'strawberry' }, { edge: 't-b', label: 'str·aw·berry', tone: 'warn', delay: 0.8 }],
+      subs: { msg: '"How many r\'s in strawberry?"', tok: 'str · aw · berry', bill: '3 IDs, no letters' },
+      labels: { 'm-t': 'text' },
+      states: { bill: 'bad' },
+      callout: { node: 'bill', text: 'Model: "2 r\'s" ✗ (it is 3)', below: false },
+      metrics: [{ label: 'Letters', value: '10' }, { label: 'What the model sees', value: '3 tokens', tone: 'warn' }],
+      takeaway: 'The model reads merged chunks, not letters. Cost, speed and quirks all follow from that.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A bank\'s chatbot serves English and Thai customers. Conversations are about the same length in words, but each Thai conversation costs about twice as much. Why?',
+      options: ['Thai customers send more messages', 'The tokenizer learned fewer Thai merges, so the same text becomes more tokens', 'The provider routes Thai to a bigger model', 'Thai replies use a higher temperature'],
+      answer: 1,
+      why: 'BPE merges follow the training text. Languages that were rare in it split into more tokens per word, and you pay per token.',
+    },
+    {
+      q: 'A warehouse assistant must check that product codes like "XQ-7781-BZ" have exactly 10 characters. It is often wrong. What do you do?',
+      options: ['Raise the temperature', 'Ask it to count more carefully', 'Use a model with a bigger context window', 'Check the length in code and pass the model the result'],
+      answer: 3,
+      why: 'The model sees tokens, not characters, so counting letters is unreliable. Exact string checks belong in code or a tool.',
+    },
+  ],
+  readMore: [
+    { title: 'What is Byte Pair Encoding (BPE) in LLMs?', url: 'https://outcomeschool.com/blog/bpe-in-llms' },
+    { title: 'Tokenization in Large Language Models (LLMs)', url: 'https://www.youtube.com/watch?v=sK2s9I84EVI' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'next-token-sampling',
   step: 2,
   title: 'How an LLM writes, one token at a time',
