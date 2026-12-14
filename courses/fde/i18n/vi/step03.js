@@ -571,5 +571,244 @@ Object.assign(FR_I18N.lessons, {
         "why": "Giữ phần tiết kiệm ở nơi model nhỏ làm tốt, bắt các trường hợp đáng ngờ bằng fallback, và sửa router bằng những câu hỏi nó đã route sai."
       }
     ]
+  },
+  "multimodal-vlm": {
+    "title": "Model đọc một bức ảnh thế nào: vision-language model",
+    "summary": "Một công ty bảo hiểm muốn AI xem ảnh xe hư hỏng và hóa đơn scan: theo chân một bức ảnh từ pixel đến token, tính chi phí, và biết khi nào OCR thường là lựa chọn tốt hơn.",
+    "nodes": {
+      "photo": {
+        "label": "Ảnh hồ sơ",
+        "sub": "xe bị móp · 448×448 px",
+        "tag": "hình ảnh"
+      },
+      "prompt": {
+        "label": "Câu hỏi giám định",
+        "sub": "\"Hư hỏng gì?\" · 15 token",
+        "tag": "văn bản"
+      },
+      "patches": {
+        "label": "Patch",
+        "sub": "lưới 28 × 28 ô 16×16 px"
+      },
+      "enc": {
+        "label": "Vision encoder",
+        "sub": "mỗi patch → 1,024 số"
+      },
+      "proj": {
+        "label": "Projector",
+        "sub": "1,024 → 4,096 số"
+      },
+      "llm": {
+        "label": "Language model",
+        "sub": "chỉ đọc token văn bản"
+      },
+      "ans": {
+        "label": "Câu trả lời",
+        "sub": "đang chờ",
+        "tag": "văn bản ra"
+      },
+      "inv": {
+        "label": "Hóa đơn scan",
+        "sub": "hóa đơn sửa xe · 1 trang",
+        "tag": "tài liệu"
+      },
+      "ocr": {
+        "label": "OCR",
+        "sub": "ảnh → văn bản · ≈ 400 token"
+      },
+      "rule": {
+        "label": "Chọn theo tài liệu",
+        "sub": "chữ đánh máy: OCR · ảnh, bảng, chữ viết tay: VLM"
+      }
+    },
+    "edges": {
+      "p-l": "pixel?",
+      "q-l": "token văn bản",
+      "j-l": "token ảnh",
+      "o-l": "văn bản"
+    },
+    "steps": [
+      {
+        "title": "\"AI có xem được ảnh không?\"",
+        "text": [
+          "Một công ty bảo hiểm xe nhận 8,000 hồ sơ mỗi ngày, mỗi hồ sơ có khoảng 6 ảnh hư hỏng. Giám định viên muốn có một lượt đọc đầu tiên: cái gì bị hỏng, và có khớp với lời kể không?",
+          "Một model chỉ đọc văn bản hoàn toàn không nhận được ảnh. Nó chỉ đọc <b>token văn bản</b>, nên các pixel chẳng có chỗ nào để đi."
+        ],
+        "metrics": [
+          {
+            "label": "Hồ sơ",
+            "value": "8,000 / ngày"
+          },
+          {
+            "label": "Ảnh",
+            "value": "≈ 6 mỗi hồ sơ"
+          }
+        ],
+        "flows": [
+          "câu hỏi",
+          "ảnh"
+        ],
+        "callout": "Không hỗ trợ đầu vào: image"
+      },
+      {
+        "title": "Bước 1: cắt ảnh thành patch",
+        "text": [
+          "Một vision-language model (VLM) thêm một phần đầu vào cho hình ảnh. Trước tiên nó đổi kích thước ảnh, ở đây là 448×448 pixel, và cắt thành lưới các ô vuông nhỏ gọi là <b>patch</b>, mỗi ô 16×16 pixel.",
+          "448 ÷ 16 = 28, nên bức ảnh thành 28 × 28 = 784 patch."
+        ],
+        "metrics": [
+          {
+            "label": "Lưới",
+            "value": "28 × 28"
+          },
+          {
+            "label": "Patch",
+            "value": "784"
+          }
+        ],
+        "flows": [
+          "448×448 px"
+        ]
+      },
+      {
+        "title": "Bước 2: biến mỗi patch thành số",
+        "text": [
+          "<b>Vision encoder</b> là một transformer được train trên hàng triệu ảnh có chú thích. Nó biến mỗi patch thành một vector khoảng 1,024 số.",
+          "Vì các patch nhìn lẫn nhau, vector của một patch kim loại bị móp \"biết\" nó nằm cạnh đèn pha. Cạnh, màu và hình dạng trở thành ý nghĩa."
+        ],
+        "subs": {
+          "enc": "784 vector × 1,024 số"
+        },
+        "metrics": [
+          {
+            "label": "Vector",
+            "value": "784"
+          },
+          {
+            "label": "Kích thước",
+            "value": "≈ 1,024"
+          }
+        ],
+        "flows": [
+          "patch"
+        ]
+      },
+      {
+        "title": "Bước 3: dịch sang ngôn ngữ của model",
+        "text": [
+          "Các vector đó ở trong \"ngôn ngữ\" của encoder, không phải của LLM. Một <b>projector</b> nhỏ ánh xạ mỗi vector vào cùng không gian với word embedding của LLM, ở đây là 4,096 số.",
+          "Giờ mỗi patch trông như thêm một token đối với LLM: một token ảnh."
+        ],
+        "takeaway": "Với LLM, một bức ảnh chỉ là một dãy dài token bổ sung.",
+        "subs": {
+          "llm": "đọc token ảnh + văn bản"
+        },
+        "flows": [
+          "vector",
+          "784 token"
+        ]
+      },
+      {
+        "title": "Bước 4: đọc cả hai, trả lời bằng văn bản",
+        "text": [
+          "LLM đọc 784 token ảnh và 15 token câu hỏi như một chuỗi, với cùng cơ chế attention nó dùng cho chữ. Rồi nó viết câu trả lời như văn bản bình thường.",
+          "Cả chồng đó là một <b>vision-language model</b>. Không có loại model mới nào ở cuối: phần \"vision\" chỉ là phần đầu vào bạn vừa xây."
+        ],
+        "takeaway": "Ảnh → patch → encoder → projector → LLM → văn bản.",
+        "subs": {
+          "ans": "cản trước nứt, đèn pha trái vỡ"
+        },
+        "flows": [
+          null,
+          null,
+          null,
+          null,
+          "câu hỏi",
+          null
+        ],
+        "callout": "Hư hỏng khớp với va chạm đuôi ở tốc độ thấp."
+      },
+      {
+        "title": "Ảnh là phần đắt nhất của prompt",
+        "text": [
+          "<b>Token ảnh</b> được tính tiền như token văn bản. Một ảnh ≈ 784 token; 6 ảnh ≈ 4,700 mỗi hồ sơ, so với 15 cho câu hỏi. Ảnh lớn hơn hoặc chế độ chi tiết cao có thể đẩy một ảnh vượt 1,500.",
+          "8,000 hồ sơ × 4,700 ≈ 38M token mỗi ngày. Hãy nói với khách hàng: đổi kích thước hoặc cắt ảnh vừa đủ cho tác vụ."
+        ],
+        "takeaway": "Token ảnh chiếm phần lớn hóa đơn: chọn kích thước ảnh có chủ đích.",
+        "subs": {
+          "photo": "6 ảnh mỗi hồ sơ"
+        },
+        "labels": {
+          "j-l": "≈ 4,700 token"
+        },
+        "metrics": [
+          {
+            "label": "Mỗi ảnh",
+            "value": "≈ 784 token"
+          },
+          {
+            "label": "Mỗi hồ sơ",
+            "value": "≈ 4,700"
+          },
+          {
+            "label": "Mỗi ngày",
+            "value": "≈ 38M token"
+          }
+        ],
+        "flows": [
+          null,
+          "câu hỏi"
+        ]
+      },
+      {
+        "title": "Hóa đơn: VLM hay OCR + LLM văn bản?",
+        "text": [
+          "Với hóa đơn sửa xe đánh máy, <b>OCR</b> thường trích ra văn bản, ≈ 400 token thay vì ≈ 1,500 cho cả trang dạng ảnh, và một LLM văn bản đọc nó vừa rẻ vừa tốt.",
+          "Nhưng OCR làm xáo trộn cột trong bảng và đọc sai ghi chú viết tay; VLM thấy được bố cục. Hãy thử cả hai trên 100 tài liệu thật và chọn theo từng loại tài liệu."
+        ],
+        "takeaway": "OCR cho chữ đánh máy sạch; VLM cho ảnh, bảng phức tạp và chữ viết tay. Để tập kiểm thử quyết định.",
+        "subs": {
+          "llm": "LLM văn bản là đủ",
+          "ans": "phụ tùng €1,240 · công €380"
+        },
+        "metrics": [
+          {
+            "label": "OCR + LLM",
+            "value": "≈ 400 token"
+          },
+          {
+            "label": "VLM",
+            "value": "≈ 1,500 token"
+          }
+        ],
+        "flows": [
+          "trang",
+          "400 token",
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Một công ty logistics muốn đọc 50,000 nhãn vận chuyển đánh máy rõ ràng mỗi ngày và lấy ra mã vận đơn. Cách tiếp cận đầu tiên tốt nhất?",
+        "options": [
+          "Gửi ảnh từng nhãn cho VLM lớn nhất",
+          "OCR nhãn, rồi dùng một model văn bản nhỏ hoặc regex",
+          "Train một vision encoder mới",
+          "Một reasoning model kèm ảnh"
+        ],
+        "why": "Chữ đánh máy rõ ràng là thứ OCR làm tốt và rẻ. Chỉ trả tiền cho token ảnh khi bố cục, ảnh chụp hay chữ viết tay cần hiểu hình ảnh thật sự."
+      },
+      {
+        "q": "Một lời gọi VLM với 10 ảnh độ phân giải cao vừa chậm vừa tốn. Cách sửa trực tiếp nhất là gì?",
+        "options": [
+          "Rút ngắn prompt văn bản",
+          "Giảm temperature",
+          "Chuyển sang model chỉ đọc văn bản",
+          "Đổi kích thước hoặc cắt ảnh để mỗi ảnh thành ít patch và token hơn"
+        ],
+        "why": "Token ảnh tăng theo số patch, nên ảnh nhỏ hơn hoặc đã cắt sẽ giảm token, chi phí và độ trễ. Prompt văn bản chỉ chiếm phần rất nhỏ."
+      }
+    ]
   }
 });
