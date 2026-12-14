@@ -231,6 +231,130 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'inference-optimization-tricks',
+  step: 10,
+  title: 'Four levers for faster, cheaper inference',
+  summary: 'A travel agency\'s self-hosted model is slow and pricey; pull four levers one at a time and watch which needle each one moves.',
+  nodes: [
+    { id: 'app', label: 'Support app', sub: '8k in, 300 out', kind: 'app', icon: 'chat', x: 110, y: 270, w: 170 },
+    { id: 'model', label: '70B model', sub: '16-bit on 2 GPUs', kind: 'model', icon: 'gpu', x: 450, y: 270, w: 200 },
+    { id: 'lat', label: 'Latency', sub: 'TTFT 1.5 s, total 10.5 s', kind: 'metric', icon: 'clock', x: 830, y: 190, w: 210 },
+    { id: 'cost', label: 'Cost', sub: '2 GPUs ≈ $3,600/mo', kind: 'metric', icon: 'receipt', x: 830, y: 370, w: 210 },
+    { id: 'quant', label: 'Quantization', sub: '16 → 4 bits', kind: 'tool', tag: 'lever 1', icon: 'layers', x: 270, y: 90, w: 180, appear: 1 },
+    { id: 'spec', label: 'Draft model', sub: 'speculative decoding', kind: 'model', tag: 'lever 2', icon: 'zap', x: 600, y: 90, w: 210, appear: 2 },
+    { id: 'flash', label: 'FlashAttention', sub: 'tiles in on-chip memory', kind: 'tool', tag: 'lever 3', icon: 'chip', x: 270, y: 450, w: 210, appear: 3 },
+    { id: 'prefix', label: 'Prefix cache', sub: '3,000-token prompt reused', kind: 'data', tag: 'lever 4', icon: 'memory', x: 590, y: 450, w: 230, appear: 4 },
+  ],
+  edges: [
+    { id: 'a-m', from: 'app', to: 'model', label: 'request' },
+    { id: 'm-l', from: 'model', to: 'lat', label: 'speed' },
+    { id: 'm-c', from: 'model', to: 'cost', label: 'bill' },
+    { id: 'q-m', from: 'quant', to: 'model', label: '4-bit weights', appear: 1 },
+    { id: 's-m', from: 'spec', to: 'model', label: 'guesses', appear: 2 },
+    { id: 'f-m', from: 'flash', to: 'model', label: 'tiled attention', appear: 3 },
+    { id: 'p-m', from: 'prefix', to: 'model', label: 'reused KV', appear: 4 },
+  ],
+  steps: [
+    {
+      title: '"Too slow, and too expensive"',
+      text: [
+        'A travel agency runs an open 70B model on two of its own GPUs. Each request sends an 8,000-token prompt and gets a 300-token answer. Agents wait 10.5 seconds; finance sees $3,600 a month.',
+        'You have four <b>levers</b>, and each moves a different needle. First ask which number hurts.',
+      ],
+      focus: ['app', 'model', 'lat', 'cost', 'a-m', 'm-l', 'm-c'],
+      flows: [{ edge: 'a-m', label: 'req' }, { edge: 'm-l', label: '10.5 s', tone: 'bad', delay: 0.8 }, { edge: 'm-c', label: '$', tone: 'warn', delay: 1.1 }],
+      states: { lat: 'bad', cost: 'warn' },
+      metrics: [{ label: 'TTFT', value: '1.5 s', tone: 'warn' }, { label: 'Total', value: '10.5 s', tone: 'bad' }, { label: 'Cost', value: '$3,600/mo', tone: 'warn' }],
+      takeaway: 'Name the number that hurts: first token, total time, or cost.',
+    },
+    {
+      title: 'Lever 1: quantization shrinks the bill',
+      text: [
+        'You met <b>quantization</b> in the self-hosting lesson: 16-bit weights become 4-bit, so 140 GB shrinks to about 35 GB and one GPU holds the model. The bill halves.',
+        'Decode speeds up too (30 → 20 ms per token), since each token reads fewer bytes. Rerun the evals: quality dips a little.',
+      ],
+      focus: ['quant', 'model', 'cost', 'lat', 'q-m', 'm-c'],
+      flows: [{ edge: 'q-m', label: '4-bit', tone: 'info' }, { edge: 'm-c', label: '$', tone: 'good', delay: 0.8 }],
+      states: { cost: 'good', quant: 'pulse' },
+      subs: { model: '4-bit on 1 GPU', cost: '1 GPU ≈ $1,800/mo', lat: 'TTFT 1.5 s, total 7.5 s' },
+      metrics: [{ label: 'Weights', value: '140 → ≈ 35 GB', tone: 'good' }, { label: 'Total', value: '7.5 s', tone: 'warn' }, { label: 'Cost', value: '$1,800/mo', tone: 'good' }],
+    },
+    {
+      title: 'Lever 2: a small model guesses, the big one checks',
+      text: [
+        'In <b>speculative decoding</b> a small draft model guesses the next 4 tokens. The 70B model checks all 4 in one pass and keeps the correct prefix, fixing the first miss itself.',
+        'About 3 of 4 guesses land here, so decode runs ≈ 2× faster. The text is identical to what the big model writes alone.',
+      ],
+      focus: ['spec', 'model', 'lat', 's-m', 'm-l'],
+      flows: [{ edge: 's-m', label: '4 guesses', tone: 'info' }, { edge: 'm-l', label: 'keep 3 + 1', tone: 'good', delay: 1.0 }],
+      states: { lat: 'warn', spec: 'pulse' },
+      subs: { lat: 'TTFT 1.5 s, total 4.5 s' },
+      callout: { node: 'model', text: '"your flight to Lisbon" ✓✓✓ ✗ → keep 3, fix 1', below: true },
+      metrics: [{ label: 'Per token', value: '20 → 10 ms', tone: 'good' }, { label: 'Total', value: '4.5 s', tone: 'warn' }],
+    },
+    {
+      title: 'Lever 3: FlashAttention keeps attention on-chip',
+      text: [
+        'Attention compares every prompt token with every other one: 8,000 tokens means 64 million scores per head. Plain code writes them all to GPU memory and reads them back.',
+        '<b>FlashAttention</b> computes them in small tiles inside fast on-chip memory and never stores the full table. Same math, far less memory traffic, so prefill gets faster.',
+      ],
+      focus: ['flash', 'model', 'lat', 'f-m', 'm-l'],
+      flows: [{ edge: 'f-m', label: 'tile', tone: 'info', count: 3 }, { edge: 'm-l', label: '1.0 s', tone: 'good', delay: 1.2 }],
+      states: { flash: 'pulse' },
+      subs: { lat: 'TTFT 1.0 s, total 4.0 s' },
+      metrics: [{ label: 'TTFT', value: '1.5 → 1.0 s', tone: 'good' }, { label: 'Total', value: '4.0 s', tone: 'warn' }],
+    },
+    {
+      title: 'Lever 4: never re-read the shared prompt',
+      text: [
+        'The first 3,000 tokens of every prompt are the same booking policies. With <b>prefix caching</b>, the server keeps their KV cache after the first request, and later requests only process the 5,000 new tokens.',
+        'On your own server one cached copy serves every agent, all day.',
+      ],
+      focus: ['app', 'prefix', 'model', 'lat', 'a-m', 'p-m'],
+      flows: [{ edge: 'a-m', label: 'req', count: 2 }, { edge: 'p-m', label: 'KV 3k', tone: 'good', delay: 0.5, count: 2 }],
+      states: { lat: 'good', prefix: 'pulse' },
+      subs: { lat: 'TTFT 0.6 s, total 3.6 s' },
+      metrics: [{ label: 'TTFT', value: '0.6 s', tone: 'good' }, { label: 'Total', value: '3.6 s', tone: 'good' }],
+      takeaway: 'Same prefix on every request? Cache it once.',
+    },
+    {
+      title: 'Which lever for which complaint',
+      text: [
+        '"The bill is too high" or "it doesn\'t fit": quantization. "Answers type out slowly": speculative decoding. "Long documents are slow": FlashAttention. "The first word takes ages" with a shared prompt: prefix caching.',
+        'Engines like vLLM offer all four. Your job: <b>measure first</b>, then pull the right one.',
+      ],
+      flows: [
+        { edge: 'q-m', label: '4-bit', tone: 'good' },
+        { edge: 's-m', label: '4 guesses', tone: 'good', delay: 0.3 },
+        { edge: 'f-m', label: 'tile', tone: 'good', delay: 0.6 },
+        { edge: 'p-m', label: 'KV 3k', tone: 'good', delay: 0.9 },
+      ],
+      states: { quant: 'good', spec: 'good', flash: 'good', prefix: 'good', model: 'good', lat: 'good', cost: 'good' },
+      metrics: [{ label: 'Total', value: '10.5 → 3.6 s', tone: 'good' }, { label: 'TTFT', value: '1.5 → 0.6 s', tone: 'good' }, { label: 'Cost', value: '$3,600 → $1,800/mo', tone: 'good' }],
+      takeaway: 'Measure TTFT, total time and cost, then pull the lever that moves the number that hurts.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A law firm\'s self-hosted model shows the first word in 0.3 s, but 600-token contract summaries take 15 s to finish. The GPU budget is fine. Which lever first?',
+      options: ['Prefix caching', 'FlashAttention', 'Speculative decoding', 'A longer system prompt'],
+      answer: 2,
+      why: 'The time is in decode, one token per pass. Speculative decoding gets several tokens per pass of the big model, with the same output.',
+    },
+    {
+      q: 'A bank\'s 50 internal bots all start with the same 5,000-token compliance prompt, and the first token takes 2 s. What helps most?',
+      options: ['Prefix caching', 'Quantizing to 4-bit', 'Speculative decoding', 'Asking for shorter answers'],
+      answer: 0,
+      why: 'Slow first token plus an identical long prefix means repeated prefill work. Caching the prefix\'s KV skips it on every request.',
+    },
+  ],
+  readMore: [
+    { title: 'LLM Inference Optimization', url: 'https://outcomeschool.com/blog/llm-inference-optimization' },
+    { title: 'LLM Inference Optimization (video)', url: 'https://www.youtube.com/watch?v=jV2sCj4lHYk' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'api-vs-self-host-cost',
   step: 10,
   title: 'API or self-hosted? Quantization and cost per request',
