@@ -670,7 +670,7 @@ window.LESSONS.push({
       title: 'Start thinking before the caller finishes',
       text: [
         '<b>Speculative generation</b> starts the LLM on the partial transcript while endpointing is still deciding whether the caller is done. If they keep talking, the draft is thrown away.',
-        'It saves another 200 ms or so, at the price of some wasted tokens. Together these tricks get the cascade under the 800 ms target.',
+        'It saves another 200–300 ms, at the price of some wasted tokens; a later lesson shows when to keep or drop the draft. Together these tricks get the cascade under the 800 ms target.',
       ],
       focus: ['caller', 'llm', 'c-l', 'chunk', 'tts'],
       flows: [{ edge: 'c-l', label: 'partial', tone: 'info' }, { edge: 'l-ch', label: 'draft', delay: 0.6 }, { edge: 'ch-t', label: 'go', tone: 'good', delay: 1.1 }],

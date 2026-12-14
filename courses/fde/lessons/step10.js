@@ -559,7 +559,7 @@ window.LESSONS.push({
     {
       title: 'Pick the engine for the job',
       text: [
-        'For many concurrent users, use a serving engine built for throughput: vLLM, SGLang or TensorRT-LLM, with paged attention and continuous batching.',
+        'For many concurrent users, use one of the throughput engines from the previous lesson, such as vLLM.',
         'For a laptop demo in a customer meeting with no internet, Ollama runs a quantized GGUF file through llama.cpp on a CPU or small GPU. Great for one person, not for 2 million requests.',
       ],
       focus: ['laptop', 'vllm', 'app', 'a-l', 'a-v'],
