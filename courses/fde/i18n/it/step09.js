@@ -470,5 +470,249 @@ Object.assign(FR_I18N.lessons, {
         "why": "Il poisoning funziona facendo considerare affidabile un contenuto sbagliato. Controllare chi può modificare le fonti affidabili, e poter annullare in fretta, lo blocca."
       }
     ]
+  },
+  "llm-watermarking": {
+    "title": "Watermark nel testo degli LLM: un segnale nascosto di token verdi",
+    "summary": "Un'università chiede se può riconoscere i saggi scritti con l'AI: vedi come una chiave segreta sposta la scelta delle parole verso una \"lista verde\", come un detector la conta, e dove non funziona.",
+    "nodes": {
+      "prev": {
+        "label": "Ultimo token",
+        "sub": "\"salendo\"",
+        "tag": "contesto"
+      },
+      "key": {
+        "label": "Chiave segreta",
+        "sub": "solo il provider",
+        "tag": "chiave"
+      },
+      "split": {
+        "label": "Split vocabolario",
+        "sub": "chiave + ultimo token"
+      },
+      "green": {
+        "label": "Lista verde",
+        "sub": "\"costantemente\"…",
+        "tag": "metà"
+      },
+      "red": {
+        "label": "Lista rossa",
+        "sub": "\"veloce\"…",
+        "tag": "altra metà"
+      },
+      "model": {
+        "label": "LLM",
+        "sub": "sceglie il token"
+      },
+      "essay": {
+        "label": "Saggio",
+        "sub": "300 token",
+        "tag": "output"
+      },
+      "para": {
+        "label": "Parafrasatore",
+        "sub": "lo riformula"
+      },
+      "det": {
+        "label": "Detector",
+        "sub": "stessa chiave, conta i verdi"
+      },
+      "score": {
+        "label": "Punteggio",
+        "sub": "quota verde · z"
+      }
+    },
+    "edges": {
+      "p-m": "contesto",
+      "m-e": "token"
+    },
+    "steps": [
+      {
+        "title": "\"Possiamo capire se un saggio l'ha scritto un'AI?\"",
+        "text": [
+          "Un'università corregge circa 30,000 saggi a semestre e ti fa questa domanda. Parti da come nasce il testo: l'LLM scrive un token alla volta, ognuno scelto in base al contesto fino a quel punto.",
+          "Un <b>watermark</b> nasconde un segnale in quelle scelte mentre il modello scrive. Non è un timbro visibile: nel saggio niente sembra diverso."
+        ],
+        "metrics": [
+          {
+            "label": "Saggi / semestre",
+            "value": "≈30,000"
+          },
+          {
+            "label": "Segno visibile",
+            "value": "nessuno"
+          }
+        ],
+        "flows": [
+          "\"salendo\"",
+          "prossimo"
+        ]
+      },
+      {
+        "title": "Una chiave segreta divide il vocabolario",
+        "text": [
+          "Prima di ogni token, il provider mescola la sua chiave segreta con l'ultimo token (\"salendo\") per generare una divisione casuale del vocabolario: metà delle parole va in una <b>lista verde</b>, metà in una lista rossa.",
+          "Il token successivo ha una nuova divisione, generata da un altro ultimo token. Senza la chiave, nessuno può sapere quali parole sono verdi."
+        ],
+        "takeaway": "Chiave + ultimo token = una nuova lista verde segreta per ogni token.",
+        "flows": [
+          "\"salendo\"",
+          "chiave",
+          "verde",
+          "rosso"
+        ]
+      },
+      {
+        "title": "Una piccola spinta verso il verde",
+        "text": [
+          "Il modello voleva \"veloce\" (45%) o \"costantemente\" (35%). Il watermark aggiunge un piccolo <b>boost</b> a ogni parola verde, così \"costantemente\" sale a circa il 65%. È sempre un lancio di dadi, e la frase si legge in modo naturale.",
+          "Ripetuto su 300 token, circa l'80% del saggio finisce verde invece del 50% che darebbe il caso."
+        ],
+        "subs": {
+          "model": "\"costantemente\" 35% → ≈65%",
+          "essay": "300 token · ≈80% verdi"
+        },
+        "metrics": [
+          {
+            "label": "Quota verde",
+            "value": "≈80%"
+          },
+          {
+            "label": "Per caso",
+            "value": "50%"
+          }
+        ],
+        "flows": [
+          "costantemente +",
+          "veloce",
+          "costantemente"
+        ],
+        "callout": "\"…il livello del mare sta salendo costantemente…\""
+      },
+      {
+        "title": "Il detector conta i token verdi",
+        "text": [
+          "Il <b>detector</b> ha la stessa chiave. A ogni posizione ricostruisce la lista verde dal token precedente, e conta quanti token sono finiti nel verde. Non gli servono né il modello né il prompt.",
+          "Questo saggio: 240 token verdi su 300. Un saggio umano della stessa lunghezza ne fa circa 150, la metà, perché le persone non conoscono la lista."
+        ],
+        "subs": {
+          "score": "240 / 300 verdi (80%)"
+        },
+        "metrics": [
+          {
+            "label": "Saggio umano",
+            "value": "≈150 / 300"
+          },
+          {
+            "label": "Questo saggio",
+            "value": "240 / 300"
+          }
+        ],
+        "flows": [
+          "300 token",
+          "chiave",
+          "240 verdi"
+        ]
+      },
+      {
+        "title": "Quanto sicuro? Lo z-score",
+        "text": [
+          "Per un testo umano, 300 token danno 150 verdi, più o meno 9. Lo <b>z-score</b> dice di quanti di quei \"più o meno\" sei sopra 150: (240 − 150) / 8.7 ≈ 10.",
+          "Una soglia comune è z sopra 4, che un saggio umano supera per caso circa 1 volta su 30,000. Con z ≈ 10, questo ha il watermark."
+        ],
+        "takeaway": "Il rilevamento è statistica: più verde di quanto il caso permetta, su abbastanza token.",
+        "subs": {
+          "score": "80% verdi · z ≈ 10"
+        },
+        "metrics": [
+          {
+            "label": "Atteso (umano)",
+            "value": "150 ± 9"
+          },
+          {
+            "label": "z-score",
+            "value": "≈10"
+          },
+          {
+            "label": "Soglia",
+            "value": "z > 4"
+          }
+        ],
+        "flows": [
+          "z ≈ 10"
+        ]
+      },
+      {
+        "title": "Testo corto o riformulato lo cancella",
+        "text": [
+          "Uno studente passa il saggio in un <b>parafrasatore</b>, o lo traduce e lo ritraduce. La maggior parte dei token cambia, e ognuno dei nuovi è verde solo per caso: la quota scende a circa 58%, z ≈ 2.8. Non segnalato.",
+          "Anche il testo corto fallisce: un paragrafo di 40 token verde al 70% arriva solo a z ≈ 2.5. Troppe poche prove, in un senso o nell'altro."
+        ],
+        "subs": {
+          "score": "≈58% verdi · z ≈ 2.8",
+          "essay": "300 token"
+        },
+        "metrics": [
+          {
+            "label": "Dopo parafrasi",
+            "value": "z ≈ 2.8"
+          },
+          {
+            "label": "Testo di 40 token",
+            "value": "z ≈ 2.5"
+          }
+        ],
+        "flows": [
+          "saggio",
+          "riformulato",
+          "z ≈ 2.8"
+        ]
+      },
+      {
+        "title": "Cosa prometti all'università",
+        "text": [
+          "Puoi promettere: testo lungo e non modificato, da un provider che applica il watermark e condivide la chiave (o un'API di rilevamento), viene scoperto, con pochissimi falsi allarmi.",
+          "Non puoi promettere il contrario. Altri modelli e testi riformulati non hanno il segno: <b>niente watermark ≠ umano</b>. Tratta il punteggio come una prova accanto a bozze e a un colloquio, mai come il verdetto."
+        ],
+        "takeaway": "Un watermark può mostrare \"l'ha scritto questo provider\", mai \"l'ha scritto un umano\".",
+        "subs": {
+          "score": "prova, non verdetto"
+        },
+        "metrics": [
+          {
+            "label": "Puoi promettere",
+            "value": "lungo, intatto, con chiave"
+          },
+          {
+            "label": "Non puoi",
+            "value": "prova di umanità"
+          }
+        ],
+        "flows": [
+          "chiave",
+          "prova"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Un editore analizza un testo di 2,000 parole con il detector di watermark di un provider. Ottiene 51% verdi, z ≈ 0.4. L'editor dice: \"Perfetto, l'ha scritto un umano.\" Cosa gli dici?",
+        "options": [
+          "Giusto: uno z-score vicino a 0 dimostra che il testo è umano",
+          "Il testo è troppo lungo perché il detector funzioni",
+          "Mostra solo che manca il watermark di quel provider; un altro modello o una bozza riformulata avrebbero lo stesso punteggio",
+          "Abbassa la soglia a z > 0.3 e verrà segnalato"
+        ],
+        "why": "Un detector può confermare solo il segnale della propria chiave. Segnale assente significa \"non questo provider, non modificato\", non \"scritto da una persona\"."
+      },
+      {
+        "q": "Una banca vuole segnalare i reclami dei clienti scritti con l'AI. Il reclamo medio è di 35 token. Cosa devi aspettarti da un detector di watermark?",
+        "options": [
+          "Punteggi per lo più inconcludenti: 35 token sono troppo poche prove, quindi giudica testi più lunghi o usa altri segnali",
+          "Risultati chiari, perché ogni token viene confrontato con la lista verde",
+          "Più precisione se abbassi la soglia a z > 1"
+        ],
+        "why": "Lo z-score cresce con il numero di token. I testi corti non possono allontanarsi dal 50% verde con sicurezza, e una soglia più bassa segnala persone per caso."
+      }
+    ]
   }
 });

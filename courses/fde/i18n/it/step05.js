@@ -170,6 +170,274 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "embedding-models-ann-hnsw": {
+    "title": "Modelli di embedding e ricerca vettoriale veloce (ANN, HNSW)",
+    "summary": "Una catena di riparazione telefoni cerca tra 5 milioni di chunk per testo o per foto: come il modello di embedding ha imparato il suo spazio, e come HNSW trova i chunk più vicini in 5 ms invece di 400.",
+    "nodes": {
+      "pairs": {
+        "label": "Coppie abbinate",
+        "sub": "domanda ↔ risposta",
+        "tag": "dati di training"
+      },
+      "q": {
+        "label": "Tecnico",
+        "sub": "\"righe verdi dopo caduta\""
+      },
+      "photo": {
+        "label": "Foto del telefono",
+        "sub": "schermo rotto, no testo",
+        "tag": "query foto"
+      },
+      "enc": {
+        "label": "Modello embedding",
+        "sub": "encoder · 1 vettore"
+      },
+      "vdb": {
+        "label": "Database vettoriale",
+        "sub": "5,000,000 vettori",
+        "tag": "vector db"
+      },
+      "a2": {
+        "label": "Punto d'ingresso",
+        "sub": "\"riparazioni telefoni\"",
+        "tag": "vettore"
+      },
+      "b2": {
+        "label": "Hub schermi",
+        "sub": "\"problemi display\"",
+        "tag": "vettore"
+      },
+      "b1": {
+        "label": "Hub schermi",
+        "sub": "stesso vettore",
+        "tag": "vettore"
+      },
+      "c1": {
+        "label": "Guasti OLED",
+        "sub": "\"righe, sfarfallio\"",
+        "tag": "vettore"
+      },
+      "c0": {
+        "label": "Guasti OLED",
+        "sub": "link corti",
+        "tag": "vettore"
+      },
+      "d0": {
+        "label": "Guida 4471",
+        "sub": "sostituisci pannello OLED",
+        "tag": "più vicino"
+      },
+      "knobs": {
+        "label": "Impostazioni indice",
+        "sub": "M 16 · ef 100"
+      }
+    },
+    "edges": {
+      "a-b": "salto lungo",
+      "b-c": "hop",
+      "c-d": "passo fine"
+    },
+    "groups": {
+      "l2": "Layer 2 · rado, salti lunghi",
+      "l1": "Layer 1 · più denso",
+      "l0": "Layer 0 · completo"
+    },
+    "steps": [
+      {
+        "title": "5 milioni di chunk, una domanda",
+        "text": [
+          "Una catena di riparazione telefoni vuole che i suoi 600 negozi cerchino tra 5 milioni di chunk di guide e vecchi ticket. Un tecnico scrive \"righe verdi dopo una caduta\".",
+          "Hai visto i vettori nello Step 2. La macchina che li produce è un <b>encoder</b>: un transformer che legge tutto il testo e restituisce un vettore, 1,024 numeri, per ogni chunk o query."
+        ],
+        "metrics": [
+          {
+            "label": "Chunk",
+            "value": "5,000,000"
+          },
+          {
+            "label": "Numeri per vettore",
+            "value": "1,024"
+          }
+        ],
+        "flows": [
+          "testo",
+          "1,024 numeri"
+        ]
+      },
+      {
+        "title": "Come ha imparato: coppie abbinate",
+        "text": [
+          "Nessuno ha scelto quei numeri a mano. L'encoder è stato addestrato su milioni di coppie abbinate, come una domanda e l'articolo che la risolve. Questo <b>contrastive training</b> avvicina ogni coppia e allontana quelle sbagliate.",
+          "Per questo query e chunk devono usare lo stesso modello: un altro modello ha un altro spazio. Cambiare modello significa rifare l'embedding di tutti i 5 milioni di chunk."
+        ],
+        "takeaway": "Un solo modello per chunk e query. Se lo cambi, rifai l'embedding di tutto.",
+        "flows": [
+          "abbinati → vicini",
+          "sbagliati → lontani"
+        ],
+        "callout": "\"righe sullo schermo dopo caduta\" ↔ \"sostituzione pannello OLED\""
+      },
+      {
+        "title": "Anche una foto può essere la query",
+        "text": [
+          "Ora il tecnico fotografa e basta il telefono rotto. Un modello di <b>image embedding</b>, addestrato su foto abbinate a didascalie, mette immagini e testo in un unico spazio condiviso.",
+          "Il vettore della foto finisce accanto al testo della Guida 4471, \"sostituisci il pannello OLED\", così torna la guida giusta senza scrivere una parola."
+        ],
+        "metrics": [
+          {
+            "label": "Query",
+            "value": "foto"
+          },
+          {
+            "label": "Primo risultato",
+            "value": "Guida 4471"
+          }
+        ],
+        "flows": [
+          "foto",
+          "vettore"
+        ],
+        "callout": "Primo risultato: Guida 4471, sostituisci il pannello OLED"
+      },
+      {
+        "title": "La ricerca esatta legge ogni vettore",
+        "text": [
+          "\"Più vicino\" nasconde un costo. La <b>ricerca esatta</b> (brute force) confronta la query con tutti i 5 milioni di vettori: circa 5 miliardi di moltiplicazioni, a ogni query.",
+          "Il risultato è perfetto, e ci vogliono circa 400 ms. Con 600 negozi che cercano insieme, le richieste si accodano e l'assistente sembra lento."
+        ],
+        "subs": {
+          "vdb": "controlla tutti i 5,000,000"
+        },
+        "metrics": [
+          {
+            "label": "Vettori controllati",
+            "value": "5,000,000"
+          },
+          {
+            "label": "Latenza",
+            "value": "≈ 400 ms"
+          },
+          {
+            "label": "Recall",
+            "value": "100 %"
+          }
+        ],
+        "flows": [
+          "query"
+        ],
+        "callout": "5,000,000 × 1,024 ≈ 5 miliardi di moltiplicazioni"
+      },
+      {
+        "title": "Approssimata: salta quasi tutto",
+        "text": [
+          "La ricerca <b>approximate nearest neighbor</b> (ANN) costruisce un indice una volta, poi a ogni query controlla solo qualche migliaio di vettori promettenti.",
+          "Può perdere un vero vicino: dei veri top 100 ne trova circa 98. In cambio, una ricerca richiede circa 5 ms invece di 400. Per un assistente di riparazione, è uno scambio facile."
+        ],
+        "takeaway": "ANN rinuncia a un po' di recall per molta velocità.",
+        "subs": {
+          "vdb": "indice ANN · controlla ≈ 2,000"
+        },
+        "metrics": [
+          {
+            "label": "Vettori controllati",
+            "value": "≈ 2,000"
+          },
+          {
+            "label": "Latenza",
+            "value": "≈ 5 ms"
+          },
+          {
+            "label": "Recall",
+            "value": "≈ 98 %"
+          }
+        ],
+        "flows": [
+          "query"
+        ]
+      },
+      {
+        "title": "HNSW: zoom, layer dopo layer",
+        "text": [
+          "L'indice ANN più comune è <b>HNSW</b>, un grafo a layer. Il layer in alto, rado, collega pochi vettori con salti lunghi; quello in basso contiene tutti i 5 milioni con link corti.",
+          "La query parte dal punto d'ingresso, salta al vicino più vicino e scende di un layer quando non ce n'è uno migliore. Ogni layer restringe la ricerca."
+        ],
+        "takeaway": "Salti lunghi in alto, passi fini in basso.",
+        "metrics": [
+          {
+            "label": "Vettori controllati",
+            "value": "≈ 2,000"
+          },
+          {
+            "label": "Latenza",
+            "value": "≈ 5 ms"
+          }
+        ],
+        "flows": [
+          "query",
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "title": "Regolalo sulle query del cliente",
+        "text": [
+          "Due manopole decidono lo scambio: <code>M</code>, link per vettore (più memoria, percorsi migliori), e <code>ef</code>, candidati tenuti durante la ricerca (più lento, recall più alto).",
+          "Misura il <b>recall@k</b>: dei top 10 esatti, quanti ne ha restituiti HNSW? Esegui 500 query reali nei due modi, poi scegli l'<code>ef</code> più piccolo che supera l'obiettivo, qui 97 %."
+        ],
+        "takeaway": "Mai andare in produzione con i default dell'indice: testa recall@k su query reali e scegli l'impostazione.",
+        "subs": {
+          "knobs": "M 16 · ef 100 → recall@10 98 %"
+        },
+        "metrics": [
+          {
+            "label": "ef 40",
+            "value": "91 % · 2 ms"
+          },
+          {
+            "label": "ef 100",
+            "value": "98 % · 5 ms"
+          },
+          {
+            "label": "ef 400",
+            "value": "99.6 % · 14 ms"
+          }
+        ],
+        "flows": [
+          "ef 100",
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Una banca tiene i suoi 2 milioni di vettori salvati ma inizia a fare l'embedding delle query con un modello più nuovo e migliore. Cosa succede alla ricerca?",
+        "options": [
+          "I risultati migliorano, perché il modello delle query è migliore",
+          "Cambia solo la latenza; i risultati restano uguali",
+          "I risultati diventano quasi tutti irrilevanti: i vettori di query e chunk non condividono più uno spazio",
+          "Il recall@10 sale perché ANN è comunque approssimata"
+        ],
+        "why": "Ogni modello ha le sue coordinate. Query e chunk devono venire dallo stesso modello, quindi un cambio di modello significa rifare l'embedding dell'intera collezione."
+      },
+      {
+        "q": "La ricerca HNSW di un retailer risponde in 3 ms, ma il recall@10 su 500 query di test è 88 %. L'obiettivo è 97 % e la latenza può salire fino a 20 ms. Cosa provi per prima cosa?",
+        "options": [
+          "Alzare ef e misurare di nuovo recall@10",
+          "Passare alla ricerca esatta su tutti i vettori",
+          "Rifare il chunking di ogni documento in pezzi più piccoli",
+          "Restituire top 5 invece di top 10"
+        ],
+        "why": "ef decide quanti candidati tiene la ricerca. C'è margine di latenza, quindi scambiane un po' con il recall, e conferma con le stesse query di test."
+      }
+    ]
+  },
   "chunking-strategies": {
     "title": "Chunking: come dividi decide cosa trovi",
     "summary": "Sistema un assistente bancario che cita le commissioni della carta sbagliata cambiando come vengono tagliati i documenti.",
@@ -351,6 +619,265 @@ Object.assign(FR_I18N.lessons, {
           "Restituire i primi 20 chunk invece dei primi 5"
         ],
         "why": "Al chunk stesso manca l'informazione che lo identifica. Il chunking basato sulla struttura e il contextual retrieval rimettono quell'informazione nel chunk."
+      }
+    ]
+  },
+  "inverted-index-colbert": {
+    "title": "Altri due modi di trovare corrispondenze: inverted index e ColBERT",
+    "summary": "Un rivenditore di ricambi auto trova SKU esatti in millisecondi con un inverted index, e domande vaghe con vettori per token, a un prezzo in spazio.",
+    "nodes": {
+      "clerk": {
+        "label": "Commesso",
+        "sub": "\"BP-7731 pastiglie post.\""
+      },
+      "store": {
+        "label": "Tutti i chunk",
+        "sub": "5,000,000 chunk"
+      },
+      "t1": {
+        "label": "bp-7731",
+        "sub": "3 id: 18802, 55410, 90233",
+        "tag": "posting list"
+      },
+      "t2": {
+        "label": "posteriori",
+        "sub": "410,000 id",
+        "tag": "posting list"
+      },
+      "t3": {
+        "label": "pastiglie",
+        "sub": "96,000 id",
+        "tag": "posting list"
+      },
+      "res": {
+        "label": "Risultati",
+        "sub": "chunk 18802, 90233"
+      },
+      "mech": {
+        "label": "Meccanico",
+        "sub": "\"pastiglie post. anti-fischio\""
+      },
+      "vec": {
+        "label": "Chunk 4021",
+        "sub": "380 token → 1 vettore"
+      },
+      "qt1": {
+        "label": "posteriori",
+        "sub": "128 numeri",
+        "tag": "token query"
+      },
+      "qt2": {
+        "label": "pastiglie",
+        "sub": "128 numeri",
+        "tag": "token query"
+      },
+      "qt3": {
+        "label": "fischio",
+        "sub": "128 numeri",
+        "tag": "token query"
+      },
+      "dt1": {
+        "label": "posteriori",
+        "sub": "128 numeri",
+        "tag": "token chunk"
+      },
+      "dt2": {
+        "label": "pastiglie",
+        "sub": "128 numeri",
+        "tag": "token chunk"
+      },
+      "dt3": {
+        "label": "ceramica",
+        "sub": "128 numeri",
+        "tag": "token chunk"
+      },
+      "dt4": {
+        "label": "rumore",
+        "sub": "128 numeri",
+        "tag": "token chunk"
+      },
+      "score": {
+        "label": "Punteggio chunk",
+        "sub": "0.97 + 0.95 + 0.81 = 2.73"
+      },
+      "disk": {
+        "label": "Dimensione indice",
+        "sub": "≈ 380 GB grezzi"
+      }
+    },
+    "edges": {
+      "c-s": "leggi ogni chunk",
+      "c-2": "cerca",
+      "2-r": "interseca",
+      "m-v": "coseno 0.62",
+      "x1": "0.97",
+      "x2": "0.95",
+      "x3": "0.81"
+    },
+    "groups": {
+      "qg": "Query · 3 vettori",
+      "dg": "Chunk 4021 · 380 vettori"
+    },
+    "steps": [
+      {
+        "title": "Leggere 5 milioni di chunk per domanda",
+        "text": [
+          "Un rivenditore di ricambi auto indicizza 5 milioni di chunk di cataloghi e guide di compatibilità. Un commesso scrive \"BP-7731 pastiglie posteriori\".",
+          "Il modo ingenuo per trovare parole esatte è leggere ogni chunk e controllare. Servono circa 4 secondi per ricerca, e al banco c'è la fila. La ricerca per keyword deve fare qualcosa di più furbo."
+        ],
+        "metrics": [
+          {
+            "label": "Chunk",
+            "value": "5,000,000"
+          },
+          {
+            "label": "Scansione completa",
+            "value": "≈ 4 s"
+          }
+        ],
+        "flows": [
+          "scansione"
+        ]
+      },
+      {
+        "title": "Ribalta: parola → lista di chunk",
+        "text": [
+          "In fase di indicizzazione, costruisci un <b>inverted index</b>: un dizionario da ogni parola agli id dei chunk che la contengono. È l'indice analitico in fondo al libro, non il libro.",
+          "Ora la query fa tre ricerche nel dizionario, una per parola, e non apre mai un chunk."
+        ],
+        "metrics": [
+          {
+            "label": "Ricerche",
+            "value": "3"
+          },
+          {
+            "label": "Chunk aperti",
+            "value": "0"
+          }
+        ],
+        "flows": [
+          "bp-7731",
+          "posteriori",
+          "pastiglie"
+        ]
+      },
+      {
+        "title": "Interseca le liste, partendo dalla più corta",
+        "text": [
+          "La lista di id di ogni parola è la sua <b>posting list</b>. \"bp-7731\" ha solo 3 id, quindi controlla solo quei 3 nelle liste di \"posteriori\" e \"pastiglie\". Ne restano due: i chunk 18802 e 90233.",
+          "Spiegalo al cliente: ecco perché BM25 centra SKU, codici e nomi in circa 3 ms."
+        ],
+        "takeaway": "ID esatti, codici, nomi: un inverted index li trova in fretta e non perde mai una corrispondenza.",
+        "metrics": [
+          {
+            "label": "Scansione completa",
+            "value": "≈ 4 s"
+          },
+          {
+            "label": "Ricerca nell'indice",
+            "value": "≈ 3 ms"
+          }
+        ],
+        "flows": [
+          "3 id",
+          null,
+          null
+        ]
+      },
+      {
+        "title": "\"Niente più fischio\": nessuna parola in comune",
+        "text": [
+          "Un meccanico chiede \"pastiglie posteriori che eliminano il fischio\". Il chunk giusto dice \"la mescola ceramica riduce il rumore dei freni sull'asse posteriore\": nessun \"fischio\" da nessuna parte, quindi le keyword lo mancano.",
+          "La ricerca vettoriale ci prova, ma il chunk 4021 è compresso in un <b>unico vettore</b> per tutti i 380 token. Il dettaglio sul rumore si perde tra gli altri temi, e finisce in posizione 23."
+        ],
+        "metrics": [
+          {
+            "label": "Posizione chunk 4021",
+            "value": "#23"
+          }
+        ],
+        "flows": [
+          "vettore query"
+        ],
+        "callout": "\"...la mescola ceramica riduce il rumore dei freni sull'asse posteriore...\""
+      },
+      {
+        "title": "Tieni un vettore per token",
+        "text": [
+          "ColBERT conserva il dettaglio: salva un piccolo vettore (128 numeri) per ogni token del chunk, ciascuno modellato dalle parole intorno. Anche la query ne ha uno per token.",
+          "Query e chunk restano separati fino al momento della ricerca. È la <b>late interaction</b>: si incontrano solo alla fine."
+        ],
+        "metrics": [
+          {
+            "label": "Vettori del chunk 4021",
+            "value": "1 → 380"
+          }
+        ]
+      },
+      {
+        "title": "Ogni token della query trova il suo match migliore",
+        "text": [
+          "Per ogni token della query, prendi la sua similarità più alta con un qualsiasi token del chunk. Questo è <b>MaxSim</b>. \"fischio\" ottiene 0.81 con \"rumore\", il suo partner migliore, e solo 0.41 con \"ceramica\".",
+          "Somma i tre punteggi migliori: 2.73. Ogni parola della domanda deve trovare copertura da qualche parte, così il chunk 4021 sale da #23 a #2."
+        ],
+        "takeaway": "Late interaction: punteggio = somma, sui token della query, del token del chunk più simile.",
+        "metrics": [
+          {
+            "label": "Punteggio chunk",
+            "value": "2.73"
+          },
+          {
+            "label": "Posizione chunk 4021",
+            "value": "#23 → #2"
+          }
+        ]
+      },
+      {
+        "title": "Il conto dello spazio",
+        "text": [
+          "La precisione ha un prezzo. Un vettore per chunk sono circa 20 GB per 5M di chunk. Uno per token, a circa 300 token per chunk, sono circa 380 GB. La <b>compressione</b> dei vettori dei token li porta a circa 60 GB.",
+          "Il tuo consiglio: inverted index per gli ID esatti, late interaction dove la sfumatura conta, vettori singoli quando comanda il budget."
+        ],
+        "takeaway": "Codici → inverted index; sfumature → late interaction; calcola sempre il costo dell'indice prima di prometterlo.",
+        "subs": {
+          "disk": "≈ 380 GB grezzi · ≈ 60 GB compressi"
+        },
+        "metrics": [
+          {
+            "label": "1 vettore / chunk",
+            "value": "≈ 20 GB"
+          },
+          {
+            "label": "1 vettore / token",
+            "value": "≈ 380 GB"
+          },
+          {
+            "label": "Compresso",
+            "value": "≈ 60 GB"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Una catena di farmacie cerca tra 2 milioni di chunk codici esatti di farmaci come \"NDC 0093-7146\". Spesso le risposte riportano un codice simile ma sbagliato. Cosa aggiungi per prima cosa?",
+        "options": [
+          "ColBERT, perché è più preciso dei vettori singoli",
+          "Un modello di embedding più grande",
+          "Un inverted index (ricerca per keyword) sui chunk",
+          "Più overlap tra i chunk"
+        ],
+        "why": "Gli identificativi esatti sono ciò per cui un inverted index è fatto: la posting list di quel codice contiene esattamente i chunk che lo contengono, niente di simile."
+      },
+      {
+        "q": "L'indice a vettore singolo di un'assicurazione pesa 40 GB. Chiedono di passare alla late interaction \"per un recall migliore\". Cosa gli dici per prima cosa?",
+        "options": [
+          "Lo spazio cresce di circa 10–100×, quindi misura prima il guadagno di recall e il costo dell'indice",
+          "Sarà più piccolo, perché ogni vettore di token è più corto",
+          "Non cambia nulla tranne la qualità della ricerca",
+          "Funziona solo con query per keyword"
+        ],
+        "why": "I vettori per token moltiplicano il numero di vettori per i token di ogni chunk. La compressione aiuta, ma resta un costo reale da giustificare con guadagni misurati."
       }
     ]
   },
@@ -705,6 +1232,468 @@ Object.assign(FR_I18N.lessons, {
           "Richiede fine-tuning"
         ],
         "why": "Ogni pianificazione, decisione di ricerca e verifica è un'altra chiamata al modello, ed è per questo che le domande semplici dovrebbero prendere la strada più economica."
+      }
+    ]
+  },
+  "graphrag-vectorless-rag": {
+    "title": "GraphRAG e RAG senza vettori",
+    "summary": "Le domande di un produttore a cui la ricerca vettoriale top 5 non sa rispondere: segui un knowledge graph, o leggi l'indice del documento.",
+    "nodes": {
+      "team": {
+        "label": "Team operations",
+        "sub": "fa le domande"
+      },
+      "vec": {
+        "label": "Ricerca vettoriale",
+        "sub": "top 5 chunk",
+        "tag": "vector db"
+      },
+      "docs": {
+        "label": "Documenti ops",
+        "sub": "4,200 file",
+        "tag": "dati del cliente"
+      },
+      "ext": {
+        "label": "Estrattore LLM",
+        "sub": "un passaggio per doc"
+      },
+      "kg": {
+        "label": "Knowledge graph",
+        "sub": "≈ 50,000 entità",
+        "tag": "grafo"
+      },
+      "ship": {
+        "label": "Spedizioni in ritardo",
+        "sub": "12 questo mese"
+      },
+      "po": {
+        "label": "Ordini",
+        "sub": "31 collegati"
+      },
+      "sup": {
+        "label": "Fornitori",
+        "sub": "4 trovati"
+      },
+      "comm": {
+        "label": "Community",
+        "sub": "7 cluster, riassunti",
+        "tag": "grafo"
+      },
+      "toc": {
+        "label": "Contratto fornitura",
+        "sub": "280 pagine",
+        "tag": "dati del cliente"
+      },
+      "sec": {
+        "label": "Sezione 14",
+        "sub": "Consegna"
+      },
+      "page": {
+        "label": "Pagina 212",
+        "sub": "§14.3 penale ritardo",
+        "tag": "pagina"
+      }
+    },
+    "edges": {
+      "t-v": "domanda",
+      "d-x": "ogni doc",
+      "x-k": "fatti",
+      "k-s": "parti da qui",
+      "s-p": "contiene",
+      "p-u": "ordinato a",
+      "u-t": "risposta",
+      "k-c": "raggruppa",
+      "c-t": "riassunti",
+      "t-c": "leggi indice",
+      "c-s": "scegli §14",
+      "s-pg": "apri p. 212"
+    },
+    "steps": [
+      {
+        "title": "\"Quali fornitori ci sono dietro le spedizioni in ritardo?\"",
+        "text": [
+          "Il team operations di un produttore ha 4,200 documenti: log delle spedizioni, ordini di acquisto, email dei fornitori. Chiedono quali fornitori sono legati alle 12 spedizioni in ritardo di questo mese.",
+          "La ricerca vettoriale restituisce i 5 chunk più simili a \"spedizione in ritardo\": tutti log di spedizione. I nomi dei fornitori stanno negli ordini di acquisto, quindi compare solo 1 fornitore su 4."
+        ],
+        "metrics": [
+          {
+            "label": "Fornitori trovati",
+            "value": "1 su 4"
+          }
+        ],
+        "flows": [
+          "D"
+        ],
+        "callout": "Top 5: cinque log di spedizione, un solo fornitore citato"
+      },
+      {
+        "title": "Indicizza una volta: un LLM annota i fatti",
+        "text": [
+          "In <b>GraphRAG</b>, un LLM legge ogni documento una volta ed estrae le entità e come si collegano: la spedizione SH-1042 contiene l'ordine PO-77, PO-77 è ordinato a Nordbolt. Questi fatti formano un knowledge graph.",
+          "Ecco il prezzo: circa 4,200 chiamate LLM e diverse ore, ≈ $300, mentre il solo embedding costa ≈ $5."
+        ],
+        "takeaway": "GraphRAG paga in anticipo: un passaggio LLM su ogni documento.",
+        "metrics": [
+          {
+            "label": "Indice a grafo",
+            "value": "≈ $300"
+          },
+          {
+            "label": "Solo embedding",
+            "value": "≈ $5"
+          }
+        ],
+        "flows": [
+          "doc",
+          "fatti"
+        ],
+        "callout": "PO-77 → ordinato a → Nordbolt"
+      },
+      {
+        "title": "Segui gli archi, non la similarità",
+        "text": [
+          "Ora la domanda è un percorso nel grafo: parti dalle 12 spedizioni in ritardo, segui \"contiene\" fino a 31 ordini, segui \"ordinato a\" fino a 4 fornitori.",
+          "È una domanda <b>multi-hop</b>: la risposta unisce fatti da tre tipi di documenti. Non serve fortuna nel ranking; ogni fornitore su un percorso viene trovato."
+        ],
+        "takeaway": "Le domande che collegano fatti tra documenti seguono gli archi, non la similarità top 5.",
+        "metrics": [
+          {
+            "label": "Fornitori trovati",
+            "value": "4 su 4"
+          }
+        ],
+        "flows": [
+          "12",
+          "31",
+          "4",
+          null
+        ]
+      },
+      {
+        "title": "\"Quali sono i nostri principali rischi di fornitura?\"",
+        "text": [
+          "Il COO fa una domanda di quadro generale. Nessun gruppo di 5 chunk contiene quella risposta. In fase di indicizzazione GraphRAG raggruppa le entità molto collegate in 7 cluster e fa scrivere a un LLM dei <b>community summary</b> per ciascuno.",
+          "La risposta nasce da quei 7 riassunti, quindi copre l'intera collezione, non un campione fortunato."
+        ],
+        "flows": [
+          "7",
+          "riassunti"
+        ],
+        "callout": "\"Acciaio baltico: 3 fornitori, 9 delle 12 spedizioni in ritardo\""
+      },
+      {
+        "title": "Senza vettori: leggi l'indice come una persona",
+        "text": [
+          "Poi: \"Qual è la penale di Nordbolt per i ritardi di consegna?\" Sta in un contratto di 280 pagine. Nel <b>RAG senza vettori</b> non ci sono embedding né database vettoriale: l'LLM legge l'indice, sceglie la sezione 14, poi apre pagina 212.",
+          "Tre piccole chiamate LLM, e la citazione è un vero numero di pagina."
+        ],
+        "metrics": [
+          {
+            "label": "Embedding",
+            "value": "0"
+          },
+          {
+            "label": "Chiamate LLM",
+            "value": "3"
+          }
+        ],
+        "flows": [
+          "indice",
+          "§14",
+          "p. 212"
+        ],
+        "callout": "§14.3: 0.5 % del valore dell'ordine per giorno di ritardo, max 10 %"
+      },
+      {
+        "title": "Scegli il retrieval in base alla domanda",
+        "text": [
+          "Cosa dici al cliente: i vettori sono uno strumento, non un obbligo. Ricerche in testo disordinato: vettori. Collegamenti tra molti documenti: un grafo. Manuali e contratti lunghi e ben strutturati: naviga la struttura. ID e numeri esatti: <b>ricerca per keyword o SQL</b>."
+        ],
+        "takeaway": "Chiediti \"che tipo di domanda è?\" prima di ricorrere agli embedding.",
+        "metrics": [
+          {
+            "label": "Multi-hop",
+            "value": "grafo"
+          },
+          {
+            "label": "Quadro generale",
+            "value": "riassunti"
+          },
+          {
+            "label": "Un doc lungo",
+            "value": "indice"
+          }
+        ],
+        "flows": [
+          "temi",
+          "clausola"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Un'agenzia immobiliare chiede: \"Cosa dice la clausola 9.2 di questo contratto d'affitto di 400 pagine sul subaffitto?\" Quale retrieval è più adatto?",
+        "options": [
+          "Costruire un indice GraphRAG su tutti i loro contratti",
+          "Far seguire all'LLM l'indice del contratto fino alla clausola 9.2",
+          "Fare chunking ed embedding del contratto, poi inviare i top 5 chunk",
+          "Fare fine-tuning di un modello sul contratto"
+        ],
+        "why": "Un solo documento lungo e ben strutturato e un numero di clausola noto: seguirne la struttura porta alla sezione esatta e la cita, senza costruire nessun indice."
+      },
+      {
+        "q": "Un'azienda farmaceutica chiede: \"Quali centri di sperimentazione condividono uno sperimentatore con centri che hanno segnalato deviazioni dal protocollo?\" su 9,000 report. Cosa aiuta di più?",
+        "options": [
+          "Alzare top-k da 5 a 50",
+          "Navigare l'indice di ogni report",
+          "Usare un modello di embedding più grande",
+          "Estrarre centri, sperimentatori e deviazioni in un knowledge graph e seguire i collegamenti"
+        ],
+        "why": "La risposta è una catena di collegamenti sparsa su molti documenti. Un grafo segue i collegamenti; la ricerca per similarità trova solo passaggi che suonano simili."
+      }
+    ]
+  },
+  "embedding-semantic-cache": {
+    "title": "Due cache che rendono RAG più economico e veloce",
+    "summary": "Il bot di supporto di un retailer smette di rifare l'embedding di testo invariato e di rispondere di nuovo alla stessa domanda, e scopre dove una cache semantica può mentire.",
+    "nodes": {
+      "reindex": {
+        "label": "Re-index notturno",
+        "sub": "200,000 chunk"
+      },
+      "ecache": {
+        "label": "Cache embedding",
+        "sub": "hash(testo + modello) → vettore",
+        "tag": "cache"
+      },
+      "embed": {
+        "label": "Modello embedding",
+        "sub": "embed-v3 · a pagamento"
+      },
+      "user": {
+        "label": "Cliente",
+        "sub": "\"Dov'è il mio ordine?\"",
+        "tag": "cliente"
+      },
+      "app": {
+        "label": "Servizio RAG",
+        "sub": "il tuo codice"
+      },
+      "rag": {
+        "label": "Retrieval + LLM",
+        "sub": "≈ 2 s · ≈ $0.01 a domanda"
+      },
+      "scache": {
+        "label": "Cache semantica",
+        "sub": "vettore query → risposta",
+        "tag": "cache"
+      },
+      "rules": {
+        "label": "Regole della cache",
+        "sub": "soglia tarata sui log · chiavi per utente · TTL 24 h · salta le azioni"
+      }
+    },
+    "edges": {
+      "r-e": "lookup",
+      "e-m": "solo miss",
+      "u-a": "domanda",
+      "a-u": "risposta",
+      "a-r": "RAG completo",
+      "a-e": "embedding",
+      "a-s": "simile?",
+      "s-a": "risposta salvata"
+    },
+    "steps": [
+      {
+        "title": "\"Il nostro bot è lento e la bolletta continua a crescere\"",
+        "text": [
+          "Il bot di supporto di un retailer online risponde a 40,000 domande al giorno. Per ognuna fa embedding, ricerca e risposta dell'LLM: circa 2 secondi e circa $0.01.",
+          "Ogni notte, poi, un job rifà l'embedding dell'intero help center: 200,000 chunk. Quasi tutto quel lavoro ripete quello del giorno prima."
+        ],
+        "metrics": [
+          {
+            "label": "Domande / giorno",
+            "value": "40,000"
+          },
+          {
+            "label": "Latenza",
+            "value": "≈ 2 s"
+          },
+          {
+            "label": "Costo LLM / giorno",
+            "value": "≈ $400"
+          }
+        ],
+        "flows": [
+          "D",
+          "D",
+          null,
+          "risposta"
+        ]
+      },
+      {
+        "title": "Re-indicizza senza rifare l'embedding",
+        "text": [
+          "Aggiungi una <b>cache degli embedding</b>: prima di chiamare il modello, cerca l'hash del testo del chunk più il nome del modello. Stesso testo, stesso modello, stesso vettore.",
+          "Ieri notte sono stati modificati solo 1,200 chunk. Quelli vanno in miss e passano dall'embedding; gli altri 198,800 arrivano dritti dalla cache."
+        ],
+        "takeaway": "Testo invariato + modello invariato = nessuna nuova chiamata di embedding.",
+        "subs": {
+          "reindex": "200,000 chunk · 1,200 modificati"
+        },
+        "metrics": [
+          {
+            "label": "Chiamate embed / notte",
+            "value": "200,000 → 1,200"
+          }
+        ],
+        "flows": [
+          "chunk",
+          "miss"
+        ]
+      },
+      {
+        "title": "Anche le domande ripetute saltano l'embedding",
+        "text": [
+          "La stessa cache serve le query live. \"Dov'è il mio ordine?\" arriva circa 3,000 volte al giorno, parola per parola. Dopo la prima volta, il suo vettore è un <b>cache hit</b>: un lookup di circa 1 ms invece di una chiamata di rete.",
+          "Il passo di embedding è piccolo, ma c'è in ogni richiesta."
+        ],
+        "metrics": [
+          {
+            "label": "Stesse parole / giorno",
+            "value": "≈ 3,000"
+          },
+          {
+            "label": "Embed con hit",
+            "value": "≈ 1 ms"
+          }
+        ],
+        "flows": [
+          "D",
+          "hash",
+          "vettore"
+        ],
+        "callout": "hash(\"dov'è il mio ordine?\" + embed-v3) → hit"
+      },
+      {
+        "title": "Nuovo modello di embedding? Si riparte da zero",
+        "text": [
+          "Il team passa a embed-v4. I suoi vettori vivono in uno spazio diverso, quindi mescolarli con i vecchi vettori v3 romperebbe la ricerca in silenzio.",
+          "Siccome il nome del modello fa parte della chiave, ogni lookup va in miss e l'indice viene ricostruito una volta. Questa è l'<b>invalidazione</b>: la cache si svuota per il motivo giusto."
+        ],
+        "takeaway": "Metti il nome del modello nella chiave della cache, o i vecchi vettori finiscono in un nuovo indice.",
+        "subs": {
+          "embed": "embed-v4 · nuovo spazio"
+        },
+        "metrics": [
+          {
+            "label": "Chiamate embed stanotte",
+            "value": "200,000"
+          }
+        ],
+        "flows": [
+          "chunk",
+          "miss"
+        ]
+      },
+      {
+        "title": "Stesso significato, stessa risposta, niente LLM",
+        "text": [
+          "Ora il guadagno più grande. Una <b>cache semantica</b> salva il vettore di ogni domanda accanto alla risposta finale. \"Dov'è il mio pacco?\" ottiene 0.97 contro il \"Dov'è il mio ordine?\" in cache.",
+          "È sopra la soglia di 0.95, quindi la risposta salvata torna in circa 20 ms, senza retrieval e senza chiamata LLM."
+        ],
+        "subs": {
+          "user": "\"Dov'è il mio pacco?\""
+        },
+        "metrics": [
+          {
+            "label": "Latenza",
+            "value": "2 s → 20 ms"
+          },
+          {
+            "label": "Costo con hit",
+            "value": "$0"
+          }
+        ],
+        "flows": [
+          "D",
+          "vettore",
+          "0.97 ✓",
+          "risposta"
+        ]
+      },
+      {
+        "title": "Simile non vuol dire uguale",
+        "text": [
+          "Un cliente scrive \"Non annullare il mio ordine\". Ottiene 0.96 contro \"Annulla il mio ordine\" in cache, perché le parole sono quasi identiche. La cache restituisce la risposta di annullamento. È un <b>falso hit</b>.",
+          "Le risposte personali trapelano allo stesso modo: il numero di tracking di Anna non deve mai arrivare a Ben."
+        ],
+        "subs": {
+          "user": "\"Non annullare l'ordine\""
+        },
+        "metrics": [
+          {
+            "label": "Similarità",
+            "value": "0.96"
+          }
+        ],
+        "flows": [
+          "D",
+          "0.96 ✗",
+          "errata"
+        ],
+        "callout": "In cache: \"Il tuo ordine è stato annullato.\""
+      },
+      {
+        "title": "Vendi il risparmio, mostra il rischio",
+        "text": [
+          "Fissa le regole prima di accenderla: tara la soglia su coppie reali dai log, usa chiavi per utente per le risposte personali, salta la cache per azioni come annullare o rimborsare, e dai a ogni voce un <b>TTL</b> (24 ore) così le risposte vecchie scadono.",
+          "Poi mostra al cliente entrambi i numeri: hit rate e soldi risparmiati, accanto al tasso di hit sbagliati."
+        ],
+        "takeaway": "Metti in cache i vettori senza paura; le risposte con cautela, e riporta l'hit rate accanto al tasso di hit sbagliati.",
+        "subs": {
+          "user": "\"Dov'è il mio ordine?\""
+        },
+        "metrics": [
+          {
+            "label": "Hit rate",
+            "value": "30 %"
+          },
+          {
+            "label": "Risparmio / giorno",
+            "value": "≈ $120"
+          },
+          {
+            "label": "Hit sbagliati",
+            "value": "≈ 0.2 %"
+          }
+        ],
+        "flows": [
+          "vettore",
+          "hit"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Una banca aggiunge una cache semantica al suo bot FAQ. Un cliente scrive \"Per favore NON chiudete il mio conto\" e riceve \"La chiusura del tuo conto è stata avviata.\" Qual è la soluzione migliore?",
+        "options": [
+          "Abbassare la soglia da 0.95 a 0.85 così più domande fanno hit",
+          "Accorciare il TTL da 24 ore a 1 ora",
+          "Saltare la cache per le richieste di azione e tarare la soglia su coppie reali di domande dai log",
+          "Togliere anche la cache degli embedding"
+        ],
+        "why": "Le negazioni spostano a malapena un embedding, quindi quasi-duplicati possono significare l'opposto. Le azioni devono scavalcare la cache, e la soglia va fissata su coppie reali, non a occhio."
+      },
+      {
+        "q": "Un team passa a un nuovo modello di embedding ma usa come chiave della cache solo l'hash del testo del chunk. Cosa succede al prossimo re-index?",
+        "options": [
+          "Ogni chunk viene rifatto con il nuovo modello",
+          "I vettori del vecchio modello vengono riusati accanto ai vettori query del nuovo, e la qualità della ricerca cala senza alcun errore",
+          "Il database vettoriale rifiuta i vecchi vettori",
+          "Niente: gli embedding dello stesso testo sono identici tra modelli"
+        ],
+        "why": "Ogni modello ha il suo spazio vettoriale. Senza il nome del modello nella chiave, la cache continua a servire vettori dello spazio vecchio."
       }
     ]
   }

@@ -1,5 +1,213 @@
 // Italiano: lessons for roadmap step 7. Translated from lessons/step07.js; see scripts/i18n.js (course fde).
 Object.assign(FR_I18N.lessons, {
+  "chains-and-graphs": {
+    "title": "Chain vs grafi: come collegare un'app LLM",
+    "summary": "La pipeline delle email di sinistro di un'assicurazione nasce come chain fissa, poi diventa un grafo con un loop di retry, una diramazione e una pausa per l'approvazione umana.",
+    "nodes": {
+      "email": {
+        "label": "Email di sinistro",
+        "sub": "1,200 al giorno"
+      },
+      "tpl": {
+        "label": "Prompt template",
+        "sub": "inserisce {email}"
+      },
+      "llm": {
+        "label": "LLM",
+        "sub": "legge, estrae"
+      },
+      "parser": {
+        "label": "Output parser",
+        "sub": "testo → campi JSON"
+      },
+      "claims": {
+        "label": "Sistema sinistri",
+        "sub": "nuovo sinistro aperto"
+      },
+      "retr": {
+        "label": "Retriever",
+        "sub": "clausole di polizza"
+      },
+      "check": {
+        "label": "Controllo",
+        "sub": "tutti i campi ci sono?"
+      },
+      "state": {
+        "label": "Stato condiviso",
+        "sub": "claim_id · importo · campi · tentativi"
+      },
+      "adj": {
+        "label": "Perito",
+        "sub": "approva i sinistri grandi"
+      }
+    },
+    "edges": {
+      "e-t": "email",
+      "t-m": "prompt",
+      "m-p": "testo",
+      "p-cl": "campi",
+      "r-t": "clausole",
+      "p-c": "campi",
+      "c-m": "retry",
+      "c-cl": "≤ €10k",
+      "c-a": "> €10k",
+      "a-cl": "approvato"
+    },
+    "steps": [
+      {
+        "title": "Un'assicurazione vuole smistare le email di sinistro",
+        "text": [
+          "Un'assicurazione casa riceve circa 1,200 email di sinistro al giorno e vuole trasformare ognuna in un sinistro aperto. Il primo pezzo è un <b>prompt template</b>: istruzioni fisse con uno spazio dove si inserisce ogni email.",
+          "Il prompt compilato va al modello. Framework come LangChain te lo danno come mattoncino già pronto."
+        ],
+        "metrics": [
+          {
+            "label": "Email / giorno",
+            "value": "≈ 1,200"
+          }
+        ],
+        "flows": [
+          "email",
+          "prompt"
+        ]
+      },
+      {
+        "title": "Fai il parsing della risposta, passala avanti",
+        "text": [
+          "Il modello risponde in testo. Un <b>output parser</b> trasforma quel testo in campi che il passo successivo può usare: tipo, data, importo. Quei campi aprono il sinistro.",
+          "Template, modello, parser, passo successivo, sempre in quest'ordine. Quella linea fissa è una chain: l'output di ogni pezzo è l'input del successivo."
+        ],
+        "takeaway": "Una chain è una linea fissa di passi: l'output di uno è l'input del successivo.",
+        "flows": [
+          "testo",
+          "JSON"
+        ],
+        "callout": "{\"type\": \"water damage\", \"amount\": 4200}"
+      },
+      {
+        "title": "Aggiungi pezzi riutilizzabili",
+        "text": [
+          "Il modello ha bisogno della polizza del cliente per valutare la copertura, quindi metti un <b>retriever</b> davanti al template: trova le 3 clausole di polizza più pertinenti e le aggiunge al prompt.",
+          "Tool e memoria della conversazione sono altri pezzi pronti all'uso. Li inserisci senza riscrivere la linea."
+        ],
+        "metrics": [
+          {
+            "label": "Passi della chain",
+            "value": "5, fissi"
+          }
+        ],
+        "flows": [
+          "3 clausole",
+          "prompt"
+        ]
+      },
+      {
+        "title": "\"Il 5% torna rotto. Può riprovare?\"",
+        "text": [
+          "Circa il 5% delle risposte non ha l'importo, e una chain può solo andare avanti. Quindi la ricolleghi come <b>grafo</b>: ogni passo è un nodo, ogni transizione è un arco, e un arco può puntare all'indietro.",
+          "Ora un nodo di controllo rimanda una risposta rotta al modello, fino a 2 retry, finché tutti i campi non ci sono."
+        ],
+        "takeaway": "Ti serve un loop? Una chain non può; un grafo sì.",
+        "metrics": [
+          {
+            "label": "Risposte rotte",
+            "value": "≈ 5% → 0.3%"
+          },
+          {
+            "label": "Retry max",
+            "value": "2"
+          }
+        ],
+        "flows": [
+          "no importo",
+          "retry",
+          "testo"
+        ]
+      },
+      {
+        "title": "Diramazione: i sinistri grandi vanno a una persona",
+        "text": [
+          "Ogni nodo legge e scrive un unico <b>stato condiviso</b>: l'ID del sinistro, l'importo, i campi, il numero di retry. Il controllo legge l'importo e sceglie un arco.",
+          "Fino a €10,000, il sinistro viene aperto subito. Sopra, circa l'8% dei sinistri, va a un perito."
+        ],
+        "subs": {
+          "state": "sinistro #4471 · €18,500 · tentativi 1"
+        },
+        "metrics": [
+          {
+            "label": "Aperti in automatico",
+            "value": "≈ 92%"
+          },
+          {
+            "label": "Al perito",
+            "value": "≈ 8%"
+          }
+        ],
+        "flows": [
+          "€4,200",
+          "€18,500"
+        ]
+      },
+      {
+        "title": "Pausa di notte, ripresa al mattino",
+        "text": [
+          "La perita è andata a casa. Il grafo salva un <b>checkpoint</b>, una fotografia dello stato, e l'esecuzione semplicemente si ferma. Nessun processo resta in attesa tutta la notte.",
+          "Alle 09:10 lei approva il sinistro #4471. L'esecuzione carica il checkpoint e riprende dall'arco successivo, aprendo il sinistro senza ricalcolare nulla."
+        ],
+        "subs": {
+          "state": "salvato 17:40 · ripreso 09:10"
+        },
+        "flows": [
+          "approvato"
+        ],
+        "callout": "Checkpoint: sinistro #4471, €18,500, in attesa dalle 17:40"
+      },
+      {
+        "title": "Chain, grafo o 100 righe di codice?",
+        "text": [
+          "Linea dritta, niente retry, niente pause: basta una chain. Loop, diramazioni o approvazione umana: usa un grafo.",
+          "Un <b>framework</b> ti dà checkpoint, tracing e pezzi pronti, ma aggiunge una dipendenza e livelli da debuggare. Per un flusso di queste dimensioni, circa 100 righe di codice semplice con una riga di database come stato possono essere più facili da mantenere per il team del cliente."
+        ],
+        "takeaway": "Scegli la forma che serve al flusso, poi framework o codice semplice in base a chi lo manterrà.",
+        "metrics": [
+          {
+            "label": "Chain",
+            "value": "linea fissa"
+          },
+          {
+            "label": "Grafo",
+            "value": "loop · diramazione · pausa"
+          }
+        ],
+        "flows": [
+          "loop",
+          "ripresa"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "La pipeline di una banca riassume ogni ticket di supporto, poi traduce il riassunto in spagnolo. Niente retry, niente approvazioni. Come la colleghi?",
+        "options": [
+          "Un grafo con checkpoint, nel caso serva fermarsi",
+          "Una semplice chain, o qualche normale chiamata di funzione",
+          "Un agente autonomo che decide i passi da solo",
+          "Due grafi separati, uno per passo"
+        ],
+        "why": "Una sequenza fissa che va solo avanti è esattamente lo scopo di una chain. I meccanismi di un grafo ripagano solo quando servono loop, diramazioni o pause."
+      },
+      {
+        "q": "Il flusso di revisione contratti di un team legale deve aspettare l'ok di un avvocato, a volte per due giorni, prima di inviare le modifiche. Cosa lo rende possibile senza tenere un processo in esecuzione?",
+        "options": [
+          "Un timeout più lungo sulla chiamata al modello",
+          "Una context window più grande",
+          "Un loop di retry sul nodo di controllo",
+          "Un checkpoint che salva lo stato così l'esecuzione può riprendere dopo l'approvazione"
+        ],
+        "why": "Un checkpoint salva lo stato dell'esecuzione alla pausa. Quando arriva l'approvazione, l'esecuzione lo ricarica e continua dall'arco successivo."
+      }
+    ]
+  },
   "agent-harness": {
     "title": "L'harness: tutto ciò che sta attorno al modello",
     "summary": "Costruisci ciclo, contesto, tool, permessi e verifiche che trasformano un LLM in un agente affidabile.",
