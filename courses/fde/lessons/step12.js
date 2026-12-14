@@ -228,6 +228,127 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'ai-accelerators',
+  step: 12,
+  title: 'GPU, TPU, LPU: why the same model runs at different speeds',
+  summary: 'An insurer\'s voice agent feels slow on one provider and snappy on another, with the same 70B model. The chips explain why.',
+  nodes: [
+    { id: 'cust', label: 'Claims voice agent', sub: 'callers wait on every reply', kind: 'customer', icon: 'headset', x: 150, y: 90, w: 210 },
+    { id: 'w', label: 'Same 70B model', sub: '70 GB of weights (8-bit)', kind: 'model', icon: 'brain', x: 480, y: 90, w: 210 },
+    { id: 'ask', label: 'Ask before buying chips', sub: 'first token or tokens/s? · live or batch? · how many callers?', kind: 'note', x: 805, y: 90, w: 250, appear: 5 },
+    { id: 'gpu', label: 'GPU memory', sub: '80 GB, ≈ 3.35 TB/s', kind: 'infra', icon: 'memory', tag: 'provider A', x: 160, y: 275, w: 210, appear: 1 },
+    { id: 'cores', label: 'CUDA cores', sub: '≈ 17,000 small cores', kind: 'infra', icon: 'gpu', tag: 'GPU', x: 160, y: 445, w: 210, appear: 1 },
+    { id: 'tpu', label: 'TPU pod', sub: 'Google\'s matrix chips', kind: 'infra', icon: 'chip', tag: 'provider B', x: 480, y: 275, w: 210, appear: 3 },
+    { id: 'sys', label: 'Systolic array', sub: '128 × 128 multipliers', kind: 'infra', icon: 'table', tag: 'TPU', x: 480, y: 445, w: 210, appear: 3 },
+    { id: 'lpu', label: 'LPU chips', sub: '≈ 230 MB SRAM each', kind: 'infra', icon: 'chip', tag: 'provider C', x: 800, y: 275, w: 210, appear: 4 },
+    { id: 'pipe', label: 'Compiled pipeline', sub: 'every cycle planned ahead', kind: 'infra', icon: 'steps', tag: 'LPU', x: 800, y: 445, w: 210, appear: 4 },
+  ],
+  edges: [
+    { id: 'c-w', from: 'cust', to: 'w' },
+    { id: 'w-g', from: 'w', to: 'gpu', label: 'load', appear: 1 },
+    { id: 'g-c', from: 'gpu', to: 'cores', appear: 1 },
+    { id: 'w-t', from: 'w', to: 'tpu', label: 'load', appear: 3 },
+    { id: 't-s', from: 'tpu', to: 'sys', appear: 3 },
+    { id: 'w-l', from: 'w', to: 'lpu', label: 'split', appear: 4 },
+    { id: 'l-p', from: 'lpu', to: 'pipe', appear: 4 },
+  ],
+  steps: [
+    {
+      title: '"We need faster"',
+      text: [
+        'An insurer\'s claims hotline uses a voice agent. Each reply is about 120 tokens, and today it streams at about 40 tokens per second: a 3-second pause every turn. Callers hang up.',
+        'A rival provider serves the <b>same open 70B model</b> at about 250 tokens per second. Same weights, so why the gap? The answer is the chips underneath.',
+      ],
+      focus: ['cust', 'w', 'c-w'],
+      flows: [{ edge: 'c-w', label: '120 tokens', tone: 'warn' }],
+      states: { cust: 'warn' },
+      metrics: [{ label: 'Today', value: '≈ 40 tok/s', tone: 'warn' }, { label: 'Pause per reply', value: '≈ 3 s', tone: 'bad' }, { label: 'Target', value: '< 1 s', tone: 'info' }],
+    },
+    {
+      title: 'A GPU: thousands of tiny workers',
+      text: [
+        'Provider A loads the weights into GPU memory. A GPU has about 17,000 small cores that run thousands of threads at once.',
+        'A <b>CUDA kernel</b> is the function launched across them: one big matrix multiply is cut into tiles, and each block of threads computes one tile in parallel.',
+      ],
+      focus: ['w', 'gpu', 'cores', 'w-g', 'g-c'],
+      flows: [{ edge: 'w-g', label: '70 GB' }, { edge: 'g-c', label: 'tiles', tone: 'info', count: 3, delay: 0.8 }],
+      subs: { cores: '1 matmul → 64 tiles at once' },
+      states: { cores: 'pulse' },
+      metrics: [{ label: 'Cores', value: '≈ 17,000' }, { label: 'Tiles in parallel', value: '64', tone: 'info' }],
+    },
+    {
+      title: 'The real bottleneck: moving weights',
+      text: [
+        'To write one token, the GPU must read all 70 GB of weights from memory. At about 3.35 TB/s that takes ≈ 21 ms, so one caller can never get more than ≈ 48 tokens/s.',
+        'The cores finish the math fast and then wait. The limit is <b>memory bandwidth</b>, not compute.',
+      ],
+      focus: ['gpu', 'cores', 'g-c'],
+      flows: [{ edge: 'g-c', label: '70 GB / token', tone: 'bad', duration: 2.4 }],
+      subs: { cores: 'mostly idle, waiting for data' },
+      states: { gpu: 'bad', cores: 'warn' },
+      metrics: [{ label: 'Per token', value: '≈ 21 ms', tone: 'bad' }, { label: 'Ceiling', value: '≈ 48 tok/s', tone: 'warn' }, { label: 'Cores busy', value: 'low', tone: 'warn' }],
+      takeaway: 'For one user, token speed is set by how fast weights move, not by how fast chips multiply.',
+    },
+    {
+      title: 'A TPU: data pulses through a grid',
+      text: [
+        'Provider B uses Google TPUs. Their core is a <b>systolic array</b>: a 128 × 128 grid of multipliers. Weights sit in the grid; inputs pulse through it cell to cell, like a heartbeat.',
+        'Each weight loaded once is reused by many requests at once. Great for big batches and low cost per token; one caller still waits on memory.',
+      ],
+      focus: ['w', 'tpu', 'sys', 'w-t', 't-s'],
+      flows: [{ edge: 'w-t', label: '70 GB' }, { edge: 't-s', label: 'batch of 64', tone: 'good', count: 3, delay: 0.8 }],
+      subs: { sys: 'weights reused 64× per load' },
+      states: { sys: 'good' },
+      metrics: [{ label: 'Cost per token', value: 'low', tone: 'good' }, { label: 'Per-caller speed', value: 'like GPU', tone: 'warn' }],
+    },
+    {
+      title: 'An LPU: keep every weight on the chip',
+      text: [
+        'Provider C uses LPUs (Groq-style). Each chip holds only ≈ 230 MB in on-chip <b>SRAM</b>, so the 70 GB model is split across about 300 chips. No trips to outside memory.',
+        'A compiler plans every cycle ahead, so tokens flow through like an assembly line: ≈ 250 tokens/s per caller. The price: hundreds of chips for one model.',
+      ],
+      focus: ['w', 'lpu', 'pipe', 'w-l', 'l-p'],
+      flows: [{ edge: 'w-l', label: '300 slices' }, { edge: 'l-p', label: 'token', tone: 'good', count: 4, duration: 0.8, pause: 0.1, delay: 0.8 }],
+      states: { pipe: 'good', lpu: 'warn' },
+      subs: { lpu: '≈ 300 chips for 70 GB' },
+      metrics: [{ label: 'Per caller', value: '≈ 250 tok/s', tone: 'good' }, { label: 'Pause per reply', value: '≈ 0.5 s', tone: 'good' }, { label: 'Chips', value: '≈ 300', tone: 'warn' }],
+      takeaway: 'An LPU buys per-user speed with many chips. That is why its price per token differs.',
+    },
+    {
+      title: 'What the FDE asks first',
+      text: [
+        '"Faster" has three meanings. <b>Time to first token</b> (reading a long prompt, compute-bound), tokens per second for one caller (memory-bound), or more callers at once (batching).',
+        'For this hotline, per-caller speed wins: an LPU-style provider for live calls, cheap GPU or TPU batches for overnight claim summaries.',
+      ],
+      focus: ['ask', 'cust', 'w', 'gpu', 'tpu', 'lpu', 'c-w', 'w-g', 'w-t', 'w-l'],
+      flows: [{ edge: 'c-w', label: 'live', tone: 'good' }, { edge: 'w-l', label: 'calls', tone: 'good', delay: 0.6 }, { edge: 'w-t', label: 'night batch', tone: 'info', delay: 0.6 }, { edge: 'w-g', tone: 'info', delay: 0.6 }],
+      states: { cust: 'good', lpu: 'good', tpu: 'good', gpu: 'good', ask: 'pulse' },
+      metrics: [{ label: 'Live calls', value: '≈ 250 tok/s', tone: 'good' }, { label: 'Batch work', value: 'lowest cost', tone: 'good' }],
+      takeaway: 'Same model, different chips: ask which "fast" the customer means before you pick a provider.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A startup runs a 13B model in 16-bit (26 GB of weights) for a single user on a GPU with 2 TB/s memory bandwidth. Roughly what is the best tokens/s they can expect?',
+      options: ['About 2,000 tokens/s, one per GB/s', 'About 7 tokens/s', 'About 75 tokens/s', 'It depends only on how many cores the GPU has'],
+      answer: 2,
+      why: 'Each token reads all weights once: 26 GB ÷ 2 TB/s ≈ 13 ms, so about 75 tokens/s at most. Memory bandwidth sets the ceiling, not core count.',
+    },
+    {
+      q: 'A law firm wants to summarize 2 million archived contracts over a weekend at the lowest cost. Nobody watches the output live. What should you recommend first?',
+      options: ['An LPU-style provider for the highest tokens/s per request', 'Large batches on GPUs or TPUs, where each weight load serves many documents', 'A bigger model so each summary needs fewer tokens', 'Running it on lawyers\' laptops to avoid cloud costs'],
+      answer: 1,
+      why: 'Batch jobs care about total throughput and price, not per-user speed. Batching reuses each weight load across many requests, which is what GPUs and TPUs do cheaply.',
+    },
+  ],
+  readMore: [
+    { title: 'How do CUDA Kernels work?', url: 'https://outcomeschool.com/blog/how-do-cuda-kernels-work' },
+    { title: 'How does a Google TPU work?', url: 'https://outcomeschool.com/blog/how-does-a-google-tpu-work' },
+    { title: 'How does an LPU work?', url: 'https://outcomeschool.com/blog/how-does-an-lpu-work' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'shadow-rollout-llmops',
   step: 12,
   title: 'Shipping a new model: shadow, canary, LLMOps',
