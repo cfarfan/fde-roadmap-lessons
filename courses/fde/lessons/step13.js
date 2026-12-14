@@ -702,6 +702,137 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'voice-prompt-and-tools',
+  step: 13,
+  title: 'Writing for the ear: voice prompts and tool calls',
+  summary: 'Rewrite a chat-style prompt for a phone line, then let the agent check and book real slots without long, unreadable or risky turns.',
+  nodes: [
+    { id: 'prompt', label: 'Voice system prompt', sub: 'written for chat', kind: 'data', icon: 'file', tag: 'system prompt', x: 170, y: 95, w: 240, appear: 1 },
+    { id: 'llm', label: 'LLM', sub: 'writes the reply', kind: 'model', icon: 'sparkles', x: 470, y: 250, w: 170 },
+    { id: 'cal', label: 'Clinic calendar', sub: 'find_slots · book_slot', kind: 'tool', icon: 'clock', x: 810, y: 115, w: 200, appear: 3 },
+    { id: 'caller', label: 'Patient caller', sub: '"Can I move my cleaning to Friday?"', kind: 'user', icon: 'phone', x: 150, y: 430, w: 200 },
+    { id: 'tts', label: 'TTS', sub: 'reads every character', kind: 'model', icon: 'speaker', tag: 'text to speech', x: 800, y: 430, w: 190 },
+  ],
+  edges: [
+    { id: 'p-l', from: 'prompt', to: 'llm', dashed: true, appear: 1 },
+    { id: 'c-l', from: 'caller', to: 'llm', label: 'transcript' },
+    { id: 'l-t', from: 'llm', to: 'tts', label: 'reply text' },
+    { id: 't-c', from: 'tts', to: 'caller', label: 'audio' },
+    { id: 'l-cal', from: 'llm', to: 'cal', appear: 3 },
+  ],
+  steps: [
+    {
+      title: 'A chat answer, read aloud',
+      text: [
+        'Back to the dental chain. Its agent still uses a prompt written for chat. Asked "Can I move my cleaning to Friday?", it writes 120 words: a bulleted list of slots, a booking link and "see the table below".',
+        'Spoken, that is about 50 seconds of "asterisk, h-t-t-p-s…". A phone call needs <b>writing for the ear</b>.',
+      ],
+      focus: ['llm', 'tts', 'caller', 'l-t', 't-c'],
+      flows: [{ edge: 'l-t', label: 'markdown', tone: 'warn' }, { edge: 't-c', label: 'audio', tone: 'bad', delay: 0.8 }],
+      states: { caller: 'bad' },
+      callout: { node: 'tts', text: '"Asterisk. Friday, colon, nine fifteen. See the table below…"' },
+      metrics: [{ label: 'Reply', value: '120 words', tone: 'bad' }, { label: 'Spoken', value: '≈ 50 s', tone: 'bad' }],
+    },
+    {
+      title: 'Rewrite the prompt for the ear',
+      text: [
+        'A <b>voice system prompt</b> sets spoken rules: one or two short sentences per turn, no lists, markdown or links, numbers written the way people say them, and only one question at a time.',
+        'Same question, new reply: "I have Friday at nine fifteen or two thirty. Which works better?" Twelve words, about 5 seconds.',
+      ],
+      focus: ['prompt', 'llm', 'tts', 'caller', 'p-l', 'l-t', 't-c'],
+      flows: [{ edge: 'p-l', label: 'rules', tone: 'info' }, { edge: 'l-t', label: '2 sentences', delay: 0.6 }, { edge: 't-c', label: 'audio', tone: 'good', delay: 1.2 }],
+      states: { caller: 'good', prompt: 'good' },
+      subs: { prompt: 'short · no lists · one question', tts: 'plain spoken sentences' },
+      callout: { node: 'tts', text: '"Friday at nine fifteen or two thirty. Which works better?"' },
+      metrics: [{ label: 'Reply', value: '120 → 12 words', tone: 'good' }, { label: 'Spoken', value: '50 s → 5 s', tone: 'good' }],
+      takeaway: 'If it would look good on a screen, it will probably sound bad on a call.',
+    },
+    {
+      title: '"Am I talking to a robot?"',
+      text: [
+        'Callers will ask. Give the agent a <b>persona</b> in the prompt: a name, a warm and brief tone, and an honest answer for this question: "I\'m Maya, the clinic\'s virtual assistant. I can book this, or put you through to the front desk."',
+        'Never let it claim to be human. Callers who find out feel tricked, and some regions require disclosure.',
+      ],
+      focus: ['prompt', 'llm', 'caller', 'p-l', 'c-l'],
+      flows: [{ edge: 'c-l', label: 'robot?', tone: 'info' }, { edge: 'p-l', label: 'persona', tone: 'info', delay: 0.6 }],
+      states: { llm: 'good' },
+      subs: { prompt: '+ persona Maya, honest if asked', caller: '"Am I talking to a robot?"' },
+      callout: { node: 'llm', text: '"I\'m Maya, the clinic\'s virtual assistant…"', below: true },
+    },
+    {
+      title: 'The model calls a tool mid-call',
+      text: [
+        'To find real slots, the LLM uses <b>function calling</b>: instead of words, it emits find_slots(date: Friday), and your code runs it against the clinic calendar.',
+        'The lookup takes about 1.5 s, so the prompt adds: before a slow tool, say one short line. The caller hears "Let me check Friday." instead of silence.',
+      ],
+      focus: ['llm', 'cal', 'tts', 'caller', 'l-cal', 'l-t', 't-c'],
+      flows: [{ edge: 'l-cal', label: 'find_slots()' }, { edge: 'l-t', label: 'Let me check…', delay: 0.3 }, { edge: 't-c', label: 'audio', tone: 'good', delay: 0.9 }],
+      states: { cal: 'pulse' },
+      subs: { caller: 'hears "Let me check Friday."' },
+      callout: { node: 'cal', text: 'find_slots({"date": "2026-12-18"})' },
+      metrics: [{ label: 'Lookup', value: '≈ 1.5 s', tone: 'warn' }, { label: 'Dead air', value: '0 s', tone: 'good' }],
+    },
+    {
+      title: 'Keep tool results short',
+      text: [
+        'The calendar API returns the whole week: 40 slots with rooms and staff IDs, about 3,000 tokens. The LLM reads all of it before its first word, so time to first token climbs from 350 ms to about 900 ms.',
+        'Trim it in your code to a <b>compact tool result</b>: the 2 free Friday slots, about 40 tokens.',
+      ],
+      focus: ['llm', 'cal', 'l-cal'],
+      flows: [{ edge: 'l-cal', label: '3,000 tokens', tone: 'bad', reverse: true }, { edge: 'l-cal', label: '40 tokens', tone: 'good', reverse: true, delay: 1.4 }],
+      states: { cal: 'good' },
+      subs: { cal: 'returns 2 free slots' },
+      callout: { node: 'cal', text: '{"free": ["09:15", "14:30"]}' },
+      metrics: [{ label: 'Tool result', value: '3,000 → 40 tokens', tone: 'good' }, { label: 'First token', value: '900 → 350 ms', tone: 'good' }],
+    },
+    {
+      title: 'Read results the way people say them',
+      text: [
+        'The tool returns "09:15". Read literally, TTS may say "zero nine colon fifteen". The prompt asks for the <b>spoken form</b>: "nine fifteen in the morning".',
+        'Same for dates ("Friday the eighteenth"), prices ("forty-five dollars") and phone numbers, read back in small groups of digits.',
+      ],
+      focus: ['llm', 'cal', 'tts', 'caller', 'l-cal', 'l-t', 't-c'],
+      flows: [{ edge: 'l-cal', label: '09:15', tone: 'info', reverse: true }, { edge: 'l-t', label: 'nine fifteen', delay: 0.7 }, { edge: 't-c', label: 'audio', tone: 'good', delay: 1.3 }],
+      states: { tts: 'good' },
+      subs: { tts: 'says it like a person', caller: 'hears "nine fifteen a.m."' },
+      callout: { node: 'tts', text: '"09:15" → "nine fifteen in the morning"' },
+    },
+    {
+      title: 'Confirm before you change anything',
+      text: [
+        'Looking up slots is harmless; booking moves a real appointment. For tools with <b>side effects</b>, the prompt says: read back the details and wait for a yes. "So, Friday at nine fifteen with Dr. Patel. Shall I book it?"',
+        'Only after "Yes" does the LLM call book_slot(). A misheard "five fifteen" is caught before it becomes a no-show.',
+      ],
+      focus: ['caller', 'llm', 'cal', 'tts', 'c-l', 'l-cal', 'l-t', 't-c'],
+      flows: [{ edge: 'l-t', label: 'read-back', tone: 'info' }, { edge: 't-c', label: 'audio', tone: 'info', delay: 0.6 }, { edge: 'c-l', label: 'yes', tone: 'good', delay: 1.2 }, { edge: 'l-cal', label: 'book_slot()', tone: 'good', delay: 1.8 }],
+      states: { caller: 'good', llm: 'good', cal: 'good' },
+      subs: { caller: '"Yes, book it."', cal: 'booked: Fri 9:15' },
+      callout: { node: 'tts', text: '"Friday at nine fifteen with Dr. Patel. Shall I book it?"' },
+      metrics: [{ label: 'Bookings without a yes', value: '0', tone: 'good' }],
+      takeaway: 'Speak short, plain and one question at a time; talk before slow tools, trim their results, confirm before acting.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A hotel\'s voice agent lists all 6 room types with prices in one turn, and many callers hang up mid-list. What should the FDE change first?',
+      options: ['Use a faster TTS voice so the list ends sooner', 'Format the room types as a markdown table', 'Prompt it to offer two options in a sentence or two, then ask one question', 'Send a link by text message and end the call'],
+      answer: 2,
+      why: 'Listeners cannot scan or scroll. Short turns with a couple of options and one question keep the caller in the conversation.',
+    },
+    {
+      q: 'A pharmacy agent has a cancel_prescription() tool. The caller says "cancel the blood pressure one". What should happen next?',
+      options: ['Call the tool right away to keep latency low', 'Read back which prescription it means and wait for a yes, then call the tool', 'Pass the full prescription history to the model so it is sure', 'Ask the caller to spell the drug name letter by letter'],
+      answer: 1,
+      why: 'Actions with side effects get a spoken read-back and an explicit yes; misheard words are caught before they change anything.',
+    },
+  ],
+  readMore: [
+    { title: 'How do you write a system prompt for a voice agent, not a chat bot?', url: 'https://outcomeschool.com/blog/voice-agent-system-prompt' },
+    { title: 'How does function calling work in a voice AI agent?', url: 'https://outcomeschool.com/blog/function-calling-in-voice-agents' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'voice-phone-production',
   step: 13,
   title: 'From phone line to production: SIP, handoff, evals',
