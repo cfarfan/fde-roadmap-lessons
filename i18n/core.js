@@ -26,6 +26,7 @@
     { code: 'vi', name: 'Tiếng Việt' },
     { code: 'el', name: 'Ελληνικά' },
     { code: 'uk', name: 'Українська' },
+    { code: 'ru', name: 'Русский' },
     { code: 'ja', name: '日本語' },
   ];
 
