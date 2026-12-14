@@ -106,6 +106,127 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'voice-duplex-turn-detection',
+  step: 13,
+  title: 'Full-duplex listening and a turn wait that adapts',
+  summary: 'The dental clinics\' agent learns to hear the patient while it speaks, and to decide "done" from words, tone, the caller\'s pace and the question it just asked.',
+  nodes: [
+    { id: 'caller', label: 'Patient', sub: '"Can I book a cleaning?"', kind: 'user', icon: 'user', x: 120, y: 270, w: 190 },
+    { id: 'mic', label: 'Listening stream', sub: 'mic → ASR', kind: 'service', icon: 'mic', x: 390, y: 110, w: 190 },
+    { id: 'spk', label: 'Speaking stream', sub: 'TTS → phone line', kind: 'service', icon: 'speaker', x: 390, y: 430, w: 190 },
+    { id: 'turn', label: 'Turn detector', sub: 'silence ≥ 700 ms = done', kind: 'model', icon: 'clock', x: 820, y: 110, w: 210, appear: 2 },
+    { id: 'llm', label: 'Booking agent', sub: 'LLM + clinic calendar', kind: 'agent', icon: 'bot', x: 820, y: 430, w: 210 },
+  ],
+  edges: [
+    { id: 'c-m', from: 'caller', to: 'mic', label: 'voice' },
+    { id: 'm-l', from: 'mic', to: 'llm', label: 'transcript', hide: 2 },
+    { id: 'm-t', from: 'mic', to: 'turn', label: 'audio + words', appear: 2 },
+    { id: 't-l', from: 'turn', to: 'llm', bend: -80, appear: 2 },
+    { id: 'l-t', from: 'llm', to: 'turn', label: 'what I asked', bend: -80, dashed: true, appear: 5 },
+    { id: 'l-s', from: 'llm', to: 'spk', label: 'reply' },
+    { id: 's-c', from: 'spk', to: 'caller', label: 'voice' },
+    { id: 's-m', from: 'spk', to: 'mic', label: 'echo removed', dashed: true, appear: 1 },
+  ],
+  steps: [
+    {
+      title: 'Half-duplex: a walkie-talkie on the phone',
+      text: [
+        'The 60 dental clinics have their cascade working. Version one is <b>half-duplex</b>: the agent either listens or speaks, never both. While it reads out free slots, its microphone is off.',
+        'Halfway through, the patient says "No, Thursday!". Nobody hears it, and the agent reads all six Tuesday slots anyway.',
+      ],
+      focus: ['caller', 'mic', 'spk', 'llm', 'l-s', 's-c', 'c-m'],
+      flows: [{ edge: 'l-s', label: 'Tuesday slots' }, { edge: 's-c', label: 'slot 1…6', delay: 0.5, count: 2 }, { edge: 'c-m', label: '"No, Thursday!"', tone: 'bad', delay: 1.0 }],
+      states: { mic: 'bad', caller: 'warn' },
+      subs: { mic: 'OFF while speaking' },
+      metrics: [{ label: 'Mic while speaking', value: 'off', tone: 'bad' }, { label: 'Slots read out', value: '6 of 6', tone: 'warn' }],
+    },
+    {
+      title: 'Full-duplex: listen while you speak',
+      text: [
+        '<b>Full-duplex</b> runs both streams at once. The speaking stream plays the slots while the listening stream keeps hearing the patient, so "No, Thursday!" arrives after slot 2 and the agent can switch days.',
+        'One catch: the mic also picks up the agent\'s own voice. Echo cancellation subtracts it, or the agent would interrupt itself.',
+      ],
+      focus: ['caller', 'mic', 'spk', 'llm', 's-c', 'c-m', 's-m', 'm-l'],
+      flows: [{ edge: 's-c', label: 'slot 2', count: 2 }, { edge: 'c-m', label: '"No, Thursday!"', tone: 'good', delay: 0.5 }, { edge: 'm-l', label: 'Thursday', tone: 'good', delay: 1.1 }, { edge: 's-m', label: 'echo', tone: 'warn', delay: 0.2 }],
+      states: { mic: 'good', caller: 'good' },
+      subs: { mic: 'always on' },
+      metrics: [{ label: 'Mic while speaking', value: 'on', tone: 'good' }, { label: 'Slots read out', value: '2 of 6', tone: 'good' }],
+      takeaway: 'A phone call is full-duplex, so your agent has to be too.',
+    },
+    {
+      title: 'Is the patient done? Count the silence',
+      text: [
+        'Now the agent must decide when a turn ends. The simple way is <b>silence-based</b>: 700 ms of quiet means done. Every reply starts 700 ms late, and a patient who pauses a second to find a card gets cut off.',
+        'Tell the clinic plainly: one fixed timer is either rude or slow.',
+      ],
+      focus: ['caller', 'mic', 'turn', 'llm', 'c-m', 'm-t', 't-l'],
+      flows: [{ edge: 'c-m', label: '"my number is 555…"' }, { edge: 'm-t', label: '700 ms quiet', tone: 'warn', delay: 0.6 }, { edge: 't-l', label: 'done?', tone: 'bad', delay: 1.2 }],
+      states: { turn: 'bad', caller: 'bad' },
+      subs: { caller: '"My number is 555…" (finds card)' },
+      metrics: [{ label: 'Wait before every reply', value: '700 ms', tone: 'warn' }, { label: 'Calls with a cut-off', value: '9%', tone: 'bad' }],
+    },
+    {
+      title: 'Listen to the words and the tune',
+      text: [
+        '<b>Model-based</b> turn detection: a small model reads the words and the prosody, meaning pitch and pace. "My number is 555…" with flat pitch is unfinished, so it keeps listening.',
+        '"Thursday works." with falling pitch is clearly done, so the agent replies after about 250 ms instead of 700.',
+      ],
+      focus: ['mic', 'turn', 'llm', 'm-t', 't-l'],
+      flows: [{ edge: 'm-t', label: '"Thursday works." ↘', tone: 'info' }, { edge: 't-l', label: 'done 94%', tone: 'good', delay: 0.7 }],
+      states: { turn: 'good' },
+      subs: { turn: 'words + pitch → P(done)', caller: '"Thursday works."' },
+      labels: { 'm-t': 'words + pitch' },
+      callout: { node: 'turn', text: '"555…" flat → 12% done: keep listening', below: false },
+      metrics: [{ label: 'Wait on clear ends', value: '700 → 250 ms', tone: 'good' }, { label: 'Calls with a cut-off', value: '9% → 3%', tone: 'good' }],
+    },
+    {
+      title: 'Dynamic endpointing: fit the speaker',
+      text: [
+        'The model still needs a fallback silence limit. <b>Dynamic endpointing</b> sets it per caller from their own pauses.',
+        'An 82-year-old patient who pauses about a second mid-sentence gets a 1.4 s limit; a quick talker who answers in bursts gets 450 ms. Nobody is cut off, nobody waits for nothing.',
+      ],
+      focus: ['caller', 'mic', 'turn', 'c-m', 'm-t'],
+      flows: [{ edge: 'c-m', label: 'pause ≈ 1 s', tone: 'info', count: 2 }, { edge: 'm-t', label: 'pace', tone: 'info', delay: 0.8 }],
+      states: { turn: 'pulse', caller: 'good' },
+      subs: { caller: 'slow talker · pauses ≈ 1 s', turn: 'limit: 700 → 1,400 ms' },
+      metrics: [{ label: 'Limit, this caller', value: '1.4 s', tone: 'info' }, { label: 'Limit, fast caller', value: '450 ms', tone: 'info' }],
+    },
+    {
+      title: 'Fit the question you just asked',
+      text: [
+        'The agent knows what it asked, so it tells the detector. After "What\'s your home address?" people pause between street, city and zip: add about 800 ms. After "Does 3 pm work?" a "yes" is complete at once: drop to 300 ms.',
+        'That <b>question context</b> takes cut-offs down to about 1%.',
+      ],
+      focus: ['caller', 'mic', 'turn', 'llm', 'spk', 'l-t', 't-l', 'm-t', 'c-m', 'l-s', 's-c'],
+      flows: [{ edge: 'l-t', label: 'asked: address', tone: 'info' }, { edge: 'c-m', label: '"14 Elm St… Springfield…"', delay: 0.5 }, { edge: 't-l', label: 'done', tone: 'good', delay: 1.2 }],
+      states: { turn: 'good', mic: 'good', spk: 'good', llm: 'good' },
+      subs: { turn: '"address?" → +800 ms', caller: '"14 Elm St… Springfield…"' },
+      metrics: [{ label: 'After "address?"', value: '+800 ms', tone: 'info' }, { label: 'After "3 pm?"', value: '300 ms', tone: 'good' }, { label: 'Calls with a cut-off', value: '≈ 1%', tone: 'good' }],
+      takeaway: 'Listen while you speak, judge "done" from words and tone, and let the wait fit the person and the question.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A bank\'s card-activation agent asks for the 16-digit card number. Callers read it in groups of four with about a second between groups, and the agent jumps in after the first group. What do you change?',
+      options: ['Make the agent half-duplex so it cannot be interrupted', 'Lower the silence limit to 300 ms for every question', 'Give that question a longer wait, and let a turn model see that 4 of 16 digits is unfinished', 'Switch to a faster LLM'],
+      answer: 2,
+      why: 'The question tells you a long, pause-filled answer is coming. Lengthen the wait for that question only, and let the words decide when it is really finished.',
+    },
+    {
+      q: 'A hotel\'s voice concierge lists eight restaurants. Guests say "wait, the second one!" but it keeps going to the end. What is missing?',
+      options: ['Full-duplex audio: the mic must stay open while the agent speaks', 'A longer silence threshold', 'A bigger language model', 'Shorter restaurant names'],
+      answer: 0,
+      why: 'A half-duplex agent is deaf while speaking. Full-duplex (with echo cancellation) lets it hear and react mid-sentence.',
+    },
+  ],
+  readMore: [
+    { title: 'How do half-duplex and full-duplex voice agents differ?', url: 'https://outcomeschool.com/blog/half-duplex-vs-full-duplex-voice-agents' },
+    { title: 'How do silence-based and model-based turn detection differ?', url: 'https://outcomeschool.com/blog/silence-vs-model-based-turn-detection' },
+    { title: 'How does dynamic endpointing adapt to how fast a user talks?', url: 'https://outcomeschool.com/blog/dynamic-endpointing' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'voice-turn-taking',
   step: 13,
   title: 'Turn-taking: endpointing, barge-in, backchannels',
