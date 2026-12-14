@@ -23,6 +23,7 @@
     { code: 'pl', name: 'Polski' },
     { code: 'tr', name: 'Türkçe' },
     { code: 'id', name: 'Bahasa Indonesia' },
+    { code: 'vi', name: 'Tiếng Việt' },
     { code: 'ja', name: '日本語' },
   ];
 

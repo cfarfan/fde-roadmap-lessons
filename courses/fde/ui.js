@@ -143,3 +143,16 @@ FR_I18N.courseUi["id"] = {   // Bahasa Indonesia
   "land.steps.lede": "Ikuti roadmap secara berurutan atau langsung lompat ke yang dibutuhkan pelangganmu minggu ini. Setiap langkah punya pelajaran animasi singkat dan daftar bacaan.",
   "land.credit": "Berdasarkan {roadmap} oleh Amit Shekhar / Outcome School (Apache-2.0).",
 };
+
+FR_I18N.courseUi["vi"] = {   // Tiếng Việt
+  "site.title": "{site} · Lộ trình FDE qua các bài học hoạt hình",
+  "brand.sub": "Lộ trình FDE, hoạt hình",
+  "roadmap.name": "Lộ trình FDE",
+  "land.kicker": "Lộ trình FDE · {n} bài học hoạt hình",
+  "land.title": "Từ demo đến production, từng bước một",
+  "land.lede": "Tìm hiểu một Forward Deployed Engineer thực sự làm gì: đưa AI vào hệ thống, dữ liệu và quy trình làm việc thật của khách hàng. {steps} bước, {n} sơ đồ chuyển động và một câu hỏi nhanh sau mỗi bài học.",
+  "land.art": "Một cửa sổ ứng dụng, nơi một request đi từ khách hàng đến một agent, một model và một cơ sở dữ liệu",
+  "land.steps.title": "{n} bước từ demo đến production",
+  "land.steps.lede": "Đi theo roadmap theo thứ tự hoặc nhảy tới phần khách hàng của bạn cần trong tuần này. Mỗi bước có các bài học hoạt hình ngắn và một danh sách đọc.",
+  "land.credit": "Dựa trên {roadmap} của Amit Shekhar / Outcome School (Apache-2.0).",
+};
