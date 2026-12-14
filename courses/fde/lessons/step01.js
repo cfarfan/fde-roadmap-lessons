@@ -123,6 +123,144 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'feature-engineering-one-hot',
+  step: 1,
+  title: 'Features: turning a claim into numbers',
+  summary: 'An insurer\'s raw claims become numbers a fraud model can use, and categories become 0/1 columns without inventing a fake order.',
+  nodes: [
+    { id: 'claim', label: 'Raw claim', sub: 'Sat 02:47 · $4,800 · web · note', kind: 'data', tag: 'customer data', icon: 'file', x: 115, y: 270, w: 190 },
+    { id: 'time', label: 'Time features', sub: 'hour 2 · weekend 1', kind: 'data', tag: 'feature', icon: 'clock', x: 490, y: 85, w: 190, appear: 1 },
+    { id: 'amt', label: 'Amount ratio', sub: 'claim ÷ avg = 6.0', kind: 'data', tag: 'feature', icon: 'scale', x: 490, y: 205, w: 190, appear: 2 },
+    { id: 'note', label: 'Note length', sub: '212 characters', kind: 'data', tag: 'feature', icon: 'edit', x: 490, y: 325, w: 190, appear: 2 },
+    { id: 'chan', label: 'Channel', sub: 'web = 1 · app = 2 · phone = 3', kind: 'data', tag: 'category', icon: 'mobile', x: 490, y: 450, w: 190, appear: 4 },
+    { id: 'model', label: 'Fraud model', sub: 'reads numbers only', kind: 'model', icon: 'brain', x: 845, y: 205, w: 180 },
+    { id: 'zip', label: 'Zip code', sub: '10,000 values → 10,000 columns', kind: 'data', tag: 'category', icon: 'globe', x: 845, y: 455, w: 180, appear: 6 },
+  ],
+  edges: [
+    { id: 'c-m', from: 'claim', to: 'model', label: 'raw columns', hide: 1 },
+    { id: 'c-t', from: 'claim', to: 'time', appear: 1 },
+    { id: 'c-a', from: 'claim', to: 'amt', appear: 2 },
+    { id: 'c-n', from: 'claim', to: 'note', appear: 2 },
+    { id: 'c-ch', from: 'claim', to: 'chan', appear: 4 },
+    { id: 't-m', from: 'time', to: 'model', appear: 1 },
+    { id: 'a-m', from: 'amt', to: 'model', appear: 2 },
+    { id: 'n-m', from: 'note', to: 'model', appear: 2 },
+    { id: 'ch-m', from: 'chan', to: 'model', appear: 4 },
+    { id: 'z-m', from: 'zip', to: 'model', appear: 6 },
+  ],
+  steps: [
+    {
+      title: 'The model only reads numbers',
+      text: [
+        'The insurer wants a fraud model on 100,000 past claims. But a claim is a timestamp, a dollar amount, a channel and a free-text note, and a model can only do math on numbers.',
+        'Each number you hand it is a <b>feature</b>. Fed the raw columns, it can really use only the amount, and catches about 38% of fraud.',
+      ],
+      focus: ['claim', 'model', 'c-m'],
+      flows: [{ edge: 'c-m', label: '$4,800', tone: 'bad' }],
+      states: { model: 'warn' },
+      metrics: [{ label: 'Claims', value: '100,000' }, { label: 'Fraud caught', value: '≈ 38%', tone: 'bad' }],
+      takeaway: 'A model never sees "a claim". It sees the numbers you chose for it.',
+    },
+    {
+      title: 'Timestamp → hour and weekend',
+      text: [
+        '"2025-03-08 02:47" means nothing as a string. Split it into what an investigator cares about: hour of day (2) and a weekend flag (1). Claims filed at 2 a.m. on a Saturday are rarer and riskier.',
+        'Turning raw fields into useful numbers is <b>feature engineering</b>. Fraud caught rises to about 52%.',
+      ],
+      focus: ['claim', 'time', 'model', 'c-t', 't-m'],
+      flows: [{ edge: 'c-t', label: '02:47 Sat' }, { edge: 't-m', label: '2 · 1', tone: 'good', delay: 0.9 }],
+      states: { time: 'good' },
+      metrics: [{ label: 'Features', value: '3' }, { label: 'Fraud caught', value: '≈ 52%', tone: 'warn' }],
+    },
+    {
+      title: 'Amount → ratio, note → length',
+      text: [
+        '$4,800 is normal for one customer and wild for another. Divide by this customer\'s average claim ($800): a <b>ratio</b> of 6.0 says "unusual for them".',
+        'The free-text note becomes its length, 212 characters. Long, over-explained stories turn out to be a fraud signal. Fraud caught: about 66%.',
+      ],
+      focus: ['claim', 'amt', 'note', 'model', 'c-a', 'c-n', 'a-m', 'n-m'],
+      flows: [
+        { edge: 'c-a', label: '$4,800' }, { edge: 'c-n', label: 'note', delay: 0.3 },
+        { edge: 'a-m', label: '6.0', tone: 'good', delay: 0.9 }, { edge: 'n-m', label: '212', tone: 'good', delay: 1.2 },
+      ],
+      states: { amt: 'good', note: 'good' },
+      metrics: [{ label: 'Features', value: '5' }, { label: 'Fraud caught', value: '≈ 66%', tone: 'good' }],
+      takeaway: 'Good features encode what an expert already knows.',
+    },
+    {
+      title: '"Should we buy a fancier model?"',
+      text: [
+        'The customer asks about a deep neural network. You try it on the raw columns: about 44% caught. The simple model with your 5 features gets 66%.',
+        'The model can only find patterns that are in its inputs. A good <b>signal</b> in the data beats extra layers almost every time, and it is cheaper to explain.',
+      ],
+      focus: ['time', 'amt', 'note', 'model', 't-m', 'a-m', 'n-m'],
+      flows: [{ edge: 't-m', tone: 'good' }, { edge: 'a-m', tone: 'good', delay: 0.3 }, { edge: 'n-m', tone: 'good', delay: 0.6 }],
+      subs: { model: 'simple model · 5 features' },
+      states: { model: 'good' },
+      metrics: [{ label: 'Deep model, raw', value: '≈ 44%', tone: 'bad' }, { label: 'Simple, 5 features', value: '≈ 66%', tone: 'good' }],
+      takeaway: 'Better features usually beat a fancier model.',
+    },
+    {
+      title: 'Channel: web = 1, app = 2, phone = 3?',
+      text: [
+        'Channel is a <b>category</b>: web, app or phone. The quick fix is to number them 1, 2, 3.',
+        'Now the model believes phone is "three times web" and app sits exactly halfway between them. That order is fake: you invented it, and the model will happily learn from it.',
+      ],
+      focus: ['claim', 'chan', 'model', 'c-ch', 'ch-m'],
+      flows: [{ edge: 'c-ch', label: 'phone' }, { edge: 'ch-m', label: '3', tone: 'bad', delay: 0.9 }],
+      states: { chan: 'bad' },
+      callout: { node: 'model', text: 'Learned: phone (3) = 3 × web (1), app is halfway', below: true },
+    },
+    {
+      title: 'One-hot: one 0/1 column per value',
+      text: [
+        'Instead, give each channel its own column and set exactly one to 1. A phone claim becomes web 0, app 0, phone 1. That is <b>one-hot encoding</b>.',
+        'No value is "bigger" than another, so the model learns a separate effect for each channel. Fraud caught: about 69%.',
+      ],
+      focus: ['claim', 'chan', 'model', 'c-ch', 'ch-m'],
+      flows: [{ edge: 'c-ch', label: 'phone' }, { edge: 'ch-m', label: '0 · 0 · 1', tone: 'good', delay: 0.9 }],
+      subs: { chan: 'web 0 · app 0 · phone 1', model: 'simple model · 8 features' },
+      states: { chan: 'good', model: 'good' },
+      metrics: [{ label: 'Features', value: '8' }, { label: 'Fraud caught', value: '≈ 69%', tone: 'good' }],
+      takeaway: 'Categories without a natural order get one-hot columns, not numbers.',
+    },
+    {
+      title: 'The gotcha: 10,000 zip codes',
+      text: [
+        'One-hot the zip code and you add 10,000 columns, almost all 0. With 100,000 claims, each zip has about 10 examples, too few to learn from. That is <b>high cardinality</b>.',
+        'Tell the customer the fix: keep the 100 most common zips plus "other", or use a coarser region.',
+      ],
+      focus: ['zip', 'model', 'z-m'],
+      flows: [{ edge: 'z-m', label: '0 0 … 1 … 0', tone: 'bad' }],
+      subs: { zip: 'top 100 + "other" = 101 cols' },
+      states: { zip: 'warn' },
+      metrics: [{ label: 'One-hot zip', value: '10,000 cols', tone: 'bad' }, { label: 'Claims per zip', value: '≈ 10', tone: 'warn' }, { label: 'Top 100 + other', value: '101 cols', tone: 'good' }],
+      takeaway: 'One-hot works for a handful of values; group or replace categories with thousands.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A bank\'s churn model has a "payment method" column: card, bank transfer, PayPal or invoice. How should it go into the model?',
+      options: ['As 1, 2, 3, 4 in alphabetical order', 'As four 0/1 columns, one per method', 'As 1, 2, 3, 4 ordered by how popular each method is', 'Drop it: models cannot use text'],
+      answer: 1,
+      why: 'Payment methods have no natural order, so any numbering invents one. One-hot gives each method its own column and its own effect.',
+    },
+    {
+      q: 'A retailer has 200,000 orders and a product ID column with 40,000 distinct products. A teammate wants to one-hot it. What do you say?',
+      options: ['Good idea: more columns means more information', 'Number the products 1 to 40,000 instead', 'Use a bigger model so it can handle 40,000 columns', 'Group them: one-hot the product category, or the top products plus "other"'],
+      answer: 3,
+      why: 'With about 5 orders per product, most columns are nearly empty and the model cannot learn from them. Reduce the cardinality first.',
+    },
+  ],
+  readMore: [
+    { title: 'What is Feature Engineering in Machine Learning?', url: 'https://outcomeschool.com/blog/feature-engineering' },
+    { title: 'Feature Engineering in Machine Learning', url: 'https://www.youtube.com/watch?v=QLlywrWuXag' },
+    { title: 'What is One-hot Encoding in Machine Learning?', url: 'https://outcomeschool.com/blog/one-hot-encoding' },
+    { title: 'One-hot Encoding in Machine Learning', url: 'https://www.youtube.com/watch?v=6AmedU5i9go' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'train-validation-test-split',
   step: 1,
   title: 'Why we split data three ways',
