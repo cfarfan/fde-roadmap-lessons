@@ -371,6 +371,471 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "inference-optimization-tricks": {
+    "title": "Bốn đòn bẩy cho inference nhanh hơn, rẻ hơn",
+    "summary": "Model tự host của một công ty du lịch vừa chậm vừa đắt; kéo từng đòn bẩy một và xem mỗi đòn bẩy làm kim nào dịch chuyển.",
+    "nodes": {
+      "app": {
+        "label": "App hỗ trợ",
+        "sub": "8k vào, 300 ra"
+      },
+      "model": {
+        "label": "Model 70B",
+        "sub": "16-bit trên 2 GPU"
+      },
+      "lat": {
+        "label": "Độ trễ",
+        "sub": "TTFT 1.5 s, tổng 10.5 s"
+      },
+      "cost": {
+        "label": "Chi phí",
+        "sub": "2 GPU ≈ $3,600/tháng"
+      },
+      "quant": {
+        "label": "Quantization",
+        "sub": "16 → 4 bit",
+        "tag": "đòn bẩy 1"
+      },
+      "spec": {
+        "label": "Draft model",
+        "sub": "speculative decoding",
+        "tag": "đòn bẩy 2"
+      },
+      "flash": {
+        "label": "FlashAttention",
+        "sub": "tile trong bộ nhớ on-chip",
+        "tag": "đòn bẩy 3"
+      },
+      "prefix": {
+        "label": "Prefix cache",
+        "sub": "dùng lại prompt 3,000 token",
+        "tag": "đòn bẩy 4"
+      }
+    },
+    "edges": {
+      "a-m": "request",
+      "m-l": "tốc độ",
+      "m-c": "hóa đơn",
+      "q-m": "trọng số 4-bit",
+      "s-m": "đoán",
+      "f-m": "attention theo tile",
+      "p-m": "KV dùng lại"
+    },
+    "steps": [
+      {
+        "title": "\"Quá chậm, và quá đắt\"",
+        "text": [
+          "Một công ty du lịch chạy một model mở 70B trên hai GPU của riêng họ. Mỗi request gửi một prompt 8,000 token và nhận câu trả lời 300 token. Nhân viên phải chờ 10.5 giây; phòng tài chính thấy $3,600 mỗi tháng.",
+          "Bạn có bốn <b>đòn bẩy</b>, và mỗi cái làm dịch một kim khác nhau. Trước hết hãy hỏi con số nào đang gây đau."
+        ],
+        "takeaway": "Gọi tên con số đang gây đau: token đầu tiên, tổng thời gian, hay chi phí.",
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "1.5 s"
+          },
+          {
+            "label": "Tổng",
+            "value": "10.5 s"
+          },
+          {
+            "label": "Chi phí",
+            "value": "$3,600/tháng"
+          }
+        ],
+        "flows": [
+          "req",
+          "10.5 s",
+          "$"
+        ]
+      },
+      {
+        "title": "Đòn bẩy 1: quantization thu nhỏ hóa đơn",
+        "text": [
+          "Bạn đã gặp <b>quantization</b> trong bài tự host: trọng số 16-bit thành 4-bit, nên 140 GB co lại còn khoảng 35 GB và một GPU chứa được model. Hóa đơn giảm một nửa.",
+          "Decode cũng nhanh hơn (30 → 20 ms mỗi token), vì mỗi token đọc ít byte hơn. Chạy lại eval: chất lượng giảm nhẹ."
+        ],
+        "subs": {
+          "model": "4-bit trên 1 GPU",
+          "cost": "1 GPU ≈ $1,800/tháng",
+          "lat": "TTFT 1.5 s, tổng 7.5 s"
+        },
+        "metrics": [
+          {
+            "label": "Trọng số",
+            "value": "140 → ≈ 35 GB"
+          },
+          {
+            "label": "Tổng",
+            "value": "7.5 s"
+          },
+          {
+            "label": "Chi phí",
+            "value": "$1,800/tháng"
+          }
+        ],
+        "flows": [
+          "4-bit",
+          "$"
+        ]
+      },
+      {
+        "title": "Đòn bẩy 2: model nhỏ đoán, model lớn kiểm tra",
+        "text": [
+          "Trong <b>speculative decoding</b>, một draft model nhỏ đoán 4 token tiếp theo. Model 70B kiểm tra cả 4 trong một lượt và giữ phần đầu đúng, tự sửa chỗ sai đầu tiên.",
+          "Ở đây khoảng 3 trên 4 lần đoán trúng, nên decode chạy nhanh ≈ 2×. Văn bản giống hệt những gì model lớn tự viết."
+        ],
+        "subs": {
+          "lat": "TTFT 1.5 s, tổng 4.5 s"
+        },
+        "metrics": [
+          {
+            "label": "Mỗi token",
+            "value": "20 → 10 ms"
+          },
+          {
+            "label": "Tổng",
+            "value": "4.5 s"
+          }
+        ],
+        "flows": [
+          "đoán 4",
+          "giữ 3 + 1"
+        ],
+        "callout": "\"chuyến bay của bạn tới Lisbon\" ✓✓✓ ✗ → giữ 3, sửa 1"
+      },
+      {
+        "title": "Đòn bẩy 3: FlashAttention giữ attention trên chip",
+        "text": [
+          "Attention so sánh mỗi token prompt với mọi token khác: 8,000 token nghĩa là 64 triệu điểm số mỗi head. Code thông thường ghi tất cả vào bộ nhớ GPU rồi đọc lại.",
+          "<b>FlashAttention</b> tính chúng theo từng tile nhỏ trong bộ nhớ on-chip nhanh và không bao giờ lưu cả bảng. Cùng phép toán, ít lưu lượng bộ nhớ hơn nhiều, nên prefill nhanh hơn."
+        ],
+        "subs": {
+          "lat": "TTFT 1.0 s, tổng 4.0 s"
+        },
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "1.5 → 1.0 s"
+          },
+          {
+            "label": "Tổng",
+            "value": "4.0 s"
+          }
+        ],
+        "flows": [
+          "tile",
+          "1.0 s"
+        ]
+      },
+      {
+        "title": "Đòn bẩy 4: đừng bao giờ đọc lại prompt chung",
+        "text": [
+          "3,000 token đầu của mọi prompt là cùng một bộ chính sách đặt vé. Với <b>prefix caching</b>, server giữ KV cache của chúng sau request đầu tiên, và các request sau chỉ xử lý 5,000 token mới.",
+          "Trên server của bạn, một bản cache phục vụ mọi nhân viên, suốt cả ngày."
+        ],
+        "takeaway": "Mọi request có chung phần đầu? Cache nó một lần.",
+        "subs": {
+          "lat": "TTFT 0.6 s, tổng 3.6 s"
+        },
+        "metrics": [
+          {
+            "label": "TTFT",
+            "value": "0.6 s"
+          },
+          {
+            "label": "Tổng",
+            "value": "3.6 s"
+          }
+        ],
+        "flows": [
+          "req",
+          "KV 3k"
+        ]
+      },
+      {
+        "title": "Đòn bẩy nào cho lời phàn nàn nào",
+        "text": [
+          "\"Hóa đơn quá cao\" hoặc \"không vừa GPU\": quantization. \"Câu trả lời hiện ra chậm\": speculative decoding. \"Tài liệu dài thì chậm\": FlashAttention. \"Chữ đầu tiên lâu quá\" với một prompt chung: prefix caching.",
+          "Các engine như vLLM có đủ cả bốn. Việc của bạn: <b>đo trước</b>, rồi kéo đúng đòn bẩy."
+        ],
+        "takeaway": "Đo TTFT, tổng thời gian và chi phí, rồi kéo đòn bẩy làm dịch con số đang gây đau.",
+        "metrics": [
+          {
+            "label": "Tổng",
+            "value": "10.5 → 3.6 s"
+          },
+          {
+            "label": "TTFT",
+            "value": "1.5 → 0.6 s"
+          },
+          {
+            "label": "Chi phí",
+            "value": "$3,600 → $1,800/tháng"
+          }
+        ],
+        "flows": [
+          "4-bit",
+          "đoán 4",
+          "tile",
+          "KV 3k"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Model tự host của một công ty luật hiện chữ đầu tiên trong 0.3 s, nhưng bản tóm tắt hợp đồng 600 token mất 15 s mới xong. Ngân sách GPU ổn. Đòn bẩy nào trước?",
+        "options": [
+          "Prefix caching",
+          "FlashAttention",
+          "Speculative decoding",
+          "Một system prompt dài hơn"
+        ],
+        "why": "Thời gian nằm ở decode, mỗi lượt một token. Speculative decoding lấy được nhiều token cho mỗi lượt của model lớn, với cùng output."
+      },
+      {
+        "q": "50 bot nội bộ của một ngân hàng đều bắt đầu bằng cùng một prompt tuân thủ 5,000 token, và token đầu tiên mất 2 s. Điều gì giúp nhiều nhất?",
+        "options": [
+          "Prefix caching",
+          "Quantize xuống 4-bit",
+          "Speculative decoding",
+          "Yêu cầu câu trả lời ngắn hơn"
+        ],
+        "why": "Token đầu chậm cộng một phần đầu dài giống hệt nghĩa là việc prefill bị lặp lại. Cache KV của phần đầu đó sẽ bỏ qua nó ở mọi request."
+      }
+    ]
+  },
+  "inference-engines": {
+    "title": "Chọn inference engine theo nơi nó chạy",
+    "summary": "Một công ty điện lực phục vụ một model 8B theo ba cách: llama.cpp trên laptop offline, SGLang cho các agent dùng chung prompt, TensorRT-LLM cho lưu lượng những đêm bão.",
+    "nodes": {
+      "rule": {
+        "label": "Hỏi trước",
+        "sub": "Phần cứng? Lưu lượng? Kỹ năng đội?"
+      },
+      "model": {
+        "label": "Grid-assist 8B",
+        "sub": "đã fine-tune · 16 GB ở 16-bit"
+      },
+      "build": {
+        "label": "Engine build",
+        "sub": "gộp kernel, FP8",
+        "tag": "bước biên dịch"
+      },
+      "llama": {
+        "label": "llama.cpp",
+        "sub": "GGUF 4-bit · 4.9 GB",
+        "tag": "engine"
+      },
+      "sglang": {
+        "label": "SGLang",
+        "sub": "prefix cache RadixAttention",
+        "tag": "engine"
+      },
+      "trt": {
+        "label": "TensorRT-LLM",
+        "sub": "build cho H100 · FP8",
+        "tag": "engine"
+      },
+      "tech": {
+        "label": "Kỹ thuật viên",
+        "sub": "laptop, không internet",
+        "tag": "offline"
+      },
+      "agents": {
+        "label": "Nền tảng agent",
+        "sub": "40 agent, chung prompt 3k",
+        "tag": "nội bộ"
+      },
+      "pub": {
+        "label": "Chat sự cố mất điện",
+        "sub": "đỉnh bão: 2,000 user",
+        "tag": "công khai"
+      }
+    },
+    "edges": {
+      "d-tech": "offline",
+      "d-ag": "nhiều agent",
+      "d-pub": "đỉnh tải",
+      "m-l": "GGUF, 4.9 GB",
+      "m-s": "trọng số",
+      "b-t": "engine"
+    },
+    "steps": [
+      {
+        "title": "Một model, ba nơi để chạy",
+        "text": [
+          "Một công ty điện lực đã fine-tune một model 8B trên sổ tay sửa chữa của họ. Họ muốn dùng nó ở ba nơi: laptop của kỹ thuật viên tại các trạm biến áp không có sóng, 40 agent nội bộ, và một chat công khai về sự cố mất điện tăng vọt khi có bão.",
+          "<b>Inference engine</b> là phần mềm nạp trọng số và phục vụ token. Không engine nào hợp cả ba."
+        ],
+        "takeaway": "Cùng trọng số, khác engine: chọn theo nơi nó chạy.",
+        "metrics": [
+          {
+            "label": "Model",
+            "value": "8B · 16 GB"
+          },
+          {
+            "label": "Triển khai",
+            "value": "3"
+          }
+        ],
+        "flows": [
+          "?",
+          "?",
+          "?"
+        ]
+      },
+      {
+        "title": "Laptop, không internet: llama.cpp",
+        "text": [
+          "Ở trạm biến áp không có cloud. llama.cpp chạy trên CPU hoặc Apple silicon của laptop từ một file <b>GGUF</b>: trọng số đã quantize xuống 4 bit, từ 16 GB còn khoảng 4.9 GB.",
+          "Một kỹ thuật viên có khoảng 25 token mỗi giây, hoàn toàn offline. Hoàn hảo cho một người dùng, không dành cho hàng trăm người."
+        ],
+        "subs": {
+          "tech": "≈ 25 tok/s · 1 user"
+        },
+        "metrics": [
+          {
+            "label": "Tốc độ",
+            "value": "≈ 25 tok/s"
+          },
+          {
+            "label": "Người dùng",
+            "value": "1"
+          },
+          {
+            "label": "Mạng",
+            "value": "không cần"
+          }
+        ],
+        "flows": [
+          null,
+          "tok"
+        ],
+        "callout": "\"Ở đây không có sóng, mà nó vẫn trả lời.\""
+      },
+      {
+        "title": "40 agent, một prompt chung: SGLang",
+        "text": [
+          "Mọi lần gọi agent đều bắt đầu bằng cùng 3,000 token luật lệ và tool schema, cộng khoảng 200 token mới. <b>RadixAttention</b> của SGLang giữ các prefix trong một cây KV cache, nên mỗi lần gọi dùng lại 3,000 token chung và chỉ prefill 200 token của nó.",
+          "Constrained decoding nhanh của nó cũng giữ cho JSON của các agent luôn hợp lệ."
+        ],
+        "takeaway": "Nhiều lần gọi có chung prefix? Dùng engine biết tái sử dụng nó.",
+        "subs": {
+          "agents": "≈ 4,000 tok/s · 40 agent"
+        },
+        "metrics": [
+          {
+            "label": "Prefill mỗi lần gọi",
+            "value": "3,200 → 200 tok"
+          },
+          {
+            "label": "Thông lượng",
+            "value": "≈ 4,000 tok/s"
+          }
+        ],
+        "flows": [
+          "req",
+          "JSON"
+        ],
+        "callout": "3,000 / 3,200 token đã có trong cache"
+      },
+      {
+        "title": "Đêm bão: biên dịch bằng TensorRT-LLM",
+        "text": [
+          "Khi bão tới, chat công khai tăng vọt lên 2,000 người dùng trên một cụm cố định 4 GPU H100. TensorRT-LLM, trình biên dịch của NVIDIA, chạy một <b>engine build</b> cho đúng loại GPU đó.",
+          "Nó gộp nhiều phép toán GPU nhỏ thành ít kernel hơn và lưu trọng số ở FP8, giảm một nửa còn khoảng 8 GB."
+        ],
+        "metrics": [
+          {
+            "label": "GPU",
+            "value": "4 × H100"
+          },
+          {
+            "label": "Trọng số",
+            "value": "16 → 8 GB (FP8)"
+          }
+        ],
+        "flows": [
+          "trọng số",
+          "engine H100"
+        ]
+      },
+      {
+        "title": "Thông lượng cao nhất, việc vận hành nhiều hơn",
+        "text": [
+          "Engine đã biên dịch stream khoảng 24,000 token mỗi giây tới 2,000 người dùng, nhiều hơn chừng 30% so với cấu hình mặc định trên cùng card.",
+          "Cái giá: mỗi lần fine-tune mới, đổi loại GPU hay nâng cấp engine đều nghĩa là một lần <b>build lại</b> và test lại. Hãy nói với khách hàng rằng họ cần một đội quen với công cụ của NVIDIA."
+        ],
+        "subs": {
+          "pub": "≈ 24,000 tok/s · 2,000 user"
+        },
+        "metrics": [
+          {
+            "label": "Thông lượng",
+            "value": "≈ 24,000 tok/s"
+          },
+          {
+            "label": "Công vận hành",
+            "value": "cao"
+          }
+        ],
+        "flows": [
+          "tok",
+          "v2"
+        ],
+        "callout": "Trọng số mới hoặc GPU mới = build lại"
+      },
+      {
+        "title": "Chọn theo phần cứng, lưu lượng và đội ngũ",
+        "text": [
+          "Cùng model 8B, ba engine. Trước khi chọn một cái, hãy hỏi khách hàng về <b>phần cứng, lưu lượng và đội ngũ</b>: chạy trên gì, bao nhiêu người dùng và bao nhiêu prompt dùng chung, và ai sẽ vận hành nó.",
+          "Nếu không có gì đặc biệt, vLLM là lựa chọn mặc định phổ biến. Rồi benchmark trên chính prompt của họ."
+        ],
+        "takeaway": "Chọn engine theo phần cứng, lưu lượng và đội sẽ vận hành nó.",
+        "metrics": [
+          {
+            "label": "Laptop",
+            "value": "25 tok/s · 1"
+          },
+          {
+            "label": "Agent",
+            "value": "4k tok/s · 40"
+          },
+          {
+            "label": "Công khai",
+            "value": "24k tok/s · 2,000"
+          }
+        ],
+        "flows": [
+          "25",
+          "4k",
+          "24k"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Một công ty khai khoáng muốn chạy model 8B trên laptop chống sốc sâu trong mỏ không có mạng, mỗi laptop một thanh tra viên. Engine nào phù hợp?",
+        "options": [
+          "TensorRT-LLM trên cụm H100",
+          "SGLang, để tái sử dụng prefix",
+          "llama.cpp với một file GGUF 4-bit",
+          "Engine nào cũng được, miễn là stream"
+        ],
+        "why": "Offline, một người dùng, phần cứng khiêm tốn: llama.cpp chạy model GGUF đã quantize ngay trên CPU hoặc Apple silicon. Các engine server giả định có máy GPU và nhiều người dùng."
+      },
+      {
+        "q": "Một công ty luật chạy 200 agent rà soát đều bắt đầu bằng cùng 5,000 token chỉ dẫn, trên GPU thuê mà loại GPU đổi vài tháng một lần. Lựa chọn đầu tiên tốt nhất?",
+        "options": [
+          "SGLang, để prefix 5,000 token dùng chung được tái sử dụng",
+          "TensorRT-LLM, để có thông lượng cao nhất",
+          "llama.cpp trên laptop của từng luật sư"
+        ],
+        "why": "Prefix dùng chung là lợi ích lớn nhất, và SGLang tái sử dụng nó mà không cần build theo từng GPU. Đổi loại GPU thường xuyên sẽ nghĩa là phải build lại TensorRT-LLM liên tục."
+      }
+    ]
+  },
   "api-vs-self-host-cost": {
     "title": "API hay tự host? Quantization và chi phí mỗi request",
     "summary": "Tính chi phí của một request, rồi quyết định khi nào việc lượng tử hóa và tự chạy một open model là đáng giá.",
@@ -511,7 +976,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chọn engine phù hợp với việc",
         "text": [
-          "Với nhiều người dùng đồng thời, hãy dùng một serving engine xây cho thông lượng: vLLM, SGLang hoặc TensorRT-LLM, với paged attention và continuous batching.",
+          "Với nhiều người dùng đồng thời, hãy dùng một trong các engine thông lượng cao ở bài trước, như vLLM.",
           "Với một bản demo trên laptop trong buổi gặp khách hàng không có internet, Ollama chạy một file GGUF đã lượng tử hóa qua llama.cpp trên CPU hoặc GPU nhỏ. Tuyệt vời cho một người, không phải cho 2 triệu request."
         ],
         "takeaway": "Cắt token trước; tự host khi khối lượng hoặc quy định dữ liệu biện minh cho nó; luôn kiểm tra lại chất lượng.",

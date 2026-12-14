@@ -1,5 +1,213 @@
 // Tiếng Việt: lessons for roadmap step 7. Translated from lessons/step07.js; see scripts/i18n.js (course fde).
 Object.assign(FR_I18N.lessons, {
+  "chains-and-graphs": {
+    "title": "Chain hay graph: nối dây cho một ứng dụng LLM",
+    "summary": "Pipeline xử lý email bồi thường của một công ty bảo hiểm bắt đầu là một chain cố định, rồi thành một graph có vòng thử lại, một nhánh rẽ và một điểm dừng chờ người duyệt.",
+    "nodes": {
+      "email": {
+        "label": "Email bồi thường",
+        "sub": "1,200 mỗi ngày"
+      },
+      "tpl": {
+        "label": "Prompt template",
+        "sub": "điền vào {email}"
+      },
+      "llm": {
+        "label": "LLM",
+        "sub": "đọc, trích xuất"
+      },
+      "parser": {
+        "label": "Output parser",
+        "sub": "văn bản → trường JSON"
+      },
+      "claims": {
+        "label": "Hệ thống bồi thường",
+        "sub": "hồ sơ mới đã lập"
+      },
+      "retr": {
+        "label": "Retriever",
+        "sub": "điều khoản hợp đồng"
+      },
+      "check": {
+        "label": "Kiểm tra",
+        "sub": "đủ trường chưa?"
+      },
+      "state": {
+        "label": "Shared state",
+        "sub": "claim_id · amount · fields · tries"
+      },
+      "adj": {
+        "label": "Giám định viên",
+        "sub": "duyệt hồ sơ lớn"
+      }
+    },
+    "edges": {
+      "e-t": "email",
+      "t-m": "prompt",
+      "m-p": "văn bản",
+      "p-cl": "các trường",
+      "r-t": "điều khoản",
+      "p-c": "các trường",
+      "c-m": "thử lại",
+      "c-cl": "≤ €10k",
+      "c-a": "> €10k",
+      "a-cl": "đã duyệt"
+    },
+    "steps": [
+      {
+        "title": "Một công ty bảo hiểm muốn phân loại email bồi thường",
+        "text": [
+          "Một công ty bảo hiểm nhà ở nhận khoảng 1,200 email bồi thường mỗi ngày và muốn mỗi email thành một hồ sơ đã lập. Mảnh đầu tiên là một <b>prompt template</b>: chỉ dẫn cố định với một ô trống để thả từng email vào.",
+          "Prompt đã điền được gửi tới model. Các framework như LangChain cho bạn sẵn khối này."
+        ],
+        "metrics": [
+          {
+            "label": "Email / ngày",
+            "value": "≈ 1,200"
+          }
+        ],
+        "flows": [
+          "email",
+          "prompt"
+        ]
+      },
+      {
+        "title": "Parse câu trả lời, chuyền tiếp",
+        "text": [
+          "Model trả lời bằng văn bản. Một <b>output parser</b> biến văn bản đó thành các trường mà bước sau dùng được: loại, ngày, số tiền. Các trường đó dùng để lập hồ sơ.",
+          "Template, model, parser, bước tiếp theo, luôn theo đúng thứ tự đó. Đường cố định ấy là một chain: output của mảnh này là input của mảnh sau."
+        ],
+        "takeaway": "Chain là một dãy bước cố định: output của bước này, input của bước sau.",
+        "flows": [
+          "văn bản",
+          "JSON"
+        ],
+        "callout": "{\"type\": \"water damage\", \"amount\": 4200}"
+      },
+      {
+        "title": "Lắp thêm các mảnh dùng lại được",
+        "text": [
+          "Model cần hợp đồng bảo hiểm của khách để đánh giá phạm vi bảo hiểm, nên bạn gắn một <b>retriever</b> trước template: nó tìm 3 điều khoản liên quan nhất và thêm vào prompt.",
+          "Tool và memory hội thoại là những mảnh có sẵn khác. Bạn thay chúng vào mà không phải viết lại cả dãy."
+        ],
+        "metrics": [
+          {
+            "label": "Bước trong chain",
+            "value": "5, cố định"
+          }
+        ],
+        "flows": [
+          "3 điều khoản",
+          "prompt"
+        ]
+      },
+      {
+        "title": "\"5% trả về bị hỏng. Cho nó thử lại được không?\"",
+        "text": [
+          "Khoảng 5% câu trả lời thiếu số tiền, mà chain thì chỉ đi tới được. Vì vậy bạn nối lại thành một <b>graph</b>: mỗi bước là một node, mỗi chuyển tiếp là một cạnh, và một cạnh có thể trỏ ngược lại.",
+          "Giờ một node kiểm tra gửi câu trả lời hỏng về lại model, tối đa 2 lần thử lại, cho tới khi đủ mọi trường."
+        ],
+        "takeaway": "Cần vòng lặp? Chain không làm được; graph thì được.",
+        "metrics": [
+          {
+            "label": "Câu trả lời hỏng",
+            "value": "≈ 5% → 0.3%"
+          },
+          {
+            "label": "Thử lại tối đa",
+            "value": "2"
+          }
+        ],
+        "flows": [
+          "thiếu tiền",
+          "thử lại",
+          "văn bản"
+        ]
+      },
+      {
+        "title": "Rẽ nhánh: hồ sơ lớn chuyển cho người",
+        "text": [
+          "Mỗi node đọc và ghi cùng một <b>shared state</b>: mã hồ sơ, số tiền, các trường, số lần thử lại. Node kiểm tra đọc số tiền và chọn một cạnh.",
+          "Tới €10,000, hồ sơ được lập ngay. Trên mức đó, khoảng 8% hồ sơ, nó được chuyển cho giám định viên."
+        ],
+        "subs": {
+          "state": "hồ sơ #4471 · €18,500 · thử 1"
+        },
+        "metrics": [
+          {
+            "label": "Tự động lập",
+            "value": "≈ 92%"
+          },
+          {
+            "label": "Cho giám định",
+            "value": "≈ 8%"
+          }
+        ],
+        "flows": [
+          "€4,200",
+          "€18,500"
+        ]
+      },
+      {
+        "title": "Dừng qua đêm, chạy tiếp vào buổi sáng",
+        "text": [
+          "Giám định viên đã về nhà. Graph lưu một <b>checkpoint</b>, một bản chụp của state, và lần chạy đơn giản là dừng lại. Không có process nào chờ suốt đêm.",
+          "Lúc 09:10 cô ấy duyệt hồ sơ #4471. Lần chạy tải checkpoint và tiếp tục ở cạnh kế tiếp, lập hồ sơ mà không phải tính lại gì."
+        ],
+        "subs": {
+          "state": "lưu 17:40 · tiếp tục 09:10"
+        },
+        "flows": [
+          "đã duyệt"
+        ],
+        "callout": "Checkpoint: hồ sơ #4471, €18,500, chờ từ 17:40"
+      },
+      {
+        "title": "Chain, graph, hay 100 dòng code?",
+        "text": [
+          "Một đường thẳng, không thử lại, không dừng: chain là đủ. Có vòng lặp, rẽ nhánh hay người duyệt: dùng graph.",
+          "Một <b>framework</b> cho bạn checkpoint, tracing và các mảnh có sẵn, nhưng thêm một dependency và nhiều lớp phải debug. Với một luồng cỡ này, khoảng 100 dòng code thường với một dòng database làm state có thể dễ bảo trì hơn cho đội của khách hàng."
+        ],
+        "takeaway": "Chọn hình dạng mà luồng cần, rồi chọn framework hay code thường theo người sẽ bảo trì nó.",
+        "metrics": [
+          {
+            "label": "Chain",
+            "value": "dãy cố định"
+          },
+          {
+            "label": "Graph",
+            "value": "lặp · rẽ · dừng"
+          }
+        ],
+        "flows": [
+          "lặp",
+          "tiếp tục"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Pipeline của một ngân hàng tóm tắt từng ticket hỗ trợ, rồi dịch bản tóm tắt sang tiếng Tây Ban Nha. Không thử lại, không phê duyệt. Bạn nối nó thế nào?",
+        "options": [
+          "Một graph có checkpoint, phòng khi cần dừng",
+          "Một chain đơn giản, hoặc vài lần gọi function thường",
+          "Một agent tự chủ tự quyết định các bước",
+          "Hai graph riêng, mỗi bước một graph"
+        ],
+        "why": "Một chuỗi cố định, chỉ đi tới là đúng việc của chain. Bộ máy graph chỉ đáng giá khi bạn cần vòng lặp, rẽ nhánh hoặc điểm dừng."
+      },
+      {
+        "q": "Luồng duyệt hợp đồng của một đội pháp lý phải chờ luật sư ký duyệt, đôi khi tới hai ngày, trước khi gửi bản redline. Điều gì làm việc này khả thi mà không cần giữ một process chạy?",
+        "options": [
+          "Timeout dài hơn cho lần gọi model",
+          "Context window lớn hơn",
+          "Một vòng thử lại ở node kiểm tra",
+          "Một checkpoint lưu state để lần chạy tiếp tục sau khi được duyệt"
+        ],
+        "why": "Checkpoint lưu state của lần chạy tại điểm dừng. Khi có phê duyệt, lần chạy tải lại nó và tiếp tục từ cạnh kế tiếp."
+      }
+    ]
+  },
   "agent-harness": {
     "title": "Harness: mọi thứ xung quanh model",
     "summary": "Dựng dần vòng lặp, context, tool, phân quyền và kiểm tra để biến một LLM thành một agent đáng tin cậy.",

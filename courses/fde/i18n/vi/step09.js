@@ -470,5 +470,249 @@ Object.assign(FR_I18N.lessons, {
         "why": "Poisoning hoạt động bằng cách khiến nội dung xấu được tin tưởng. Kiểm soát ai được thay đổi nguồn đáng tin, và có thể hoàn tác nhanh, sẽ chặn đứng nó."
       }
     ]
+  },
+  "llm-watermarking": {
+    "title": "Watermark cho văn bản LLM: tín hiệu token xanh ẩn giấu",
+    "summary": "Một trường đại học hỏi liệu có phát hiện được bài luận do AI viết: xem một khóa bí mật nghiêng lựa chọn từ về một \"danh sách xanh\" thế nào, detector đếm nó ra sao, và nó hỏng ở đâu.",
+    "nodes": {
+      "prev": {
+        "label": "Token trước",
+        "sub": "\"dâng\"",
+        "tag": "context"
+      },
+      "key": {
+        "label": "Khóa bí mật",
+        "sub": "chỉ nhà cung cấp",
+        "tag": "khóa"
+      },
+      "split": {
+        "label": "Chia từ vựng",
+        "sub": "khóa + token trước"
+      },
+      "green": {
+        "label": "Danh sách xanh",
+        "sub": "\"đều đặn\"…",
+        "tag": "một nửa"
+      },
+      "red": {
+        "label": "Danh sách đỏ",
+        "sub": "\"nhanh\"…",
+        "tag": "nửa còn lại"
+      },
+      "model": {
+        "label": "LLM",
+        "sub": "chọn token tiếp"
+      },
+      "essay": {
+        "label": "Bài luận",
+        "sub": "300 token",
+        "tag": "output"
+      },
+      "para": {
+        "label": "Paraphraser",
+        "sub": "diễn đạt lại"
+      },
+      "det": {
+        "label": "Detector",
+        "sub": "cùng khóa, đếm xanh"
+      },
+      "score": {
+        "label": "Điểm",
+        "sub": "tỷ lệ xanh · z"
+      }
+    },
+    "edges": {
+      "p-m": "context",
+      "m-e": "token"
+    },
+    "steps": [
+      {
+        "title": "\"Ta có biết được AI viết bài luận này không?\"",
+        "text": [
+          "Một trường đại học chấm khoảng 30,000 bài luận mỗi học kỳ và hỏi bạn câu đó. Hãy bắt đầu từ cách văn bản được tạo ra: LLM viết từng token một, mỗi token được chọn dựa trên context tới lúc đó.",
+          "Một <b>watermark</b> giấu một tín hiệu trong các lựa chọn đó khi model viết. Nó không phải con dấu nhìn thấy được: không có gì trong bài luận trông khác đi."
+        ],
+        "metrics": [
+          {
+            "label": "Bài luận / học kỳ",
+            "value": "≈30,000"
+          },
+          {
+            "label": "Dấu nhìn thấy",
+            "value": "không có"
+          }
+        ],
+        "flows": [
+          "\"dâng\"",
+          "tiếp"
+        ]
+      },
+      {
+        "title": "Một khóa bí mật chia đôi bộ từ vựng",
+        "text": [
+          "Trước mỗi token, nhà cung cấp trộn khóa bí mật với token trước (\"dâng\") để làm seed cho một cách chia ngẫu nhiên bộ từ vựng: một nửa số từ vào <b>danh sách xanh</b>, nửa kia vào danh sách đỏ.",
+          "Token tiếp theo có một cách chia mới, với seed từ một token trước khác. Không có khóa, không ai biết từ nào là xanh."
+        ],
+        "takeaway": "Khóa + token trước = một danh sách xanh bí mật mới cho mỗi token.",
+        "flows": [
+          "\"dâng\"",
+          "khóa",
+          "xanh",
+          "đỏ"
+        ]
+      },
+      {
+        "title": "Một cú đẩy nhẹ về phía xanh",
+        "text": [
+          "Model muốn chọn \"nhanh\" (45%) hoặc \"đều đặn\" (35%). Watermark cộng thêm một <b>boost</b> nhỏ cho mọi từ xanh, nên \"đều đặn\" tăng lên khoảng 65%. Đó vẫn là một lần gieo xúc xắc, và câu văn vẫn đọc tự nhiên.",
+          "Lặp lại qua 300 token, khoảng 80% bài luận là xanh thay vì 50% như ngẫu nhiên."
+        ],
+        "subs": {
+          "model": "\"đều đặn\" 35% → ≈65%",
+          "essay": "300 token · ≈80% xanh"
+        },
+        "metrics": [
+          {
+            "label": "Tỷ lệ xanh",
+            "value": "≈80%"
+          },
+          {
+            "label": "Ngẫu nhiên",
+            "value": "50%"
+          }
+        ],
+        "flows": [
+          "đều đặn +",
+          "nhanh",
+          "đều đặn"
+        ],
+        "callout": "\"…mực nước biển đang dâng đều đặn…\""
+      },
+      {
+        "title": "Detector đếm token xanh",
+        "text": [
+          "<b>Detector</b> giữ cùng khóa. Nó dựng lại danh sách xanh ở mỗi vị trí từ token trước đó, và đếm xem bao nhiêu token rơi vào xanh. Nó không cần model hay prompt.",
+          "Bài luận này: 240 trên 300 token là xanh. Một bài luận do người viết cùng độ dài được khoảng 150, một nửa, vì con người không biết danh sách."
+        ],
+        "subs": {
+          "score": "240 / 300 xanh (80%)"
+        },
+        "metrics": [
+          {
+            "label": "Bài người viết",
+            "value": "≈150 / 300"
+          },
+          {
+            "label": "Bài này",
+            "value": "240 / 300"
+          }
+        ],
+        "flows": [
+          "300 token",
+          "khóa",
+          "240 xanh"
+        ]
+      },
+      {
+        "title": "Chắc tới mức nào? z-score",
+        "text": [
+          "Với văn bản của người, 300 token cho 150 xanh, xê dịch khoảng 9. <b>z-score</b> cho biết bạn cao hơn 150 bao nhiêu lần \"xê dịch\" đó: (240 − 150) / 8.7 ≈ 10.",
+          "Một ngưỡng phổ biến là z trên 4, mức mà bài của người chỉ đạt do may mắn khoảng 1 lần trong 30,000. Với z ≈ 10, bài này có watermark."
+        ],
+        "takeaway": "Phát hiện là chuyện thống kê: nhiều xanh hơn mức ngẫu nhiên cho phép, trên đủ nhiều token.",
+        "subs": {
+          "score": "80% xanh · z ≈ 10"
+        },
+        "metrics": [
+          {
+            "label": "Kỳ vọng (người)",
+            "value": "150 ± 9"
+          },
+          {
+            "label": "z-score",
+            "value": "≈10"
+          },
+          {
+            "label": "Ngưỡng",
+            "value": "z > 4"
+          }
+        ],
+        "flows": [
+          "z ≈ 10"
+        ]
+      },
+      {
+        "title": "Văn bản ngắn hoặc bị diễn đạt lại sẽ xóa nhòa nó",
+        "text": [
+          "Một sinh viên cho bài luận qua một <b>paraphraser</b>, hoặc dịch sang ngôn ngữ khác rồi dịch ngược lại. Phần lớn token thay đổi, và mỗi token mới chỉ xanh do ngẫu nhiên: tỷ lệ tụt xuống khoảng 58%, z ≈ 2.8. Không bị gắn cờ.",
+          "Văn bản ngắn cũng thất bại: một đoạn 40 token có 70% xanh chỉ đạt z ≈ 2.5. Quá ít bằng chứng cho cả hai phía."
+        ],
+        "subs": {
+          "score": "≈58% xanh · z ≈ 2.8",
+          "essay": "300 token"
+        },
+        "metrics": [
+          {
+            "label": "Sau diễn đạt lại",
+            "value": "z ≈ 2.8"
+          },
+          {
+            "label": "Văn bản 40 token",
+            "value": "z ≈ 2.5"
+          }
+        ],
+        "flows": [
+          "bài luận",
+          "đã viết lại",
+          "z ≈ 2.8"
+        ]
+      },
+      {
+        "title": "Điều bạn hứa với trường đại học",
+        "text": [
+          "Bạn có thể hứa: văn bản dài, chưa chỉnh sửa, từ một nhà cung cấp có watermark và chia sẻ khóa (hoặc một API phát hiện) sẽ bị phát hiện, với rất ít báo động nhầm.",
+          "Bạn không thể hứa điều ngược lại. Model khác và văn bản đã diễn đạt lại không mang dấu: <b>không có watermark ≠ người viết</b>. Hãy coi điểm số là bằng chứng bên cạnh các bản nháp và một cuộc trò chuyện, không bao giờ là phán quyết."
+        ],
+        "takeaway": "Watermark có thể cho thấy \"nhà cung cấp này đã viết nó\", không bao giờ cho thấy \"một con người đã viết nó\".",
+        "subs": {
+          "score": "bằng chứng, không phải phán quyết"
+        },
+        "metrics": [
+          {
+            "label": "Hứa được",
+            "value": "dài, chưa sửa, có khóa"
+          },
+          {
+            "label": "Không hứa được",
+            "value": "chứng minh là người"
+          }
+        ],
+        "flows": [
+          "khóa",
+          "bằng chứng"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Một nhà xuất bản quét một bài gửi 2,000 từ bằng watermark detector của một nhà cung cấp. Nó đạt 51% xanh, z ≈ 0.4. Biên tập viên nói: \"Tuyệt, người viết đấy.\" Bạn nói gì?",
+        "options": [
+          "Đúng: z-score gần 0 chứng minh văn bản do người viết",
+          "Văn bản quá dài để detector hoạt động",
+          "Nó chỉ cho thấy không có watermark của nhà cung cấp đó; một model khác hoặc bản nháp đã diễn đạt lại cũng sẽ cho điểm y vậy",
+          "Hạ ngưỡng xuống z > 0.3 là nó sẽ bị gắn cờ"
+        ],
+        "why": "Một detector chỉ xác nhận được tín hiệu của khóa riêng nó. Không có tín hiệu nghĩa là \"không phải nhà cung cấp này, chưa chỉnh sửa\", không phải \"do một người viết\"."
+      },
+      {
+        "q": "Một ngân hàng muốn gắn cờ các khiếu nại của khách do AI viết. Khiếu nại trung bình dài 35 token. Bạn nên kỳ vọng gì từ watermark detector?",
+        "options": [
+          "Phần lớn điểm không kết luận được: 35 token là quá ít bằng chứng, nên hãy đánh giá văn bản dài hơn hoặc dùng tín hiệu khác",
+          "Kết quả rõ ràng, vì mọi token đều được đối chiếu với danh sách xanh",
+          "Chính xác hơn nếu hạ ngưỡng xuống z > 1"
+        ],
+        "why": "z-score tăng theo số token. Văn bản ngắn không thể cách xa 50% xanh một cách đáng tin, và ngưỡng thấp hơn sẽ gắn cờ nhầm người viết do ngẫu nhiên."
+      }
+    ]
   }
 });

@@ -403,6 +403,236 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "ai-accelerators": {
+    "title": "GPU, TPU, LPU: vì sao cùng một model lại chạy ở tốc độ khác nhau",
+    "summary": "Voice agent của một công ty bảo hiểm có cảm giác chậm ở nhà cung cấp này và nhanh nhạy ở nhà cung cấp khác, với cùng model 70B. Các con chip giải thích lý do.",
+    "nodes": {
+      "cust": {
+        "label": "Voice agent bồi thường",
+        "sub": "người gọi chờ mỗi câu trả lời"
+      },
+      "w": {
+        "label": "Cùng model 70B",
+        "sub": "70 GB trọng số (8-bit)"
+      },
+      "ask": {
+        "label": "Hỏi trước khi mua chip",
+        "sub": "token đầu hay tokens/s? · trực tiếp hay batch? · bao nhiêu người gọi?"
+      },
+      "gpu": {
+        "label": "Bộ nhớ GPU",
+        "sub": "80 GB, ≈ 3.35 TB/s",
+        "tag": "nhà cung cấp A"
+      },
+      "cores": {
+        "label": "CUDA core",
+        "sub": "≈ 17,000 core nhỏ",
+        "tag": "GPU"
+      },
+      "tpu": {
+        "label": "TPU pod",
+        "sub": "chip ma trận của Google",
+        "tag": "nhà cung cấp B"
+      },
+      "sys": {
+        "label": "Systolic array",
+        "sub": "128 × 128 bộ nhân",
+        "tag": "TPU"
+      },
+      "lpu": {
+        "label": "Chip LPU",
+        "sub": "≈ 230 MB SRAM mỗi chip",
+        "tag": "nhà cung cấp C"
+      },
+      "pipe": {
+        "label": "Pipeline đã biên dịch",
+        "sub": "mọi chu kỳ được lên lịch trước",
+        "tag": "LPU"
+      }
+    },
+    "edges": {
+      "w-g": "nạp",
+      "w-t": "nạp",
+      "w-l": "chia"
+    },
+    "steps": [
+      {
+        "title": "\"Chúng tôi cần nhanh hơn\"",
+        "text": [
+          "Đường dây nóng bồi thường của một công ty bảo hiểm dùng một voice agent. Mỗi câu trả lời khoảng 120 token, và hiện nó stream ở khoảng 40 token mỗi giây: mỗi lượt có một khoảng lặng 3 giây. Người gọi cúp máy.",
+          "Một nhà cung cấp khác phục vụ <b>cùng model mở 70B</b> ở khoảng 250 token mỗi giây. Cùng trọng số, vậy sao lại chênh lệch? Câu trả lời nằm ở những con chip bên dưới."
+        ],
+        "metrics": [
+          {
+            "label": "Hiện nay",
+            "value": "≈ 40 tok/s"
+          },
+          {
+            "label": "Lặng mỗi câu",
+            "value": "≈ 3 s"
+          },
+          {
+            "label": "Mục tiêu",
+            "value": "< 1 s"
+          }
+        ],
+        "flows": [
+          "120 token"
+        ]
+      },
+      {
+        "title": "GPU: hàng nghìn công nhân tí hon",
+        "text": [
+          "Nhà cung cấp A nạp trọng số vào bộ nhớ GPU. Một GPU có khoảng 17,000 core nhỏ chạy hàng nghìn thread cùng lúc.",
+          "Một <b>CUDA kernel</b> là hàm được khởi chạy trên chúng: một phép nhân ma trận lớn được cắt thành các tile, và mỗi khối thread tính một tile song song."
+        ],
+        "subs": {
+          "cores": "1 matmul → 64 tile cùng lúc"
+        },
+        "metrics": [
+          {
+            "label": "Core",
+            "value": "≈ 17,000"
+          },
+          {
+            "label": "Tile song song",
+            "value": "64"
+          }
+        ],
+        "flows": [
+          "70 GB",
+          "tile"
+        ]
+      },
+      {
+        "title": "Nút thắt thật sự: di chuyển trọng số",
+        "text": [
+          "Để viết một token, GPU phải đọc cả 70 GB trọng số từ bộ nhớ. Ở khoảng 3.35 TB/s việc đó mất ≈ 21 ms, nên một người gọi không bao giờ có được quá ≈ 48 token/s.",
+          "Các core làm xong phép toán rất nhanh rồi ngồi chờ. Giới hạn là <b>memory bandwidth</b>, không phải sức tính toán."
+        ],
+        "takeaway": "Với một người dùng, tốc độ token do tốc độ di chuyển trọng số quyết định, không phải tốc độ nhân của chip.",
+        "subs": {
+          "cores": "phần lớn rảnh, chờ dữ liệu"
+        },
+        "metrics": [
+          {
+            "label": "Mỗi token",
+            "value": "≈ 21 ms"
+          },
+          {
+            "label": "Trần",
+            "value": "≈ 48 tok/s"
+          },
+          {
+            "label": "Core bận",
+            "value": "thấp"
+          }
+        ],
+        "flows": [
+          "70 GB / token"
+        ]
+      },
+      {
+        "title": "TPU: dữ liệu đập nhịp qua một lưới",
+        "text": [
+          "Nhà cung cấp B dùng TPU của Google. Lõi của chúng là một <b>systolic array</b>: một lưới 128 × 128 bộ nhân. Trọng số nằm yên trong lưới; input đập nhịp qua nó từ ô này sang ô khác, như nhịp tim.",
+          "Mỗi trọng số nạp một lần được nhiều request cùng dùng lại. Rất hợp với batch lớn và chi phí mỗi token thấp; một người gọi đơn lẻ vẫn phải chờ bộ nhớ."
+        ],
+        "subs": {
+          "sys": "trọng số dùng lại 64× mỗi lần nạp"
+        },
+        "metrics": [
+          {
+            "label": "Chi phí mỗi token",
+            "value": "thấp"
+          },
+          {
+            "label": "Tốc độ mỗi người",
+            "value": "như GPU"
+          }
+        ],
+        "flows": [
+          "70 GB",
+          "batch 64"
+        ]
+      },
+      {
+        "title": "LPU: giữ mọi trọng số trên chip",
+        "text": [
+          "Nhà cung cấp C dùng LPU (kiểu Groq). Mỗi chip chỉ chứa ≈ 230 MB trong <b>SRAM</b> on-chip, nên model 70 GB được chia trên khoảng 300 chip. Không phải đi ra bộ nhớ ngoài.",
+          "Một trình biên dịch lên lịch trước mọi chu kỳ, nên token chảy qua như một dây chuyền lắp ráp: ≈ 250 token/s cho mỗi người gọi. Cái giá: hàng trăm chip cho một model."
+        ],
+        "takeaway": "LPU mua tốc độ cho từng người dùng bằng rất nhiều chip. Đó là lý do giá mỗi token của nó khác.",
+        "subs": {
+          "lpu": "≈ 300 chip cho 70 GB"
+        },
+        "metrics": [
+          {
+            "label": "Mỗi người gọi",
+            "value": "≈ 250 tok/s"
+          },
+          {
+            "label": "Lặng mỗi câu",
+            "value": "≈ 0.5 s"
+          },
+          {
+            "label": "Chip",
+            "value": "≈ 300"
+          }
+        ],
+        "flows": [
+          "300 phần",
+          "token"
+        ]
+      },
+      {
+        "title": "Điều FDE hỏi trước tiên",
+        "text": [
+          "\"Nhanh hơn\" có ba nghĩa. <b>Time to first token</b> (đọc một prompt dài, giới hạn bởi tính toán), số token mỗi giây cho một người gọi (giới hạn bởi bộ nhớ), hoặc nhiều người gọi hơn cùng lúc (batching).",
+          "Với đường dây nóng này, tốc độ cho từng người gọi là quan trọng nhất: một nhà cung cấp kiểu LPU cho cuộc gọi trực tiếp, batch GPU hoặc TPU giá rẻ cho việc tóm tắt hồ sơ qua đêm."
+        ],
+        "takeaway": "Cùng model, khác chip: hỏi khách hàng muốn \"nhanh\" theo nghĩa nào trước khi chọn nhà cung cấp.",
+        "metrics": [
+          {
+            "label": "Cuộc gọi trực tiếp",
+            "value": "≈ 250 tok/s"
+          },
+          {
+            "label": "Việc batch",
+            "value": "chi phí thấp nhất"
+          }
+        ],
+        "flows": [
+          "trực tiếp",
+          "cuộc gọi",
+          "batch đêm",
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Một startup chạy model 13B ở 16-bit (26 GB trọng số) cho một người dùng trên GPU có memory bandwidth 2 TB/s. Họ có thể kỳ vọng tối đa khoảng bao nhiêu tokens/s?",
+        "options": [
+          "Khoảng 2,000 tokens/s, mỗi GB/s một token",
+          "Khoảng 7 tokens/s",
+          "Khoảng 75 tokens/s",
+          "Chỉ phụ thuộc vào số core của GPU"
+        ],
+        "why": "Mỗi token đọc toàn bộ trọng số một lần: 26 GB ÷ 2 TB/s ≈ 13 ms, nên tối đa khoảng 75 tokens/s. Memory bandwidth đặt ra trần, không phải số core."
+      },
+      {
+        "q": "Một công ty luật muốn tóm tắt 2 triệu hợp đồng lưu trữ trong một cuối tuần với chi phí thấp nhất. Không ai xem output trực tiếp. Bạn nên đề xuất gì trước?",
+        "options": [
+          "Một nhà cung cấp kiểu LPU để có tokens/s cao nhất mỗi request",
+          "Batch lớn trên GPU hoặc TPU, nơi mỗi lần nạp trọng số phục vụ nhiều tài liệu",
+          "Một model lớn hơn để mỗi bản tóm tắt cần ít token hơn",
+          "Chạy trên laptop của luật sư để tránh chi phí cloud"
+        ],
+        "why": "Job batch quan tâm tới tổng thông lượng và giá, không phải tốc độ cho từng người dùng. Batching dùng lại mỗi lần nạp trọng số cho nhiều request, đúng điều GPU và TPU làm với giá rẻ."
+      }
+    ]
+  },
   "shadow-rollout-llmops": {
     "title": "Đưa một model mới lên: shadow, canary, LLMOps",
     "summary": "Kiểm thử một model rẻ hơn trên lưu lượng thật mà không khách hàng nào thấy, rồi triển khai nó một cách an toàn.",
