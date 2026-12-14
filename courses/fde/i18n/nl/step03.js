@@ -571,5 +571,244 @@ Object.assign(FR_I18N.lessons, {
         "why": "Houd de besparing waar het kleine model goed is, vang de twijfelgevallen op met een fallback en verbeter de router met de vragen die hij fout had."
       }
     ]
+  },
+  "multimodal-vlm": {
+    "title": "Hoe een model een foto leest: vision-language models",
+    "summary": "Een verzekeraar wil dat AI naar foto's van autoschade en gescande facturen kijkt: volg een foto van pixels naar tokens, reken uit wat het kost, en leer wanneer gewone OCR de betere keuze is.",
+    "nodes": {
+      "photo": {
+        "label": "Schadefoto",
+        "sub": "deuk in auto · 448×448 px",
+        "tag": "afbeelding"
+      },
+      "prompt": {
+        "label": "Vraag expert",
+        "sub": "\"Wat is beschadigd?\" · 15 tokens",
+        "tag": "tekst"
+      },
+      "patches": {
+        "label": "Patches",
+        "sub": "raster 28 × 28 van 16×16 px"
+      },
+      "enc": {
+        "label": "Vision-encoder",
+        "sub": "elke patch → 1.024 getallen"
+      },
+      "proj": {
+        "label": "Projector",
+        "sub": "1.024 → 4.096 getallen"
+      },
+      "llm": {
+        "label": "Taalmodel",
+        "sub": "leest alleen teksttokens"
+      },
+      "ans": {
+        "label": "Antwoord",
+        "sub": "wacht",
+        "tag": "tekst eruit"
+      },
+      "inv": {
+        "label": "Gescande factuur",
+        "sub": "garagerekening · 1 pagina",
+        "tag": "document"
+      },
+      "ocr": {
+        "label": "OCR",
+        "sub": "beeld → platte tekst · ≈ 400 tokens"
+      },
+      "rule": {
+        "label": "Kies per document",
+        "sub": "getypte tekst: OCR · foto's, tabellen, handschrift: VLM"
+      }
+    },
+    "edges": {
+      "p-l": "pixels?",
+      "q-l": "teksttokens",
+      "j-l": "beeldtokens",
+      "o-l": "tekst"
+    },
+    "steps": [
+      {
+        "title": "\"Kan de AI naar de foto's kijken?\"",
+        "text": [
+          "Een autoverzekeraar krijgt 8.000 claims per dag, elk met zo'n 6 foto's van de schade. Schade-experts willen een eerste lezing: wat is er kapot, en klopt dat met het verhaal?",
+          "Een model dat alleen tekst kent, kan de foto helemaal niet aannemen. Het leest alleen <b>teksttokens</b>, dus de pixels kunnen nergens heen."
+        ],
+        "metrics": [
+          {
+            "label": "Claims",
+            "value": "8.000 / dag"
+          },
+          {
+            "label": "Foto's",
+            "value": "≈ 6 per claim"
+          }
+        ],
+        "flows": [
+          "vraag",
+          "foto"
+        ],
+        "callout": "Input niet ondersteund: afbeelding"
+      },
+      {
+        "title": "Stap 1: snijd de foto in patches",
+        "text": [
+          "Een vision-language model (VLM) voegt een voorkant voor afbeeldingen toe. Eerst schaalt het de foto, hier naar 448×448 pixels, en snijdt het hem in een raster van kleine vierkantjes, <b>patches</b>, van elk 16×16 pixels.",
+          "448 ÷ 16 = 28, dus de foto wordt 28 × 28 = 784 patches."
+        ],
+        "metrics": [
+          {
+            "label": "Raster",
+            "value": "28 × 28"
+          },
+          {
+            "label": "Patches",
+            "value": "784"
+          }
+        ],
+        "flows": [
+          "448×448 px"
+        ]
+      },
+      {
+        "title": "Stap 2: maak van elke patch getallen",
+        "text": [
+          "De <b>vision-encoder</b> is een transformer, getraind op miljoenen afbeeldingen met bijschrift. Hij maakt van elke patch een vector van zo'n 1.024 getallen.",
+          "Omdat patches naar elkaar kijken, \"weet\" de vector van een patch met gekreukt metaal dat hij naast een koplamp zit. Randen, kleuren en vormen worden betekenis."
+        ],
+        "subs": {
+          "enc": "784 vectoren × 1.024 getallen"
+        },
+        "metrics": [
+          {
+            "label": "Vectoren",
+            "value": "784"
+          },
+          {
+            "label": "Grootte per stuk",
+            "value": "≈ 1.024"
+          }
+        ],
+        "flows": [
+          "patch"
+        ]
+      },
+      {
+        "title": "Stap 3: vertaal naar de taal van het model",
+        "text": [
+          "Die vectoren zijn in de \"taal\" van de encoder, niet van de LLM. Een kleine <b>projector</b> zet elke vector om naar dezelfde ruimte als de woord-embeddings van de LLM, hier 4.096 getallen.",
+          "Nu lijkt elke patch voor de LLM op gewoon een extra token: een beeldtoken."
+        ],
+        "takeaway": "Voor de LLM is een afbeelding gewoon een lange reeks extra tokens.",
+        "subs": {
+          "llm": "leest beeld- + teksttokens"
+        },
+        "flows": [
+          "vectoren",
+          "784 tokens"
+        ]
+      },
+      {
+        "title": "Stap 4: lees beide, antwoord in tekst",
+        "text": [
+          "De LLM leest de 784 beeldtokens en de 15 vraagtokens als één reeks, met dezelfde attention die het voor woorden gebruikt. Daarna schrijft het het antwoord als gewone tekst.",
+          "Die hele stapel is een <b>vision-language model</b>. Aan het eind geen nieuw soort model: het \"vision\"-deel is alleen de voorkant die je net hebt gebouwd."
+        ],
+        "takeaway": "Afbeelding → patches → encoder → projector → LLM → tekst.",
+        "subs": {
+          "ans": "voorbumper gescheurd, linkerkoplamp kapot"
+        },
+        "flows": [
+          null,
+          null,
+          null,
+          null,
+          "vraag",
+          null
+        ],
+        "callout": "Schade past bij een kop-staartbotsing op lage snelheid."
+      },
+      {
+        "title": "Foto's zijn het dure deel van de prompt",
+        "text": [
+          "<b>Beeldtokens</b> worden afgerekend als teksttokens. Eén foto ≈ 784 tokens; 6 foto's ≈ 4.700 per claim, tegenover 15 voor de vraag. Grotere afbeeldingen of een high-detail-modus duwen één foto soms over de 1.500.",
+          "8.000 claims × 4.700 ≈ 38M tokens per dag. Zeg tegen de klant: schaal of snijd foto's bij tot wat de taak nodig heeft."
+        ],
+        "takeaway": "Beeldtokens domineren de rekening: kies de beeldgrootte bewust.",
+        "subs": {
+          "photo": "6 foto's per claim"
+        },
+        "labels": {
+          "j-l": "≈ 4.700 tokens"
+        },
+        "metrics": [
+          {
+            "label": "Per foto",
+            "value": "≈ 784 tokens"
+          },
+          {
+            "label": "Per claim",
+            "value": "≈ 4.700"
+          },
+          {
+            "label": "Per dag",
+            "value": "≈ 38M tokens"
+          }
+        ],
+        "flows": [
+          null,
+          "vraag"
+        ]
+      },
+      {
+        "title": "Facturen: VLM of OCR + tekst-LLM?",
+        "text": [
+          "Voor getypte garagefacturen haalt gewone <b>OCR</b> de tekst eruit, ≈ 400 tokens in plaats van ≈ 1.500 voor de pagina als afbeelding, en een tekst-LLM leest die goedkoop en goed.",
+          "Maar OCR haalt tabelkolommen door elkaar en leest handgeschreven notities verkeerd; een VLM ziet de opmaak. Test beide op 100 echte documenten en kies per documenttype."
+        ],
+        "takeaway": "OCR voor schone getypte tekst; VLM voor foto's, complexe tabellen en handschrift. Laat een testset beslissen.",
+        "subs": {
+          "llm": "tekst-LLM is hier genoeg",
+          "ans": "onderdelen €1.240 · arbeid €380"
+        },
+        "metrics": [
+          {
+            "label": "OCR + LLM",
+            "value": "≈ 400 tokens"
+          },
+          {
+            "label": "VLM",
+            "value": "≈ 1.500 tokens"
+          }
+        ],
+        "flows": [
+          "pagina",
+          "400 tokens",
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Een logistiek bedrijf wil per dag 50.000 schone, getypte verzendlabels lezen en het trackingnummer eruit halen. Wat is de beste eerste aanpak?",
+        "options": [
+          "Stuur elke labelafbeelding naar de grootste VLM",
+          "OCR op het label, dan een klein tekstmodel of een regex",
+          "Train een nieuwe vision-encoder",
+          "Een reasoning-model met de afbeelding"
+        ],
+        "why": "Schone getypte tekst is precies waar OCR goed en goedkoop in is. Betaal alleen voor beeldtokens als opmaak, foto's of handschrift echt visueel begrip nodig hebben."
+      },
+      {
+        "q": "Een VLM-aanroep met 10 foto's in hoge resolutie is traag en duur. Wat is de meest directe oplossing?",
+        "options": [
+          "Maak de tekstprompt korter",
+          "Verlaag de temperature",
+          "Stap over op een model dat alleen tekst kent",
+          "Schaal of snijd de foto's bij zodat elk minder patches en tokens wordt"
+        ],
+        "why": "Beeldtokens groeien met het aantal patches, dus kleinere of bijgesneden afbeeldingen besparen tokens, kosten en latency. De tekstprompt is maar een klein deel."
+      }
+    ]
   }
 });
