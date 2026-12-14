@@ -225,6 +225,136 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'agent-memory',
+  step: 6,
+  title: 'Agent memory: what it keeps, and where',
+  summary: 'An airline assistant forgets a traveler\'s aisle seat between chats, until you add short-term and long-term memory, with rules.',
+  nodes: [
+    { id: 'user', label: 'Traveler', sub: 'Maya, books twice a month', kind: 'customer', icon: 'plane', x: 110, y: 270, w: 170 },
+    { id: 'app', label: 'Chat backend', sub: 'builds every prompt', kind: 'app', tag: 'your code', icon: 'code', x: 360, y: 270, w: 170 },
+    { id: 'llm', label: 'LLM', sub: 'stateless: sees only this call', kind: 'model', icon: 'sparkles', x: 760, y: 85, w: 210 },
+    { id: 'hist', label: 'Chat history', sub: 'this chat: 12 turns', kind: 'data', icon: 'chat', x: 360, y: 460, w: 170, appear: 1 },
+    { id: 'mem', label: 'Memory store', sub: 'facts about Maya', kind: 'data', icon: 'memory', x: 760, y: 270, w: 210, appear: 3 },
+    { id: 'rules', label: 'Memory rules', sub: 'dated facts · user can view and delete · kept 12 months · no passport data', kind: 'note', x: 120, y: 460, w: 190, appear: 5 },
+    { id: 'okf', label: 'Hotel agent', sub: 'other vendor, reads OKF', kind: 'external', icon: 'building', x: 760, y: 465, w: 210, appear: 6 },
+  ],
+  edges: [
+    { id: 'u-a', from: 'user', to: 'app', label: 'message' },
+    { id: 'a-l', from: 'app', to: 'llm', label: 'prompt', bend: -30 },
+    { id: 'l-a', from: 'llm', to: 'app', label: 'reply', bend: -30 },
+    { id: 'h-a', from: 'hist', to: 'app', label: 'resend', appear: 1 },
+    { id: 'a-m', from: 'app', to: 'mem', label: 'save fact', bend: -25, appear: 3 },
+    { id: 'm-a', from: 'mem', to: 'app', label: 'recall', bend: -25, appear: 4 },
+    { id: 'm-o', from: 'mem', to: 'okf', label: 'OKF', appear: 6 },
+  ],
+  steps: [
+    {
+      title: '"Window or aisle?" Again?',
+      text: [
+        'On Monday Maya told the airline\'s assistant she always sits on the aisle. On Friday she opens a new chat to book again, and it asks: "Window or aisle?"',
+        'The model is <b>stateless</b>: each call sees only the text sent in that request. Anything your code does not send, it has never heard.',
+      ],
+      focus: ['user', 'app', 'llm', 'u-a', 'a-l', 'l-a'],
+      flows: [{ edge: 'u-a', label: 'book Friday' }, { edge: 'a-l', label: 'prompt', delay: 0.7 }, { edge: 'l-a', label: 'window or aisle?', tone: 'bad', delay: 1.4 }],
+      states: { llm: 'bad' },
+      callout: { node: 'llm', text: 'Window or aisle seat?', below: true },
+      metrics: [{ label: 'Facts kept from Monday', value: '0', tone: 'bad' }],
+      takeaway: 'Memory is something your code builds around the model, not inside it.',
+    },
+    {
+      title: 'Short-term: resend the conversation',
+      text: [
+        'Inside one chat it seems to remember, because your backend resends the whole conversation on every turn. That replayed history is <b>short-term memory</b>.',
+        'At turn 12, all 12 turns go out again: about 1,800 tokens, and it grows with every message.',
+      ],
+      focus: ['hist', 'app', 'llm', 'h-a', 'a-l'],
+      flows: [{ edge: 'h-a', label: '12 turns' }, { edge: 'a-l', label: '≈1,800 tokens', delay: 0.7 }],
+      metrics: [{ label: 'Tokens per call', value: '≈ 1,800', tone: 'info' }],
+    },
+    {
+      title: 'Long chats: summarize the old part',
+      text: [
+        'A 200-turn chat about a lost bag would resend about 40,000 tokens per call: slow, costly, and the old turns crowd out what matters.',
+        'So you keep the last 10 turns word for word and replace the rest with a short <b>running summary</b>.',
+      ],
+      focus: ['hist', 'app', 'h-a'],
+      flows: [{ edge: 'h-a', label: 'summary + 10 turns', tone: 'good' }],
+      states: { hist: 'good' },
+      subs: { hist: 'summary + last 10 turns' },
+      metrics: [{ label: 'Full history', value: '≈ 40,000 tok', tone: 'bad' }, { label: 'Summary + 10 turns', value: '≈ 3,000 tok', tone: 'good' }],
+      takeaway: 'Short-term memory ends with the chat. Trim it, or pay for it on every call.',
+    },
+    {
+      title: 'Long-term: write facts down',
+      text: [
+        'To outlive the chat, a fact has to be written somewhere else. When Monday\'s chat ends, the model picks out lasting facts and your code saves them as <b>long-term memory</b>.',
+        'Two facts go in: "prefers aisle seat" and "account FX-2210 is a business account".',
+      ],
+      focus: ['app', 'mem', 'a-m'],
+      flows: [{ edge: 'a-m', label: 'aisle seat', tone: 'good' }, { edge: 'a-m', label: 'business acct', tone: 'good', delay: 0.9 }],
+      subs: { mem: 'Maya: 2 facts' },
+      callout: { node: 'mem', text: 'aisle seat · saved Mon 3 Mar', below: true },
+      metrics: [{ label: 'Facts stored', value: '2', tone: 'info' }],
+    },
+    {
+      title: 'Friday: read them back into the prompt',
+      text: [
+        'Before calling the model, your code looks up Maya\'s facts and adds them to the system prompt. This <b>memory injection</b> is how ChatGPT-style assistants remember you: saved facts plus short summaries of recent chats, added to each new conversation.',
+      ],
+      focus: ['mem', 'app', 'llm', 'm-a', 'a-l', 'l-a'],
+      flows: [{ edge: 'm-a', label: '2 facts' }, { edge: 'a-l', label: 'prompt + facts', delay: 0.7 }, { edge: 'l-a', label: 'aisle again?', tone: 'good', delay: 1.4 }],
+      states: { llm: 'good' },
+      callout: { node: 'llm', text: 'Aisle seat again, like Monday?', below: true },
+      metrics: [{ label: 'Facts kept from Monday', value: '2', tone: 'good' }],
+      takeaway: 'Long-term memory = facts written to a store and read back into the prompt.',
+    },
+    {
+      title: 'Wrong memories are worse than none',
+      text: [
+        'Maya changed jobs in May. The store still says "business account", so her holiday flight gets billed to her old employer. That is a <b>stale memory</b>.',
+        'Ask for the customer\'s rules: date every fact, let users see and delete theirs, and set how long anything is kept.',
+      ],
+      focus: ['mem', 'rules', 'user'],
+      states: { mem: 'warn', rules: 'pulse' },
+      subs: { mem: 'Maya: 2 facts · 1 stale' },
+      callout: { node: 'mem', text: 'FX-2210: business (March)', below: true },
+      metrics: [{ label: 'Stale facts', value: '1 of 2', tone: 'warn' }, { label: 'Retention', value: '12 months', tone: 'info' }],
+    },
+    {
+      title: 'Memory that can move',
+      text: [
+        'Next year the airline adds a hotel agent from another vendor. Instead of rebuilding Maya\'s preferences there, you export them in <b>Open Knowledge Format (OKF)</b>: an open, structured format for an agent\'s knowledge, so memory can travel between tools.',
+        'Agree with the customer what to store, where it lives, and for how long.',
+      ],
+      focus: ['mem', 'okf', 'm-o', 'rules'],
+      flows: [{ edge: 'm-o', label: 'Maya\'s facts', tone: 'good' }],
+      states: { mem: 'good', okf: 'good' },
+      subs: { mem: 'Maya: 1 fact (stale one deleted)' },
+      takeaway: 'Store few facts, date them, make them deletable, and keep them portable.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A bank\'s support agent handles a card dispute well within one chat, but when the customer returns the next day it has no idea the dispute exists. What is missing?',
+      options: ['A bigger context window for the model', 'Long-term memory: save "open dispute #4471" as a fact and inject it into the next chat\'s prompt', 'Fine-tuning the model on yesterday\'s chats', 'A lower temperature so answers are consistent'],
+      answer: 1,
+      why: 'The model is stateless between chats. Only facts your code stores and puts back into the next prompt survive the session.',
+    },
+    {
+      q: 'An insurer\'s assistant keeps quoting a customer\'s old address from a saved memory. Their data officer asks what the memory design must include. Best answer?',
+      options: ['Keep every past chat forever so the newest address eventually wins', 'Nothing: the model will notice the address changed', 'Dated facts the customer can view and delete, with a retention limit'],
+      answer: 2,
+      why: 'Stored memories go stale. Dates, user control and retention rules keep them correct and keep the customer compliant.',
+    },
+  ],
+  readMore: [
+    { title: 'How does AI Agent Memory work?', url: 'https://outcomeschool.com/blog/ai-agent-memory' },
+    { title: 'How does ChatGPT remember you?', url: 'https://outcomeschool.com/blog/how-does-chatgpt-remember-you' },
+    { title: 'What is OKF (Open Knowledge Format)?', url: 'https://outcomeschool.com/blog/what-is-okf-open-knowledge-format' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'mcp-many-systems',
   step: 6,
   title: 'MCP: one agent, many customer systems',
