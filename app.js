@@ -200,6 +200,7 @@
       <footer class="land-foot"><div class="land-wrap">
         <p>${keys}</p>
         <p>${esc(t('land.credit', { roadmap: '\u0000' })).replace('\u0000', roadmapLink)}</p>
+        ${reportRow()}
       </div></footer></div>`;
     main.querySelectorAll('[data-scroll]').forEach(b => b.onclick = () =>
       document.getElementById(b.dataset.scroll).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
@@ -261,6 +262,53 @@
   });
   document.addEventListener('click', e => { if (e.target.closest('.pick-theme')) cycleTheme(1); });
 
+  // ---------- report a problem: a short form that opens a prefilled GitHub issue (no account data passes through here) ----------
+  const REPORT = [  // kind → issue form in .github/ISSUE_TEMPLATE, and the English title prefix the maintainer sees
+    { k: 'data', form: 'report-data.yml', tag: 'Wrong info' },
+    { k: 'translation', form: 'report-translation.yml', tag: 'Translation' },
+    { k: 'display', form: 'report-display.yml', tag: 'Display' },
+    { k: 'other', form: 'report-other.yml', tag: 'Report' },
+  ];
+  const reportRow = () => SITE.issues ? `<p class="report-row"><button type="button" class="report-open">${esc(t('report.link'))}</button></p>` : '';
+  function reportWhere() {                       // what the maintainer needs to find the spot: ids, not translated titles
+    const h = location.hash.replace(/^#\/?/, '').split('/');
+    if (h[0] === 'l' && current) return `${C.id} · step ${current.l.step} · lesson ${current.l.id} · lesson step ${current.i + 1}`;
+    if (h[0] === 'm') return `${C.id} · ${h[1]}`;
+    return `${C.id} · home`;
+  }
+  function openReport() {
+    let dlg = document.querySelector('.report-dlg');
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.className = 'report-dlg';
+      dlg.innerHTML = `<form method="dialog">
+        <h2>${esc(t('report.title'))}</h2>
+        <fieldset><legend>${esc(t('report.kind'))}</legend>${REPORT.map((r, n) =>
+          `<label><input type="radio" name="kind" value="${r.k}" ${n ? '' : 'checked'}> ${esc(t('report.kind.' + r.k))}</label>`).join('')}</fieldset>
+        <label class="report-details">${esc(t('report.details'))}
+          <textarea name="details" rows="5" maxlength="3000" placeholder="${esc(t('report.placeholder'))}"></textarea></label>
+        <p class="report-note">${esc(t('report.note'))}</p>
+        <div class="controls"><button class="btn" value="cancel">${esc(t('report.cancel'))}</button><span class="spacer"></span>
+          <button class="btn primary" value="send">${esc(t('report.send'))}</button></div></form>`;
+      document.body.appendChild(dlg);
+      dlg.addEventListener('close', () => {
+        if (dlg.returnValue !== 'send') return;
+        const f = dlg.querySelector('form'), r = REPORT.find(x => x.k === f.kind.value) || REPORT[3];
+        const page = (main.querySelector('h1')?.textContent || SITE.name).trim().slice(0, 120);
+        const lang = I.LANGS.find(x => x.code === I.lang);
+        const q = new URLSearchParams({
+          template: r.form, title: `[${r.tag}] ${page}`, page: location.href, where: reportWhere(),
+          language: `${lang ? lang.name : I.lang} (${I.lang})`, details: f.details.value.trim(),
+        });
+        window.open(`${SITE.issues}?${q}`, '_blank', 'noopener');
+        f.details.value = '';
+      });
+    }
+    dlg.returnValue = '';
+    dlg.showModal();
+  }
+  document.addEventListener('click', e => { if (e.target.closest('.report-open')) openReport(); });
+
   function viewStep(s) {
     const ls = byStep.get(s.number);
     main.innerHTML = `
@@ -277,7 +325,8 @@
       }).join('')}</ol>` : `<p class="empty">${esc(t('step.noLessons'))}</p>`}
       ${s.links.length ? `<details class="deeper"><summary>${esc(t('more.title'))} · ${esc(t('n.readings', { n: s.links.length }))}</summary>
       <p class="lede">${esc(t('step.readingNote'))}</p>
-      <ul class="reading">${s.links.map(k => `<li><a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.title)}</a>${k.video ? `<span class="vid">${esc(t('video'))}</span>` : ''}</li>`).join('')}</ul></details>` : ''}`;
+      <ul class="reading">${s.links.map(k => `<li><a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.title)}</a>${k.video ? `<span class="vid">${esc(t('video'))}</span>` : ''}</li>`).join('')}</ul></details>` : ''}
+      ${reportRow()}`;
   }
 
   // ---------- diagram ----------
@@ -609,7 +658,8 @@
             </div>
           </div>
         </div>
-        <div id="after"></div>`;
+        <div id="after"></div>
+        ${reportRow()}`;
       const D = buildDiagram(l);
       $('#canvas').appendChild(D.box);
       current = { l, D, i: -1 };

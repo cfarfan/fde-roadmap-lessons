@@ -3,6 +3,8 @@
 window.FR_SITE = {
   name: 'cfarfan.github.io',  // umbrella name, shown in the header, sidebar and tab title
   mark: 'CF',                 // two letters for the round logo
+  // "Report a problem" opens a prefilled issue form here (.github/ISSUE_TEMPLATE/report-*.yml); leave out to hide it
+  issues: 'https://github.com/cfarfan/fde-roadmap-lessons/issues/new',
   courses: [
     { id: 'fde', name: 'Forward Deployed Engineer' },
   ],

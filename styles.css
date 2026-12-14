@@ -250,3 +250,25 @@ h2 { font-size: 19px; margin: 28px 0 10px; letter-spacing: -.01em; }
   .nav-toggle { display: block; position: fixed; top: 10px; right: 10px; z-index: 30; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 10px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* report a problem: link at the bottom of pages, and its dialog */
+.report-row { margin: 28px 0 8px; }
+.report-open { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; color: var(--ink-3); cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px; }
+.report-open:hover { color: var(--accent); }
+.land-foot .report-row { margin: 10px 0 0; }
+.report-dlg { width: min(520px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--panel); color: var(--ink); padding: 22px 24px; box-shadow: var(--shadow); }
+.report-dlg::backdrop { background: rgb(0 0 0 / .35); }
+.report-dlg h2 { margin: 0 0 14px; font-size: 18px; }
+.report-dlg fieldset { border: 0; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
+.report-dlg legend { font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.report-dlg fieldset label { display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; }
+.report-dlg input[type="radio"] { accent-color: var(--accent); }
+.report-details { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+.report-details textarea { font: 14px/1.45 var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; resize: vertical; font-weight: 400; }
+.report-details textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.report-note { font-size: 12.5px; color: var(--ink-2); margin: 10px 0 16px; }
+.report-dlg .controls { display: flex; gap: 8px; }
+.report-dlg .spacer { flex: 1; }

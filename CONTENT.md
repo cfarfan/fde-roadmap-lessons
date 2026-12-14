@@ -92,6 +92,14 @@ To add a language, add it to `LANGS` in `i18n/core.js`, add its strings to `i18n
 then create `courses/<course>/i18n/<code>/` and list the code in that course's `translations`. Keep diagram text short in every language; Japanese and other CJK text wraps per character
 and counts about twice the width of a Latin letter.
 
+## Problem reports
+
+Step, lesson and landing pages end with a "Report a problem" link. It opens a short form (what is wrong, details) and then a
+prefilled GitHub issue in a new tab, using one of the issue forms in `.github/ISSUE_TEMPLATE/report-*.yml`: wrong info,
+translation, display, or other. The issue gets the page link, the course/step/lesson ids and the language, and the labels
+set in that form. Nothing is sent from the site itself; the reader submits the issue on GitHub with their own account.
+Set the target in `courses/index.js` (`issues: '<repo>/issues/new'`); leave it out to hide the link.
+
 ## Adding a course
 
 A course is a folder under `courses/`; the engine, themes, icons and shared interface strings are reused as they are.
