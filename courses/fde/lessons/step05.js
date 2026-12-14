@@ -777,6 +777,140 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'graphrag-vectorless-rag',
+  step: 5,
+  title: 'GraphRAG and vectorless RAG',
+  summary: 'A manufacturer\'s questions that top-5 vector search cannot answer: follow a knowledge graph, or read the contents page.',
+  nodes: [
+    { id: 'team', label: 'Ops team', sub: 'asks the questions', kind: 'user', icon: 'users', x: 110, y: 270, w: 160 },
+    { id: 'vec', label: 'Vector search', sub: 'top 5 chunks', kind: 'data', tag: 'vector db', icon: 'vectors', x: 340, y: 270, w: 170, hide: 1 },
+    { id: 'docs', label: 'Ops documents', sub: '4,200 files', kind: 'data', tag: 'customer data', icon: 'layers', x: 340, y: 100, w: 160, appear: 1 },
+    { id: 'ext', label: 'LLM extractor', sub: 'one pass per doc', kind: 'model', icon: 'sparkles', x: 590, y: 100, w: 160, appear: 1 },
+    { id: 'kg', label: 'Knowledge graph', sub: '≈ 50,000 entities', kind: 'data', tag: 'graph', icon: 'network', x: 840, y: 100, w: 180, appear: 1 },
+    { id: 'ship', label: 'Late shipments', sub: '12 this month', kind: 'note', x: 840, y: 270, w: 170, appear: 2, hide: 3 },
+    { id: 'po', label: 'Orders', sub: '31 linked', kind: 'note', x: 590, y: 270, w: 140, appear: 2, hide: 3 },
+    { id: 'sup', label: 'Suppliers', sub: '4 found', kind: 'note', x: 340, y: 270, w: 140, appear: 2, hide: 3 },
+    { id: 'comm', label: 'Communities', sub: '7 clusters, summarized', kind: 'data', tag: 'graph', icon: 'scatter', x: 840, y: 270, w: 180, appear: 3 },
+    { id: 'toc', label: 'Supply contract', sub: '280 pages', kind: 'data', tag: 'customer data', icon: 'book', x: 340, y: 440, w: 180, appear: 4 },
+    { id: 'sec', label: 'Section 14', sub: 'Delivery', kind: 'note', x: 590, y: 440, w: 140, appear: 4 },
+    { id: 'page', label: 'Page 212', sub: '§14.3 late penalty', kind: 'data', tag: 'page', icon: 'file', x: 840, y: 440, w: 170, appear: 4 },
+  ],
+  edges: [
+    { id: 't-v', from: 'team', to: 'vec', label: 'question', hide: 1 },
+    { id: 'd-x', from: 'docs', to: 'ext', label: 'every doc', appear: 1 },
+    { id: 'x-k', from: 'ext', to: 'kg', label: 'facts', appear: 1 },
+    { id: 'k-s', from: 'kg', to: 'ship', label: 'start here', appear: 2 },
+    { id: 's-p', from: 'ship', to: 'po', label: 'carries', appear: 2 },
+    { id: 'p-u', from: 'po', to: 'sup', label: 'ordered from', appear: 2 },
+    { id: 'u-t', from: 'sup', to: 'team', label: 'answer', appear: 2 },
+    { id: 'k-c', from: 'kg', to: 'comm', label: 'cluster', appear: 3 },
+    { id: 'c-t', from: 'comm', to: 'team', label: 'summaries', appear: 3 },
+    { id: 't-c', from: 'team', to: 'toc', label: 'read TOC', appear: 4 },
+    { id: 'c-s', from: 'toc', to: 'sec', label: 'pick §14', appear: 4 },
+    { id: 's-pg', from: 'sec', to: 'page', label: 'open p. 212', appear: 4 },
+  ],
+  steps: [
+    {
+      title: '"Which suppliers are behind the late shipments?"',
+      text: [
+        'A manufacturer\'s ops team has 4,200 documents: shipment logs, purchase orders, supplier emails. They ask which suppliers are linked to this month\'s 12 late shipments.',
+        'Vector search returns the 5 chunks that sound most like "late shipment": all shipment logs. Supplier names live in the purchase orders, so only 1 of 4 suppliers shows up.',
+      ],
+      focus: ['team', 'vec', 't-v'],
+      flows: [{ edge: 't-v', label: 'Q' }],
+      states: { vec: 'warn' },
+      callout: { node: 'vec', text: 'Top 5: five shipment logs, one supplier named', below: true },
+      metrics: [{ label: 'Suppliers found', value: '1 of 4', tone: 'bad' }],
+    },
+    {
+      title: 'Index once: an LLM writes down the facts',
+      text: [
+        'In <b>GraphRAG</b>, an LLM reads every document once and extracts entities and how they connect: shipment SH-1042 carries order PO-77, PO-77 is ordered from Nordbolt. Those facts form a knowledge graph.',
+        'This is the price: about 4,200 LLM calls and several hours, ≈ $300, where plain embedding costs ≈ $5.',
+      ],
+      focus: ['docs', 'ext', 'kg', 'd-x', 'x-k'],
+      flows: [{ edge: 'd-x', label: 'doc', count: 3 }, { edge: 'x-k', label: 'facts', tone: 'good', delay: 0.8, count: 3 }],
+      states: { ext: 'pulse' },
+      callout: { node: 'ext', text: 'PO-77 → ordered from → Nordbolt', below: true },
+      metrics: [{ label: 'Graph index', value: '≈ $300', tone: 'warn' }, { label: 'Embed only', value: '≈ $5', tone: 'info' }],
+      takeaway: 'GraphRAG pays up front: one LLM pass over every document.',
+    },
+    {
+      title: 'Follow the edges, not the similarity',
+      text: [
+        'Now the question is a walk through the graph: start at the 12 late shipments, follow "carries" to 31 orders, follow "ordered from" to 4 suppliers.',
+        'This is a <b>multi-hop</b> question: the answer joins facts from three kinds of documents. No ranking luck needed; every supplier on a path is found.',
+      ],
+      focus: ['kg', 'ship', 'po', 'sup', 'team', 'k-s', 's-p', 'p-u', 'u-t'],
+      flows: [
+        { edge: 'k-s', label: '12', delay: 0 }, { edge: 's-p', label: '31', delay: 0.6 },
+        { edge: 'p-u', label: '4', delay: 1.2 }, { edge: 'u-t', tone: 'good', delay: 1.8 },
+      ],
+      states: { sup: 'good' },
+      metrics: [{ label: 'Suppliers found', value: '4 of 4', tone: 'good' }],
+      takeaway: 'Questions that connect facts across documents follow edges, not top-5 similarity.',
+    },
+    {
+      title: '"What are our main supply risks?"',
+      text: [
+        'The COO asks a big-picture question. No 5 chunks hold that answer. At index time GraphRAG groups tightly linked entities into 7 clusters and has an LLM write <b>community summaries</b> for each.',
+        'The answer is built from those 7 summaries, so it covers the whole collection, not a lucky sample.',
+      ],
+      focus: ['kg', 'comm', 'team', 'k-c', 'c-t'],
+      flows: [{ edge: 'k-c', label: '7', delay: 0 }, { edge: 'c-t', label: 'summaries', tone: 'good', delay: 0.8 }],
+      states: { comm: 'pulse' },
+      callout: { node: 'comm', text: '"Baltic steel: 3 suppliers, 9 of the 12 late shipments"', below: true },
+    },
+    {
+      title: 'Vectorless: read the contents page like a person',
+      text: [
+        'Next: "What is Nordbolt\'s late-delivery penalty?" It sits in one 280-page contract. In <b>vectorless RAG</b> there are no embeddings and no vector database: the LLM reads the table of contents, picks section 14, then opens page 212.',
+        'Three small LLM calls, and the citation is a real page number.',
+      ],
+      focus: ['team', 'toc', 'sec', 'page', 't-c', 'c-s', 's-pg'],
+      flows: [
+        { edge: 't-c', label: 'TOC', delay: 0 }, { edge: 'c-s', label: '§14', delay: 0.6 },
+        { edge: 's-pg', label: 'p. 212', tone: 'good', delay: 1.2 },
+      ],
+      states: { page: 'good' },
+      callout: { node: 'page', text: '§14.3: 0.5 % of order value per late day, max 10 %', below: true },
+      metrics: [{ label: 'Embeddings', value: '0', tone: 'info' }, { label: 'LLM calls', value: '3', tone: 'good' }],
+    },
+    {
+      title: 'Pick the retrieval by the question',
+      text: [
+        'What you tell the customer: vectors are one tool, not a requirement. Lookups in messy text: vectors. Links across many documents: a graph. Long, well-structured manuals and contracts: navigate the structure. Exact IDs and numbers: <b>keyword search or SQL</b>.',
+      ],
+      flows: [
+        { edge: 'c-t', label: 'themes', tone: 'good' },
+        { edge: 's-pg', label: 'clause', tone: 'good', delay: 0.6 },
+      ],
+      states: { kg: 'good', comm: 'good', page: 'good' },
+      metrics: [{ label: 'Multi-hop', value: 'graph', tone: 'good' }, { label: 'Big picture', value: 'summaries', tone: 'good' }, { label: 'One long doc', value: 'TOC', tone: 'good' }],
+      takeaway: 'Ask "what kind of question is this?" before reaching for embeddings.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A property firm asks: "What does clause 9.2 of this 400-page lease say about subletting?" Which retrieval fits best?',
+      options: ['Build a GraphRAG index over all their leases', 'Let the LLM follow the lease\'s table of contents to clause 9.2', 'Chunk and embed the lease, then send the top 5 chunks', 'Fine-tune a model on the lease'],
+      answer: 1,
+      why: 'One long, well-structured document and a known clause number: following its structure lands on the exact section and cites it, with no index to build.',
+    },
+    {
+      q: 'A pharma company asks: "Which trial sites share an investigator with sites that reported protocol deviations?" across 9,000 reports. What helps most?',
+      options: ['Raise top-k from 5 to 50', 'Navigate each report\'s table of contents', 'Use a larger embedding model', 'Extract sites, investigators and deviations into a knowledge graph and follow the links'],
+      answer: 3,
+      why: 'The answer is a chain of links spread over many documents. A graph follows the links; similarity search only finds passages that sound alike.',
+    },
+  ],
+  readMore: [
+    { title: 'What is GraphRAG? How Knowledge Graphs Improve RAG', url: 'https://outcomeschool.com/blog/graphrag' },
+    { title: 'What is Vectorless RAG? RAG Without Embeddings or a Vector Database', url: 'https://outcomeschool.com/blog/vectorless-rag' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'embedding-semantic-cache',
   step: 5,
   title: 'Two caches that make RAG cheaper and faster',
