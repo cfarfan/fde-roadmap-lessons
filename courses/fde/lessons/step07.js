@@ -1,5 +1,138 @@
 // Step 7: Agentic Engineering and Building Fast with Coding Agents
 window.LESSONS.push({
+  id: 'chains-and-graphs',
+  step: 7,
+  title: 'Chains vs graphs: wiring an LLM app',
+  summary: 'An insurer\'s claim-email pipeline starts as a fixed chain, then becomes a graph with a retry loop, a branch and a pause for human approval.',
+  nodes: [
+    { id: 'email', label: 'Claim email', sub: '1,200 a day', kind: 'customer', icon: 'mail', x: 100, y: 290, w: 150 },
+    { id: 'tpl', label: 'Prompt template', sub: 'fills in {email}', kind: 'service', icon: 'edit', x: 140, y: 110, w: 180 },
+    { id: 'llm', label: 'LLM', sub: 'reads, extracts', kind: 'model', icon: 'sparkles', x: 410, y: 110, w: 150 },
+    { id: 'parser', label: 'Output parser', sub: 'text → JSON fields', kind: 'service', icon: 'code', x: 690, y: 110, w: 180, appear: 1 },
+    { id: 'claims', label: 'Claims system', sub: 'new claim filed', kind: 'data', icon: 'database', x: 845, y: 470, w: 170, appear: 1 },
+    { id: 'retr', label: 'Retriever', sub: 'policy clauses', kind: 'data', icon: 'search', x: 310, y: 290, w: 170, appear: 2 },
+    { id: 'check', label: 'Check', sub: 'all fields present?', kind: 'service', icon: 'check', x: 690, y: 285, w: 170, appear: 3 },
+    { id: 'state', label: 'Shared state', sub: 'claim_id · amount · fields · tries', kind: 'note', x: 225, y: 470, w: 220, appear: 4 },
+    { id: 'adj', label: 'Adjuster', sub: 'approves big claims', kind: 'human', icon: 'usercheck', x: 500, y: 470, w: 170, appear: 4 },
+  ],
+  edges: [
+    { id: 'e-t', from: 'email', to: 'tpl', label: 'email' },
+    { id: 't-m', from: 'tpl', to: 'llm', label: 'prompt' },
+    { id: 'm-p', from: 'llm', to: 'parser', label: 'text', appear: 1 },
+    { id: 'p-cl', from: 'parser', to: 'claims', label: 'fields', appear: 1, hide: 3 },
+    { id: 'r-t', from: 'retr', to: 'tpl', label: 'clauses', appear: 2 },
+    { id: 'p-c', from: 'parser', to: 'check', label: 'fields', appear: 3 },
+    { id: 'c-m', from: 'check', to: 'llm', label: 'retry', dashed: true, appear: 3 },
+    { id: 'c-cl', from: 'check', to: 'claims', label: '≤ €10k', appear: 4 },
+    { id: 'c-a', from: 'check', to: 'adj', label: '> €10k', appear: 4 },
+    { id: 'a-cl', from: 'adj', to: 'claims', label: 'approved', appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'An insurer wants claim emails triaged',
+      text: [
+        'A home insurer gets about 1,200 claim emails a day and wants each one turned into a filed claim. The first piece is a <b>prompt template</b>: fixed instructions with a slot where each email is dropped in.',
+        'The filled-in prompt goes to the model. Frameworks like LangChain give you this as a ready-made building block.',
+      ],
+      focus: ['email', 'tpl', 'llm', 'e-t', 't-m'],
+      flows: [{ edge: 'e-t', label: 'email' }, { edge: 't-m', label: 'prompt', delay: 0.8 }],
+      metrics: [{ label: 'Emails / day', value: '≈ 1,200', tone: 'info' }],
+    },
+    {
+      title: 'Parse the reply, pass it on',
+      text: [
+        'The model answers in text. An <b>output parser</b> turns that text into fields the next step can use: type, date, amount. Those fields file the claim.',
+        'Template, model, parser, next step, always in that order. That fixed line is a chain: each piece\'s output is the next piece\'s input.',
+      ],
+      focus: ['llm', 'parser', 'claims', 'm-p', 'p-cl'],
+      flows: [{ edge: 'm-p', label: 'text' }, { edge: 'p-cl', label: 'JSON', tone: 'good', delay: 0.8 }],
+      callout: { node: 'parser', text: '{"type": "water damage", "amount": 4200}', below: false },
+      takeaway: 'A chain is a fixed line of steps: output of one, input of the next.',
+    },
+    {
+      title: 'Snap in reusable pieces',
+      text: [
+        'The model needs the customer\'s policy to judge cover, so you plug a <b>retriever</b> in front of the template: it finds the 3 most relevant policy clauses and adds them to the prompt.',
+        'Tools and conversation memory are other off-the-shelf pieces. You swap them in without rewriting the line.',
+      ],
+      focus: ['retr', 'tpl', 'r-t', 't-m'],
+      flows: [{ edge: 'r-t', label: '3 clauses', tone: 'info' }, { edge: 't-m', label: 'prompt', delay: 0.8 }],
+      states: { retr: 'pulse' },
+      metrics: [{ label: 'Chain steps', value: '5, fixed', tone: 'info' }],
+    },
+    {
+      title: '"5% come back broken. Can it try again?"',
+      text: [
+        'About 5% of replies miss the amount, and a chain can only move forward. So you rewire it as a <b>graph</b>: each step is a node, each transition is an edge, and an edge may point backward.',
+        'A check node now sends a broken reply back to the model, up to 2 retries, until all fields are there.',
+      ],
+      focus: ['parser', 'check', 'llm', 'p-c', 'c-m', 'm-p'],
+      flows: [
+        { edge: 'p-c', label: 'no amount', tone: 'bad' },
+        { edge: 'c-m', label: 'retry', tone: 'warn', delay: 0.8 },
+        { edge: 'm-p', label: 'text', delay: 1.6 },
+      ],
+      states: { check: 'warn' },
+      metrics: [{ label: 'Broken replies', value: '≈ 5% → 0.3%', tone: 'good' }, { label: 'Max retries', value: '2', tone: 'info' }],
+      takeaway: 'Need a loop? A chain can\'t; a graph can.',
+    },
+    {
+      title: 'Branch: big claims go to a person',
+      text: [
+        'Every node reads and writes one <b>shared state</b>: the claim ID, the amount, the fields, the retry count. The check reads the amount and picks an edge.',
+        'Up to €10,000, the claim is filed straight away. Above that, about 8% of claims, it goes to an adjuster.',
+      ],
+      focus: ['check', 'claims', 'adj', 'state', 'c-cl', 'c-a'],
+      flows: [{ edge: 'c-cl', label: '€4,200', tone: 'good' }, { edge: 'c-a', label: '€18,500', tone: 'warn', delay: 0.9 }],
+      states: { state: 'pulse' },
+      subs: { state: 'claim #4471 · €18,500 · tries 1' },
+      metrics: [{ label: 'Auto-filed', value: '≈ 92%', tone: 'good' }, { label: 'To adjuster', value: '≈ 8%', tone: 'warn' }],
+    },
+    {
+      title: 'Pause overnight, resume in the morning',
+      text: [
+        'The adjuster has gone home. The graph saves a <b>checkpoint</b>, a snapshot of the state, and the run simply stops. No process waits all night.',
+        'At 09:10 she approves claim #4471. The run loads the checkpoint and resumes at the next edge, filing the claim with nothing recomputed.',
+      ],
+      focus: ['adj', 'claims', 'state', 'a-cl'],
+      flows: [{ edge: 'a-cl', label: 'approved', tone: 'good', delay: 0.4 }],
+      states: { adj: 'good', state: 'pulse' },
+      subs: { state: 'saved 17:40 · resumed 09:10' },
+      callout: { node: 'state', text: 'Checkpoint: claim #4471, €18,500, waiting since 17:40', below: false },
+    },
+    {
+      title: 'Chain, graph, or 100 lines of code?',
+      text: [
+        'Straight line, no retries, no pauses: a chain is enough. Loops, branches or human approval: use a graph.',
+        'A <b>framework</b> gives you checkpoints, tracing and ready pieces, but adds a dependency and layers to debug. For a flow this size, about 100 lines of plain code with a database row as the state may be easier for the customer\'s team to maintain.',
+      ],
+      flows: [{ edge: 'c-m', label: 'loop', tone: 'warn' }, { edge: 'a-cl', label: 'resume', tone: 'good', delay: 0.8 }],
+      states: { email: 'good', tpl: 'good', llm: 'good', parser: 'good', check: 'good', claims: 'good', retr: 'good', adj: 'good' },
+      metrics: [{ label: 'Chain', value: 'fixed line', tone: 'info' }, { label: 'Graph', value: 'loop · branch · pause', tone: 'good' }],
+      takeaway: 'Pick the shape the flow needs, then pick framework or plain code by who will maintain it.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A bank\'s pipeline summarizes each support ticket, then translates the summary to Spanish. No retries, no approvals. How would you wire it?',
+      options: ['A graph with checkpoints, in case it needs to pause', 'A simple chain, or a few plain function calls', 'An autonomous agent that decides the steps itself', 'Two separate graphs, one per step'],
+      answer: 1,
+      why: 'A fixed, forward-only sequence is exactly what a chain is for. Graph machinery pays off only when you need loops, branches or pauses.',
+    },
+    {
+      q: 'A legal team\'s contract-review flow must wait for a lawyer\'s sign-off, sometimes for two days, before sending a redline. What makes that possible without keeping a process running?',
+      options: ['A longer timeout on the model call', 'A bigger context window', 'A retry loop on the check node', 'A checkpoint that saves the state so the run can resume after approval'],
+      answer: 3,
+      why: 'A checkpoint stores the run\'s state at the pause. When approval arrives, the run reloads it and continues from the next edge.',
+    },
+  ],
+  readMore: [
+    { title: 'How does LangChain work?', url: 'https://outcomeschool.com/blog/how-does-langchain-work' },
+    { title: 'What is Graph Engineering?', url: 'https://outcomeschool.com/blog/what-is-graph-engineering' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'agent-harness',
   step: 7,
   title: 'The harness: everything around the model',
