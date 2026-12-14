@@ -571,5 +571,244 @@ Object.assign(FR_I18N.lessons, {
         "why": "Küçük modelin iyi olduğu yerde tasarrufu koru, şüpheli vakalarını bir fallback ile yakala ve router'ı yanlış yaptığı sorularla düzelt."
       }
     ]
+  },
+  "multimodal-vlm": {
+    "title": "Bir model bir fotoğrafı nasıl okur: vision-language modeller",
+    "summary": "Bir sigortacı yapay zekânın araç hasarı fotoğraflarına ve taranmış faturalara bakmasını istiyor: bir fotoğrafı pikselden token'a kadar takip et, maliyetini hesapla ve düz OCR'ın ne zaman daha iyi olduğunu öğren.",
+    "nodes": {
+      "photo": {
+        "label": "Hasar fotoğrafı",
+        "sub": "ezik araba · 448×448 px",
+        "tag": "görsel"
+      },
+      "prompt": {
+        "label": "Eksperin sorusu",
+        "sub": "\"Ne hasar görmüş?\" · 15 token",
+        "tag": "metin"
+      },
+      "patches": {
+        "label": "Patch'ler",
+        "sub": "16×16 px karelerden 28 × 28 ızgara"
+      },
+      "enc": {
+        "label": "Vision encoder",
+        "sub": "her patch → 1,024 sayı"
+      },
+      "proj": {
+        "label": "Projector",
+        "sub": "1,024 → 4,096 sayı"
+      },
+      "llm": {
+        "label": "Dil modeli",
+        "sub": "sadece metin token'ı okur"
+      },
+      "ans": {
+        "label": "Cevap",
+        "sub": "bekliyor",
+        "tag": "metin çıkar"
+      },
+      "inv": {
+        "label": "Taranmış fatura",
+        "sub": "servis tamir faturası · 1 sayfa",
+        "tag": "doküman"
+      },
+      "ocr": {
+        "label": "OCR",
+        "sub": "görsel → düz metin · ≈ 400 token"
+      },
+      "rule": {
+        "label": "Dokümana göre seç",
+        "sub": "basılı metin: OCR · fotoğraf, tablo, el yazısı: VLM"
+      }
+    },
+    "edges": {
+      "p-l": "pikseller?",
+      "q-l": "metin token'ları",
+      "j-l": "görsel token'ları",
+      "o-l": "metin"
+    },
+    "steps": [
+      {
+        "title": "\"Yapay zekâ fotoğraflara bakabilir mi?\"",
+        "text": [
+          "Bir araç sigortacısı günde 8,000 hasar alıyor, her biri hasarın yaklaşık 6 fotoğrafıyla. Eksperler bir ilk okuma istiyor: ne kırılmış ve hikâyeyle uyuşuyor mu?",
+          "Sadece metin okuyan bir model fotoğrafı hiç alamaz. Sadece <b>metin token'ları</b> okur, yani piksellerin gidecek yeri yoktur."
+        ],
+        "metrics": [
+          {
+            "label": "Hasar",
+            "value": "8,000 / gün"
+          },
+          {
+            "label": "Fotoğraf",
+            "value": "hasar başına ≈ 6"
+          }
+        ],
+        "flows": [
+          "soru",
+          "fotoğraf"
+        ],
+        "callout": "Desteklenmeyen girdi: görsel"
+      },
+      {
+        "title": "Adım 1: fotoğrafı patch'lere böl",
+        "text": [
+          "Bir vision-language model (VLM) görseller için bir ön uç ekler. Önce fotoğrafı yeniden boyutlandırır, burada 448×448 piksele, ve onu <b>patch</b> denen küçük karelerden, her biri 16×16 piksel, bir ızgaraya böler.",
+          "448 ÷ 16 = 28, yani fotoğraf 28 × 28 = 784 patch olur."
+        ],
+        "metrics": [
+          {
+            "label": "Izgara",
+            "value": "28 × 28"
+          },
+          {
+            "label": "Patch",
+            "value": "784"
+          }
+        ],
+        "flows": [
+          "448×448 px"
+        ]
+      },
+      {
+        "title": "Adım 2: her patch'i sayılara çevir",
+        "text": [
+          "<b>Vision encoder</b>, milyonlarca açıklamalı görselle eğitilmiş bir transformer'dır. Her patch'i yaklaşık 1,024 sayılık bir vektöre çevirir.",
+          "Patch'ler birbirine baktığı için, buruşmuş metal bir patch'in vektörü bir farın yanında durduğunu \"bilir\". Kenarlar, renkler ve şekiller anlama dönüşür."
+        ],
+        "subs": {
+          "enc": "784 vektör × 1,024 sayı"
+        },
+        "metrics": [
+          {
+            "label": "Vektör",
+            "value": "784"
+          },
+          {
+            "label": "Her birinin boyutu",
+            "value": "≈ 1,024"
+          }
+        ],
+        "flows": [
+          "patch"
+        ]
+      },
+      {
+        "title": "Adım 3: modelin diline çevir",
+        "text": [
+          "Bu vektörler LLM'in değil, encoder'ın \"dilinde\". Küçük bir <b>projector</b> her birini LLM'in kelime embedding'leriyle aynı uzaya eşler, burada 4,096 sayı.",
+          "Artık her patch LLM'e bir token daha gibi görünür: bir görsel token'ı."
+        ],
+        "takeaway": "LLM için bir görsel, sadece uzun bir ekstra token dizisidir.",
+        "subs": {
+          "llm": "görsel + metin token'ı okur"
+        },
+        "flows": [
+          "vektörler",
+          "784 token"
+        ]
+      },
+      {
+        "title": "Adım 4: ikisini de oku, metinle cevapla",
+        "text": [
+          "LLM 784 görsel token'ını ve 15 soru token'ını, kelimeler için kullandığı aynı attention'la tek bir dizi olarak okur. Sonra cevabı sıradan bir metin olarak yazar.",
+          "Bu yığının tamamı bir <b>vision-language model</b>'dir. Sonda yeni bir model türü yok: \"vision\" kısmı sadece az önce kurduğun ön uç."
+        ],
+        "takeaway": "Görsel → patch'ler → encoder → projector → LLM → metin.",
+        "subs": {
+          "ans": "ön tampon çatlak, sol far kırık"
+        },
+        "flows": [
+          null,
+          null,
+          null,
+          null,
+          "soru",
+          null
+        ],
+        "callout": "Hasar düşük hızda arkadan çarpmayla uyumlu."
+      },
+      {
+        "title": "Fotoğraflar prompt'un pahalı kısmıdır",
+        "text": [
+          "<b>Görsel token'ları</b> metin token'ları gibi faturalanır. Bir fotoğraf ≈ 784 token; 6 fotoğraf hasar başına ≈ 4,700, soru ise 15. Daha büyük görseller ya da high-detail modu tek bir fotoğrafı 1,500'ün üstüne çıkarabilir.",
+          "8,000 hasar × 4,700 ≈ günde 38M token. Müşteriye söyle: fotoğrafları görevin ihtiyacına göre küçült ya da kırp."
+        ],
+        "takeaway": "Faturayı görsel token'ları domine eder: görselleri bilerek boyutlandır.",
+        "subs": {
+          "photo": "hasar başına 6 fotoğraf"
+        },
+        "labels": {
+          "j-l": "≈ 4,700 token"
+        },
+        "metrics": [
+          {
+            "label": "Fotoğraf başına",
+            "value": "≈ 784 token"
+          },
+          {
+            "label": "Hasar başına",
+            "value": "≈ 4,700"
+          },
+          {
+            "label": "Gün başına",
+            "value": "≈ 38M token"
+          }
+        ],
+        "flows": [
+          null,
+          "soru"
+        ]
+      },
+      {
+        "title": "Faturalar: VLM mi, OCR + metin LLM'i mi?",
+        "text": [
+          "Basılı servis faturaları için düz <b>OCR</b> metni çıkarır; sayfa görsel olarak ≈ 1,500 token tutarken bu ≈ 400 token'dır ve bir metin LLM'i onu ucuza ve iyi okur.",
+          "Ama OCR tablo sütunlarını karıştırır ve el yazısı notları yanlış okur; bir VLM düzeni görür. İkisini 100 gerçek dokümanda test et ve doküman türüne göre seç."
+        ],
+        "takeaway": "Temiz basılı metin için OCR; fotoğraf, karmaşık tablo ve el yazısı için VLM. Bir test seti karar versin.",
+        "subs": {
+          "llm": "burada metin LLM'i yeter",
+          "ans": "parça €1,240 · işçilik €380"
+        },
+        "metrics": [
+          {
+            "label": "OCR + LLM",
+            "value": "≈ 400 token"
+          },
+          {
+            "label": "VLM",
+            "value": "≈ 1,500 token"
+          }
+        ],
+        "flows": [
+          "sayfa",
+          "400 token",
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Bir lojistik firması günde 50,000 temiz, basılı kargo etiketini okuyup takip numarasını çıkarmak istiyor. En iyi ilk yaklaşım?",
+        "options": [
+          "Her etiket görselini en büyük VLM'e gönder",
+          "Etiketi OCR'dan geçir, sonra küçük bir metin modeli ya da bir regex",
+          "Yeni bir vision encoder eğit",
+          "Görselle birlikte bir reasoning modeli"
+        ],
+        "why": "Temiz basılı metin, OCR'ın iyi ve ucuz yaptığı iştir. Görsel token'larına ancak düzen, fotoğraf ya da el yazısı gerçek görsel anlama gerektirdiğinde para öde."
+      },
+      {
+        "q": "10 yüksek çözünürlüklü fotoğraflı bir VLM çağrısı yavaş ve pahalı. En doğrudan çözüm ne?",
+        "options": [
+          "Metin prompt'unu kısalt",
+          "Temperature'ı düşür",
+          "Sadece metin okuyan bir modele geç",
+          "Fotoğrafları küçült ya da kırp, böylece her biri daha az patch ve token olur"
+        ],
+        "why": "Görsel token'ları patch sayısıyla artar, yani daha küçük ya da kırpılmış görseller token'ı, maliyeti ve latency'yi düşürür. Metin prompt'u küçücük bir pay."
+      }
+    ]
   }
 });
