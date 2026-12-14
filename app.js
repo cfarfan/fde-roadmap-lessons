@@ -38,7 +38,6 @@
     set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
   };
   let progress = store.get(KEY.progress, {});
-  let read = store.get(KEY.read, {});
   const lessonState = id => progress[id] || { seen: -1, done: false };
   function markSeen(l, i) {
     const p = lessonState(l.id);
@@ -139,7 +138,6 @@
   function viewHome() {
     const last = lessonById.get(store.get(KEY.last, null));
     const first = ordered[0];
-    const links = steps.reduce((a, s) => a + s.links.length, 0);
     const startHref = last ? `#/l/${last.id}/${Math.max(1, lessonState(last.id).seen + 1)}` : first ? `#/l/${first.id}/1` : '#/';
     const startText = last ? t('home.continue', { title: last.title }) : t('land.start');
     const keys = esc(t('home.keys', { left: '\u0001', right: '\u0002', slash: '\u0003', theme: '\u0004' }))
@@ -179,7 +177,6 @@
         <div class="land-stats">
           <div><b>${ordered.length}</b><span>${esc(t('land.stat.lessons'))}</span></div>
           <div><b>${steps.length}</b><span>${esc(t('land.stat.steps'))}</span></div>
-          <div><b>${links}</b><span>${esc(t('land.stat.readings'))}</span></div>
           <div><b>${I.LANGS.length}</b><span>${esc(t('land.stat.langs'))}</span></div>
         </div>
         <div class="land-grid">${steps.map(s => {
@@ -188,7 +185,7 @@
             <div class="top"><span class="n">${String(s.number).padStart(2, '0')}</span><span class="ic">${landIcon((C.stepIcons || [])[s.number] || 'book')}</span></div>
             <span class="ph">${esc(s.phase)}</span>
             <h3>${esc(s.title)}</h3>
-            <p>${esc(t('n.lessons', { n: ls.length }))} · ${esc(t('n.readings', { n: s.links.length }))}</p>
+            <p>${esc(t('n.lessons', { n: ls.length }))}</p>
             <div class="lbar" aria-label="${esc(t('land.done', { d, n: ls.length }))}"><i style="width:${pct}%"></i></div></a>`;
         }).join('')}</div>
       </div></section>
@@ -269,7 +266,7 @@
     main.innerHTML = `
       <div class="topbar"><div class="crumbs"><a href="#/">${esc(t('crumbs.home'))}</a> / ${stepLabel(s)}</div>${topTools()}</div>
       <h1>${stepLabel(s)}: ${esc(s.title)}</h1>
-      <p><span class="chip phase">${esc(s.phase)}</span><span class="chip">${esc(t('n.lessons', { n: ls.length }))}</span><span class="chip">${esc(t('n.readings', { n: s.links.length }))}</span></p>
+      <p><span class="chip phase">${esc(s.phase)}</span><span class="chip">${esc(t('n.lessons', { n: ls.length }))}</span></p>
       <div class="intro">${s.intro.filter(x => !x.startsWith('•')).map(x => `<p>${md(x)}</p>`).join('')}
         ${s.intro.some(x => x.startsWith('•')) ? '<ul>' + s.intro.filter(x => x.startsWith('•')).map(x => `<li>${md(x.slice(2))}</li>`).join('') + '</ul>' : ''}</div>
       <h2>${esc(t('step.lessons'))}</h2>
@@ -278,14 +275,9 @@
         return `<li><a href="#/l/${l.id}/1"><span class="dot ${cls}"></span><span><b>${i + 1}. ${esc(l.title)}</b>
           <small>${esc(l.summary || '')} · ${esc(t('n.steps', { n: l.steps.length }))}</small></span></a></li>`;
       }).join('')}</ol>` : `<p class="empty">${esc(t('step.noLessons'))}</p>`}
-      ${s.links.length ? `<h2>${esc(t('step.reading'))}</h2>
-      <p class="lede" style="font-size:13px">${esc(t('step.readingNote'))}</p>
-      <ul class="reading">${s.links.map(k => `<li class="${read[k.url] ? 'read' : ''}"><input type="checkbox" data-url="${esc(k.url)}" ${read[k.url] ? 'checked' : ''} aria-label="${esc(t('step.markRead'))}">
-        <span><a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.title)}</a>${k.video ? `<span class="vid">${esc(t('video'))}</span>` : ''}</span></li>`).join('')}</ul>` : ''}`;
-    main.querySelectorAll('.reading input').forEach(cb => cb.addEventListener('change', () => {
-      if (cb.checked) read[cb.dataset.url] = true; else delete read[cb.dataset.url];
-      store.set(KEY.read, read); cb.closest('li').classList.toggle('read', cb.checked);
-    }));
+      ${s.links.length ? `<details class="deeper"><summary>${esc(t('more.title'))} · ${esc(t('n.readings', { n: s.links.length }))}</summary>
+      <p class="lede">${esc(t('step.readingNote'))}</p>
+      <ul class="reading">${s.links.map(k => `<li><a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.title)}</a>${k.video ? `<span class="vid">${esc(t('video'))}</span>` : ''}</li>`).join('')}</ul></details>` : ''}`;
   }
 
   // ---------- diagram ----------
@@ -740,7 +732,7 @@
     const b = e.currentTarget;
     if (!resetArmed) { b.textContent = t('reset.confirm'); resetArmed = setTimeout(() => { resetArmed = null; b.textContent = t('reset'); }, 3000); return; }
     clearTimeout(resetArmed); resetArmed = null; b.textContent = t('reset');
-    progress = {}; read = {}; store.set(KEY.progress, progress); store.set(KEY.read, read); localStorage.removeItem(KEY.last); route();
+    progress = {}; store.set(KEY.progress, progress); localStorage.removeItem(KEY.read); localStorage.removeItem(KEY.last); route();
   };
   $('#siteName').textContent = SITE.name;
   $('#navToggle').onclick = () => $('#sidebar').classList.toggle('open');

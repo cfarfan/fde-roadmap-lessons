@@ -112,11 +112,14 @@ h2 { font-size: 19px; margin: 28px 0 10px; letter-spacing: -.01em; }
   padding: 12px 14px; text-decoration: none; color: var(--ink); }
 .lesson-list a:hover { border-color: var(--accent); }
 .lesson-list small { color: var(--ink-3); display: block; }
+/* the roadmap's reading list: optional, collapsed under the lessons */
+.deeper { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 14px; }
+.deeper summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.deeper summary:hover { color: var(--ink); }
+.deeper .lede { font-size: 13px; margin: 10px 0 8px; }
 .reading { list-style: none; padding: 0; margin: 0; columns: 2 320px; column-gap: 24px; }
-.reading li { break-inside: avoid; display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; font-size: 14px; }
-.reading input { margin-top: 4px; accent-color: var(--good); }
+.reading li { break-inside: avoid; padding: 3px 0; font-size: 13px; }
 .reading .vid { font-size: 10px; background: var(--info-soft); color: var(--info); border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
-.reading li.read a { color: var(--ink-3); text-decoration: line-through; }
 .intro p { max-width: 75ch; color: var(--ink-2); margin: 0 0 8px; }
 
 /* player */
