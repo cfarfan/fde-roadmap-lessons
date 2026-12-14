@@ -621,3 +621,142 @@ window.LESSONS.push({
     { title: 'How does the Agent-to-Agent (A2A) Protocol work?', url: 'https://outcomeschool.com/blog/agent-to-agent-protocol-a2a' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'deep-research-agent',
+  step: 6,
+  title: 'Deep research: plan, search, read, repeat, report',
+  summary: 'An analyst team asks an open market question; the agent plans, searches in rounds, and writes a cited report in minutes, not seconds.',
+  nodes: [
+    { id: 'analyst', label: 'Strategy analyst', sub: '"How do US rivals price e-cargo bikes?"', kind: 'user', icon: 'user', x: 125, y: 110, w: 200 },
+    { id: 'agent', label: 'Research agent', sub: 'reads the question', kind: 'agent', icon: 'bot', x: 450, y: 110, w: 200 },
+    { id: 'plan', label: 'Plan', sub: '6 sub-questions: brands · list prices · dealer margins · subsidies · reviews · 2027 launches', kind: 'note', x: 790, y: 120, w: 240, appear: 1 },
+    { id: 'search', label: 'Web search', sub: '30 queries in parallel', kind: 'tool', icon: 'search', x: 450, y: 300, w: 200, appear: 2 },
+    { id: 'notes', label: 'Notes', sub: '120 pages read · 85 notes', kind: 'data', icon: 'book', x: 790, y: 300, w: 220, appear: 2 },
+    { id: 'report', label: 'Report', sub: '14 pages · 34 citations', kind: 'data', tag: 'output', icon: 'file', x: 790, y: 455, w: 220, appear: 4 },
+    { id: 'checks', label: 'Checks', sub: 'claim ↔ source · filings over blogs · stop: 3 rounds or 600k tokens', kind: 'note', x: 450, y: 460, w: 240, appear: 5 },
+    { id: 'rag', label: 'Plain RAG', sub: 'internal docs · ≈3 s', kind: 'service', icon: 'database', x: 125, y: 320, w: 200, appear: 6 },
+  ],
+  edges: [
+    { id: 'a-g', from: 'analyst', to: 'agent' },
+    { id: 'g-p', from: 'agent', to: 'plan', appear: 1 },
+    { id: 'g-s', from: 'agent', to: 'search', appear: 2 },
+    { id: 's-n', from: 'search', to: 'notes', appear: 2 },
+    { id: 'n-g', from: 'notes', to: 'agent', bend: 40, appear: 3 },
+    { id: 'n-r', from: 'notes', to: 'report', appear: 4 },
+    { id: 'c-r', from: 'checks', to: 'report', dashed: true, appear: 5 },
+    { id: 'a-r', from: 'analyst', to: 'rag', dashed: true, appear: 6 },
+  ],
+  steps: [
+    {
+      title: '"Can it research this for us?"',
+      text: [
+        'An e-bike maker\'s strategy team spends about 2 days on every competitor brief. Today\'s question: how do US rivals price e-cargo bikes?',
+        'No internal document holds that answer. A <b>deep research agent</b> takes an open question like this, searches the web for many minutes, and returns a long report with sources.',
+      ],
+      focus: ['analyst', 'agent', 'a-g'],
+      flows: [{ edge: 'a-g', label: 'open Q' }],
+      metrics: [{ label: 'Analyst time today', value: '≈2 days / brief', tone: 'bad' }],
+    },
+    {
+      title: 'First, break it into sub-questions',
+      text: [
+        'The agent does not search the whole question at once. It writes a <b>research plan</b>: 6 smaller questions, from which brands sell in the US to what launches in 2027.',
+        'Show this plan to the analyst before the run starts. A wrong plan is the cheapest thing to fix.',
+      ],
+      focus: ['agent', 'plan', 'g-p'],
+      flows: [{ edge: 'g-p', label: '6 questions' }],
+      subs: { agent: 'plans before searching' },
+      states: { plan: 'pulse' },
+      takeaway: 'A good plan decides a good report. Let the customer edit it.',
+    },
+    {
+      title: 'Fan out, read, take notes',
+      text: [
+        'Each sub-question becomes several searches, run in parallel (the same <b>fan-out</b> idea as subagents): 30 queries in round 1.',
+        'The agent reads 120 of the pages it finds and keeps 85 short notes, each tied to its URL. The pages themselves never enter the final context, only the notes.',
+      ],
+      focus: ['agent', 'search', 'notes', 'g-s', 's-n'],
+      flows: [
+        { edge: 'g-s', label: 'query', count: 3 },
+        { edge: 's-n', label: 'page', tone: 'info', count: 3, delay: 0.8 },
+      ],
+      subs: { agent: 'round 1 of 3' },
+      callout: { node: 'notes', text: '"Brand K cargo: $5,999 list" → brandk.com/us', below: true },
+      metrics: [{ label: 'Queries', value: '30' }, { label: 'Pages read', value: '120' }, { label: 'Notes', value: '85' }],
+    },
+    {
+      title: 'Spot the gaps, search again',
+      text: [
+        'Now the agent compares its notes with the plan. Dealer margins: nothing solid. Subsidies: only one state covered.',
+        'This <b>gap check</b> turns into 10 new, narrower queries, and round 2 starts. A third round adds 6 more. Each round is driven by what is still missing, not by a fixed script.',
+      ],
+      focus: ['notes', 'agent', 'search', 'n-g', 'g-s', 's-n'],
+      flows: [
+        { edge: 'n-g', label: 'gap', tone: 'warn' },
+        { edge: 'g-s', label: 'query', delay: 1.0 },
+        { edge: 's-n', label: 'page', tone: 'info', delay: 1.8 },
+      ],
+      states: { agent: 'warn' },
+      subs: { agent: 'round 3 of 3', search: '46 queries in 3 rounds', notes: '160 pages read · 112 notes' },
+      callout: { node: 'agent', text: 'Gap: no dealer margins yet', below: false },
+      metrics: [{ label: 'Rounds', value: '3' }, { label: 'Queries', value: '30 → 46', tone: 'info' }],
+    },
+    {
+      title: 'Write the report, with citations',
+      text: [
+        'When the gaps are closed, the agent writes a 14-page report from its notes. Every claim carries a <b>citation</b>: a link to the page that supports it.',
+        'The price of that depth: about 9 minutes and roughly 500k tokens, where a chat answer takes seconds and a few thousand.',
+      ],
+      focus: ['notes', 'report', 'n-r'],
+      flows: [{ edge: 'n-r', label: 'draft', tone: 'good' }],
+      states: { report: 'good', agent: 'good' },
+      subs: { agent: 'done after 3 rounds' },
+      metrics: [{ label: 'Time', value: '≈9 min', tone: 'warn' }, { label: 'Tokens', value: '≈500k', tone: 'warn' }, { label: 'Citations', value: '34' }],
+      takeaway: 'Minutes and many tokens buy breadth. Budget for both.',
+    },
+    {
+      title: 'Check it like an editor',
+      text: [
+        'A link is not proof. In a spot check, 3 of the 34 citations pointed to a page that never states the claimed price. A <b>citation check</b> confirms each claim against its quoted passage before the report ships.',
+        'Also rank sources (a maker\'s price list beats a reseller blog) and cap the run: 3 rounds or 600k tokens.',
+      ],
+      focus: ['checks', 'report', 'c-r'],
+      flows: [{ edge: 'c-r', label: '3 fail', tone: 'bad' }],
+      states: { report: 'warn', checks: 'pulse' },
+      subs: { report: '14 pages · 31 of 34 citations hold' },
+      metrics: [{ label: 'Citations that hold', value: '31 / 34', tone: 'warn' }],
+      takeaway: 'Trust comes from checked citations, not from the number of links.',
+    },
+    {
+      title: 'Deep research or plain RAG?',
+      text: [
+        'Tell the customer where each fits. Open question, public sources, minutes are fine: deep research. Answer from <b>known internal docs</b> while someone waits: plain RAG, in about 3 seconds.',
+        'The analyst team now gets a first draft in 9 minutes and spends half a day checking it, instead of 2 days writing it.',
+      ],
+      focus: ['analyst', 'rag', 'a-r', 'agent', 'report'],
+      flows: [{ edge: 'a-r', label: 'policy Q', tone: 'info' }, { edge: 'a-g', label: 'open Q', delay: 0.6 }],
+      states: { rag: 'good', report: 'good' },
+      subs: { report: '14 pages · every claim checked' },
+      metrics: [{ label: 'Deep research', value: '≈9 min · ≈500k tok', tone: 'info' }, { label: 'Plain RAG', value: '≈3 s · ≈8k tok', tone: 'good' }],
+      takeaway: 'Open question, minutes OK → deep research. Known docs, seconds needed → RAG.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A parcel company wants its chat assistant to answer customers about its own 40 shipping-policy PDFs while they wait. What do you propose?',
+      options: ['A deep research agent with 3 search rounds', 'A deep research agent limited to 1 round', 'Plain RAG over the 40 PDFs', 'Fine-tuning a model on public shipping news'],
+      answer: 2,
+      why: 'Known internal documents and a user waiting in seconds is the RAG case. Deep research is for open questions where minutes are acceptable.',
+    },
+    {
+      q: 'A deep research report on a medical-device market says "growth of 18 % a year" and cites a page that never mentions 18 %. What fixes this class of error?',
+      options: ['Run more search rounds so there are more sources', 'Check each claim against the quoted passage of its source before the report ships', 'Remove citations so readers are not confused', 'Use a model with a bigger context window'],
+      answer: 1,
+      why: 'More sources or more context do not make a citation true. Verifying claim against passage catches unsupported statements.',
+    },
+  ],
+  readMore: [
+    { title: 'How does a deep research agent work?', url: 'https://outcomeschool.com/blog/deep-research-agent' },
+  ],
+});
