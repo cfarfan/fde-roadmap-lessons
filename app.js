@@ -147,7 +147,7 @@
     main.innerHTML = `<div class="land">
       <section class="land-hero grain"><div class="land-wrap">
         <header class="land-nav">
-          <a class="land-brand" href="#/"><i>${esc(SITE.mark)}</i>${esc(SITE.name)}</a>
+          <a class="land-brand" href="${esc(SITE.home || '#/')}" title="${esc(t('land.allCourses'))}"><i>${esc(SITE.mark)}</i>${esc(SITE.name)}</a>
           <nav class="land-links" aria-label="${esc(t('land.nav'))}">
             <button type="button" data-scroll="land-steps">${esc(t('land.nav.steps'))}</button>
             <button type="button" data-scroll="land-how">${esc(t('land.nav.how'))}</button>
