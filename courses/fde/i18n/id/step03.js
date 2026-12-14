@@ -571,5 +571,244 @@ Object.assign(FR_I18N.lessons, {
         "why": "Pertahankan penghematan di tempat model kecil bagus, tangkap kasus meragukannya dengan fallback, dan perbaiki router dengan pertanyaan yang salah diarahkannya."
       }
     ]
+  },
+  "multimodal-vlm": {
+    "title": "Bagaimana model membaca foto: vision-language model",
+    "summary": "Perusahaan asuransi ingin AI melihat foto kerusakan mobil dan invoice hasil scan: ikuti foto dari piksel menjadi token, hitung biayanya, dan pelajari kapan OCR biasa lebih tepat.",
+    "nodes": {
+      "photo": {
+        "label": "Foto klaim",
+        "sub": "mobil penyok · 448×448 px",
+        "tag": "gambar"
+      },
+      "prompt": {
+        "label": "Pertanyaan adjuster",
+        "sub": "\"Apa yang rusak?\" · 15 token",
+        "tag": "teks"
+      },
+      "patches": {
+        "label": "Patch",
+        "sub": "grid 28 × 28 kotak 16×16 px"
+      },
+      "enc": {
+        "label": "Vision encoder",
+        "sub": "tiap patch → 1,024 angka"
+      },
+      "proj": {
+        "label": "Projector",
+        "sub": "1,024 → 4,096 angka"
+      },
+      "llm": {
+        "label": "Language model",
+        "sub": "hanya baca token teks"
+      },
+      "ans": {
+        "label": "Jawaban",
+        "sub": "menunggu",
+        "tag": "teks keluar"
+      },
+      "inv": {
+        "label": "Invoice hasil scan",
+        "sub": "tagihan bengkel · 1 halaman",
+        "tag": "dokumen"
+      },
+      "ocr": {
+        "label": "OCR",
+        "sub": "gambar → teks biasa · ≈ 400 token"
+      },
+      "rule": {
+        "label": "Pilih per dokumen",
+        "sub": "teks ketik: OCR · foto, tabel, tulisan tangan: VLM"
+      }
+    },
+    "edges": {
+      "p-l": "piksel?",
+      "q-l": "token teks",
+      "j-l": "token gambar",
+      "o-l": "teks"
+    },
+    "steps": [
+      {
+        "title": "\"Bisakah AI melihat fotonya?\"",
+        "text": [
+          "Sebuah perusahaan asuransi mobil menerima 8,000 klaim sehari, masing-masing dengan sekitar 6 foto kerusakan. Adjuster ingin bacaan awal: apa yang rusak, dan apakah cocok dengan ceritanya?",
+          "Model yang hanya membaca teks sama sekali tidak bisa menerima foto. Ia hanya membaca <b>token teks</b>, jadi pikselnya tidak punya jalan masuk."
+        ],
+        "metrics": [
+          {
+            "label": "Klaim",
+            "value": "8,000 / hari"
+          },
+          {
+            "label": "Foto",
+            "value": "≈ 6 per klaim"
+          }
+        ],
+        "flows": [
+          "pertanyaan",
+          "foto"
+        ],
+        "callout": "Input tidak didukung: gambar"
+      },
+      {
+        "title": "Langkah 1: potong foto menjadi patch",
+        "text": [
+          "Vision-language model (VLM) menambahkan bagian depan untuk gambar. Pertama ia mengubah ukuran foto, di sini menjadi 448×448 piksel, lalu memotongnya menjadi grid kotak kecil yang disebut <b>patch</b>, masing-masing 16×16 piksel.",
+          "448 ÷ 16 = 28, jadi foto menjadi 28 × 28 = 784 patch."
+        ],
+        "metrics": [
+          {
+            "label": "Grid",
+            "value": "28 × 28"
+          },
+          {
+            "label": "Patch",
+            "value": "784"
+          }
+        ],
+        "flows": [
+          "448×448 px"
+        ]
+      },
+      {
+        "title": "Langkah 2: ubah setiap patch menjadi angka",
+        "text": [
+          "<b>Vision encoder</b> adalah transformer yang dilatih dengan jutaan gambar berketerangan. Ia mengubah setiap patch menjadi vektor berisi sekitar 1,024 angka.",
+          "Karena patch saling memperhatikan, vektor untuk patch logam yang penyok \"tahu\" bahwa ia berada di sebelah lampu depan. Tepi, warna, dan bentuk berubah menjadi makna."
+        ],
+        "subs": {
+          "enc": "784 vektor × 1,024 angka"
+        },
+        "metrics": [
+          {
+            "label": "Vektor",
+            "value": "784"
+          },
+          {
+            "label": "Ukuran tiap vektor",
+            "value": "≈ 1,024"
+          }
+        ],
+        "flows": [
+          "patch"
+        ]
+      },
+      {
+        "title": "Langkah 3: terjemahkan ke bahasa model",
+        "text": [
+          "Vektor-vektor itu berada dalam \"bahasa\" encoder, bukan bahasa LLM. Sebuah <b>projector</b> kecil memetakan masing-masing ke ruang yang sama dengan word embedding LLM, di sini 4,096 angka.",
+          "Sekarang setiap patch terlihat bagi LLM sebagai satu token tambahan: token gambar."
+        ],
+        "takeaway": "Bagi LLM, gambar hanyalah deretan panjang token tambahan.",
+        "subs": {
+          "llm": "baca token gambar + teks"
+        },
+        "flows": [
+          "vektor",
+          "784 token"
+        ]
+      },
+      {
+        "title": "Langkah 4: baca keduanya, jawab dengan teks",
+        "text": [
+          "LLM membaca 784 token gambar dan 15 token pertanyaan sebagai satu urutan, dengan attention yang sama seperti untuk kata. Lalu ia menulis jawaban sebagai teks biasa.",
+          "Seluruh tumpukan itu adalah <b>vision-language model</b>. Tidak ada jenis model baru di ujungnya: bagian \"vision\" hanyalah bagian depan yang baru saja kamu bangun."
+        ],
+        "takeaway": "Gambar → patch → encoder → projector → LLM → teks.",
+        "subs": {
+          "ans": "bumper depan retak, lampu depan kiri pecah"
+        },
+        "flows": [
+          null,
+          null,
+          null,
+          null,
+          "pertanyaan",
+          null
+        ],
+        "callout": "Kerusakan cocok dengan tabrakan belakang berkecepatan rendah."
+      },
+      {
+        "title": "Foto adalah bagian prompt yang mahal",
+        "text": [
+          "<b>Token gambar</b> ditagih seperti token teks. Satu foto ≈ 784 token; 6 foto ≈ 4,700 per klaim, dibanding 15 untuk pertanyaannya. Gambar lebih besar atau mode high-detail bisa membuat satu foto melewati 1,500.",
+          "8,000 klaim × 4,700 ≈ 38M token sehari. Sampaikan ke pelanggan: ubah ukuran atau crop foto sesuai kebutuhan tugasnya."
+        ],
+        "takeaway": "Token gambar mendominasi tagihan: atur ukuran gambar dengan sengaja.",
+        "subs": {
+          "photo": "6 foto per klaim"
+        },
+        "labels": {
+          "j-l": "≈ 4,700 token"
+        },
+        "metrics": [
+          {
+            "label": "Per foto",
+            "value": "≈ 784 token"
+          },
+          {
+            "label": "Per klaim",
+            "value": "≈ 4,700"
+          },
+          {
+            "label": "Per hari",
+            "value": "≈ 38M token"
+          }
+        ],
+        "flows": [
+          null,
+          "pertanyaan"
+        ]
+      },
+      {
+        "title": "Invoice: VLM atau OCR + LLM teks?",
+        "text": [
+          "Untuk invoice bengkel yang diketik, <b>OCR</b> biasa mengekstrak teksnya, ≈ 400 token alih-alih ≈ 1,500 untuk halaman sebagai gambar, dan LLM teks membacanya dengan murah dan baik.",
+          "Tapi OCR mengacak kolom tabel dan salah membaca catatan tulisan tangan; VLM melihat tata letaknya. Uji keduanya pada 100 dokumen asli dan pilih per jenis dokumen."
+        ],
+        "takeaway": "OCR untuk teks ketik yang bersih; VLM untuk foto, tabel rumit, dan tulisan tangan. Biarkan test set yang memutuskan.",
+        "subs": {
+          "llm": "LLM teks sudah cukup",
+          "ans": "suku cadang €1,240 · jasa €380"
+        },
+        "metrics": [
+          {
+            "label": "OCR + LLM",
+            "value": "≈ 400 token"
+          },
+          {
+            "label": "VLM",
+            "value": "≈ 1,500 token"
+          }
+        ],
+        "flows": [
+          "halaman",
+          "400 token",
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Sebuah perusahaan logistik ingin membaca 50,000 label pengiriman yang bersih dan diketik setiap hari, lalu mengambil nomor resinya. Pendekatan pertama yang terbaik?",
+        "options": [
+          "Kirim setiap gambar label ke VLM terbesar",
+          "OCR labelnya, lalu model teks kecil atau regex",
+          "Latih vision encoder baru",
+          "Model reasoning dengan gambarnya"
+        ],
+        "why": "Teks ketik yang bersih adalah keahlian OCR, dan murah. Bayar token gambar hanya saat tata letak, foto, atau tulisan tangan butuh pemahaman visual yang sesungguhnya."
+      },
+      {
+        "q": "Panggilan VLM dengan 10 foto resolusi tinggi lambat dan mahal. Apa perbaikan paling langsung?",
+        "options": [
+          "Perpendek prompt teksnya",
+          "Turunkan temperature",
+          "Beralih ke model yang hanya membaca teks",
+          "Ubah ukuran atau crop foto agar masing-masing menjadi lebih sedikit patch dan token"
+        ],
+        "why": "Token gambar bertambah seiring jumlah patch, jadi gambar yang lebih kecil atau di-crop memangkas token, biaya, dan latensi. Prompt teks hanya porsi kecil."
+      }
+    ]
   }
 });
