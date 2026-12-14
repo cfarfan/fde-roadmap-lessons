@@ -22,6 +22,7 @@
     { code: 'nl', name: 'Nederlands' },
     { code: 'pl', name: 'Polski' },
     { code: 'tr', name: 'Türkçe' },
+    { code: 'id', name: 'Bahasa Indonesia' },
     { code: 'ja', name: '日本語' },
   ];
 
