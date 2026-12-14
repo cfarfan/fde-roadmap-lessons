@@ -20,6 +20,7 @@
     { code: 'fr', name: 'Français' },
     { code: 'it', name: 'Italiano' },
     { code: 'nl', name: 'Nederlands' },
+    { code: 'pl', name: 'Polski' },
     { code: 'ja', name: '日本語' },
   ];
 
