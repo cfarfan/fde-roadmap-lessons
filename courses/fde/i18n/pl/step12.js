@@ -403,6 +403,236 @@ Object.assign(FR_I18N.lessons, {
       }
     ]
   },
+  "ai-accelerators": {
+    "title": "GPU, TPU, LPU: dlaczego ten sam model działa z różną szybkością",
+    "summary": "Agent głosowy ubezpieczyciela działa wolno u jednego dostawcy, a żwawo u innego, z tym samym modelem 70B. Wyjaśniają to chipy.",
+    "nodes": {
+      "cust": {
+        "label": "Głosowy agent szkód",
+        "sub": "dzwoniący czekają na każdą odpowiedź"
+      },
+      "w": {
+        "label": "Ten sam model 70B",
+        "sub": "70 GB wag (8-bit)"
+      },
+      "ask": {
+        "label": "Zapytaj przed zakupem chipów",
+        "sub": "pierwszy token czy tokeny/s? · na żywo czy wsadowo? · ilu dzwoniących?"
+      },
+      "gpu": {
+        "label": "Pamięć GPU",
+        "sub": "80 GB, ≈ 3,35 TB/s",
+        "tag": "dostawca A"
+      },
+      "cores": {
+        "label": "Rdzenie CUDA",
+        "sub": "≈ 17 000 małych rdzeni",
+        "tag": "GPU"
+      },
+      "tpu": {
+        "label": "Pod TPU",
+        "sub": "chipy macierzowe Google",
+        "tag": "dostawca B"
+      },
+      "sys": {
+        "label": "Systolic array",
+        "sub": "128 × 128 mnożników",
+        "tag": "TPU"
+      },
+      "lpu": {
+        "label": "Chipy LPU",
+        "sub": "≈ 230 MB SRAM każdy",
+        "tag": "dostawca C"
+      },
+      "pipe": {
+        "label": "Skompilowany potok",
+        "sub": "każdy cykl zaplanowany",
+        "tag": "LPU"
+      }
+    },
+    "edges": {
+      "w-g": "załaduj",
+      "w-t": "załaduj",
+      "w-l": "podziel"
+    },
+    "steps": [
+      {
+        "title": "„Potrzebujemy szybciej”",
+        "text": [
+          "Infolinia szkód ubezpieczyciela korzysta z agenta głosowego. Każda odpowiedź to około 120 tokenów, a dziś strumieniuje się z prędkością około 40 tokenów na sekundę: 3 sekundy ciszy przy każdej turze. Dzwoniący się rozłączają.",
+          "Konkurencyjny dostawca serwuje <b>ten sam otwarty model 70B</b> z prędkością około 250 tokenów na sekundę. Te same wagi, więc skąd różnica? Odpowiedź to chipy pod spodem."
+        ],
+        "metrics": [
+          {
+            "label": "Dziś",
+            "value": "≈ 40 tok/s"
+          },
+          {
+            "label": "Cisza na odpowiedź",
+            "value": "≈ 3 s"
+          },
+          {
+            "label": "Cel",
+            "value": "< 1 s"
+          }
+        ],
+        "flows": [
+          "120 tokenów"
+        ]
+      },
+      {
+        "title": "GPU: tysiące małych robotników",
+        "text": [
+          "Dostawca A ładuje wagi do pamięci GPU. GPU ma około 17 000 małych rdzeni, które naraz wykonują tysiące wątków.",
+          "<b>Kernel CUDA</b> to funkcja uruchamiana na nich wszystkich: jedno duże mnożenie macierzy jest cięte na kafelki, a każdy blok wątków liczy jeden kafelek równolegle."
+        ],
+        "subs": {
+          "cores": "1 matmul → 64 kafelki naraz"
+        },
+        "metrics": [
+          {
+            "label": "Rdzenie",
+            "value": "≈ 17 000"
+          },
+          {
+            "label": "Kafelki równolegle",
+            "value": "64"
+          }
+        ],
+        "flows": [
+          "70 GB",
+          "kafelki"
+        ]
+      },
+      {
+        "title": "Prawdziwe wąskie gardło: przenoszenie wag",
+        "text": [
+          "Żeby napisać jeden token, GPU musi przeczytać z pamięci wszystkie 70 GB wag. Przy około 3,35 TB/s zajmuje to ≈ 21 ms, więc jeden dzwoniący nigdy nie dostanie więcej niż ≈ 48 tokenów/s.",
+          "Rdzenie szybko kończą obliczenia i czekają. Limitem jest <b>przepustowość pamięci</b>, nie moc obliczeniowa."
+        ],
+        "takeaway": "Dla jednego użytkownika szybkość tokenów zależy od tego, jak szybko przenoszone są wagi, a nie od tego, jak szybko chipy mnożą.",
+        "subs": {
+          "cores": "głównie bezczynne, czekają na dane"
+        },
+        "metrics": [
+          {
+            "label": "Na token",
+            "value": "≈ 21 ms"
+          },
+          {
+            "label": "Sufit",
+            "value": "≈ 48 tok/s"
+          },
+          {
+            "label": "Zajęcie rdzeni",
+            "value": "niskie"
+          }
+        ],
+        "flows": [
+          "70 GB / token"
+        ]
+      },
+      {
+        "title": "TPU: dane pulsują przez siatkę",
+        "text": [
+          "Dostawca B używa TPU Google. Ich rdzeń to <b>systolic array</b>: siatka 128 × 128 mnożników. Wagi siedzą w siatce; wejścia pulsują przez nią od komórki do komórki, jak bicie serca.",
+          "Każda raz załadowana waga jest wykorzystywana przez wiele żądań naraz. Świetne dla dużych batchy i niskiego kosztu na token; jeden dzwoniący i tak czeka na pamięć."
+        ],
+        "subs": {
+          "sys": "wagi użyte 64× na załadowanie"
+        },
+        "metrics": [
+          {
+            "label": "Koszt na token",
+            "value": "niski"
+          },
+          {
+            "label": "Szybkość na rozmówcę",
+            "value": "jak GPU"
+          }
+        ],
+        "flows": [
+          "70 GB",
+          "batch 64"
+        ]
+      },
+      {
+        "title": "LPU: trzymaj każdą wagę na chipie",
+        "text": [
+          "Dostawca C używa LPU (w stylu Groq). Każdy chip ma tylko ≈ 230 MB <b>SRAM</b> na chipie, więc model 70 GB jest podzielony na około 300 chipów. Żadnych wycieczek do zewnętrznej pamięci.",
+          "Kompilator planuje każdy cykl z góry, więc tokeny płyną jak na taśmie montażowej: ≈ 250 tokenów/s na dzwoniącego. Cena: setki chipów na jeden model."
+        ],
+        "takeaway": "LPU kupuje szybkość na użytkownika wieloma chipami. Dlatego jego cena za token jest inna.",
+        "subs": {
+          "lpu": "≈ 300 chipów na 70 GB"
+        },
+        "metrics": [
+          {
+            "label": "Na rozmówcę",
+            "value": "≈ 250 tok/s"
+          },
+          {
+            "label": "Cisza na odpowiedź",
+            "value": "≈ 0,5 s"
+          },
+          {
+            "label": "Chipy",
+            "value": "≈ 300"
+          }
+        ],
+        "flows": [
+          "300 części",
+          "token"
+        ]
+      },
+      {
+        "title": "O co FDE pyta najpierw",
+        "text": [
+          "„Szybciej” ma trzy znaczenia. <b>Czas do pierwszego tokenu</b> (czytanie długiego promptu, ograniczone obliczeniami), tokeny na sekundę dla jednego dzwoniącego (ograniczone pamięcią) albo więcej dzwoniących naraz (batching).",
+          "Dla tej infolinii wygrywa szybkość na dzwoniącego: dostawca w stylu LPU dla rozmów na żywo, tanie batche na GPU lub TPU dla nocnych streszczeń szkód."
+        ],
+        "takeaway": "Ten sam model, różne chipy: zapytaj, o jakie „szybko” chodzi klientowi, zanim wybierzesz dostawcę.",
+        "metrics": [
+          {
+            "label": "Rozmowy na żywo",
+            "value": "≈ 250 tok/s"
+          },
+          {
+            "label": "Praca wsadowa",
+            "value": "najniższy koszt"
+          }
+        ],
+        "flows": [
+          "na żywo",
+          "rozmowy",
+          "nocny batch",
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Startup uruchamia model 13B w 16-bit (26 GB wag) dla jednego użytkownika na GPU z przepustowością pamięci 2 TB/s. Jakiej najlepszej liczby tokenów/s mogą się mniej więcej spodziewać?",
+        "options": [
+          "Około 2000 tokenów/s, jeden na GB/s",
+          "Około 7 tokenów/s",
+          "Około 75 tokenów/s",
+          "Zależy to tylko od liczby rdzeni GPU"
+        ],
+        "why": "Każdy token czyta wszystkie wagi raz: 26 GB ÷ 2 TB/s ≈ 13 ms, więc najwyżej około 75 tokenów/s. Sufit wyznacza przepustowość pamięci, a nie liczba rdzeni."
+      },
+      {
+        "q": "Kancelaria chce w weekend streścić 2 miliony zarchiwizowanych umów jak najtaniej. Nikt nie śledzi wyników na żywo. Co polecasz najpierw?",
+        "options": [
+          "Dostawcę w stylu LPU dla najwyższej liczby tokenów/s na żądanie",
+          "Duże batche na GPU lub TPU, gdzie każde załadowanie wag obsługuje wiele dokumentów",
+          "Większy model, żeby każde streszczenie potrzebowało mniej tokenów",
+          "Uruchomienie tego na laptopach prawników, by uniknąć kosztów chmury"
+        ],
+        "why": "Zadania wsadowe dbają o całkowitą przepustowość i cenę, a nie o szybkość na użytkownika. Batching wykorzystuje każde załadowanie wag w wielu żądaniach, a to GPU i TPU robią tanio."
+      }
+    ]
+  },
   "shadow-rollout-llmops": {
     "title": "Wdrażanie nowego modelu: shadow, canary, LLMOps",
     "summary": "Przetestuj tańszy model na prawdziwym ruchu, tak by żaden klient go nie zobaczył, a potem bezpiecznie go wdroż.",

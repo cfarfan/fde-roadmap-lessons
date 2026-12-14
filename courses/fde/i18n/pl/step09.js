@@ -470,5 +470,249 @@ Object.assign(FR_I18N.lessons, {
         "why": "Poisoning działa przez zdobycie zaufania dla złej treści. Kontrola nad tym, kto może zmieniać zaufane źródła, i możliwość szybkiego cofnięcia zmian odcinają go."
       }
     ]
+  },
+  "llm-watermarking": {
+    "title": "Watermarking tekstu LLM: ukryty sygnał zielonych tokenów",
+    "summary": "Uczelnia pyta, czy da się wykryć eseje pisane przez AI: zobacz, jak tajny klucz przechyla wybór słów ku „zielonej liście”, jak detektor to liczy i gdzie to pęka.",
+    "nodes": {
+      "prev": {
+        "label": "Ostatni token",
+        "sub": "„rośnie”",
+        "tag": "kontekst"
+      },
+      "key": {
+        "label": "Tajny klucz",
+        "sub": "tylko dostawca",
+        "tag": "klucz"
+      },
+      "split": {
+        "label": "Podział słownika",
+        "sub": "klucz + ostatni token"
+      },
+      "green": {
+        "label": "Zielona lista",
+        "sub": "„stale”…",
+        "tag": "połowa"
+      },
+      "red": {
+        "label": "Czerwona lista",
+        "sub": "„szybko”…",
+        "tag": "druga połowa"
+      },
+      "model": {
+        "label": "LLM",
+        "sub": "wybiera kolejny token"
+      },
+      "essay": {
+        "label": "Esej",
+        "sub": "300 tokenów",
+        "tag": "wynik"
+      },
+      "para": {
+        "label": "Parafrazer",
+        "sub": "przeredagowuje"
+      },
+      "det": {
+        "label": "Detektor",
+        "sub": "ten sam klucz, liczy zielone"
+      },
+      "score": {
+        "label": "Wynik",
+        "sub": "udział zielonych · z"
+      }
+    },
+    "edges": {
+      "p-m": "kontekst",
+      "m-e": "token"
+    },
+    "steps": [
+      {
+        "title": "„Czy da się poznać, że esej napisała AI?”",
+        "text": [
+          "Uczelnia ocenia około 30 000 esejów w semestrze i zadaje ci to pytanie. Zacznij od tego, jak powstaje tekst: LLM pisze po jednym tokenie, każdy wybrany na podstawie dotychczasowego kontekstu.",
+          "<b>Watermark</b> ukrywa sygnał w tych wyborach podczas pisania. To nie widoczny stempel: nic w eseju nie wygląda inaczej."
+        ],
+        "metrics": [
+          {
+            "label": "Eseje / semestr",
+            "value": "≈30 000"
+          },
+          {
+            "label": "Widoczny znak",
+            "value": "brak"
+          }
+        ],
+        "flows": [
+          "„rośnie”",
+          "kolejny"
+        ]
+      },
+      {
+        "title": "Tajny klucz dzieli słownik",
+        "text": [
+          "Przed każdym tokenem dostawca miesza tajny klucz z ostatnim tokenem („rośnie”), by zasiać losowy podział słownika: połowa słów trafia na <b>zieloną listę</b>, połowa na czerwoną.",
+          "Kolejny token dostaje świeży podział, zasiany innym ostatnim tokenem. Bez klucza nikt nie wie, które słowa są zielone."
+        ],
+        "takeaway": "Klucz + ostatni token = nowa tajna zielona lista dla każdego tokenu.",
+        "flows": [
+          "„rośnie”",
+          "klucz",
+          "zielone",
+          "czerwone"
+        ]
+      },
+      {
+        "title": "Małe pchnięcie w stronę zielonego",
+        "text": [
+          "Model chciał „szybko” (45%) albo „stale” (35%). Watermark dodaje mały <b>boost</b> każdemu zielonemu słowu, więc „stale” rośnie do około 65%. To wciąż rzut kostką, a zdanie dalej brzmi naturalnie.",
+          "Powtórzone przez 300 tokenów daje około 80% zielonych tokenów w eseju zamiast 50%, które dałby przypadek."
+        ],
+        "subs": {
+          "model": "„stale” 35% → ≈65%",
+          "essay": "300 tokenów · ≈80% zielonych"
+        },
+        "metrics": [
+          {
+            "label": "Udział zielonych",
+            "value": "≈80%"
+          },
+          {
+            "label": "Przypadkiem",
+            "value": "50%"
+          }
+        ],
+        "flows": [
+          "stale +",
+          "szybko",
+          "stale"
+        ],
+        "callout": "„…poziom mórz rośnie stale…”"
+      },
+      {
+        "title": "Detektor liczy zielone tokeny",
+        "text": [
+          "<b>Detektor</b> ma ten sam klucz. Na każdej pozycji odtwarza zieloną listę z poprzedniego tokenu i liczy, ile tokenów trafiło na zielone. Nie potrzebuje modelu ani promptu.",
+          "Ten esej: 240 z 300 tokenów jest zielonych. Esej człowieka tej samej długości ma około 150, połowę, bo ludzie nie znają listy."
+        ],
+        "subs": {
+          "score": "240 / 300 zielonych (80%)"
+        },
+        "metrics": [
+          {
+            "label": "Esej człowieka",
+            "value": "≈150 / 300"
+          },
+          {
+            "label": "Ten esej",
+            "value": "240 / 300"
+          }
+        ],
+        "flows": [
+          "300 tokenów",
+          "klucz",
+          "240 zielonych"
+        ]
+      },
+      {
+        "title": "Jak pewnie? Z-score",
+        "text": [
+          "Dla tekstu człowieka 300 tokenów daje 150 zielonych, plus minus około 9. <b>Z-score</b> mówi, o ile takich „plus minus” jesteś powyżej 150: (240 − 150) / 8,7 ≈ 10.",
+          "Typowy próg to z powyżej 4, który esej człowieka osiąga przypadkiem mniej więcej raz na 30 000. Przy z ≈ 10 tekst ma watermark."
+        ],
+        "takeaway": "Wykrywanie to statystyka: więcej zielonych, niż pozwala przypadek, na odpowiednio wielu tokenach.",
+        "subs": {
+          "score": "80% zielonych · z ≈ 10"
+        },
+        "metrics": [
+          {
+            "label": "Oczekiwane (człowiek)",
+            "value": "150 ± 9"
+          },
+          {
+            "label": "z-score",
+            "value": "≈10"
+          },
+          {
+            "label": "Próg",
+            "value": "z > 4"
+          }
+        ],
+        "flows": [
+          "z ≈ 10"
+        ]
+      },
+      {
+        "title": "Krótki lub przeredagowany tekst zmywa sygnał",
+        "text": [
+          "Student przepuszcza esej przez <b>parafrazer</b> albo tłumaczy go tam i z powrotem. Większość tokenów się zmienia, a każdy nowy jest zielony tylko przypadkiem: udział spada do około 58%, z ≈ 2,8. Bez flagi.",
+          "Krótki tekst też zawodzi: akapit 40 tokenów, w 70% zielony, osiąga tylko z ≈ 2,5. Za mało dowodów w obie strony."
+        ],
+        "subs": {
+          "score": "≈58% zielonych · z ≈ 2,8",
+          "essay": "300 tokenów"
+        },
+        "metrics": [
+          {
+            "label": "Po parafrazie",
+            "value": "z ≈ 2,8"
+          },
+          {
+            "label": "Tekst 40 tokenów",
+            "value": "z ≈ 2,5"
+          }
+        ],
+        "flows": [
+          "esej",
+          "przeredagowany",
+          "z ≈ 2,8"
+        ]
+      },
+      {
+        "title": "Co obiecujesz uczelni",
+        "text": [
+          "Możesz obiecać: długi, nieedytowany tekst od dostawcy, który stosuje watermark i udostępnia klucz (albo API detekcji), zostanie wykryty, z bardzo małą liczbą fałszywych alarmów.",
+          "Nie możesz obiecać odwrotności. Inne modele i przeredagowany tekst nie mają znaku: <b>brak watermarku ≠ człowiek</b>. Traktuj wynik jako dowód obok szkiców i rozmowy, nigdy jako werdykt."
+        ],
+        "takeaway": "Watermark może pokazać „napisał to ten dostawca”, nigdy „napisał to człowiek”.",
+        "subs": {
+          "score": "dowód, nie werdykt"
+        },
+        "metrics": [
+          {
+            "label": "Możesz obiecać",
+            "value": "długi, nieedytowany, z kluczem"
+          },
+          {
+            "label": "Nie możesz",
+            "value": "dowodu na człowieka"
+          }
+        ],
+        "flows": [
+          "klucz",
+          "dowód"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Wydawca skanuje tekst na 2000 słów detektorem watermarku jednego dostawcy. Wynik: 51% zielonych, z ≈ 0,4. Redaktor mówi: „Świetnie, napisał to człowiek.” Co odpowiadasz?",
+        "options": [
+          "Słusznie: z-score bliski 0 dowodzi, że tekst jest ludzki",
+          "Tekst jest za długi, by detektor zadziałał",
+          "To pokazuje tylko brak watermarku tego dostawcy; inny model albo przeredagowany szkic dałby ten sam wynik",
+          "Obniż próg do z > 0,3, a tekst zostanie oflagowany"
+        ],
+        "why": "Detektor może potwierdzić tylko sygnał własnego klucza. Brak sygnału znaczy „nie ten dostawca, bez edycji”, a nie „napisał człowiek”."
+      },
+      {
+        "q": "Bank chce flagować skargi klientów pisane przez AI. Średnia skarga ma 35 tokenów. Czego spodziewać się po detektorze watermarku?",
+        "options": [
+          "Głównie niejednoznacznych wyników: 35 tokenów to za mało dowodów, więc oceniaj dłuższe teksty albo użyj innych sygnałów",
+          "Jasnych wyników, bo każdy token jest sprawdzany względem zielonej listy",
+          "Lepszej trafności, jeśli obniżysz próg do z > 1"
+        ],
+        "why": "Z-score rośnie z liczbą tokenów. Krótkie teksty nie mogą z pewnością odejść daleko od 50% zielonych, a niższy próg flaguje ludzi przypadkiem."
+      }
+    ]
   }
 });

@@ -1,5 +1,213 @@
 // Polski: lessons for roadmap step 7. Translated from lessons/step07.js; see scripts/i18n.js (course fde).
 Object.assign(FR_I18N.lessons, {
+  "chains-and-graphs": {
+    "title": "Chain czy graf: jak połączyć aplikację LLM",
+    "summary": "Potok maili szkodowych ubezpieczyciela zaczyna jako stały chain, a potem staje się grafem z pętlą ponowień, rozgałęzieniem i pauzą na zgodę człowieka.",
+    "nodes": {
+      "email": {
+        "label": "Mail o szkodzie",
+        "sub": "1200 dziennie"
+      },
+      "tpl": {
+        "label": "Szablon promptu",
+        "sub": "wstawia {email}"
+      },
+      "llm": {
+        "label": "LLM",
+        "sub": "czyta, wyciąga"
+      },
+      "parser": {
+        "label": "Parser wyjścia",
+        "sub": "tekst → pola JSON"
+      },
+      "claims": {
+        "label": "System szkód",
+        "sub": "nowa szkoda zgłoszona"
+      },
+      "retr": {
+        "label": "Retriever",
+        "sub": "klauzule polisy"
+      },
+      "check": {
+        "label": "Kontrola",
+        "sub": "wszystkie pola są?"
+      },
+      "state": {
+        "label": "Wspólny stan",
+        "sub": "claim_id · kwota · pola · próby"
+      },
+      "adj": {
+        "label": "Likwidatorka",
+        "sub": "zatwierdza duże szkody"
+      }
+    },
+    "edges": {
+      "e-t": "mail",
+      "t-m": "prompt",
+      "m-p": "tekst",
+      "p-cl": "pola",
+      "r-t": "klauzule",
+      "p-c": "pola",
+      "c-m": "ponów",
+      "c-cl": "≤ 10k €",
+      "c-a": "> 10k €",
+      "a-cl": "zatwierdzone"
+    },
+    "steps": [
+      {
+        "title": "Ubezpieczyciel chce segregować maile o szkodach",
+        "text": [
+          "Ubezpieczyciel domów dostaje około 1200 maili o szkodach dziennie i chce, by każdy stał się zgłoszoną szkodą. Pierwszy element to <b>szablon promptu</b>: stałe instrukcje z miejscem, w które wstawia się każdy mail.",
+          "Wypełniony prompt trafia do modelu. Frameworki takie jak LangChain dają ci to jako gotowy klocek."
+        ],
+        "metrics": [
+          {
+            "label": "Maile / dzień",
+            "value": "≈ 1200"
+          }
+        ],
+        "flows": [
+          "mail",
+          "prompt"
+        ]
+      },
+      {
+        "title": "Sparsuj odpowiedź, przekaż dalej",
+        "text": [
+          "Model odpowiada tekstem. <b>Parser wyjścia</b> zamienia ten tekst w pola, których może użyć następny krok: typ, data, kwota. Te pola zgłaszają szkodę.",
+          "Szablon, model, parser, następny krok, zawsze w tej kolejności. Ta stała linia to chain: wyjście każdego elementu jest wejściem następnego."
+        ],
+        "takeaway": "Chain to stała linia kroków: wyjście jednego, wejście następnego.",
+        "flows": [
+          "tekst",
+          "JSON"
+        ],
+        "callout": "{\"type\": \"zalanie\", \"amount\": 4200}"
+      },
+      {
+        "title": "Wpinaj gotowe klocki",
+        "text": [
+          "Model potrzebuje polisy klienta, by ocenić ochronę, więc wpinasz <b>retriever</b> przed szablonem: znajduje 3 najtrafniejsze klauzule polisy i dodaje je do promptu.",
+          "Narzędzia i pamięć rozmowy to inne gotowe klocki. Podmieniasz je bez przepisywania linii."
+        ],
+        "metrics": [
+          {
+            "label": "Kroki chaina",
+            "value": "5, stałe"
+          }
+        ],
+        "flows": [
+          "3 klauzule",
+          "prompt"
+        ]
+      },
+      {
+        "title": "„5% wraca zepsute. Może spróbować jeszcze raz?”",
+        "text": [
+          "Około 5% odpowiedzi nie ma kwoty, a chain może iść tylko do przodu. Przebudowujesz go więc w <b>graf</b>: każdy krok to węzeł, każde przejście to krawędź, a krawędź może wskazywać wstecz.",
+          "Węzeł kontroli odsyła teraz zepsutą odpowiedź do modelu, maksymalnie 2 razy, aż wszystkie pola będą na miejscu."
+        ],
+        "takeaway": "Potrzebujesz pętli? Chain nie da rady; graf tak.",
+        "metrics": [
+          {
+            "label": "Zepsute odpowiedzi",
+            "value": "≈ 5% → 0,3%"
+          },
+          {
+            "label": "Maks. ponowień",
+            "value": "2"
+          }
+        ],
+        "flows": [
+          "brak kwoty",
+          "ponów",
+          "tekst"
+        ]
+      },
+      {
+        "title": "Rozgałęzienie: duże szkody idą do człowieka",
+        "text": [
+          "Każdy węzeł czyta i zapisuje jeden <b>wspólny stan</b>: ID szkody, kwotę, pola, licznik ponowień. Kontrola czyta kwotę i wybiera krawędź.",
+          "Do 10 000 € szkoda jest zgłaszana od razu. Powyżej, około 8% szkód, trafia do likwidatora."
+        ],
+        "subs": {
+          "state": "szkoda #4471 · 18 500 € · próby 1"
+        },
+        "metrics": [
+          {
+            "label": "Automatycznie",
+            "value": "≈ 92%"
+          },
+          {
+            "label": "Do likwidatora",
+            "value": "≈ 8%"
+          }
+        ],
+        "flows": [
+          "4200 €",
+          "18 500 €"
+        ]
+      },
+      {
+        "title": "Pauza na noc, wznowienie rano",
+        "text": [
+          "Likwidatorka poszła do domu. Graf zapisuje <b>checkpoint</b>, migawkę stanu, a przebieg po prostu się zatrzymuje. Żaden proces nie czeka całą noc.",
+          "O 09:10 zatwierdza szkodę #4471. Przebieg wczytuje checkpoint i wznawia od następnej krawędzi, zgłaszając szkodę bez przeliczania czegokolwiek."
+        ],
+        "subs": {
+          "state": "zapis 17:40 · wznowienie 09:10"
+        },
+        "flows": [
+          "zatwierdzone"
+        ],
+        "callout": "Checkpoint: szkoda #4471, 18 500 €, czeka od 17:40"
+      },
+      {
+        "title": "Chain, graf czy 100 linii kodu?",
+        "text": [
+          "Prosta linia, bez ponowień, bez pauz: chain wystarczy. Pętle, rozgałęzienia lub zgoda człowieka: użyj grafu.",
+          "<b>Framework</b> daje checkpointy, tracing i gotowe klocki, ale dodaje zależność i warstwy do debugowania. Przy przepływie tej wielkości około 100 linii zwykłego kodu z wierszem w bazie jako stanem może być łatwiejsze w utrzymaniu dla zespołu klienta."
+        ],
+        "takeaway": "Wybierz kształt, którego potrzebuje przepływ, a potem framework lub zwykły kod według tego, kto będzie go utrzymywał.",
+        "metrics": [
+          {
+            "label": "Chain",
+            "value": "stała linia"
+          },
+          {
+            "label": "Graf",
+            "value": "pętla · rozgałęzienie · pauza"
+          }
+        ],
+        "flows": [
+          "pętla",
+          "wznów"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Potok banku streszcza każde zgłoszenie supportu, a potem tłumaczy streszczenie na hiszpański. Bez ponowień, bez zatwierdzeń. Jak go połączysz?",
+        "options": [
+          "Graf z checkpointami, na wypadek pauzy",
+          "Prosty chain albo kilka zwykłych wywołań funkcji",
+          "Autonomiczny agent, który sam decyduje o krokach",
+          "Dwa osobne grafy, po jednym na krok"
+        ],
+        "why": "Stała sekwencja idąca tylko do przodu to dokładnie zadanie dla chaina. Maszyneria grafu opłaca się dopiero przy pętlach, rozgałęzieniach lub pauzach."
+      },
+      {
+        "q": "Przepływ przeglądu umów zespołu prawnego musi czekać na zgodę prawnika, czasem dwa dni, zanim wyśle redline. Co to umożliwia bez trzymania działającego procesu?",
+        "options": [
+          "Dłuższy timeout wywołania modelu",
+          "Większe okno kontekstu",
+          "Pętla ponowień na węźle kontroli",
+          "Checkpoint, który zapisuje stan, żeby przebieg mógł wznowić się po zatwierdzeniu"
+        ],
+        "why": "Checkpoint zapisuje stan przebiegu w chwili pauzy. Gdy przychodzi zatwierdzenie, przebieg go wczytuje i idzie dalej od następnej krawędzi."
+      }
+    ]
+  },
   "agent-harness": {
     "title": "Harness: wszystko wokół modelu",
     "summary": "Zbuduj pętlę, kontekst, narzędzia, uprawnienia i kontrole, które zamieniają LLM w niezawodnego agenta.",
