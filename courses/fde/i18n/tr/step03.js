@@ -1,0 +1,575 @@
+// Türkçe: lessons for roadmap step 3. Translated from lessons/step03.js; see scripts/i18n.js (course fde).
+Object.assign(FR_I18N.lessons, {
+  "slm-frontier-reasoning": {
+    "title": "Küçük, frontier mı, reasoning modeli mi?",
+    "summary": "Bir perakendeci, üç iş yükü; maliyet, hız ve kalitede üç farklı doğru cevap.",
+    "nodes": {
+      "tag": {
+        "label": "Yorum etiketleme",
+        "sub": "2M yorum/gün · duygu + konu",
+        "tag": "iş yükü"
+      },
+      "chat": {
+        "label": "Alışveriş asistanı",
+        "sub": "40k açık uçlu sohbet/gün",
+        "tag": "iş yükü"
+      },
+      "con": {
+        "label": "Sözleşme risk analizi",
+        "sub": "300 tedarikçi sözleşmesi/ay",
+        "tag": "iş yükü"
+      },
+      "slm": {
+        "label": "Küçük model (SLM)",
+        "sub": "8B parametre · 2 GPU'da çalışır"
+      },
+      "fr": {
+        "label": "Frontier model",
+        "sub": "en büyük genel model · API ile"
+      },
+      "rs": {
+        "label": "Reasoning modeli",
+        "sub": "cevaplamadan önce adım adım düşünür"
+      }
+    },
+    "edges": {
+      "tag-slm": "fine-tune SLM",
+      "con-rs": "derin analiz"
+    },
+    "steps": [
+      {
+        "title": "Üç iş, çok farklı yapılar",
+        "text": [
+          "Bir online perakendeci AI'ı üç yerde istiyor: her ürün yorumunu etiketlemek, bir alışveriş asistanı çalıştırmak ve tedarikçi sözleşmelerindeki riskli maddeleri işaretlemek.",
+          "Modellere bakmadan önce her işin yapısına bak: kaç çağrı, ne kadar açık uçlu, bir hatanın maliyeti ne ve cevabın ne kadar hızlı olması gerekiyor."
+        ],
+        "takeaway": "Modeli şirket başına değil, iş yükü başına seç.",
+        "metrics": [
+          {
+            "label": "Yorum",
+            "value": "2M / gün"
+          },
+          {
+            "label": "Sohbet",
+            "value": "40k / gün"
+          },
+          {
+            "label": "Sözleşme",
+            "value": "300 / ay"
+          }
+        ]
+      },
+      {
+        "title": "Varsayılan: her şey için tek bir frontier model",
+        "text": [
+          "Kolay başlangıç, üçü için de en büyük genel modeli kullanmak. Demoda iyi çalışıyor.",
+          "Sonra hesabı yapıyorsun. 2 milyon yorum × 300 token günde 600 milyon token eder. Milyon token başına $3'dan, sadece yorumlar sabit etiketli bir görev için ayda yaklaşık $54,000 tutuyor."
+        ],
+        "metrics": [
+          {
+            "label": "Aylık fatura",
+            "value": "≈ $65k"
+          },
+          {
+            "label": "Yorumların payı",
+            "value": "$54k"
+          }
+        ],
+        "flows": [
+          "2M",
+          "40k",
+          "300"
+        ]
+      },
+      {
+        "title": "Yüksek hacim, dar görev: küçük bir model",
+        "text": [
+          "Yorum etiketleme dar ve tekrarlayan bir iş: birkaç cümle oku, sabit etiketlerden birini seç. 5,000 etiketli yorumla fine-tune edilmiş bir <b>small language model</b> (birkaç milyar parametre), eval set'te frontier modelin %95'ine karşı %94 alıyor.",
+          "Perakendecinin kendi iki GPU'sunda yorum başına 30 ms'de çalışıyor ve veri onların cloud'undan hiç çıkmıyor."
+        ],
+        "takeaway": "Dar ve yüksek hacimli görevler küçük modellerin parladığı yerdir.",
+        "subs": {
+          "slm": "8B parametre · eval'de %94 · 30 ms"
+        },
+        "metrics": [
+          {
+            "label": "Yorum maliyeti",
+            "value": "$54k → $3k / ay"
+          },
+          {
+            "label": "Accuracy",
+            "value": "%95 → %94"
+          }
+        ],
+        "flows": [
+          "yorum"
+        ]
+      },
+      {
+        "title": "Açık uçlu sohbet: frontier",
+        "text": [
+          "Alışveriş asistanı bir müşterinin aklına gelebilecek her soruyu alıyor, stok kontrolü için araçlar kullanıyor ve markanın sesiyle konuşmalı. Bu geniş bilgi ve güçlü talimat takibi ister: frontier bölgesi.",
+          "Günde 40k sohbetle ayda yaklaşık $11,000 tutuyor ve sohbet için 1.5 sn'lik cevap gayet iyi."
+        ],
+        "takeaway": "Öngörülemeyen girdiler daha büyük, daha genel bir modeli haklı çıkarır.",
+        "subs": {
+          "fr": "geniş beceri · araçlar · 1.5 sn"
+        },
+        "metrics": [
+          {
+            "label": "Sohbet maliyeti",
+            "value": "≈ $11k / ay"
+          },
+          {
+            "label": "Latency",
+            "value": "1.5 sn"
+          }
+        ],
+        "flows": [
+          "sohbet"
+        ]
+      },
+      {
+        "title": "Nadir, zor, pahalı hatalar: bir reasoning modeli",
+        "text": [
+          "Bir sözleşme maddesi tek başına zararsız, 40 sayfa sonraki bir tazminat maddesiyle birleşince riskli olabilir. Bir <b>reasoning modeli</b>, cevap vermeden önce plan yapmak ve kontrol etmek için binlerce gizli \"düşünme\" token'ı harcar.",
+          "Her inceleme yaklaşık bir dakika sürüyor ve 5× daha pahalı, ama ayda sadece 300 tane var. Bilinen 12 riskli sözleşmede 11'ini yakalıyor; frontier model 7'sini yakalamıştı."
+        ],
+        "takeaway": "Düşünmeye sadece akıl yürütme hatalarının pahalı olduğu yerde para öde.",
+        "subs": {
+          "rs": "önce düşünür · ~60 sn · 12'de 11"
+        },
+        "metrics": [
+          {
+            "label": "Sözleşme maliyeti",
+            "value": "≈ $250 / ay"
+          },
+          {
+            "label": "Latency",
+            "value": "≈ 60 sn"
+          },
+          {
+            "label": "Yakalanan risk",
+            "value": "11 / 12"
+          }
+        ],
+        "flows": [
+          "sözleşme"
+        ]
+      },
+      {
+        "title": "Her müşteriye götüreceğin kalıp",
+        "text": [
+          "Aynı perakendeci, üç model; fatura ayda yaklaşık $65k'dan $14k'ya düşüyor, sözleşme kalitesi ise artıyor.",
+          "Kural: o görev için eval'ini geçen en küçük modelle başla ve sadece eval öyle dediğinde yukarı çık. Modeller birkaç ayda bir değişir; güvenle geçiş yapmanı sağlayan eval set'tir."
+        ],
+        "takeaway": "İş yükü başına, eval'i geçen en küçük model.",
+        "metrics": [
+          {
+            "label": "Aylık fatura",
+            "value": "$65k → $14k"
+          },
+          {
+            "label": "Yakalanan sözleşme riski",
+            "value": "7 → 11"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Bir banka günde 5 milyon işlemi kendi sunucularında 20 kategoriye ayırmak istiyor. En iyi ilk aday?",
+        "options": [
+          "Bir reasoning modeli",
+          "API üzerinden en büyük frontier model",
+          "Fine-tune edilmiş bir small language model",
+          "Bir vision-language modeli"
+        ],
+        "why": "Dar, yüksek hacimli, şirket içi: bir SLM ucuz, hızlıdır ve yerelde barındırılabilir. Önce bir eval set'e karşı kontrol et."
+      },
+      {
+        "q": "Bir reasoning modelinin ek latency'si ve maliyeti ne zaman karşılığını verir?",
+        "options": [
+          "Canlı sohbet selamlamalarında",
+          "Hatanın pahalı, hacmin düşük olduğu çok adımlı analizlerde",
+          "Milyonlarca kısa metni etiketlerken",
+          "Yazarken otomatik tamamlamada"
+        ],
+        "why": "Reasoning modelleri daha iyi çok adımlı cevaplar için hızdan ve token'dan feragat eder. Bu, yüksek hacimli ya da gerçek zamanlı işlere değil, nadir ve yüksek riskli görevlere uyar."
+      }
+    ]
+  },
+  "mixture-of-experts": {
+    "title": "Mixture of Experts: büyük model, küçük fatura",
+    "summary": "400B parametreli bir MoE modeli neden token başına 17B'lik bir model gibi çalışabilir ve barındırması yine de neye mal olur.",
+    "nodes": {
+      "tok": {
+        "label": "Token",
+        "sub": "\"invoice\"",
+        "tag": "girdi"
+      },
+      "router": {
+        "label": "Router",
+        "sub": "64 expert'in hepsini puanlar",
+        "tag": "gate"
+      },
+      "dense": {
+        "label": "Dense katman",
+        "sub": "her ağırlık, her token"
+      },
+      "e1": {
+        "label": "Expert 1",
+        "sub": "boşta"
+      },
+      "e2": {
+        "label": "Expert 2",
+        "sub": "boşta"
+      },
+      "e3": {
+        "label": "Expert 3",
+        "sub": "boşta"
+      },
+      "e4": {
+        "label": "Expert 64",
+        "sub": "boşta"
+      },
+      "mix": {
+        "label": "Ağırlıklı toplam",
+        "sub": "sonraki katmana"
+      }
+    },
+    "edges": {},
+    "steps": [
+      {
+        "title": "Müşterinin bilmecesi",
+        "text": [
+          "Bir lojistik şirketi kendi barındıracağı açık modelleri karşılaştırıyor. Biri \"400B toplam, 17B aktif\" olarak listelenmiş ve token başına orta boy bir model gibi fiyatlanmış. CTO soruyor: \"400B'lik bir model nasıl bu kadar ucuz olabilir?\"",
+          "Normal bir <b>dense</b> modelle başla: her token her katmandaki her ağırlıktan geçer. 70B'lik dense bir model token başına yaklaşık 70B çarpma-toplama yapar."
+        ],
+        "takeaway": "Dense bir modelde token başına hesaplama = tüm parametreler.",
+        "metrics": [
+          {
+            "label": "Dense 70B",
+            "value": "token başına 70B"
+          }
+        ],
+        "flows": [
+          "token",
+          null
+        ]
+      },
+      {
+        "title": "Katmanı expert'lere böl",
+        "text": [
+          "Bir <b>Mixture of Experts</b> (MoE) modeli, her katmandaki büyük feed-forward bloğunu expert denen birçok küçük blokla (burada 64) ve küçük bir <b>router</b>'la değiştirir.",
+          "Expert eklemek bilgi kapasitesi ekler: toplam parametre sayısı 400B'ye çıkar. Soru, her token'ın aslında bunların kaçını kullandığı."
+        ],
+        "metrics": [
+          {
+            "label": "Expert / katman",
+            "value": "64"
+          },
+          {
+            "label": "Toplam parametre",
+            "value": "400B"
+          }
+        ]
+      },
+      {
+        "title": "Router iki tane seçer",
+        "text": [
+          "\"invoice\" token'ı için router 64 expert'in hepsini puanlar ve sadece en iyi 2'sini tutar: Expert 2 (ağırlık 0.7) ve Expert 3 (ağırlık 0.3). Diğer 62'si bu token için hiç çalışmaz.",
+          "Buna sparse activation denir. 400B parametrenin token başına sadece yaklaşık 17B'si kullanılır."
+        ],
+        "takeaway": "Top-k routing: her token sadece birkaç expert'e uğrar.",
+        "subs": {
+          "e2": "aktif · 0.7",
+          "e3": "aktif · 0.3"
+        },
+        "metrics": [
+          {
+            "label": "Aktif parametre",
+            "value": "≈ 17B / token"
+          }
+        ],
+        "flows": [
+          "invoice",
+          "0.7",
+          "0.3"
+        ]
+      },
+      {
+        "title": "Çıktıları harmanla, devam et",
+        "text": [
+          "İki expert'in çıktıları router ağırlıklarıyla (0.7 ve 0.3) karıştırılır ve sonraki katmana aktarılır. Her katmanın kendi router'ı ve kendi expert'leri vardır, bu yüzden bir token her derinlikte farklı bir yol izler."
+        ],
+        "flows": [
+          "×0.7",
+          "×0.3"
+        ]
+      },
+      {
+        "title": "Farklı token, farklı expert'ler",
+        "text": [
+          "Almanca bir sevkiyat notundaki sonraki token, \"Rechnung\", Expert 1 ve Expert 64'e yönlendirilir. Expert'ler senin atadığın konularda değil, modelin eğitim sırasında keşfettiği kalıplarda (bir dil, kod sözdizimi, sayılar) uzmanlaşma eğilimindedir.",
+          "Eğitim sırasında bir dengeleme kuralı router'ın her şeyi birkaç gözde expert'e göndermesini engeller."
+        ],
+        "subs": {
+          "tok": "\"Rechnung\"",
+          "e1": "aktif · 0.6",
+          "e2": "boşta",
+          "e3": "boşta",
+          "e4": "aktif · 0.4"
+        },
+        "flows": [
+          "Rechnung",
+          "0.6",
+          "0.4"
+        ]
+      },
+      {
+        "title": "Müşteri için anlamı",
+        "text": [
+          "Token başına hız ve fiyat <em>aktif</em> parametreleri izler; yani model çok daha fazlasını bilirken yaklaşık 17B'lik dense bir model kadar hızlı üretir.",
+          "Ama bellek <em>toplamı</em> izler: 400B ağırlığın hepsi yüklenmeli, 8-bit'te kabaca 400 GB; bu da çok GPU'lu bir sunucu demek. API üzerinden bu sağlayıcının sorunu; şirket içinde ise müşterinin."
+        ],
+        "takeaway": "MoE: hesaplamayı aktif expert'ler için, belleği hepsi için ödersin.",
+        "subs": {
+          "e1": "GPU belleğinde",
+          "e2": "GPU belleğinde",
+          "e3": "GPU belleğinde",
+          "e4": "GPU belleğinde"
+        },
+        "metrics": [
+          {
+            "label": "Hesaplama",
+            "value": "≈ 17B model"
+          },
+          {
+            "label": "Bellek",
+            "value": "≈ 400 GB"
+          },
+          {
+            "label": "Donanım",
+            "value": "8 × 80 GB GPU"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Müşteri \"400B toplam / 17B aktif\" bir MoE modelini \"sadece 17B kullanıyor\" diye tek bir 48 GB GPU'da barındırmak istiyor. Ne dersin?",
+        "options": [
+          "Olur, 17B 48 GB'a sığar",
+          "400B ağırlığın hepsi bellekte olmalı, yani çok daha fazla GPU belleği gerekir",
+          "MoE modelleri kendi sunucunda barındırılamaz",
+          "Sadece router'ın GPU'ya ihtiyacı var"
+        ],
+        "why": "Sonraki token için herhangi bir expert seçilebilir, bu yüzden hepsi yüklü kalmalı. Aktif parametreler hesaplamayı, toplam parametreler belleği belirler."
+      }
+    ]
+  },
+  "llm-routing": {
+    "title": "LLM routing: her soruyu doğru modele gönder",
+    "summary": "Bir telekom şirketi kolay soruları küçük bir modele yönlendirerek günlük model faturasını kabaca yarıya indiriyor.",
+    "nodes": {
+      "users": {
+        "label": "Müşteriler",
+        "sub": "100k soru/gün"
+      },
+      "router": {
+        "label": "Router",
+        "sub": "sınıflandırıcı · 20 ms"
+      },
+      "small": {
+        "label": "Küçük model",
+        "sub": "$0.20 / M token · 0.4 sn"
+      },
+      "front": {
+        "label": "Frontier model",
+        "sub": "$5 / M token · 2.5 sn"
+      },
+      "reason": {
+        "label": "Reasoning modeli",
+        "sub": "$8 / M token · 20 sn"
+      },
+      "check": {
+        "label": "Güven kontrolü",
+        "sub": "format geçerli mi? yeterince emin mi?",
+        "tag": "fallback"
+      }
+    },
+    "edges": {
+      "u-f": "her şey",
+      "u-r": "soru",
+      "r-s": "basit",
+      "r-f": "orta",
+      "r-x": "karmaşık",
+      "c-f": "yükselt"
+    },
+    "steps": [
+      {
+        "title": "Her soru büyük modele gidiyor",
+        "text": [
+          "Bir telekom şirketinin destek asistanı günlük 100,000 sorunun hepsini bir frontier modele gönderiyor. Cevaplar iyi, ama fatura günde $750 ve tipik bir cevap 2.5 saniye sürüyor.",
+          "\"Sınırsız paket ne kadar?\" sorusu, üç aylık bir fatura anlaşmazlığıyla aynı pahalı muameleyi görüyor."
+        ],
+        "metrics": [
+          {
+            "label": "Maliyet",
+            "value": "$750 / gün"
+          },
+          {
+            "label": "Tipik latency",
+            "value": "2.5 sn"
+          }
+        ],
+        "flows": [
+          "S"
+        ]
+      },
+      {
+        "title": "Önce trafiğe bak",
+        "text": [
+          "1,000 gerçek sorudan bir örneklem etiketliyorsun. %70'i basit (paket fiyatları, PIN sıfırlama), %25'i orta (paket karşılaştırma, modem sorun giderme), %5'i karmaşık (birkaç faturaya yayılan anlaşmazlıklar).",
+          "Tek bir model aynı anda hem en ucuz hem en akıllı olamaz. Farklı sorular farklı modelleri hak eder."
+        ],
+        "takeaway": "Routing, gerçek trafikten etiketlenmiş bir örneklemle başlar.",
+        "subs": {
+          "small": "%70'e uyar · $0.20 / M · 0.4 sn",
+          "front": "%25'e uyar · $5 / M · 2.5 sn",
+          "reason": "%5'e uyar · $8 / M · 20 sn"
+        },
+        "metrics": [
+          {
+            "label": "Basit",
+            "value": "%70"
+          },
+          {
+            "label": "Orta",
+            "value": "%25"
+          },
+          {
+            "label": "Karmaşık",
+            "value": "%5"
+          }
+        ]
+      },
+      {
+        "title": "Öne bir router koy",
+        "text": [
+          "Bir <b>router</b>, her soru için hangi modelin cevaplayacağına karar verir. 1,000 etiketinle eğitilmiş küçük bir sınıflandırıcı, örnek sorulara karşı bir embedding benzerlik eşleşmesi ya da ucuz bir LLM çağrısı olabilir.",
+          "Hızlı ve ucuz olmalı, yoksa tasarrufu yer: burada 20 ms ve bir sentin küçük bir kesri."
+        ],
+        "metrics": [
+          {
+            "label": "Router süresi",
+            "value": "20 ms"
+          }
+        ],
+        "flows": [
+          "S"
+        ]
+      },
+      {
+        "title": "Basit sorular küçüğe gider",
+        "text": [
+          "\"Sınırsız ne kadar?\" küçük modele gider; 0.4 sn'de, fiyatın çok küçük bir kısmına cevap verir.",
+          "Basit sorulardan oluşan eval set'inde frontier modelin %97'sine karşı %96 alıyor. Bu bir puanlık fark burada 25× daha düşük maliyete değer; fatura anlaşmazlıkları için kabul etmezdin."
+        ],
+        "metrics": [
+          {
+            "label": "Pay",
+            "value": "70k / gün"
+          },
+          {
+            "label": "Eval (basit)",
+            "value": "%96 vs %97"
+          }
+        ],
+        "flows": [
+          "basit"
+        ]
+      },
+      {
+        "title": "Orta frontier'a, karmaşık reasoning'e",
+        "text": [
+          "Sorun giderme eskisi gibi frontier modele gider. Fatura anlaşmazlıkları birkaç faturayı adım adım inceleyen bir reasoning modeline gider; yavaş ve pahalı, ama günde sadece 5,000 sorunun buna ihtiyacı var.",
+          "Zor sorulardaki kalite aslında <em>artar</em>, çünkü artık öncekinden daha güçlü bir model alıyorlar."
+        ],
+        "flows": [
+          "orta",
+          "karmaşık"
+        ]
+      },
+      {
+        "title": "Bir güvenlik ağı: emin değilsen yükselt",
+        "text": [
+          "Router'lar hata yapar. Küçük model cevap verdikten sonra hızlı bir kontrol uyarı işaretlerine bakar: düşük güven, geçersiz format ya da küçük modelin ele almaması gereken bir konu. Başarısız olursa soru frontier modele gider.",
+          "Basit soruların yaklaşık %4'ü yükseltilir. Kullanıcı biraz daha uzun bekler ama zayıf cevabı asla almaz."
+        ],
+        "takeaway": "Önce ucuza yönlendir, şüphede yükselt.",
+        "metrics": [
+          {
+            "label": "Yükseltilen",
+            "value": "basitin %4'ü"
+          }
+        ],
+        "flows": [
+          "cevap",
+          "tekrar"
+        ]
+      },
+      {
+        "title": "Sonuç, ölçülmüş",
+        "text": [
+          "Aynı asistan, aynı eval set. Günlük fatura $750'dan yaklaşık $390'a, tipik latency 2.5 sn'den 0.6 sn'ye düşüyor ve genel kalite %92'den %93'e çıkıyor.",
+          "Trafik zamanla değişir (yeni bir telefon lansmanı, bir fiyat değişikliği), bu yüzden router'ın kararlarını her ay eval'e karşı yeniden kontrol et."
+        ],
+        "takeaway": "Routing maliyet ve hız kazandırır; eval bunu kaliteyle ödemediğini kanıtlar.",
+        "metrics": [
+          {
+            "label": "Maliyet",
+            "value": "$750 → $390 / gün"
+          },
+          {
+            "label": "Tipik latency",
+            "value": "2.5 → 0.6 sn"
+          },
+          {
+            "label": "Kalite",
+            "value": "%92 → %93"
+          }
+        ],
+        "flows": [
+          "S",
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Router'ın kendisi 2 saniye süren bir frontier model çağrısı. Sorun ne?",
+        "options": [
+          "Yok, en önemlisi doğruluk",
+          "Her isteğe latency ve maliyet ekler, tasarrufu yer",
+          "Router'lar kural tabanlı olmalı",
+          "Her şeyi reasoning modeline gönderir"
+        ],
+        "why": "Router her istekte çalışır, bu yüzden arasında seçim yaptığı modellerden çok daha ucuz ve hızlı olmalı."
+      },
+      {
+        "q": "Routing'den sonra basit soru kalitesi %97'den %89'a düşüyor. En iyi çözüm ne?",
+        "options": [
+          "Küçük modeli tamamen kaldır",
+          "Şüpheli cevapları yükselten bir güven kontrolü ekle ve router'ı yanlış yönlendirilmiş örneklerle yeniden eğit",
+          "Küçük modelde temperature'ı yükselt",
+          "Bunun yerine mesaj uzunluğuna göre yönlendir"
+        ],
+        "why": "Küçük modelin iyi olduğu yerde tasarrufu koru, şüpheli vakalarını bir fallback ile yakala ve router'ı yanlış yaptığı sorularla düzelt."
+      }
+    ]
+  }
+});

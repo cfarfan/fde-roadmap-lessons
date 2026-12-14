@@ -21,6 +21,7 @@
     { code: 'it', name: 'Italiano' },
     { code: 'nl', name: 'Nederlands' },
     { code: 'pl', name: 'Polski' },
+    { code: 'tr', name: 'Türkçe' },
     { code: 'ja', name: '日本語' },
   ];
 

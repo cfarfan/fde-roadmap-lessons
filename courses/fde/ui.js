@@ -117,3 +117,16 @@ FR_I18N.courseUi["pl"] = {   // Polski
   "land.steps.lede": "Idź po roadmapie po kolei albo skocz do tego, czego twój klient potrzebuje w tym tygodniu. Każdy krok ma krótkie animowane lekcje i listę lektur.",
   "land.credit": "Na podstawie {roadmap} autorstwa Amita Shekhara / Outcome School (Apache-2.0).",
 };
+
+FR_I18N.courseUi["tr"] = {   // Türkçe
+  "site.title": "{site} · Animasyonlu Derslerle FDE Roadmap'i",
+  "brand.sub": "FDE roadmap'i, animasyonlu",
+  "roadmap.name": "FDE Roadmap",
+  "land.kicker": "FDE roadmap'i · {n} animasyonlu ders",
+  "land.title": "Demodan production'a, adım adım",
+  "land.lede": "Bir Forward Deployed Engineer'ın gerçekte ne yaptığını öğren: AI'ı bir müşterinin gerçek sistemlerinin, verisinin ve iş akışlarının içinde yayına almak. {steps} adım, hareket eden {n} diyagram ve her dersten sonra kısa bir kontrol.",
+  "land.art": "Bir isteğin müşteriden bir agent'a, bir modele ve bir veritabanına gittiği bir uygulama penceresi",
+  "land.steps.title": "Demodan production'a {n} adım",
+  "land.steps.lede": "Roadmap'i sırayla takip et ya da müşterinin bu hafta neye ihtiyacı varsa ona atla. Her adımda kısa animasyonlu dersler ve bir okuma listesi var.",
+  "land.credit": "Amit Shekhar / Outcome School'un {roadmap} çalışmasına dayanır (Apache-2.0).",
+};
