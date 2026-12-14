@@ -156,11 +156,7 @@
             <a href="${R.source}" target="_blank" rel="noopener">${esc(t('roadmap.name'))} ↗</a>
           </nav>
           <div class="land-tools">
-            ${SITE.courses.length > 1 ? `<label><span class="sr-only">${esc(t('course'))}</span><select class="land-course">${SITE.courses.map(x =>
-              `<option value="${x.id}" ${x.id === C.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>` : ''}
-            <label><span class="sr-only">${esc(t('language'))}</span><select class="land-lang">${I.LANGS.map(x =>
-              `<option value="${x.code}" ${x.code === I.lang ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
-            <button type="button" class="lghost land-theme" title="${esc(t('theme.hint'))}">${landIcon('bulb')}<span>${esc(themeName(currentTheme()))}</span></button>
+            ${pickers()}
             <a class="lbtn sm" href="${startHref}">${esc(t('land.go'))}</a>
           </div>
         </header>
@@ -210,17 +206,28 @@
       </div></footer></div>`;
     main.querySelectorAll('[data-scroll]').forEach(b => b.onclick = () =>
       document.getElementById(b.dataset.scroll).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
-    const cs = $('.land-course', main);
-    if (cs) cs.onchange = () => { location.href = `?course=${encodeURIComponent(cs.value)}#/`; };
-    $('.land-lang', main).onchange = e => { localStorage.setItem('fr.lang', e.target.value); location.reload(); };
-    $('.land-theme', main).onclick = () => cycleTheme(1);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('.land-art', main).pauseAnimations();
   }
+
+  // course, language and theme pickers: the landing nav and the top bar of every other page share them
+  function pickers() {
+    return `${SITE.courses.length > 1 ? `<label><span class="sr-only">${esc(t('course'))}</span><select class="pick-course">${SITE.courses.map(x =>
+        `<option value="${x.id}" ${x.id === C.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>` : ''}
+      <label><span class="sr-only">${esc(t('language'))}</span><select class="pick-lang">${I.LANGS.map(x =>
+        `<option value="${x.code}" ${x.code === I.lang ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
+      <button type="button" class="lghost pick-theme" title="${esc(t('theme.hint'))}">${landIcon('bulb')}<span>${esc(themeName(currentTheme()))}</span></button>`;
+  }
+  const topTools = () => `<div class="top-tools"><a class="lghost" href="${R.source}" target="_blank" rel="noopener">${esc(t('roadmap.name'))} ↗</a>${pickers()}</div>`;
+  document.addEventListener('change', e => {
+    if (e.target.matches('.pick-lang')) { localStorage.setItem('fr.lang', e.target.value); location.reload(); }
+    if (e.target.matches('.pick-course')) location.href = `?course=${encodeURIComponent(e.target.value)}#/`;
+  });
+  document.addEventListener('click', e => { if (e.target.closest('.pick-theme')) cycleTheme(1); });
 
   function viewStep(s) {
     const ls = byStep.get(s.number);
     main.innerHTML = `
-      <div class="crumbs"><a href="#/">${esc(t('crumbs.home'))}</a> / ${stepLabel(s)}</div>
+      <div class="topbar"><div class="crumbs"><a href="#/">${esc(t('crumbs.home'))}</a> / ${stepLabel(s)}</div>${topTools()}</div>
       <h1>${stepLabel(s)}: ${esc(s.title)}</h1>
       <p><span class="chip phase">${esc(s.phase)}</span><span class="chip">${esc(t('n.lessons', { n: ls.length }))}</span><span class="chip">${esc(t('n.readings', { n: s.links.length }))}</span></p>
       <div class="intro">${s.intro.filter(x => !x.startsWith('•')).map(x => `<p>${md(x)}</p>`).join('')}
@@ -516,7 +523,7 @@
     const idx = ordered.indexOf(l), prev = ordered[idx - 1], next = ordered[idx + 1];
     if (!current || current.l !== l) {
       main.innerHTML = `
-        <div class="crumbs"><a href="#/">${esc(t('crumbs.home'))}</a> / <a href="#/m/${s.id}">${stepLabel(s)}: ${esc(s.title)}</a></div>
+        <div class="topbar"><div class="crumbs"><a href="#/">${esc(t('crumbs.home'))}</a> / <a href="#/m/${s.id}">${stepLabel(s)}: ${esc(s.title)}</a></div>${topTools()}</div>
         <h1>${esc(l.title)}</h1>
         <p class="lede">${esc(l.summary || '')}</p>
         <div class="player">
@@ -645,10 +652,7 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 1600);
   }
   function labelThemeButton() {
-    const b = $('#themeBtn');
-    b.textContent = t('theme.button', { name: themeName(currentTheme()) });
-    b.title = t('theme.hint');
-    const lb = $('.land-theme span'); if (lb) lb.textContent = themeName(currentTheme());
+    document.querySelectorAll('.pick-theme span').forEach(x => { x.textContent = themeName(currentTheme()); });
   }
   function setTheme(id) {
     root.dataset.theme = id;
@@ -658,7 +662,6 @@
     if (current) { const { l, i } = current; current = null; viewLesson(l, i); }   // rebuild: token colors and shapes follow the theme
   }
   const cycleTheme = step => setTheme(THEMES[(THEMES.indexOf(currentTheme()) + step + THEMES.length) % THEMES.length]);
-  $('#themeBtn').onclick = () => cycleTheme(1);
   document.addEventListener('keydown', e => {                    // Alt+T next theme, Alt+Shift+T previous; works anywhere
     if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT') { e.preventDefault(); cycleTheme(e.shiftKey ? -1 : 1); }
   });
@@ -677,8 +680,5 @@
   document.querySelectorAll('[data-i18n-attr]').forEach(e => e.dataset.i18nAttr.split(';').forEach(pair => {
     const [attr, key] = pair.split(':'); e.setAttribute(attr, t(key));
   }));
-  const langSel = $('#langSel');
-  langSel.innerHTML = I.LANGS.map(x => `<option value="${x.code}" ${x.code === I.lang ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
-  langSel.onchange = () => { localStorage.setItem('fr.lang', langSel.value); location.reload(); };
   route();
 })();
