@@ -485,3 +485,139 @@ window.LESSONS.push({
     { title: 'What is AI Orchestration?', url: 'https://outcomeschool.com/blog/ai-orchestration' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'agents-talking-a2a',
+  step: 6,
+  title: 'A2A: when your agent talks to another company\'s agent',
+  summary: 'A travel company\'s booking agent asks a partner airline\'s agent to rebook a family, using the Agent-to-Agent protocol.',
+  groups: [
+    { id: 'gTrav', label: 'Travel company', x: 20, y: 30, w: 400, h: 490 },
+    { id: 'gAir', label: 'Partner airline', x: 540, y: 30, w: 400, h: 490 },
+  ],
+  nodes: [
+    { id: 'trav', label: 'Traveler', sub: 'family of 4, AB123 cancelled', kind: 'customer', icon: 'users', x: 130, y: 120, w: 190 },
+    { id: 'booker', label: 'Booking agent', sub: 'your agent', kind: 'agent', icon: 'bot', x: 240, y: 300, w: 200 },
+    { id: 'patterns', label: 'Teaming up inside one company', sub: 'orchestrator → specialists · hand-off · shared blackboard', kind: 'note', x: 220, y: 450, w: 340, hide: 2 },
+    { id: 'card', label: 'Agent Card', sub: 'skills · endpoint · auth', kind: 'data', icon: 'file', tag: 'public JSON', x: 750, y: 120, w: 230, appear: 1 },
+    { id: 'air', label: 'Airline agent', sub: 'A2A server', kind: 'agent', icon: 'plane', tag: 'remote agent', x: 750, y: 300, w: 220 },
+    { id: 'inv', label: 'Seats & fares', sub: 'private tools and data', kind: 'data', icon: 'database', x: 750, y: 455, w: 220, appear: 3 },
+    { id: 'ticket', label: 'New ticket', sub: 'AB457 · Fri 14:05 · 4 seats', kind: 'data', icon: 'ticket', tag: 'artifact', x: 220, y: 455, w: 270, appear: 5 },
+  ],
+  edges: [
+    { id: 't-b', from: 'trav', to: 'booker', label: 'rebook us' },
+    { id: 'c-b', from: 'card', to: 'booker', label: 'discover', dashed: true, appear: 1 },
+    { id: 'b-a', from: 'booker', to: 'air', label: 'task', bend: -30, appear: 2 },
+    { id: 'a-b', from: 'air', to: 'booker', label: 'status', bend: -30, appear: 3 },
+    { id: 'a-i', from: 'air', to: 'inv', label: 'own tools', appear: 3 },
+    { id: 'b-tk', from: 'booker', to: 'ticket', label: 'store', appear: 5 },
+    { id: 'b-t', from: 'booker', to: 'trav', bend: 60, appear: 5 },
+  ],
+  steps: [
+    {
+      title: 'A storm, 1,200 rebookings, two companies',
+      text: [
+        'A storm cancels flight AB123, and a travel company has 1,200 travelers to rebook. The seats and fare rules live at the partner airline, behind the airline\'s own agent.',
+        'Inside one company, agents team up by orchestrating specialists, handing off, or sharing a <b>blackboard</b> they all read and write. Across a company line there is no shared memory and no shared tools.',
+      ],
+      focus: ['trav', 'booker', 'patterns', 'air', 't-b'],
+      flows: [{ edge: 't-b', label: 'AB123 cancelled', tone: 'bad' }],
+      states: { booker: 'warn' },
+      metrics: [{ label: 'Travelers to rebook', value: '1,200', tone: 'warn' }],
+    },
+    {
+      title: 'Discovery: the airline publishes an Agent Card',
+      text: [
+        'The airline publishes an <b>Agent Card</b>: a small JSON document at a well-known URL saying what its agent can do, where to send work, and which authentication it accepts.',
+        'Your booking agent fetches it once, like reading a business card, and now knows the airline offers a "rebook passenger" skill.',
+      ],
+      focus: ['card', 'booker', 'c-b'],
+      flows: [{ edge: 'c-b', label: 'card' }],
+      subs: { booker: 'A2A client · 1 skill found' },
+      callout: { node: 'card', text: 'skill: rebook passenger · auth: OAuth 2.0', below: true },
+    },
+    {
+      title: 'Send a task, not a tool call',
+      text: [
+        'Your agent sends a <b>task</b>: a plain-language request plus structured data, here booking K7Q2LM for 4 passengers. It does not choose functions or arguments inside the airline.',
+        'The airline replies with a task ID in the state <code>submitted</code>. Every later message refers to that ID.',
+      ],
+      focus: ['booker', 'air', 'b-a'],
+      flows: [{ edge: 'b-a', label: 'rebook K7Q2LM' }],
+      states: { air: 'pulse' },
+      callout: { node: 'booker', text: 'Rebook K7Q2LM · 4 passengers · to Lisbon by Friday', below: false },
+      metrics: [{ label: 'Task state', value: 'submitted', tone: 'info' }],
+    },
+    {
+      title: 'The airline agent works in private',
+      text: [
+        'The state moves to <code>working</code> and streams back to you. The airline agent searches seats and fare rules with its own tools; you never see those tools, its prompt or its memory. A2A agents are <b>opaque</b>.',
+        'Those tools may well be MCP servers. MCP connects an agent to tools and data; A2A connects an agent to another agent.',
+      ],
+      focus: ['air', 'inv', 'booker', 'a-i', 'a-b', 'gAir'],
+      flows: [{ edge: 'a-i', label: 'search' }, { edge: 'a-b', label: 'working', tone: 'info', delay: 0.6 }],
+      states: { air: 'pulse' },
+      metrics: [{ label: 'Task state', value: 'working', tone: 'info' }],
+      takeaway: 'MCP: agent ↔ tools. A2A: agent ↔ agent.',
+    },
+    {
+      title: '"input-required": the airline asks back',
+      text: [
+        'Two flights fit. The task switches to <b>input-required</b> and the airline asks: Friday 07:10 or 14:05? The task stays open and nothing is booked yet.',
+        'Your agent checks the traveler\'s saved preference (no early flights with kids) and answers on the same task ID.',
+      ],
+      focus: ['air', 'booker', 'a-b', 'b-a'],
+      flows: [{ edge: 'a-b', label: 'which flight?', tone: 'warn' }, { edge: 'b-a', label: 'Fri 14:05', tone: 'good', delay: 1.1 }],
+      states: { air: 'warn' },
+      callout: { node: 'air', text: 'Fri 07:10 or Fri 14:05? Both have 4 seats, no fare difference.', below: false },
+      metrics: [{ label: 'Task state', value: 'input-required', tone: 'warn' }],
+    },
+    {
+      title: '"completed": the result comes back as an artifact',
+      text: [
+        'The airline books four seats on AB457, Friday 14:05, and marks the task <code>completed</code>. The result arrives as an <b>artifact</b>: the new ticket as structured data your agent can store.',
+        'The family gets a confirmation in about 40 seconds instead of a phone queue.',
+      ],
+      focus: ['air', 'booker', 'ticket', 'trav', 'a-b', 'b-tk', 'b-t'],
+      flows: [
+        { edge: 'a-b', label: 'ticket', tone: 'good' },
+        { edge: 'b-tk', label: 'AB457', tone: 'good', delay: 0.8 },
+        { edge: 'b-t', label: 'confirmed', tone: 'good', delay: 1.2 },
+      ],
+      states: { ticket: 'good', trav: 'good' },
+      metrics: [{ label: 'Task state', value: 'completed', tone: 'good' }, { label: 'Time to rebook', value: '≈ 40 s', tone: 'good' }],
+      takeaway: 'Task lifecycle: submitted → working → input-required → completed.',
+    },
+    {
+      title: 'Trust across the company line',
+      text: [
+        'For an FDE this is the real work. The airline accepts tasks only with a <b>scoped token</b>: this partner may rebook, never refund. Both sides log every task ID.',
+        'Send the minimum, a booking reference and a passenger count, not your full customer profile. Ask the customer early who approves a partner\'s access.',
+      ],
+      focus: ['gTrav', 'gAir', 'card', 'booker', 'air', 'b-a'],
+      flows: [{ edge: 'b-a', label: 'task + token', tone: 'good' }],
+      states: { card: 'good', booker: 'good', air: 'good' },
+      subs: { card: 'OAuth 2.0 · scope: rebook only' },
+      metrics: [{ label: 'Shared memory', value: 'none', tone: 'good' }, { label: 'Access', value: 'rebook only', tone: 'good' }],
+      takeaway: 'Across companies, agents stay opaque: trust lives in the card, the token and the logs.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'An insurer\'s claims agent must book a slot with a repair chain\'s scheduling agent, run by another company. What does the claims agent read first?',
+      options: ['The scheduling agent\'s system prompt', 'The repair chain\'s Agent Card: skills, endpoint and auth', 'The repair chain\'s database schema', 'A shared blackboard both agents write to'],
+      answer: 1,
+      why: 'A2A discovery starts with the Agent Card. The remote agent\'s prompt, tools and data stay private.',
+    },
+    {
+      q: 'A hotel agent\'s task to a payment provider\'s agent has sat in "input-required" for 10 minutes. What should you check?',
+      options: ['Whether the payment agent crashed', 'Whether the hotel\'s token expired', 'Nothing: the task already succeeded', 'Which question the payment agent asked, and why your agent did not answer it'],
+      answer: 3,
+      why: 'Input-required means the remote agent is waiting for more information on that task. Someone on your side has to reply on the same task ID.',
+    },
+  ],
+  readMore: [
+    { title: 'How AI Agents Communicate', url: 'https://outcomeschool.com/blog/how-ai-agents-communicate' },
+    { title: 'How does the Agent-to-Agent (A2A) Protocol work?', url: 'https://outcomeschool.com/blog/agent-to-agent-protocol-a2a' },
+  ],
+});
