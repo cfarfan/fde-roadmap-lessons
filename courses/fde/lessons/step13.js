@@ -702,6 +702,140 @@ window.LESSONS.push({
 });
 
 window.LESSONS.push({
+  id: 'voice-latency-speculative-tools',
+  step: 13,
+  title: 'Measure voice-to-voice, then overlap the waits',
+  summary: 'An internet provider\'s agent feels slow: clock it from the caller\'s last word, start the LLM early, and keep slow lookups off the clock.',
+  nodes: [
+    { id: 'caller', label: 'Caller', sub: '"My internet is down…"', kind: 'user', icon: 'phone', x: 120, y: 270, w: 180 },
+    { id: 'asr', label: 'ASR', sub: 'speech → text', kind: 'model', tag: 'speech to text', icon: 'mic', x: 335, y: 110, w: 180 },
+    { id: 'llm', label: 'LLM', sub: 'writes the reply', kind: 'model', icon: 'sparkles', x: 625, y: 110, w: 190 },
+    { id: 'draft', label: 'Draft reply', sub: 'held, not spoken yet', kind: 'note', x: 620, y: 270, w: 190, appear: 2, hide: 5 },
+    { id: 'tts', label: 'TTS', sub: 'text → speech', kind: 'model', tag: 'text to speech', icon: 'speaker', x: 620, y: 430, w: 190 },
+    { id: 'clock', label: 'Voice-to-voice', sub: 'last word in → first sound out', kind: 'metric', icon: 'clock', x: 320, y: 440, w: 210 },
+    { id: 'crm', label: 'CRM', sub: 'account + outages, ≈ 3 s', kind: 'tool', icon: 'database', x: 860, y: 300, w: 170, appear: 5 },
+  ],
+  edges: [
+    { id: 'c-a', from: 'caller', to: 'asr' },
+    { id: 'a-l', from: 'asr', to: 'llm', label: 'text' },
+    { id: 'l-t', from: 'llm', to: 'tts', label: 'text', hide: 2 },
+    { id: 'l-d', from: 'llm', to: 'draft', label: 'draft', appear: 2, hide: 5 },
+    { id: 'd-t', from: 'draft', to: 'tts', label: 'commit', appear: 2, hide: 5 },
+    { id: 'l-t2', from: 'llm', to: 'tts', label: 'text', appear: 5 },
+    { id: 't-c', from: 'tts', to: 'caller', label: 'audio' },
+    { id: 'l-crm', from: 'llm', to: 'crm', label: 'tool call', appear: 5 },
+    { id: 'c-crm', from: 'caller', to: 'crm', label: 'caller ID', dashed: true, bend: -40, appear: 6 },
+  ],
+  steps: [
+    {
+      title: '"The dashboard says 350 ms"',
+      text: [
+        'An internet provider\'s support line takes 6,000 calls a day. The LLM dashboard shows 350 ms, yet callers keep saying "Hello?".',
+        'The dashboard times one stage. Callers feel <b>voice-to-voice latency</b>: from the caller\'s last audio to the agent\'s first audio. Measure it on the recorded call, both channels, not inside the LLM.',
+      ],
+      focus: ['caller', 'clock', 'c-a', 't-c', 'tts'],
+      flows: [{ edge: 'c-a', label: 'last word' }, { edge: 't-c', label: 'first sound', tone: 'warn', delay: 1 }],
+      states: { clock: 'pulse' },
+      subs: { clock: 'measured: ≈ 1,050 ms', llm: 'dashboard: 350 ms' },
+      metrics: [{ label: 'LLM dashboard', value: '350 ms', tone: 'info' }, { label: 'Callers wait', value: '≈ 1,050 ms', tone: 'bad' }],
+    },
+    {
+      title: 'Stack the budget, stage by stage',
+      text: [
+        'Write a <b>latency budget</b>: endpointing waits 300 ms of silence, ASR finalizes in 150, the LLM\'s first token takes 350, TTS first audio 150, network 100.',
+        'That is about 1,050 ms against an 800 ms target. Note the biggest slice: 450 ms pass before the LLM even starts.',
+      ],
+      focus: ['caller', 'asr', 'llm', 'tts', 'c-a', 'a-l', 'l-t', 't-c'],
+      flows: [{ edge: 'c-a', label: 'audio' }, { edge: 'a-l', label: 'text', delay: 0.5 }, { edge: 'l-t', label: 'tokens', delay: 1 }, { edge: 't-c', label: 'audio', tone: 'warn', delay: 1.5 }],
+      subs: { asr: 'endpoint 300 + final 150', llm: 'first token 350 ms', tts: 'first audio 150 + net 100' },
+      metrics: [{ label: 'Before the LLM', value: '450 ms', tone: 'warn' }, { label: 'Total', value: '≈ 1,050 ms', tone: 'bad' }, { label: 'Target', value: '< 800 ms', tone: 'info' }],
+      takeaway: 'Budget every stage from last word to first sound; the slices add up.',
+    },
+    {
+      title: 'Start the LLM on the partial transcript',
+      text: [
+        'The caller says "My internet has been down since this morning." ASR already has those words while endpointing still waits out its 300 ms.',
+        'So send the <b>partial transcript</b> to the LLM right away. It starts writing a draft, but nothing is spoken yet: the turn is not confirmed.',
+      ],
+      focus: ['asr', 'llm', 'draft', 'a-l', 'l-d'],
+      flows: [{ edge: 'a-l', label: 'partial', tone: 'info' }, { edge: 'l-d', label: 'draft', delay: 0.7 }],
+      states: { llm: 'pulse', draft: 'warn' },
+      subs: { caller: '"…since this morning."' },
+      callout: { node: 'llm', text: 'draft: "Sorry about that. Let me check your line."', below: false },
+    },
+    {
+      title: 'Final matches: commit the draft',
+      text: [
+        'The turn ends and the final transcript is word for word the partial. The draft is already waiting, so it goes straight to TTS: you <b>commit</b> it.',
+        'The LLM\'s work overlapped the endpointing wait, which saves about 300 ms on this turn.',
+      ],
+      focus: ['asr', 'llm', 'draft', 'tts', 'clock', 'a-l', 'd-t'],
+      flows: [{ edge: 'a-l', label: 'final ✓', tone: 'good' }, { edge: 'd-t', label: 'draft ✓', tone: 'good', delay: 0.7 }],
+      states: { draft: 'good', tts: 'good' },
+      subs: { draft: 'final = partial → sent', clock: 'measured: ≈ 750 ms' },
+      metrics: [{ label: 'Voice-to-voice', value: '1,050 → ≈ 750 ms', tone: 'good' }],
+      takeaway: 'Speculate during the wait; speak only once the turn is confirmed.',
+    },
+    {
+      title: 'Final differs: throw it away',
+      text: [
+        'Next call: the partial is "My internet is down", then the caller adds "…and the TV box too". The final no longer matches, so you <b>discard</b> the draft and rerun the LLM on the full text.',
+        'That turn costs the old 1,050 ms, never a wrong answer. Here about 4 turns in 5 match, for roughly 15% extra LLM tokens.',
+      ],
+      focus: ['caller', 'asr', 'llm', 'draft', 'clock', 'a-l', 'l-d'],
+      flows: [{ edge: 'a-l', label: 'final ✕', tone: 'bad' }, { edge: 'l-d', label: 'rerun', tone: 'info', delay: 0.8 }],
+      states: { draft: 'bad' },
+      subs: { caller: '"…and the TV box too."', draft: 'discarded, rerun', clock: 'rerun turn: 1,050 ms' },
+      metrics: [{ label: 'Drafts used', value: '≈ 80%', tone: 'good' }, { label: 'Extra tokens', value: '≈ +15%', tone: 'warn' }],
+    },
+    {
+      title: 'A 3-second lookup, run in parallel',
+      text: [
+        '"Is there an outage at my address?" needs the CRM, about 3 s. Waiting for it, then speaking, means 3 s of silence.',
+        'Run it <b>in parallel</b>: the LLM emits a short acknowledgement and the tool call together. TTS says "Let me check your area" while the CRM works; the answer follows when it returns.',
+      ],
+      focus: ['llm', 'tts', 'crm', 'caller', 'clock', 'l-t2', 'l-crm', 't-c'],
+      flows: [{ edge: 'l-crm', label: 'lookup', tone: 'warn' }, { edge: 'l-t2', label: 'ack', tone: 'good' }, { edge: 't-c', label: '"Let me check…"', tone: 'good', delay: 0.6 }],
+      states: { crm: 'warn', caller: 'good' },
+      subs: { caller: '"Is there an outage?"', clock: 'first sound ≈ 750 ms' },
+      metrics: [{ label: 'Silence', value: '3 s → ≈ 0.75 s', tone: 'good' }, { label: 'Answer ready', value: '≈ 3.5 s', tone: 'warn' }],
+    },
+    {
+      title: 'Fetch it before they ask',
+      text: [
+        'Better still: the call arrives with a caller ID. At call start, look up the account and any outage on it, while the agent says hello. That is a <b>prefetch</b>.',
+        'When the caller asks, the data is already in the LLM\'s context, so the lookup costs 0 s. Tell the customer: you only fix what you measure from the caller\'s ear.',
+      ],
+      focus: ['caller', 'crm', 'llm', 'clock', 'c-crm', 'l-crm'],
+      flows: [{ edge: 'c-crm', label: 'call start', tone: 'info' }, { edge: 'l-crm', label: 'account', tone: 'good', reverse: true, delay: 0.9 }],
+      states: { crm: 'good', llm: 'good', clock: 'good' },
+      subs: { crm: 'prefetched at call start', clock: 'answer: ≈ 750 ms' },
+      metrics: [{ label: 'Lookup when asked', value: '3 s → 0 s', tone: 'good' }, { label: 'Voice-to-voice', value: '≈ 750 ms', tone: 'good' }],
+      takeaway: 'Measure from the caller\'s last word, then overlap: draft early, talk while tools run, fetch before asked.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A bank\'s voice agent team says latency is fine: their LLM provider reports 300 ms. Callers still complain. What do you measure first?',
+      options: ['Tokens per second of the LLM', 'Total time to generate the full reply', 'Time from the caller\'s last audio to the agent\'s first audio, on recorded calls', 'ASR word error rate'],
+      answer: 2,
+      why: 'Callers feel the whole chain (endpointing, ASR, LLM, TTS, network). Only voice-to-voice latency shows which stage eats the budget.',
+    },
+    {
+      q: 'With speculative generation, the partial is "Cancel my order" and the final is "Cancel my order and refund the shipping". What should happen?',
+      options: ['Speak the draft: the intent is close enough', 'Discard the draft and rerun the LLM on the final transcript', 'Speak the draft, then append a second reply', 'Drop the extra words and keep the draft'],
+      answer: 1,
+      why: 'A draft is only used when the final transcript matches. On a mismatch you pay the normal latency once, instead of answering the wrong question.',
+    },
+  ],
+  readMore: [
+    { title: 'How does the voice-to-voice latency of a voice agent get measured?', url: 'https://outcomeschool.com/blog/voice-to-voice-latency' },
+    { title: 'How does speculative LLM generation start replying before the user finishes?', url: 'https://outcomeschool.com/blog/speculative-generation-in-voice-agents' },
+    { title: 'How does a voice agent hide the delay of a slow tool call?', url: 'https://outcomeschool.com/blog/slow-tool-calls-in-voice-agents' },
+  ],
+});
+
+window.LESSONS.push({
   id: 'voice-prompt-and-tools',
   step: 13,
   title: 'Writing for the ear: voice prompts and tool calls',
