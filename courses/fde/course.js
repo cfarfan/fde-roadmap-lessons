@@ -8,7 +8,7 @@
 window.COURSE = {
   id: 'fde',
   stepFiles: 15,                                  // lessons/step00.js .. step14.js
-  translations: ['es', 'pt-BR', 'de', 'fr', 'it', 'nl', 'pl', 'tr', 'id', 'vi', 'ja'],      // folders in i18n/; other languages fall back to English text
+  translations: ['es', 'pt-BR', 'de', 'fr', 'it', 'nl', 'pl', 'tr', 'id', 'vi', 'el', 'ja'],      // folders in i18n/; other languages fall back to English text
   // landing page
   badge: 'FDE',                                   // the word on the block in the hero picture
   art: [['user', 'kind.customer'], ['bot', 'kind.agent'], ['sparkles', 'kind.model'], ['database', 'kind.data']], // [icon, label key]

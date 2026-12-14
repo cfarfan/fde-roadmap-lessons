@@ -24,6 +24,7 @@
     { code: 'tr', name: 'Türkçe' },
     { code: 'id', name: 'Bahasa Indonesia' },
     { code: 'vi', name: 'Tiếng Việt' },
+    { code: 'el', name: 'Ελληνικά' },
     { code: 'ja', name: '日本語' },
   ];
 
