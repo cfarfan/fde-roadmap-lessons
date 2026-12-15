@@ -1413,7 +1413,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Softmax: i punteggi diventano probabilità che sommano al 100%",
         "text": [
           "La <b>softmax</b> eleva e a ogni punteggio e divide per il totale: 7.4, 2.7 e 1.1 su 11.2. Risultato: fatturazione 66%, disdetta 24%, tecnica 10%, sempre per un totale del 100%.",
-          "Un LLM fa esattamente questo su ~100,000 token per ottenere le probabilità del token successivo, come vedrai nello step 2."
+          "Un LLM fa esattamente questo su 100,000-250,000 token per ottenere le probabilità del token successivo, come vedrai nello step 2."
         ],
         "takeaway": "Softmax: entrano punteggi qualsiasi, escono probabilità che sommano al 100%.",
         "subs": {

@@ -829,7 +829,7 @@ window.LESSONS.push({
       title: 'Softmax: scores become odds that sum to 100%',
       text: [
         '<b>Softmax</b> raises e to each score and divides by the total: 7.4, 2.7 and 1.1 out of 11.2. Result: billing 66%, cancel 24%, tech 10%, always adding up to 100%.',
-        'An LLM does exactly this over ~100,000 tokens to get its next-token odds, as you will see in step 2.',
+        'An LLM does exactly this over 100,000 to 250,000 tokens to get its next-token odds, as you will see in step 2.',
       ],
       focus: ['logits', 'soft', 'l-s'],
       flows: [{ edge: 'l-s', label: '2.0 · 1.0 · 0.1' }],

@@ -368,7 +368,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Vocabulary dolana kadar tekrarla",
         "text": [
           "Metni yeni token'la yeniden yaz, çiftleri tekrar say, tekrar birleştir. \"a\" + \"y\" → \"ay\", sonra \"del\", sonra \"ayed\" ve sonunda \"delayed\" tek token olur.",
-          "Döngü seçilen bir <b>vocabulary boyutunda</b> durur; birçok modern model için yaklaşık 100,000 token. Yaygın kelimeler bütün kalır; nadir olanlar parça parça."
+          "Döngü seçilen bir <b>vocabulary boyutunda</b> durur; burada 100,000; güncel modeller yaklaşık 100,000 ila 250,000 kullanır. Yaygın kelimeler bütün kalır; nadir olanlar parça parça."
         ],
         "takeaway": "BPE = çiftleri say, en sıkını birleştir, vocabulary dolana kadar tekrarla.",
         "subs": {
@@ -860,7 +860,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Model olası her sonraki token'ı puanlar",
         "text": [
-          "Network'ten bir geçiş, kelime dağarcığındaki her token için (yaklaşık 100,000 tane) ham bir skor (logit) üretir. Softmax bu skorları toplamı %100 olan olasılıklara çevirir.",
+          "Network'ten bir geçiş, kelime dağarcığındaki her token için (güncel modellerde 100,000 ila 250,000 tane) ham bir skor (logit) üretir. Softmax bu skorları toplamı %100 olan olasılıklara çevirir.",
           "Model bir cümle üretmez. Sadece bu tek dağılımı üretir: sırada ne gelmesi muhtemel."
         ],
         "takeaway": "Bir LLM, sonraki token olasılığı makinesidir.",

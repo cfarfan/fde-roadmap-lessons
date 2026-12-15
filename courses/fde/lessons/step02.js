@@ -211,7 +211,7 @@ window.LESSONS.push({
       title: 'Repeat until the vocabulary is full',
       text: [
         'Rewrite the text with the new token, count pairs again, merge again. "a" + "y" → "ay", then "del", then "ayed", and finally "delayed" becomes one token.',
-        'The loop stops at a chosen <b>vocabulary size</b>, around 100,000 tokens for many modern models. Common words end up whole; rare ones stay in pieces.',
+        'The loop stops at a chosen <b>vocabulary size</b>, here 100,000; current models use about 100,000 to 250,000. Common words end up whole; rare ones stay in pieces.',
       ],
       focus: ['corpus', 'counter', 'merge', 'vocab', 'word', 'm-c', 'c-k', 'k-m', 'm-v', 'm-w'],
       flows: [
@@ -480,7 +480,7 @@ window.LESSONS.push({
     {
       title: 'The model scores every possible next token',
       text: [
-        'One pass through the network produces a raw score (a logit) for every token in its vocabulary, around 100,000 of them. Softmax turns those scores into probabilities that add up to 100%.',
+        'One pass through the network produces a raw score (a logit) for every token in its vocabulary, 100,000 to 250,000 of them in current models. Softmax turns those scores into probabilities that add up to 100%.',
         'The model does not produce a sentence. It produces this one distribution: what is likely to come next.',
       ],
       focus: ['llm', 'probs', 'l-p'],

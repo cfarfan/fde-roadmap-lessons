@@ -368,7 +368,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ulangi sampai vocabulary penuh",
         "text": [
           "Tulis ulang teks dengan token baru, hitung pasangan lagi, gabungkan lagi. \"a\" + \"y\" → \"ay\", lalu \"del\", lalu \"ayed\", dan akhirnya \"delayed\" menjadi satu token.",
-          "Loop berhenti di <b>ukuran vocabulary</b> yang dipilih, sekitar 100,000 token untuk banyak model modern. Kata umum berakhir utuh; kata langka tetap terpotong."
+          "Loop berhenti di <b>ukuran vocabulary</b> yang dipilih, di sini 100,000; model saat ini memakai sekitar 100,000 hingga 250,000. Kata umum berakhir utuh; kata langka tetap terpotong."
         ],
         "takeaway": "BPE = hitung pasangan, gabungkan yang teratas, ulangi sampai vocabulary penuh.",
         "subs": {
@@ -860,7 +860,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Model memberi skor pada setiap kemungkinan token berikutnya",
         "text": [
-          "Satu putaran melewati network menghasilkan skor mentah (logit) untuk setiap token di vocabulary-nya, sekitar 100,000 token. Softmax mengubah skor itu menjadi probabilitas yang totalnya 100%.",
+          "Satu putaran melewati network menghasilkan skor mentah (logit) untuk setiap token di vocabulary-nya, 100,000 hingga 250,000 token pada model saat ini. Softmax mengubah skor itu menjadi probabilitas yang totalnya 100%.",
           "Model tidak menghasilkan kalimat. Ia menghasilkan satu distribusi ini: apa yang kemungkinan besar muncul berikutnya."
         ],
         "takeaway": "LLM adalah mesin probabilitas token berikutnya.",

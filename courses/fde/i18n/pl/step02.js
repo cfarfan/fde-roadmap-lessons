@@ -368,7 +368,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Powtarzaj, aż słownik się zapełni",
         "text": [
           "Przepisz tekst z nowym tokenem, znowu policz pary, znowu scal. \"a\" + \"y\" → \"ay\", potem \"del\", potem \"ayed\", aż w końcu \"delayed\" staje się jednym tokenem.",
-          "Pętla kończy się na wybranym <b>rozmiarze słownika</b>, w wielu nowoczesnych modelach około 100 000 tokenów. Częste słowa zostają w całości; rzadkie zostają w kawałkach."
+          "Pętla kończy się na wybranym <b>rozmiarze słownika</b>, tutaj 100 000; obecne modele używają około 100 000–250 000. Częste słowa zostają w całości; rzadkie zostają w kawałkach."
         ],
         "takeaway": "BPE = policz pary, scal najczęstszą, powtarzaj, aż słownik się zapełni.",
         "subs": {
@@ -860,7 +860,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Model ocenia każdy możliwy następny token",
         "text": [
-          "Jedno przejście przez sieć daje surowy wynik (logit) dla każdego tokenu w słowniku, a jest ich około 100 000. Softmax zamienia te wyniki w prawdopodobieństwa sumujące się do 100%.",
+          "Jedno przejście przez sieć daje surowy wynik (logit) dla każdego tokenu w słowniku, a w obecnych modelach jest ich 100 000–250 000. Softmax zamienia te wyniki w prawdopodobieństwa sumujące się do 100%.",
           "Model nie produkuje zdania. Produkuje ten jeden rozkład: co prawdopodobnie będzie dalej."
         ],
         "takeaway": "LLM to maszyna do prawdopodobieństw następnego tokenu.",

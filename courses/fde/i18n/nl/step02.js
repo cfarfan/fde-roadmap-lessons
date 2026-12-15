@@ -368,7 +368,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Herhaal tot de vocabulaire vol is",
         "text": [
           "Herschrijf de tekst met het nieuwe token, tel opnieuw paren, voeg opnieuw samen. \"a\" + \"y\" → \"ay\", dan \"del\", dan \"ayed\", en uiteindelijk wordt \"delayed\" één token.",
-          "De lus stopt bij een gekozen <b>vocabulairegrootte</b>, zo'n 100.000 tokens bij veel moderne modellen. Gewone woorden worden heel; zeldzame blijven in stukjes."
+          "De lus stopt bij een gekozen <b>vocabulairegrootte</b>, hier 100.000; huidige modellen gebruiken zo'n 100.000 tot 250.000. Gewone woorden worden heel; zeldzame blijven in stukjes."
         ],
         "takeaway": "BPE = tel paren, voeg het toppaar samen, herhaal tot de vocabulaire vol is.",
         "subs": {
@@ -860,7 +860,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Het model scoort elk mogelijk volgend token",
         "text": [
-          "Eén doorgang door het netwerk levert een ruwe score (een logit) op voor elk token in de vocabulaire, zo'n 100.000 stuks. Softmax zet die scores om in kansen die samen 100% zijn.",
+          "Eén doorgang door het netwerk levert een ruwe score (een logit) op voor elk token in de vocabulaire, 100.000 tot 250.000 stuks bij huidige modellen. Softmax zet die scores om in kansen die samen 100% zijn.",
           "Het model produceert geen zin. Het produceert deze ene verdeling: wat er waarschijnlijk volgt."
         ],
         "takeaway": "Een LLM is een machine die kansen voor het volgende token berekent.",

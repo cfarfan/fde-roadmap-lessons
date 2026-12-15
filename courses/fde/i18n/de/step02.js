@@ -368,7 +368,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Wiederholen, bis das Vokabular voll ist",
         "text": [
           "Text mit dem neuen Token umschreiben, Paare neu zählen, wieder mergen. „a“ + „y“ → „ay“, dann „del“, dann „ayed“, und schließlich wird „delayed“ zu einem Token.",
-          "Die Schleife stoppt bei einer gewählten <b>Vokabulargröße</b>, rund 100.000 Tokens bei vielen modernen Modellen. Häufige Wörter landen am Stück, seltene bleiben in Teilen."
+          "Die Schleife stoppt bei einer gewählten <b>Vokabulargröße</b>, hier 100.000; aktuelle Modelle nutzen etwa 100.000 bis 250.000. Häufige Wörter landen am Stück, seltene bleiben in Teilen."
         ],
         "takeaway": "BPE = Paare zählen, das häufigste mergen, wiederholen, bis das Vokabular voll ist.",
         "subs": {
@@ -860,7 +860,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Das Modell bewertet jedes mögliche nächste Token",
         "text": [
-          "Ein Durchlauf durch das Netz erzeugt einen rohen Wert (ein Logit) für jedes Token im Vokabular, rund 100.000 Stück. Softmax macht aus diesen Werten Wahrscheinlichkeiten, die zusammen 100% ergeben.",
+          "Ein Durchlauf durch das Netz erzeugt einen rohen Wert (ein Logit) für jedes Token im Vokabular, bei aktuellen Modellen 100.000 bis 250.000 Stück. Softmax macht aus diesen Werten Wahrscheinlichkeiten, die zusammen 100% ergeben.",
           "Das Modell erzeugt keinen Satz. Es erzeugt genau diese eine Verteilung: was wahrscheinlich als Nächstes kommt."
         ],
         "takeaway": "Ein LLM ist eine Maschine für Next-Token-Wahrscheinlichkeiten.",

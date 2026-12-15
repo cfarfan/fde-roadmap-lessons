@@ -1413,7 +1413,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Softmax: los puntajes se vuelven probabilidades que suman 100%",
         "text": [
           "<b>Softmax</b> eleva e a cada puntaje y divide por el total: 7.4, 2.7 y 1.1 de 11.2. Resultado: facturación 66%, cancelar 24%, técnico 10%, siempre sumando 100%.",
-          "Un LLM hace exactamente esto sobre ~100,000 tokens para obtener las probabilidades del siguiente token, como verás en el paso 2."
+          "Un LLM hace exactamente esto sobre 100,000 a 250,000 tokens para obtener las probabilidades del siguiente token, como verás en el paso 2."
         ],
         "takeaway": "Softmax: entran puntajes cualquiera, salen probabilidades que suman 100%.",
         "subs": {

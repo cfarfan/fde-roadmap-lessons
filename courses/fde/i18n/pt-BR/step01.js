@@ -1413,7 +1413,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Softmax: scores viram chances que somam 100%",
         "text": [
           "O <b>softmax</b> eleva e a cada score e divide pelo total: 7,4, 2,7 e 1,1 de 11,2. Resultado: cobrança 66%, cancelamento 24%, técnico 10%, sempre somando 100%.",
-          "Um LLM faz exatamente isso sobre ~100.000 tokens para obter as chances do próximo token, como você vai ver no passo 2."
+          "Um LLM faz exatamente isso sobre 100.000 a 250.000 tokens para obter as chances do próximo token, como você vai ver no passo 2."
         ],
         "takeaway": "Softmax: entram scores quaisquer, saem chances que somam 100%.",
         "subs": {

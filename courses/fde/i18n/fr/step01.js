@@ -1413,7 +1413,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Softmax : des scores aux cotes qui totalisent 100%",
         "text": [
           "Le <b>softmax</b> élève e à la puissance de chaque score et divise par le total : 7,4, 2,7 et 1,1 sur 11,2. Résultat : facturation 66%, résiliation 24%, technique 10%, toujours 100% au total.",
-          "Un LLM fait exactement cela sur ~100 000 tokens pour obtenir ses cotes du token suivant, comme vous le verrez à l'étape 2."
+          "Un LLM fait exactement cela sur 100 000 à 250 000 tokens pour obtenir ses cotes du token suivant, comme vous le verrez à l'étape 2."
         ],
         "takeaway": "Softmax : n'importe quels scores en entrée, des cotes qui totalisent 100% en sortie.",
         "subs": {

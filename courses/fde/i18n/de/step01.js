@@ -1413,7 +1413,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Softmax: Aus Scores werden Chancen, die 100% ergeben",
         "text": [
           "<b>Softmax</b> nimmt e hoch jeden Score und teilt durch die Summe: 7,4, 2,7 und 1,1 von 11,2. Ergebnis: Abrechnung 66%, Kündigung 24%, Technik 10%, zusammen immer 100%.",
-          "Ein LLM macht genau das über ~100.000 Tokens, um seine Next-Token-Chancen zu bekommen, wie du in Schritt 2 sehen wirst."
+          "Ein LLM macht genau das über 100.000 bis 250.000 Tokens, um seine Next-Token-Chancen zu bekommen, wie du in Schritt 2 sehen wirst."
         ],
         "takeaway": "Softmax: beliebige Scores rein, Chancen mit Summe 100% raus.",
         "subs": {

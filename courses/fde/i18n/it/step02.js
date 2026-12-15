@@ -368,7 +368,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ripeti finché il vocabolario è pieno",
         "text": [
           "Riscrivi il testo con il nuovo token, conta di nuovo le coppie, unisci di nuovo. \"a\" + \"y\" → \"ay\", poi \"del\", poi \"ayed\", e alla fine \"delayed\" diventa un solo token.",
-          "Il ciclo si ferma a una <b>dimensione del vocabolario</b> scelta, circa 100,000 token per molti modelli moderni. Le parole comuni restano intere; quelle rare restano a pezzi."
+          "Il ciclo si ferma a una <b>dimensione del vocabolario</b> scelta, qui 100,000; i modelli attuali ne usano da 100,000 a 250,000. Le parole comuni restano intere; quelle rare restano a pezzi."
         ],
         "takeaway": "BPE = conta le coppie, unisci la più frequente, ripeti finché il vocabolario è pieno.",
         "subs": {
@@ -860,7 +860,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Il modello dà un punteggio a ogni possibile token successivo",
         "text": [
-          "Un passaggio nella rete produce un punteggio grezzo (un logit) per ogni token del suo vocabolario, circa 100,000. La softmax trasforma quei punteggi in probabilità che sommano al 100%.",
+          "Un passaggio nella rete produce un punteggio grezzo (un logit) per ogni token del suo vocabolario, da 100,000 a 250,000 nei modelli attuali. La softmax trasforma quei punteggi in probabilità che sommano al 100%.",
           "Il modello non produce una frase. Produce questa sola distribuzione: cosa è probabile che venga dopo."
         ],
         "takeaway": "Un LLM è una macchina che calcola probabilità del token successivo.",

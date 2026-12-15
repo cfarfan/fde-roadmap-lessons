@@ -368,7 +368,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Lặp lại đến khi bộ từ vựng đầy",
         "text": [
           "Viết lại văn bản với token mới, đếm cặp lần nữa, gộp lần nữa. \"a\" + \"y\" → \"ay\", rồi \"del\", rồi \"ayed\", và cuối cùng \"delayed\" thành một token.",
-          "Vòng lặp dừng ở một <b>kích thước bộ từ vựng</b> định trước, khoảng 100,000 token với nhiều model hiện đại. Từ phổ biến được giữ nguyên; từ hiếm vẫn bị cắt thành mảnh."
+          "Vòng lặp dừng ở một <b>kích thước bộ từ vựng</b> định trước, ở đây là 100,000; các model hiện nay dùng khoảng 100,000 đến 250,000. Từ phổ biến được giữ nguyên; từ hiếm vẫn bị cắt thành mảnh."
         ],
         "takeaway": "BPE = đếm cặp, gộp cặp đứng đầu, lặp lại đến khi bộ từ vựng đầy.",
         "subs": {
@@ -860,7 +860,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Model chấm điểm mọi token có thể đứng kế tiếp",
         "text": [
-          "Một lượt đi qua mạng tạo ra một điểm thô (logit) cho mọi token trong bộ từ vựng, khoảng 100,000 token. Softmax biến các điểm đó thành xác suất có tổng bằng 100%.",
+          "Một lượt đi qua mạng tạo ra một điểm thô (logit) cho mọi token trong bộ từ vựng, từ 100,000 đến 250,000 token ở các model hiện nay. Softmax biến các điểm đó thành xác suất có tổng bằng 100%.",
           "Model không tạo ra một câu. Nó tạo ra đúng một phân phối này: thứ gì có khả năng đứng tiếp theo."
         ],
         "takeaway": "LLM là một cỗ máy tính xác suất token tiếp theo.",

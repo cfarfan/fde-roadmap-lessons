@@ -1413,7 +1413,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Softmax: skorlar toplamı %100 olan olasılıklara dönüşür",
         "text": [
           "<b>Softmax</b> e'yi her skorun kuvvetine yükseltir ve toplama böler: 11.2 içinden 7.4, 2.7 ve 1.1. Sonuç: fatura %66, iptal %24, teknik %10; toplam her zaman %100.",
-          "Bir LLM, sonraki token olasılıklarını bulmak için ~100,000 token üzerinde tam olarak bunu yapar; 2. adımda göreceksin."
+          "Bir LLM, sonraki token olasılıklarını bulmak için 100,000 ila 250,000 token üzerinde tam olarak bunu yapar; 2. adımda göreceksin."
         ],
         "takeaway": "Softmax: her skor girer, toplamı %100 olan olasılıklar çıkar.",
         "subs": {

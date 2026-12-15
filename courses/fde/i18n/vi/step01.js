@@ -1413,7 +1413,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Softmax: điểm thành xác suất có tổng 100%",
         "text": [
           "<b>Softmax</b> lấy e mũ từng điểm rồi chia cho tổng: 7.4, 2.7 và 1.1 trên 11.2. Kết quả: thanh toán 66%, hủy 24%, kỹ thuật 10%, luôn cộng lại bằng 100%.",
-          "Một LLM làm đúng điều này trên ~100,000 token để có xác suất token tiếp theo, như bạn sẽ thấy ở bước 2."
+          "Một LLM làm đúng điều này trên 100,000 đến 250,000 token để có xác suất token tiếp theo, như bạn sẽ thấy ở bước 2."
         ],
         "takeaway": "Softmax: điểm bất kỳ vào, xác suất tổng 100% ra.",
         "subs": {

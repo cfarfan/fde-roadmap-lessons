@@ -1413,7 +1413,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Softmax: skor menjadi peluang yang totalnya 100%",
         "text": [
           "<b>Softmax</b> memangkatkan e dengan setiap skor lalu membaginya dengan totalnya: 7.4, 2.7, dan 1.1 dari 11.2. Hasilnya: tagihan 66%, batal 24%, teknis 10%, selalu berjumlah 100%.",
-          "LLM melakukan persis ini atas ~100,000 token untuk mendapat peluang token berikutnya, seperti yang akan kamu lihat di step 2."
+          "LLM melakukan persis ini atas 100,000 hingga 250,000 token untuk mendapat peluang token berikutnya, seperti yang akan kamu lihat di step 2."
         ],
         "takeaway": "Softmax: skor apa pun masuk, peluang yang totalnya 100% keluar.",
         "subs": {

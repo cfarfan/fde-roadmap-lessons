@@ -1413,7 +1413,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Softmax: scores worden kansen die samen 100% zijn",
         "text": [
           "<b>Softmax</b> neemt e tot de macht van elke score en deelt door het totaal: 7,4, 2,7 en 1,1 van de 11,2. Resultaat: facturatie 66%, opzeggen 24%, techniek 10%, altijd samen 100%.",
-          "Een LLM doet precies dit over ~100.000 tokens om de kansen voor het volgende token te krijgen, zoals je in stap 2 ziet."
+          "Een LLM doet precies dit over 100.000 tot 250.000 tokens om de kansen voor het volgende token te krijgen, zoals je in stap 2 ziet."
         ],
         "takeaway": "Softmax: willekeurige scores erin, kansen die samen 100% zijn eruit.",
         "subs": {

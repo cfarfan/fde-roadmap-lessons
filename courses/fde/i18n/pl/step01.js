@@ -1413,7 +1413,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Softmax: wyniki stają się szansami, które sumują się do 100%",
         "text": [
           "<b>Softmax</b> podnosi e do potęgi każdego wyniku i dzieli przez sumę: 7.4, 2.7 i 1.1 z 11.2. Wynik: rozliczenia 66%, rezygnacja 24%, technika 10%, zawsze razem 100%.",
-          "LLM robi dokładnie to samo dla ~100 000 tokenów, by dostać szanse następnego tokenu, co zobaczysz w kroku 2."
+          "LLM robi dokładnie to samo dla 100 000–250 000 tokenów, by dostać szanse następnego tokenu, co zobaczysz w kroku 2."
         ],
         "takeaway": "Softmax: na wejściu dowolne wyniki, na wyjściu szanse sumujące się do 100%.",
         "subs": {
