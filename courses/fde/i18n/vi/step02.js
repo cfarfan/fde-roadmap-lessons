@@ -913,8 +913,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Nối thêm và chạy lại",
         "text": [
-          "Token được chọn được nối vào văn bản, và <em>toàn bộ</em> chuỗi đi qua model lần nữa để dự đoán token tiếp theo. Đó là ý nghĩa của \"autoregressive\".",
-          "Mỗi token đầu ra cần một forward pass, đó là lý do câu trả lời dài mất nhiều thời gian hơn. Ở tốc độ 50 token mỗi giây, một câu trả lời 150 token cần 3 giây; <b>streaming</b> hiển thị từng token ngay khi được tạo, nên người dùng thấy chữ sau 0.4 s."
+          "Token được chọn được nối vào văn bản. Chỉ token <em>mới</em> đó đi qua model; phần tính toán cho các token trước được cache và dùng lại. Vòng lặp này chính là ý nghĩa của \"autoregressive\".",
+          "Mỗi token đầu ra cần một forward pass: ở tốc độ 50 token mỗi giây, câu trả lời 150 token mất 3 s. <b>Streaming</b> hiển thị từng token ngay khi được tạo, nên chữ xuất hiện sau 0.4 s."
         ],
         "takeaway": "Thời gian sinh tăng theo độ dài đầu ra, từng token một.",
         "subs": {
@@ -936,7 +936,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "delayed",
-          "7 token",
+          "+1 token",
           null,
           "by"
         ]

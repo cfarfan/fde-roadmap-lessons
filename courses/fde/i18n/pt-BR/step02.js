@@ -913,8 +913,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Anexe e rode de novo",
         "text": [
-          "O token escolhido é adicionado ao texto, e a sequência <em>inteira</em> volta pelo modelo para prever o próximo. É isso que \"autorregressivo\" significa.",
-          "Um forward pass por token de saída é o motivo de respostas longas demorarem mais. A 50 tokens por segundo, uma resposta de 150 tokens leva 3 segundos; o <b>streaming</b> mostra cada token assim que ele é gerado, então o usuário vê texto após 0,4 s."
+          "O token escolhido é adicionado ao texto. Só esse token <em>novo</em> passa pelo modelo; o trabalho sobre os tokens anteriores fica em cache e é reaproveitado. Esse loop é o que \"autorregressivo\" significa.",
+          "Um forward pass por token de saída: a 50 tokens por segundo, uma resposta de 150 tokens leva 3 s. O <b>streaming</b> mostra cada token assim que ele é gerado, então o texto aparece após 0,4 s."
         ],
         "takeaway": "O tempo de saída cresce com o tamanho da saída, token por token.",
         "subs": {
@@ -936,7 +936,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "delayed",
-          "7 tokens",
+          "+1 token",
           null,
           "by"
         ]

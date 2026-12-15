@@ -515,11 +515,11 @@ window.LESSONS.push({
     {
       title: 'Append and run again',
       text: [
-        'The chosen token is added to the text, and the <em>whole</em> sequence goes back through the model to predict the next one. That is what "autoregressive" means.',
-        'One forward pass per output token is why long answers take longer. At 50 tokens per second, a 150-token reply needs 3 seconds; <b>streaming</b> shows each token as it is made, so the user sees text after 0.4 s.',
+        'The chosen token is appended. Only that <em>new</em> token goes through the model; the work on earlier tokens is cached and reused. This loop is what "autoregressive" means.',
+        'One forward pass per output token: at 50 tokens per second, a 150-token reply takes 3 s. <b>Streaming</b> shows each token as it is made, so text appears after 0.4 s.',
       ],
       focus: ['samp', 'out', 'llm', 'probs', 's-o', 'o-l', 'l-p', 'p-s'],
-      flows: [{ edge: 's-o', label: 'delayed' }, { edge: 'o-l', label: '7 tokens', delay: 0.7 }, { edge: 'l-p', delay: 1.3 }, { edge: 'p-s', label: 'by', delay: 1.7 }],
+      flows: [{ edge: 's-o', label: 'delayed' }, { edge: 'o-l', label: '+1 token', delay: 0.7 }, { edge: 'l-p', delay: 1.3 }, { edge: 'p-s', label: 'by', delay: 1.7 }],
       subs: { out: 'Your flight to Denver has been delayed' },
       metrics: [{ label: 'Speed', value: '50 tokens/s' }, { label: '150-token reply', value: '3 s', tone: 'warn' }, { label: 'First token', value: '0.4 s', tone: 'good' }],
       takeaway: 'Output time grows with output length, token by token.',

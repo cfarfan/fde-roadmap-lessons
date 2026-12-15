@@ -913,8 +913,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Dopisz i uruchom ponownie",
         "text": [
-          "Wybrany token jest dopisywany do tekstu, a <em>cała</em> sekwencja wraca przez model, by przewidzieć następny. To właśnie znaczy „autoregresyjny”.",
-          "Jeden forward pass na każdy token wyjściowy to powód, dla którego długie odpowiedzi trwają dłużej. Przy 50 tokenach na sekundę odpowiedź na 150 tokenów potrzebuje 3 sekund; <b>streaming</b> pokazuje każdy token, gdy tylko powstanie, więc użytkownik widzi tekst po 0,4 s."
+          "Wybrany token jest dopisywany do tekstu. Przez model przechodzi tylko ten <em>nowy</em> token; praca dla wcześniejszych tokenów jest w cache i zostaje użyta ponownie. Ta pętla to właśnie „autoregresja”.",
+          "Jeden forward pass na każdy token wyjściowy: przy 50 tokenach na sekundę odpowiedź na 150 tokenów trwa 3 s. <b>Streaming</b> pokazuje każdy token, gdy tylko powstanie, więc tekst pojawia się po 0,4 s."
         ],
         "takeaway": "Czas generowania rośnie z długością odpowiedzi, token po tokenie.",
         "subs": {
@@ -936,7 +936,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "delayed",
-          "7 tokenów",
+          "+1 token",
           null,
           "by"
         ]

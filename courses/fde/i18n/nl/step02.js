@@ -913,8 +913,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Toevoegen en opnieuw draaien",
         "text": [
-          "Het gekozen token wordt aan de tekst toegevoegd, en de <em>hele</em> reeks gaat terug door het model om het volgende te voorspellen. Dat is wat \"autoregressief\" betekent.",
-          "Eén forward pass per outputtoken is de reden dat lange antwoorden langer duren. Bij 50 tokens per seconde heeft een antwoord van 150 tokens 3 seconden nodig; <b>streaming</b> toont elk token zodra het klaar is, dus de gebruiker ziet na 0,4 s al tekst."
+          "Het gekozen token wordt toegevoegd. Alleen dat <em>nieuwe</em> token gaat door het model; het werk voor eerdere tokens staat in de cache en wordt hergebruikt. Die lus is wat \"autoregressief\" betekent.",
+          "Eén forward pass per outputtoken: bij 50 tokens per seconde duurt een antwoord van 150 tokens 3 s. <b>Streaming</b> toont elk token zodra het klaar is, dus na 0,4 s verschijnt al tekst."
         ],
         "takeaway": "Outputtijd groeit met de outputlengte, token voor token.",
         "subs": {
@@ -936,7 +936,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "vertraagd",
-          "7 tokens",
+          "+1 token",
           null,
           "met"
         ]

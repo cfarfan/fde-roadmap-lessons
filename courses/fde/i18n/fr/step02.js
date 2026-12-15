@@ -913,8 +913,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ajouter et recommencer",
         "text": [
-          "Le token choisi est ajouté au texte, et <em>toute</em> la séquence repasse dans le modèle pour prédire le suivant. C'est ce que signifie « autorégressif ».",
-          "Un forward pass par token de sortie : voilà pourquoi les longues réponses prennent plus de temps. À 50 tokens par seconde, une réponse de 150 tokens demande 3 secondes ; le <b>streaming</b> affiche chaque token dès qu'il est produit, et l'utilisateur voit du texte après 0,4 s."
+          "Le token choisi est ajouté au texte. Seul ce <em>nouveau</em> token passe dans le modèle ; le travail sur les tokens précédents est mis en cache et réutilisé. C'est cette boucle que désigne « autorégressif ».",
+          "Un forward pass par token de sortie : à 50 tokens par seconde, une réponse de 150 tokens prend 3 s. Le <b>streaming</b> affiche chaque token dès qu'il est produit, et le texte apparaît après 0,4 s."
         ],
         "takeaway": "Le temps de sortie croît avec la longueur de sortie, token par token.",
         "subs": {
@@ -936,7 +936,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "retardé",
-          "7 tokens",
+          "+1 token",
           null,
           "de"
         ]

@@ -913,8 +913,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tambahkan, lalu jalankan lagi",
         "text": [
-          "Token yang terpilih ditambahkan ke teks, dan <em>seluruh</em> urutan dimasukkan kembali ke model untuk memprediksi token berikutnya. Itulah arti \"autoregressive\".",
-          "Satu forward pass per token output adalah alasan jawaban panjang butuh waktu lebih lama. Pada 50 token per detik, balasan 150 token butuh 3 detik; <b>streaming</b> menampilkan setiap token begitu dibuat, sehingga pengguna sudah melihat teks setelah 0.4 detik."
+          "Token yang terpilih ditambahkan ke teks. Hanya token <em>baru</em> itu yang melewati model; hasil kerja untuk token sebelumnya disimpan di cache dan dipakai ulang. Loop inilah arti \"autoregressive\".",
+          "Satu forward pass per token output: pada 50 token per detik, balasan 150 token butuh 3 detik. <b>Streaming</b> menampilkan setiap token begitu dibuat, sehingga teks muncul setelah 0.4 detik."
         ],
         "takeaway": "Waktu output bertambah seiring panjang output, token demi token.",
         "subs": {
@@ -936,7 +936,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "ditunda",
-          "7 token",
+          "+1 token",
           null,
           "45"
         ]

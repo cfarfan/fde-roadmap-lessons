@@ -913,8 +913,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Anhängen und erneut ausführen",
         "text": [
-          "Das gewählte Token wird an den Text angehängt, und die <em>gesamte</em> Sequenz läuft erneut durch das Modell, um das nächste vorherzusagen. Genau das bedeutet „autoregressiv“.",
-          "Ein Forward Pass pro Ausgabe-Token ist der Grund, warum lange Antworten länger dauern. Bei 50 Tokens pro Sekunde braucht eine Antwort mit 150 Tokens 3 Sekunden; <b>Streaming</b> zeigt jedes Token, sobald es entsteht, sodass der Nutzer nach 0,4 s Text sieht."
+          "Das gewählte Token wird angehängt. Nur dieses <em>neue</em> Token läuft durch das Modell; die Arbeit für die früheren Tokens liegt im Cache und wird wiederverwendet. Genau diese Schleife meint „autoregressiv“.",
+          "Ein Forward Pass pro Ausgabe-Token: Bei 50 Tokens pro Sekunde braucht eine Antwort mit 150 Tokens 3 s. <b>Streaming</b> zeigt jedes Token, sobald es entsteht, also erscheint nach 0,4 s Text."
         ],
         "takeaway": "Die Ausgabezeit wächst mit der Ausgabelänge, Token für Token.",
         "subs": {
@@ -936,7 +936,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "delayed",
-          "7 Tokens",
+          "+1 Token",
           null,
           "by"
         ]

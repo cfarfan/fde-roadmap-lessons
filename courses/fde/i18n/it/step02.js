@@ -913,8 +913,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Aggiungi e ripeti",
         "text": [
-          "Il token scelto viene aggiunto al testo, e l'<em>intera</em> sequenza ripassa nel modello per predire il successivo. È questo che significa \"autoregressivo\".",
-          "Un forward pass per ogni token di output è il motivo per cui le risposte lunghe richiedono più tempo. A 50 token al secondo, una risposta di 150 token richiede 3 secondi; lo <b>streaming</b> mostra ogni token appena viene prodotto, così l'utente vede testo dopo 0.4 s."
+          "Il token scelto viene aggiunto al testo. Solo quel token <em>nuovo</em> passa nel modello; il lavoro sui token precedenti è in cache e viene riusato. È questo ciclo che significa \"autoregressivo\".",
+          "Un forward pass per ogni token di output: a 50 token al secondo, una risposta di 150 token richiede 3 s. Lo <b>streaming</b> mostra ogni token appena viene prodotto, così il testo appare dopo 0.4 s."
         ],
         "takeaway": "Il tempo di output cresce con la lunghezza dell'output, token dopo token.",
         "subs": {
@@ -936,7 +936,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "ritardato",
-          "7 token",
+          "+1 token",
           null,
           "di"
         ]

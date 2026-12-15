@@ -913,8 +913,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ekle ve tekrar çalıştır",
         "text": [
-          "Seçilen token metne eklenir ve <em>tüm</em> dizi bir sonrakini tahmin etmek için modelden tekrar geçer. \"Autoregressive\"in anlamı budur.",
-          "Çıktı token'ı başına bir forward pass olması, uzun cevapların neden daha uzun sürdüğünü açıklar. Saniyede 50 token'la 150 token'lık bir cevap 3 saniye ister; <b>streaming</b> her token'ı üretildiği anda gösterir, böylece kullanıcı metni 0.4 sn sonra görür."
+          "Seçilen token metne eklenir. Modelden yalnızca bu <em>yeni</em> token geçer; önceki token'lar için yapılan iş cache'te tutulur ve yeniden kullanılır. \"Autoregressive\"in anlamı bu döngüdür.",
+          "Çıktı token'ı başına bir forward pass: saniyede 50 token'la 150 token'lık bir cevap 3 sn sürer. <b>Streaming</b> her token'ı üretildiği anda gösterir, böylece metin 0.4 sn sonra görünür."
         ],
         "takeaway": "Çıktı süresi, çıktı uzunluğuyla token token artar.",
         "subs": {
@@ -936,7 +936,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "delayed",
-          "7 token",
+          "+1 token",
           null,
           "by"
         ]
