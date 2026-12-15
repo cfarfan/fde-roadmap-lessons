@@ -1713,7 +1713,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Una risposta fluida, sicura e sbagliata",
         "text": [
           "Un'azienda sperimenta un chatbot HR. Un dipendente chiede quanti giorni di ferie ha l'ufficio di Lisbona. Il bot risponde all'istante: \"A Lisbona spettano 25 giorni, in linea con la legge portoghese.\"",
-          "La policy reale è 23 giorni più il giorno del compleanno. Niente nella risposta segnala dubbi. Il cliente ti chiede: \"Perché ha mentito?\""
+          "La policy reale è 23 giorni più il giorno del compleanno. Fluida, sicura, sbagliata: un'<b>allucinazione</b>. Il cliente ti chiede: \"Perché ha mentito?\""
         ],
         "takeaway": "Allucinazione: testo fluido che non è vero e non si basa su una fonte.",
         "flows": [
@@ -1723,7 +1723,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sta predicendo, non consultando",
         "text": [
-          "Il modello non ha un database di fatti e non sa nulla di questa azienda. Dopo \"A Lisbona spettano\" deve produrre <em>qualche</em> token, e il token successivo più plausibile è un numero.",
+          "Il modello non ha un database di fatti e non sa nulla di questa azienda. Dopo \"A Lisbona spettano\" deve produrre <em>qualche</em> token, e il <b>token successivo più plausibile</b> è un numero.",
           "Ha imparato da milioni di pagine web che parlano di giorni di ferie: il minimo legale portoghese, i benefit di altre aziende, post di blog. È questo che modella le sue probabilità."
         ],
         "takeaway": "Un LLM produce il seguito probabile, non quello verificato.",
@@ -1735,7 +1735,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Probabilità piatte, e una scelta comunque",
         "text": [
           "La distribuzione è piatta: nessun numero spicca. Il sampler deve comunque scegliere, e stavolta vince \"25\".",
-          "Non esiste un token \"non lo so\" integrato che scatta quando le probabilità sono piatte. La log probability del token scelto (circa 24%) rivelerebbe il dubbio, ma l'utente vede solo il testo."
+          "Non esiste un token \"non lo so\" integrato che scatta quando le probabilità sono piatte. La <b>log probability</b> del token scelto (circa 24%) rivelerebbe il dubbio, ma l'utente vede solo il testo."
         ],
         "takeaway": "Nell'output i token poco sicuri sembrano identici a quelli molto sicuri.",
         "subs": {
@@ -1755,7 +1755,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Poi fa valanga",
         "text": [
-          "Ogni nuovo token è predetto dal testo che lo precede, compresa la sua stessa ipotesi. Dopo aver detto \"25 giorni\", il seguito più fluido è una giustificazione: \"in linea con la legge portoghese\".",
+          "Ogni nuovo token è predetto dal testo che lo precede, compresa la <b>sua stessa ipotesi</b>. Dopo aver detto \"25 giorni\", il seguito più fluido è una giustificazione: \"in linea con la legge portoghese\".",
           "Il modello non può tornare indietro e correggersi. Un token traballante diventa un paragrafo sicuro di sé con una motivazione inventata."
         ],
         "takeaway": "Le prime ipotesi diventano \"fatti\" su cui si costruisce il resto della risposta.",
@@ -1771,7 +1771,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Rimedio 1: dagli la fonte",
         "text": [
           "Con RAG, il testo della policy HR viene messo nel prompt prima della domanda. Ora il seguito \"23\" non è un'ipotesi; è copiato dal contesto.",
-          "Le probabilità collassano su una risposta: \"23\" al 96%. Il grounding è la leva più potente contro le allucinazioni."
+          "Le probabilità collassano su una risposta: \"23\" al 96%. Il <b>grounding</b> è la leva più potente contro le allucinazioni."
         ],
         "subs": {
           "probs": "23: 96% · 25: 2% · 22: 1%",
@@ -1793,7 +1793,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Rimedi 2 e 3: il permesso di astenersi, e una verifica",
         "text": [
           "Di' al modello di rispondere solo in base alle fonti fornite e di dire altrimenti \"Non ne sono sicuro, chiedi all'HR\". Tieni bassa la temperature. Poi verifica: richiedi una citazione e segnala le risposte i cui token chiave avevano log probability bassa.",
-          "Misuralo. Su 200 domande HR reali, il tasso di allucinazione è sceso dal 14% al 2%. Quel numero, non una promessa, è ciò che mostri al cliente."
+          "Misuralo. Su 200 domande HR reali, il <b>tasso di allucinazione</b> è sceso dal 14% al 2%. Quel numero, non una promessa, è ciò che mostri al cliente."
         ],
         "takeaway": "Grounding, permesso di dire \"non lo so\", verifica, e misura il tasso.",
         "metrics": [
@@ -1819,19 +1819,19 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Il cliente dice: \"Basta scrivere nel prompt di non avere allucinazioni.\" Qual è la risposta migliore?",
         "options": [
-          "Questo risolve tutto",
+          "D'accordo: una regola chiara nel system prompt lo elimina",
           "Aiuta un po'; il vero rimedio è il grounding sulle fonti più verifiche e un'eval",
           "Usare una temperature più alta così esplora di più",
-          "Fare fine-tuning sulla parola \"verità\""
+          "Fare fine-tuning su risposte HR perché memorizzi ogni policy"
         ],
         "why": "L'allucinazione nasce dalla predizione del token successivo senza i fatti. Le istruzioni aiutano marginalmente; fornire la fonte e verificare l'output fa il grosso del lavoro."
       },
       {
         "q": "Quale segnale può aiutare a individuare un numero probabilmente inventato?",
         "options": [
-          "La risposta è lunga",
+          "La risposta è più lunga del passaggio della fonte",
           "Una log probability bassa sul token del numero",
-          "La risposta usa un linguaggio formale",
+          "La risposta dà il numero con tono sicuro",
           "Una temperature alta nei log della settimana scorsa"
         ],
         "why": "Logprob basse significano che il modello stava scegliendo tra molte opzioni simili, segno classico di un'ipotesi."

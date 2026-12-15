@@ -1713,7 +1713,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Una respuesta fluida, segura y equivocada",
         "text": [
           "Una empresa hace un piloto de un chatbot de RR. HH. Un empleado pregunta cuántos días de vacaciones tiene la oficina de Lisboa. El bot responde al instante: \"En Lisboa tienen 25 días, según la ley portuguesa.\"",
-          "La política real es 23 días más el cumpleaños libre. Nada en la respuesta indica duda. El cliente te pregunta: \"¿Por qué mintió?\""
+          "La política real es 23 días más el cumpleaños libre. Fluida, segura y falsa: una <b>alucinación</b>. El cliente te pregunta: \"¿Por qué mintió?\""
         ],
         "takeaway": "Alucinación: texto fluido que no es cierto ni está respaldado por una fuente.",
         "flows": [
@@ -1723,7 +1723,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Está prediciendo, no consultando",
         "text": [
-          "El modelo no tiene una base de datos de hechos ni conoce esta empresa. Después de \"En Lisboa tienen\", debe producir <em>algún</em> token, y el siguiente token más plausible es un número.",
+          "El modelo no tiene una base de datos de hechos ni conoce esta empresa. Después de \"En Lisboa tienen\", debe producir <em>algún</em> token, y el <b>siguiente token más plausible</b> es un número.",
           "Aprendió de millones de páginas web que mencionan días de vacaciones: el mínimo legal de Portugal, beneficios de otras empresas, posts de blogs. Eso es lo que da forma a sus probabilidades."
         ],
         "takeaway": "Un LLM produce la continuación probable, no la verificada.",
@@ -1735,7 +1735,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Probabilidades planas, y elige de todos modos",
         "text": [
           "La distribución es plana: ningún número destaca. El sampler igual tiene que elegir, y esta vez gana \"25\".",
-          "No hay un token integrado de \"no sé\" que se active cuando las probabilidades son planas. La log probability del token elegido (cerca de 24%) revelaría la duda, pero el usuario solo ve el texto."
+          "No hay un token integrado de \"no sé\" que se active cuando las probabilidades son planas. La <b>log probability</b> del token elegido (cerca de 24%) revelaría la duda, pero el usuario solo ve el texto."
         ],
         "takeaway": "En la salida, los tokens de baja confianza se ven igual que los de alta confianza.",
         "subs": {
@@ -1755,7 +1755,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Y luego crece como bola de nieve",
         "text": [
-          "Cada token nuevo se predice a partir del texto anterior, incluida su propia suposición. Tras decir \"25 días\", la continuación más fluida es una justificación: \"según la ley portuguesa\".",
+          "Cada token nuevo se predice a partir del texto anterior, incluida <b>su propia suposición</b>. Tras decir \"25 días\", la continuación más fluida es una justificación: \"según la ley portuguesa\".",
           "El modelo no puede volver atrás y corregir. Un token dudoso se convierte en un párrafo seguro con una razón inventada."
         ],
         "takeaway": "Las suposiciones tempranas se vuelven \"hechos\" sobre los que se construye el resto.",
@@ -1771,7 +1771,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Solución 1: dale la fuente",
         "text": [
           "Con RAG, el texto de la política de RR. HH. se pone en el prompt antes de la pregunta. Ahora la continuación \"23\" no es una suposición; se copia del contexto.",
-          "Las probabilidades se concentran en una respuesta: \"23\" con 96%. El grounding (anclar en fuentes) es la palanca más grande contra la alucinación."
+          "Las probabilidades se concentran en una respuesta: \"23\" con 96%. El <b>grounding</b> (anclar en fuentes) es la palanca más grande contra la alucinación."
         ],
         "subs": {
           "probs": "23: 96% · 25: 2% · 22: 1%",
@@ -1793,7 +1793,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Soluciones 2 y 3: permiso para abstenerse, y una verificación",
         "text": [
           "Indica al modelo que responda solo con las fuentes dadas y que, si no, diga \"No estoy seguro, consulta con RR. HH.\". Mantén la temperature baja. Luego verifica: exige una cita y marca las respuestas cuyos tokens clave tuvieron baja log probability.",
-          "Mídelo. En 200 preguntas reales de RR. HH., la tasa de alucinación bajó de 14% a 2%. Ese número, no una promesa, es lo que le muestras al cliente."
+          "Mídelo. En 200 preguntas reales de RR. HH., la <b>tasa de alucinación</b> bajó de 14% a 2%. Ese número, no una promesa, es lo que le muestras al cliente."
         ],
         "takeaway": "Ancla en fuentes, permite el \"no sé\", verifica y mide la tasa.",
         "metrics": [
@@ -1819,19 +1819,19 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "El cliente dice: \"Solo pon en el prompt que no alucine.\" ¿Cuál es la mejor respuesta?",
         "options": [
-          "Eso lo resuelve por completo",
+          "De acuerdo: una regla clara en el system prompt lo elimina",
           "Ayuda un poco; la solución real es anclar en fuentes más verificaciones y un eval",
           "Usar una temperature más alta para que explore más",
-          "Hacer fine-tuning con la palabra \"verdad\""
+          "Hacer fine-tuning con respuestas de RR. HH. para que memorice cada política"
         ],
         "why": "La alucinación viene de predecir el siguiente token sin los datos. Las instrucciones ayudan al margen; dar la fuente y verificar la salida hacen el trabajo pesado."
       },
       {
         "q": "¿Qué señal puede ayudar a detectar un número probablemente alucinado?",
         "options": [
-          "La respuesta es larga",
+          "La respuesta es más larga que el pasaje fuente",
           "Una log probability baja en el token del número",
-          "La respuesta usa lenguaje formal",
+          "La respuesta da el número con un tono seguro",
           "Una temperature alta en los logs de la semana pasada"
         ],
         "why": "Logprobs bajos significan que el modelo eligió entre muchas opciones similares, una señal clásica de una suposición."

@@ -1713,7 +1713,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Een vloeiend, zelfverzekerd, fout antwoord",
         "text": [
           "Een bedrijf test een HR-chatbot. Een medewerker vraagt hoeveel vakantiedagen het kantoor in Lissabon krijgt. De bot antwoordt meteen: \"Medewerkers in Lissabon krijgen 25 dagen, conform de Portugese wet.\"",
-          "Het echte beleid is 23 dagen plus een vrije verjaardag. Niets in het antwoord wijst op twijfel. De klant vraagt je: \"Waarom loog hij?\""
+          "Het echte beleid is 23 dagen plus een vrije verjaardag. Vloeiend, zelfverzekerd, fout: een <b>hallucinatie</b>. De klant vraagt je: \"Waarom loog hij?\""
         ],
         "takeaway": "Hallucinatie: vloeiende tekst die niet klopt en niet op een bron is gebaseerd.",
         "flows": [
@@ -1723,7 +1723,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Het voorspelt, het zoekt niet op",
         "text": [
-          "Het model heeft geen database met feiten en weet niets van dit bedrijf. Na \"Lissabon krijgt\" moet het <em>een</em> token uitspugen, en het meest plausibele volgende token is een getal.",
+          "Het model heeft geen database met feiten en weet niets van dit bedrijf. Na \"Lissabon krijgt\" moet het <em>een</em> token uitspugen, en het <b>meest plausibele volgende token</b> is een getal.",
           "Het leerde van miljoenen webpagina's over vakantiedagen: het Portugese wettelijk minimum, extraatjes bij andere bedrijven, blogposts. Dat bepaalt zijn kansen."
         ],
         "takeaway": "Een LLM produceert het waarschijnlijke vervolg, niet het geverifieerde.",
@@ -1735,7 +1735,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Vlakke kansen, en toch een keuze",
         "text": [
           "De verdeling is vlak: geen enkel getal springt eruit. De sampler moet toch kiezen, en deze keer wint \"25\".",
-          "Er is geen ingebouwd \"ik weet het niet\"-token dat afgaat als de kansen vlak zijn. De log probability van het gekozen token (zo'n 24%) zou de twijfel verraden, maar de gebruiker ziet alleen de tekst."
+          "Er is geen ingebouwd \"ik weet het niet\"-token dat afgaat als de kansen vlak zijn. De <b>log probability</b> van het gekozen token (zo'n 24%) zou de twijfel verraden, maar de gebruiker ziet alleen de tekst."
         ],
         "takeaway": "Tokens met lage zekerheid zien er in de output precies zo uit als tokens met hoge zekerheid.",
         "subs": {
@@ -1755,7 +1755,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Daarna rolt de sneeuwbal",
         "text": [
-          "Elk nieuw token wordt voorspeld op basis van de tekst ervoor, inclusief zijn eigen gok. Na \"25 dagen\" is het vloeiendste vervolg een rechtvaardiging: \"conform de Portugese wet\".",
+          "Elk nieuw token wordt voorspeld op basis van de tekst ervoor, inclusief <b>zijn eigen gok</b>. Na \"25 dagen\" is het vloeiendste vervolg een rechtvaardiging: \"conform de Portugese wet\".",
           "Het model kan niet terug om te corrigeren. Eén wankel token wordt een zelfverzekerde alinea met een verzonnen reden."
         ],
         "takeaway": "Vroege gokken worden \"feiten\" waarop de rest van het antwoord voortbouwt.",
@@ -1771,7 +1771,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Oplossing 1: geef het de bron",
         "text": [
           "Met RAG staat de tekst van het HR-beleid vóór de vraag in de prompt. Nu is het vervolg \"23\" geen gok; het is gekopieerd uit de context.",
-          "De kansen klappen in tot één antwoord: \"23\" met 96%. Grounding is de allergrootste hefboom tegen hallucinatie."
+          "De kansen klappen in tot één antwoord: \"23\" met 96%. <b>Grounding</b> is de allergrootste hefboom tegen hallucinatie."
         ],
         "subs": {
           "probs": "23: 96% · 25: 2% · 22: 1%",
@@ -1793,7 +1793,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Oplossing 2 en 3: toestemming om te passen, en een check",
         "text": [
           "Zeg tegen het model dat het alleen uit de aangeleverde bronnen mag antwoorden en anders \"Ik weet het niet zeker, vraag het HR\" moet zeggen. Houd de temperature laag. Verifieer daarna: eis een bronvermelding en markeer antwoorden waarvan de belangrijkste tokens een lage log probability hadden.",
-          "Meet het. Op 200 echte HR-vragen daalde het hallucinatiepercentage van 14% naar 2%. Dat getal, geen belofte, laat je de klant zien."
+          "Meet het. Op 200 echte HR-vragen daalde het <b>hallucinatiepercentage</b> van 14% naar 2%. Dat getal, geen belofte, laat je de klant zien."
         ],
         "takeaway": "Ground, sta \"ik weet het niet\" toe, verifieer en meet het percentage.",
         "metrics": [
@@ -1819,19 +1819,19 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "De klant zegt: \"Zet in de prompt gewoon dat het model niet mag hallucineren.\" Wat is het beste antwoord?",
         "options": [
-          "Dat lost het volledig op",
+          "Klopt: een duidelijke regel in de system prompt haalt het weg",
           "Het helpt een beetje; de echte oplossing is grounding in bronnen plus checks en een eval",
           "Gebruik een hogere temperature zodat het meer verkent",
-          "Fine-tune het op het woord \"waarheid\""
+          "Fine-tunen op HR-antwoorden zodat het elk beleid uit het hoofd kent"
         ],
         "why": "Hallucinatie komt voort uit next-token prediction zonder de feiten. Instructies helpen in de marge; de bron aanleveren en de output verifiëren doet het zware werk."
       },
       {
         "q": "Welk signaal kan helpen een waarschijnlijk gehallucineerd getal te herkennen?",
         "options": [
-          "Het antwoord is lang",
+          "Het antwoord is langer dan de bronpassage",
           "Een lage log probability op het getaltoken",
-          "Het antwoord gebruikt formele taal",
+          "Het antwoord noemt het getal op een zelfverzekerde toon",
           "Een hoge temperature-instelling in de logs van vorige week"
         ],
         "why": "Lage logprobs betekenen dat het model koos tussen veel vergelijkbare opties, een klassiek teken van een gok."

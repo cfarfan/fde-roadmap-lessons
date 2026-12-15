@@ -1713,7 +1713,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Một câu trả lời trôi chảy, tự tin, và sai",
         "text": [
           "Một công ty thử nghiệm chatbot HR. Một nhân viên hỏi văn phòng Lisbon có bao nhiêu ngày phép. Bot trả lời ngay lập tức: \"Nhân viên Lisbon có 25 ngày, theo luật Bồ Đào Nha.\"",
-          "Chính sách thật là 23 ngày cộng một ngày nghỉ sinh nhật. Không có gì trong câu trả lời cho thấy sự nghi ngờ. Khách hàng hỏi bạn: \"Vì sao nó nói dối?\""
+          "Chính sách thật là 23 ngày cộng một ngày nghỉ sinh nhật. Trôi chảy, tự tin và sai: một <b>hallucination</b>. Khách hàng hỏi bạn: \"Vì sao nó nói dối?\""
         ],
         "takeaway": "Hallucination: văn bản trôi chảy nhưng không đúng và không dựa trên nguồn nào.",
         "flows": [
@@ -1723,7 +1723,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Nó đang dự đoán, không phải tra cứu",
         "text": [
-          "Model không có cơ sở dữ liệu dữ kiện và không biết gì về công ty này. Sau \"Nhân viên Lisbon có\", nó phải xuất ra <em>một</em> token nào đó, và token tiếp theo hợp lý nhất là một con số.",
+          "Model không có cơ sở dữ liệu dữ kiện và không biết gì về công ty này. Sau \"Nhân viên Lisbon có\", nó phải xuất ra <em>một</em> token nào đó, và <b>token tiếp theo hợp lý nhất</b> là một con số.",
           "Nó học từ hàng triệu trang web nhắc đến ngày phép: mức tối thiểu theo luật Bồ Đào Nha, phúc lợi của các công ty khác, bài blog. Đó là những gì định hình xác suất của nó."
         ],
         "takeaway": "LLM tạo ra phần tiếp theo có khả năng nhất, không phải phần đã được kiểm chứng.",
@@ -1735,7 +1735,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Xác suất phẳng, nhưng vẫn phải chọn",
         "text": [
           "Phân phối phẳng: không con số nào nổi bật. Sampler vẫn phải chọn, và lần này \"25\" thắng.",
-          "Không có sẵn token \"tôi không biết\" nào bật lên khi xác suất phẳng. Log probability của token được chọn (khoảng 24%) có thể cho thấy sự nghi ngờ, nhưng người dùng chỉ thấy văn bản."
+          "Không có sẵn token \"tôi không biết\" nào bật lên khi xác suất phẳng. <b>Log probability</b> của token được chọn (khoảng 24%) có thể cho thấy sự nghi ngờ, nhưng người dùng chỉ thấy văn bản."
         ],
         "takeaway": "Token độ tin cậy thấp trông y hệt token độ tin cậy cao trong đầu ra.",
         "subs": {
@@ -1755,7 +1755,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Rồi nó lăn thành quả cầu tuyết",
         "text": [
-          "Mỗi token mới được dự đoán từ văn bản phía trước, kể cả phỏng đoán của chính nó. Đã nói \"25 ngày\", phần tiếp theo trôi chảy nhất là một lời biện minh: \"theo luật Bồ Đào Nha\".",
+          "Mỗi token mới được dự đoán từ văn bản phía trước, kể cả <b>phỏng đoán của chính nó</b>. Đã nói \"25 ngày\", phần tiếp theo trôi chảy nhất là một lời biện minh: \"theo luật Bồ Đào Nha\".",
           "Model không thể quay lại sửa. Một token lung lay biến thành cả đoạn văn tự tin với một lý do bịa đặt."
         ],
         "takeaway": "Phỏng đoán ban đầu trở thành \"dữ kiện\" mà phần còn lại của câu trả lời dựa vào.",
@@ -1771,7 +1771,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Cách 1: đưa cho nó nguồn",
         "text": [
           "Với RAG, văn bản chính sách HR được đặt vào prompt trước câu hỏi. Giờ phần tiếp theo \"23\" không phải phỏng đoán; nó được chép từ context.",
-          "Xác suất dồn hết về một đáp án: \"23\" ở mức 96%. Grounding là đòn bẩy lớn nhất để chống hallucination."
+          "Xác suất dồn hết về một đáp án: \"23\" ở mức 96%. <b>Grounding</b> là đòn bẩy lớn nhất để chống hallucination."
         ],
         "subs": {
           "probs": "23: 96% · 25: 2% · 22: 1%",
@@ -1793,7 +1793,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Cách 2 và 3: cho phép từ chối, và kiểm tra",
         "text": [
           "Yêu cầu model chỉ trả lời từ các nguồn được cung cấp và nói \"Tôi không chắc, hãy hỏi HR\" trong trường hợp khác. Giữ temperature thấp. Sau đó xác minh: bắt buộc trích dẫn và gắn cờ những câu trả lời có token then chốt với log probability thấp.",
-          "Hãy đo lường. Trên 200 câu hỏi HR thật, tỷ lệ hallucination giảm từ 14% xuống 2%. Con số đó, chứ không phải lời hứa, là thứ bạn đưa cho khách hàng xem."
+          "Hãy đo lường. Trên 200 câu hỏi HR thật, <b>tỷ lệ hallucination</b> giảm từ 14% xuống 2%. Con số đó, chứ không phải lời hứa, là thứ bạn đưa cho khách hàng xem."
         ],
         "takeaway": "Grounding, cho phép nói \"tôi không biết\", xác minh, và đo tỷ lệ.",
         "metrics": [
@@ -1819,19 +1819,19 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Khách hàng nói: \"Cứ ghi trong prompt là đừng hallucinate.\" Câu trả lời tốt nhất là gì?",
         "options": [
-          "Như vậy là giải quyết triệt để",
+          "Đồng ý: một quy tắc rõ ràng trong system prompt sẽ loại bỏ nó",
           "Nó giúp một chút; cách sửa thật là grounding vào nguồn cộng với kiểm tra và eval",
           "Dùng temperature cao hơn để nó khám phá nhiều hơn",
-          "Fine-tune nó trên từ \"sự thật\""
+          "Fine-tune trên câu trả lời HR để nó thuộc lòng mọi chính sách"
         ],
         "why": "Hallucination đến từ việc dự đoán token tiếp theo khi không có dữ kiện. Chỉ dẫn giúp được phần nào; cung cấp nguồn và xác minh đầu ra mới là phần việc chính."
       },
       {
         "q": "Tín hiệu nào giúp phát hiện một con số có khả năng bị hallucinate?",
         "options": [
-          "Câu trả lời dài",
+          "Câu trả lời dài hơn đoạn nguồn",
           "Log probability thấp ở token con số",
-          "Câu trả lời dùng ngôn ngữ trang trọng",
+          "Câu trả lời nêu con số với giọng chắc chắn",
           "Thiết lập temperature cao trong log tuần trước"
         ],
         "why": "Logprob thấp nghĩa là model đang chọn giữa nhiều lựa chọn tương tự nhau, dấu hiệu kinh điển của một phỏng đoán."

@@ -1713,7 +1713,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Jawaban yang lancar, yakin, dan salah",
         "text": [
           "Sebuah perusahaan mengujicobakan chatbot HR. Seorang karyawan bertanya berapa hari cuti di kantor Lisbon. Bot langsung menjawab: \"Staf Lisbon mendapat 25 hari, sesuai hukum Portugal.\"",
-          "Kebijakan sebenarnya adalah 23 hari ditambah libur di hari ulang tahun. Tidak ada tanda keraguan dalam balasannya. Pelanggan bertanya kepadamu: \"Kenapa ia berbohong?\""
+          "Kebijakan sebenarnya adalah 23 hari ditambah libur di hari ulang tahun. Lancar, yakin, dan salah: sebuah <b>halusinasi</b>. Pelanggan bertanya kepadamu: \"Kenapa ia berbohong?\""
         ],
         "takeaway": "Halusinasi: teks lancar yang tidak benar dan tidak berlandaskan sumber.",
         "flows": [
@@ -1723,7 +1723,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ia memprediksi, bukan mencari",
         "text": [
-          "Model tidak punya database fakta dan tidak tahu apa pun tentang perusahaan ini. Setelah \"Staf Lisbon mendapat\", ia harus mengeluarkan <em>suatu</em> token, dan token berikutnya yang paling masuk akal adalah sebuah angka.",
+          "Model tidak punya database fakta dan tidak tahu apa pun tentang perusahaan ini. Setelah \"Staf Lisbon mendapat\", ia harus mengeluarkan <em>suatu</em> token, dan <b>token berikutnya yang paling masuk akal</b> adalah sebuah angka.",
           "Ia belajar dari jutaan halaman web yang menyebut hari cuti: batas minimum hukum Portugal, tunjangan perusahaan lain, postingan blog. Itulah yang membentuk peluangnya."
         ],
         "takeaway": "LLM menghasilkan lanjutan yang paling mungkin, bukan yang sudah diverifikasi.",
@@ -1735,7 +1735,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Peluang datar, tetap saja dipilih",
         "text": [
           "Distribusinya datar: tidak ada angka yang menonjol. Sampler tetap harus memilih, dan kali ini \"25\" yang menang.",
-          "Tidak ada token \"saya tidak tahu\" bawaan yang muncul saat peluangnya datar. Log probability token yang dipilih (sekitar 24%) sebenarnya menunjukkan keraguan itu, tapi pengguna hanya melihat teksnya."
+          "Tidak ada token \"saya tidak tahu\" bawaan yang muncul saat peluangnya datar. <b>Log probability</b> token yang dipilih (sekitar 24%) sebenarnya menunjukkan keraguan itu, tapi pengguna hanya melihat teksnya."
         ],
         "takeaway": "Di output, token yang ragu terlihat persis sama dengan token yang yakin.",
         "subs": {
@@ -1755,7 +1755,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Lalu ia menggelinding seperti bola salju",
         "text": [
-          "Setiap token baru diprediksi dari teks sebelumnya, termasuk tebakannya sendiri. Setelah mengatakan \"25 hari\", lanjutan yang paling lancar adalah sebuah pembenaran: \"sesuai hukum Portugal\".",
+          "Setiap token baru diprediksi dari teks sebelumnya, termasuk <b>tebakannya sendiri</b>. Setelah mengatakan \"25 hari\", lanjutan yang paling lancar adalah sebuah pembenaran: \"sesuai hukum Portugal\".",
           "Model tidak bisa kembali dan merevisi. Satu token yang goyah berubah menjadi paragraf yang meyakinkan dengan alasan karangan."
         ],
         "takeaway": "Tebakan awal menjadi \"fakta\" yang menjadi fondasi sisa jawaban.",
@@ -1771,7 +1771,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Perbaikan 1: berikan sumbernya",
         "text": [
           "Dengan RAG, teks kebijakan HR ditaruh di prompt sebelum pertanyaan. Kini lanjutan \"23\" bukan tebakan; ia disalin dari konteks.",
-          "Peluangnya mengerucut ke satu jawaban: \"23\" dengan 96%. Grounding adalah tuas terbesar melawan halusinasi."
+          "Peluangnya mengerucut ke satu jawaban: \"23\" dengan 96%. <b>Grounding</b> adalah tuas terbesar melawan halusinasi."
         ],
         "subs": {
           "probs": "23: 96% · 25: 2% · 22: 1%",
@@ -1793,7 +1793,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Perbaikan 2 dan 3: izin untuk tidak menjawab, dan pengecekan",
         "text": [
           "Minta model hanya menjawab dari sumber yang diberikan dan mengatakan \"Saya kurang yakin, silakan tanya HR\" jika tidak ada. Jaga temperature tetap rendah. Lalu verifikasi: wajibkan kutipan dan tandai jawaban yang token kuncinya ber-log probability rendah.",
-          "Ukur hasilnya. Pada 200 pertanyaan HR nyata, tingkat halusinasi turun dari 14% ke 2%. Angka itulah, bukan janji, yang kamu tunjukkan kepada pelanggan."
+          "Ukur hasilnya. Pada 200 pertanyaan HR nyata, <b>tingkat halusinasi</b> turun dari 14% ke 2%. Angka itulah, bukan janji, yang kamu tunjukkan kepada pelanggan."
         ],
         "takeaway": "Grounding, izinkan \"saya tidak tahu\", verifikasi, dan ukur tingkatnya.",
         "metrics": [
@@ -1819,19 +1819,19 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Pelanggan berkata: \"Tulis saja di prompt agar model tidak berhalusinasi.\" Apa tanggapan terbaik?",
         "options": [
-          "Itu menyelesaikannya sepenuhnya",
+          "Setuju: aturan yang jelas di system prompt menghilangkannya",
           "Itu sedikit membantu; solusi sebenarnya adalah grounding pada sumber plus pengecekan dan eval",
           "Pakai temperature lebih tinggi agar ia lebih banyak bereksplorasi",
-          "Fine-tune dengan kata \"kebenaran\""
+          "Fine-tune dengan jawaban HR agar ia menghafal setiap kebijakan"
         ],
         "why": "Halusinasi berasal dari prediksi token berikutnya tanpa fakta. Instruksi sedikit membantu; menyediakan sumber dan memverifikasi output-lah yang paling berperan."
       },
       {
         "q": "Sinyal apa yang bisa membantu mendeteksi angka yang kemungkinan hasil halusinasi?",
         "options": [
-          "Jawabannya panjang",
+          "Jawabannya lebih panjang dari bagian sumber",
           "Log probability rendah pada token angka itu",
-          "Jawabannya memakai bahasa formal",
+          "Jawaban menyebut angkanya dengan nada yakin",
           "Pengaturan temperature tinggi di log minggu lalu"
         ],
         "why": "Logprob rendah berarti model memilih di antara banyak opsi yang mirip, tanda klasik sebuah tebakan."

@@ -1713,7 +1713,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Eine flüssige, selbstsichere, falsche Antwort",
         "text": [
           "Ein Unternehmen testet einen HR-Chatbot. Eine Mitarbeiterin fragt, wie viele Urlaubstage das Büro in Lissabon hat. Der Bot antwortet sofort: „In Lissabon gibt es 25 Tage, gemäß portugiesischem Recht.“",
-          "Die echte Regelung sind 23 Tage plus ein freier Geburtstag. Nichts in der Antwort deutet auf Zweifel hin. Der Kunde fragt dich: „Warum hat es gelogen?“"
+          "Die echte Regelung sind 23 Tage plus ein freier Geburtstag. Flüssig, selbstsicher, falsch: eine <b>Halluzination</b>. Der Kunde fragt dich: „Warum hat es gelogen?“"
         ],
         "takeaway": "Halluzination: flüssiger Text, der nicht stimmt und sich auf keine Quelle stützt.",
         "flows": [
@@ -1723,7 +1723,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Es sagt vorher, es schlägt nicht nach",
         "text": [
-          "Das Modell hat keine Faktendatenbank und kein Wissen über dieses Unternehmen. Nach „In Lissabon gibt es“ muss es <em>irgendein</em> Token ausgeben, und das plausibelste nächste Token ist eine Zahl.",
+          "Das Modell hat keine Faktendatenbank und kein Wissen über dieses Unternehmen. Nach „In Lissabon gibt es“ muss es <em>irgendein</em> Token ausgeben, und das <b>plausibelste nächste Token</b> ist eine Zahl.",
           "Es hat aus Millionen Webseiten gelernt, die Urlaubstage erwähnen: das gesetzliche Minimum in Portugal, Extras anderer Firmen, Blogposts. Das prägt seine Chancen."
         ],
         "takeaway": "Ein LLM erzeugt die wahrscheinliche Fortsetzung, nicht die geprüfte.",
@@ -1735,7 +1735,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Flache Chancen, und trotzdem eine Wahl",
         "text": [
           "Die Verteilung ist flach: Keine Zahl sticht heraus. Der Sampler muss trotzdem wählen, und diesmal gewinnt „25“.",
-          "Es gibt kein eingebautes „Ich weiß es nicht“-Token, das bei flachen Chancen feuert. Die Log-Wahrscheinlichkeit des gewählten Tokens (etwa 24%) würde den Zweifel verraten, aber der Nutzer sieht nur den Text."
+          "Es gibt kein eingebautes „Ich weiß es nicht“-Token, das bei flachen Chancen feuert. Die <b>Log-Wahrscheinlichkeit</b> des gewählten Tokens (etwa 24%) würde den Zweifel verraten, aber der Nutzer sieht nur den Text."
         ],
         "takeaway": "Unsichere Tokens sehen in der Ausgabe genauso aus wie sichere.",
         "subs": {
@@ -1755,7 +1755,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Dann rollt die Lawine",
         "text": [
-          "Jedes neue Token wird aus dem vorherigen Text vorhergesagt, einschließlich der eigenen Vermutung. Nachdem es „25 Tage“ gesagt hat, ist die flüssigste Fortsetzung eine Begründung: „gemäß portugiesischem Recht“.",
+          "Jedes neue Token wird aus dem vorherigen Text vorhergesagt, einschließlich der <b>eigenen Vermutung</b>. Nachdem es „25 Tage“ gesagt hat, ist die flüssigste Fortsetzung eine Begründung: „gemäß portugiesischem Recht“.",
           "Das Modell kann nicht zurückgehen und korrigieren. Aus einem wackligen Token wird ein selbstsicherer Absatz mit einer erfundenen Begründung."
         ],
         "takeaway": "Frühe Vermutungen werden zu „Fakten“, auf denen der Rest der Antwort aufbaut.",
@@ -1771,7 +1771,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Gegenmittel 1: Gib ihm die Quelle",
         "text": [
           "Mit RAG steht der Text der HR-Richtlinie vor der Frage im Prompt. Jetzt ist die Fortsetzung „23“ keine Vermutung mehr; sie wird aus dem Kontext kopiert.",
-          "Die Chancen konzentrieren sich auf eine Antwort: „23“ mit 96%. Grounding ist der größte einzelne Hebel gegen Halluzination."
+          "Die Chancen konzentrieren sich auf eine Antwort: „23“ mit 96%. <b>Grounding</b> ist der größte einzelne Hebel gegen Halluzination."
         ],
         "subs": {
           "probs": "23: 96% · 25: 2% · 22: 1%",
@@ -1793,7 +1793,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Gegenmittel 2 und 3: Erlaubnis zum Passen und eine Prüfung",
         "text": [
           "Weise das Modell an, nur aus den bereitgestellten Quellen zu antworten und sonst „Ich bin nicht sicher, bitte frag die HR“ zu sagen. Halte die Temperature niedrig. Dann prüfe: Verlange ein Zitat und markiere Antworten, deren Schlüssel-Tokens eine niedrige Log-Wahrscheinlichkeit hatten.",
-          "Miss es. Bei 200 echten HR-Fragen sank die Halluzinationsrate von 14% auf 2%. Diese Zahl, kein Versprechen, zeigst du dem Kunden."
+          "Miss es. Bei 200 echten HR-Fragen sank die <b>Halluzinationsrate</b> von 14% auf 2%. Diese Zahl, kein Versprechen, zeigst du dem Kunden."
         ],
         "takeaway": "Grounding, „Ich weiß es nicht“ erlauben, prüfen und die Rate messen.",
         "metrics": [
@@ -1819,19 +1819,19 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Der Kunde sagt: „Schreib doch einfach in den Prompt, dass das Modell nicht halluzinieren soll.“ Was ist die beste Antwort?",
         "options": [
-          "Das löst es vollständig",
+          "Stimmt: Eine klare Regel im System-Prompt beseitigt es",
           "Es hilft ein wenig; die echte Lösung ist Grounding in Quellen plus Prüfungen und ein Eval",
           "Eine höhere Temperature nutzen, damit es mehr erkundet",
-          "Es auf das Wort „Wahrheit“ fine-tunen"
+          "Es auf HR-Antworten fine-tunen, damit es jede Richtlinie auswendig kann"
         ],
         "why": "Halluzination entsteht durch Next-Token-Vorhersage ohne die Fakten. Anweisungen helfen am Rand; die Quelle mitzuliefern und die Ausgabe zu prüfen leistet die Hauptarbeit."
       },
       {
         "q": "Welches Signal kann helfen, eine wahrscheinlich halluzinierte Zahl zu erkennen?",
         "options": [
-          "Die Antwort ist lang",
+          "Die Antwort ist länger als die Quellpassage",
           "Eine niedrige Log-Wahrscheinlichkeit beim Zahlen-Token",
-          "Die Antwort verwendet förmliche Sprache",
+          "Die Antwort nennt die Zahl in selbstsicherem Ton",
           "Eine hohe Temperature-Einstellung in den Logs von letzter Woche"
         ],
         "why": "Niedrige Logprobs bedeuten, dass das Modell zwischen vielen ähnlichen Optionen gewählt hat, ein klassisches Zeichen für eine Vermutung."

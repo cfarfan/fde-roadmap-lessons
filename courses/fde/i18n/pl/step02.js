@@ -1713,7 +1713,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Płynna, pewna siebie, błędna odpowiedź",
         "text": [
           "Firma pilotuje chatbota HR. Pracownik pyta, ile dni urlopu przysługuje w biurze w Lizbonie. Bot odpowiada natychmiast: „W Lizbonie przysługuje 25 dni, zgodnie z portugalskim prawem”.",
-          "Prawdziwy regulamin to 23 dni plus wolne w urodziny. Nic w odpowiedzi nie zdradza wątpliwości. Klient pyta cię: „Dlaczego skłamał?”."
+          "Prawdziwy regulamin to 23 dni plus wolne w urodziny. Płynnie, pewnie i błędnie: to <b>halucynacja</b>. Klient pyta cię: „Dlaczego skłamał?”."
         ],
         "takeaway": "Halucynacja: płynny tekst, który nie jest prawdziwy i nie opiera się na źródle.",
         "flows": [
@@ -1723,7 +1723,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "On przewiduje, a nie sprawdza",
         "text": [
-          "Model nie ma bazy faktów ani wiedzy o tej firmie. Po „W Lizbonie przysługuje” musi wypisać <em>jakiś</em> token, a najbardziej prawdopodobny następny token to liczba.",
+          "Model nie ma bazy faktów ani wiedzy o tej firmie. Po „W Lizbonie przysługuje” musi wypisać <em>jakiś</em> token, a <b>najbardziej prawdopodobny następny token</b> to liczba.",
           "Uczył się z milionów stron internetowych wspominających dni urlopu: ustawowego minimum w Portugalii, benefitów innych firm, wpisów na blogach. To one kształtują jego szanse."
         ],
         "takeaway": "LLM produkuje prawdopodobną kontynuację, a nie zweryfikowaną.",
@@ -1735,7 +1735,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Płaskie szanse, a i tak wybór",
         "text": [
           "Rozkład jest płaski: żadna liczba się nie wyróżnia. Sampler i tak musi wybrać, i tym razem wygrywa „25”.",
-          "Nie ma wbudowanego tokenu „nie wiem”, który odpala się przy płaskich szansach. Log probability wybranego tokenu (około 24%) zdradziłaby wątpliwość, ale użytkownik widzi tylko tekst."
+          "Nie ma wbudowanego tokenu „nie wiem”, który odpala się przy płaskich szansach. <b>Log probability</b> wybranego tokenu (około 24%) zdradziłaby wątpliwość, ale użytkownik widzi tylko tekst."
         ],
         "takeaway": "Tokeny o niskiej pewności wyglądają w odpowiedzi dokładnie jak te o wysokiej.",
         "subs": {
@@ -1755,7 +1755,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "A potem toczy się kula śnieżna",
         "text": [
-          "Każdy nowy token jest przewidywany z poprzedzającego tekstu, łącznie z własnym zgadywaniem. Skoro powiedział „25 dni”, najpłynniejszą kontynuacją jest uzasadnienie: „zgodnie z portugalskim prawem”.",
+          "Każdy nowy token jest przewidywany z poprzedzającego tekstu, łącznie z <b>własnym zgadywaniem</b>. Skoro powiedział „25 dni”, najpłynniejszą kontynuacją jest uzasadnienie: „zgodnie z portugalskim prawem”.",
           "Model nie może się cofnąć i poprawić. Jeden chwiejny token zamienia się w pewny siebie akapit z wymyślonym powodem."
         ],
         "takeaway": "Wczesne zgadywania stają się „faktami”, na których opiera się reszta odpowiedzi.",
@@ -1771,7 +1771,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Poprawka 1: daj mu źródło",
         "text": [
           "Z RAG tekst regulaminu HR trafia do promptu przed pytaniem. Teraz kontynuacja „23” nie jest zgadywaniem; jest skopiowana z kontekstu.",
-          "Szanse zapadają się na jednej odpowiedzi: „23” z 96%. Grounding to największa pojedyncza dźwignia przeciw halucynacjom."
+          "Szanse zapadają się na jednej odpowiedzi: „23” z 96%. <b>Grounding</b> to największa pojedyncza dźwignia przeciw halucynacjom."
         ],
         "subs": {
           "probs": "23: 96% · 25: 2% · 22: 1%",
@@ -1793,7 +1793,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Poprawki 2 i 3: zgoda na odmowę i kontrola",
         "text": [
           "Powiedz modelowi, żeby odpowiadał tylko na podstawie dostarczonych źródeł, a w przeciwnym razie mówił „Nie jestem pewien, zapytaj HR”. Trzymaj niską temperature. Potem weryfikuj: wymagaj cytatu i flaguj odpowiedzi, których kluczowe tokeny miały niską log probability.",
-          "Zmierz to. Na 200 prawdziwych pytaniach do HR odsetek halucynacji spadł z 14% do 2%. To ta liczba, a nie obietnica, jest tym, co pokazujesz klientowi."
+          "Zmierz to. Na 200 prawdziwych pytaniach do HR <b>odsetek halucynacji</b> spadł z 14% do 2%. To ta liczba, a nie obietnica, jest tym, co pokazujesz klientowi."
         ],
         "takeaway": "Daj źródło, pozwól na „nie wiem”, weryfikuj i mierz odsetek.",
         "metrics": [
@@ -1819,19 +1819,19 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Klient mówi: „Po prostu napisz w prompcie, żeby model nie halucynował”. Jaka jest najlepsza odpowiedź?",
         "options": [
-          "To całkowicie rozwiązuje problem",
+          "Zgoda: jasna reguła w system prompcie to usuwa",
           "Trochę pomaga; prawdziwe rozwiązanie to grounding w źródłach plus kontrole i eval",
           "Użyj wyższej temperature, żeby więcej eksplorował",
-          "Zrób fine-tuning na słowie „prawda”"
+          "Zrobić fine-tuning na odpowiedziach HR, by zapamiętał każdą politykę"
         ],
         "why": "Halucynacja bierze się z przewidywania następnego tokenu bez faktów. Instrukcje pomagają na marginesie; dostarczenie źródła i weryfikacja wyniku robią główną robotę."
       },
       {
         "q": "Który sygnał może pomóc wykryć prawdopodobnie zhalucynowaną liczbę?",
         "options": [
-          "Odpowiedź jest długa",
+          "Odpowiedź jest dłuższa niż fragment źródła",
           "Niska log probability tokenu z liczbą",
-          "Odpowiedź używa formalnego języka",
+          "Odpowiedź podaje liczbę pewnym tonem",
           "Wysoka temperature w logach z zeszłego tygodnia"
         ],
         "why": "Niskie logprobs oznaczają, że model wybierał spośród wielu podobnych opcji, co jest klasycznym znakiem zgadywania."

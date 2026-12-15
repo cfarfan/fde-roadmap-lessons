@@ -976,7 +976,7 @@ window.LESSONS.push({
       title: 'A fluent, confident, wrong answer',
       text: [
         'A company pilots an HR chatbot. An employee asks how many vacation days the Lisbon office gets. The bot answers instantly: "Lisbon staff get 25 days, in line with Portuguese law."',
-        'The real policy is 23 days plus a birthday off. Nothing in the reply signals doubt. The customer asks you: "Why did it lie?"',
+        'The real policy is 23 days plus a birthday off. Fluent, confident, wrong: a <b>hallucination</b>. The customer asks you: "Why did it lie?"',
       ],
       focus: ['q', 'llm', 'q-l'],
       flows: [{ edge: 'q-l', label: 'Q' }],
@@ -985,7 +985,7 @@ window.LESSONS.push({
     {
       title: 'It is predicting, not looking up',
       text: [
-        'The model has no database of facts and no knowledge of this company. After "Lisbon staff get", it must output <em>some</em> token, and the most plausible next token is a number.',
+        'The model has no database of facts and no knowledge of this company. After "Lisbon staff get", it must output <em>some</em> token, and the <b>most plausible next token</b> is a number.',
         'It learned from millions of web pages that mention vacation days: Portugal\'s legal minimum, other companies\' perks, blog posts. That is what shapes its odds.',
       ],
       focus: ['llm', 'probs', 'l-p'],
@@ -996,7 +996,7 @@ window.LESSONS.push({
       title: 'Flat odds, and a pick anyway',
       text: [
         'The distribution is flat: no number stands out. The sampler still has to choose, and "25" wins this time.',
-        'There is no built-in "I don\'t know" token that fires when odds are flat. The log probability of the chosen token (about 24%) would reveal the doubt, but the user only sees the text.',
+        'There is no built-in "I don\'t know" token that fires when odds are flat. The <b>log probability</b> of the chosen token (about 24%) would reveal the doubt, but the user only sees the text.',
       ],
       focus: ['probs', 'ans', 'p-a'],
       flows: [{ edge: 'p-a', label: '25', tone: 'warn' }],
@@ -1008,7 +1008,7 @@ window.LESSONS.push({
     {
       title: 'Then it snowballs',
       text: [
-        'Every new token is predicted from the text before it, including its own guess. Having said "25 days", the most fluent continuation is a justification: "in line with Portuguese law".',
+        'Every new token is predicted from the text before it, including <b>its own guess</b>. Having said "25 days", the most fluent continuation is a justification: "in line with Portuguese law".',
         'The model cannot go back and revise. One shaky token turns into a confident paragraph with a made-up reason.',
       ],
       focus: ['ans', 'probs', 'llm', 'p-a', 'l-p'],
@@ -1021,7 +1021,7 @@ window.LESSONS.push({
       title: 'Fix 1: give it the source',
       text: [
         'With RAG, the HR policy text is placed in the prompt before the question. Now the continuation "23" is not a guess; it is copied from the context.',
-        'The odds collapse onto one answer: "23" at 96%. Grounding is the single biggest lever against hallucination.',
+        'The odds collapse onto one answer: "23" at 96%. <b>Grounding</b> is the single biggest lever against hallucination.',
       ],
       focus: ['src', 'llm', 'probs', 'ans', 's-l', 'l-p', 'p-a'],
       flows: [{ edge: 's-l', label: 'policy', tone: 'good' }, { edge: 'l-p', delay: 0.6 }, { edge: 'p-a', label: '23', tone: 'good', delay: 1.1 }],
@@ -1033,7 +1033,7 @@ window.LESSONS.push({
       title: 'Fix 2 and 3: permission to abstain, and a check',
       text: [
         'Tell the model to answer only from the provided sources and to say "I\'m not sure, please ask HR" otherwise. Keep temperature low. Then verify: require a citation and flag answers whose key tokens had low log probability.',
-        'Measure it. On 200 real HR questions, the hallucination rate fell from 14% to 2%. That number, not a promise, is what you show the customer.',
+        'Measure it. On 200 real HR questions, the <b>hallucination rate</b> fell from 14% to 2%. That number, not a promise, is what you show the customer.',
       ],
       focus: ['ans', 'guard', 'a-g', 'src'],
       flows: [{ edge: 'a-g', label: 'cited?', tone: 'good' }],
@@ -1045,13 +1045,13 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'The customer says: "Just tell the model not to hallucinate in the prompt." What is the best response?',
-      options: ['That fully solves it', 'It helps a little; the real fix is grounding in sources plus checks and an eval', 'Use a higher temperature so it explores more', 'Fine-tune it on the word "truth"'],
+      options: ['Agree: a clear rule in the system prompt removes it', 'It helps a little; the real fix is grounding in sources plus checks and an eval', 'Use a higher temperature so it explores more', 'Fine-tune it on HR answers so it memorizes every policy'],
       answer: 1,
       why: 'Hallucination comes from next-token prediction without the facts. Instructions help at the margin; supplying the source and verifying the output does the heavy lifting.',
     },
     {
       q: 'Which signal can help detect a likely hallucinated number?',
-      options: ['The answer is long', 'A low log probability on the number token', 'The answer uses formal language', 'A high temperature setting in the logs from last week'],
+      options: ['The answer is longer than the source passage', 'A low log probability on the number token', 'The answer states the number in a confident tone', 'A high temperature setting in the logs from last week'],
       answer: 1,
       why: 'Low logprobs mean the model was choosing among many similar options, a classic sign of a guess.',
     },

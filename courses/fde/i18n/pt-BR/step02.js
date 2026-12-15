@@ -1713,7 +1713,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Uma resposta fluente, confiante e errada",
         "text": [
           "Uma empresa faz um piloto de um chatbot de RH. Um funcionário pergunta quantos dias de férias o escritório de Lisboa tem. O bot responde na hora: \"Em Lisboa, são 25 dias, de acordo com a lei portuguesa.\"",
-          "A política real é de 23 dias mais uma folga no aniversário. Nada na resposta indica dúvida. O cliente pergunta a você: \"Por que ele mentiu?\""
+          "A política real é de 23 dias mais uma folga no aniversário. Fluente, confiante e errada: uma <b>alucinação</b>. O cliente pergunta a você: \"Por que ele mentiu?\""
         ],
         "takeaway": "Alucinação: texto fluente que não é verdadeiro e não se apoia em uma fonte.",
         "flows": [
@@ -1723,7 +1723,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ele está prevendo, não consultando",
         "text": [
-          "O modelo não tem um banco de fatos nem conhecimento sobre esta empresa. Depois de \"Em Lisboa, são\", ele precisa gerar <em>algum</em> token, e o próximo token mais plausível é um número.",
+          "O modelo não tem um banco de fatos nem conhecimento sobre esta empresa. Depois de \"Em Lisboa, são\", ele precisa gerar <em>algum</em> token, e o <b>próximo token mais plausível</b> é um número.",
           "Ele aprendeu com milhões de páginas da web que falam de dias de férias: o mínimo legal de Portugal, benefícios de outras empresas, posts de blog. É isso que molda as chances dele."
         ],
         "takeaway": "Um LLM produz a continuação provável, não a verificada.",
@@ -1735,7 +1735,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chances equilibradas, e uma escolha mesmo assim",
         "text": [
           "A distribuição é plana: nenhum número se destaca. O sampler ainda precisa escolher, e \"25\" vence desta vez.",
-          "Não existe um token embutido de \"não sei\" que dispare quando as chances estão equilibradas. A log probability do token escolhido (cerca de 24%) revelaria a dúvida, mas o usuário só vê o texto."
+          "Não existe um token embutido de \"não sei\" que dispare quando as chances estão equilibradas. A <b>log probability</b> do token escolhido (cerca de 24%) revelaria a dúvida, mas o usuário só vê o texto."
         ],
         "takeaway": "Na saída, tokens de baixa confiança parecem exatamente iguais aos de alta confiança.",
         "subs": {
@@ -1755,7 +1755,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Aí vira uma bola de neve",
         "text": [
-          "Cada novo token é previsto a partir do texto anterior, incluindo o próprio palpite. Depois de dizer \"25 dias\", a continuação mais fluente é uma justificativa: \"de acordo com a lei portuguesa\".",
+          "Cada novo token é previsto a partir do texto anterior, incluindo <b>o próprio palpite</b>. Depois de dizer \"25 dias\", a continuação mais fluente é uma justificativa: \"de acordo com a lei portuguesa\".",
           "O modelo não consegue voltar e revisar. Um token incerto vira um parágrafo confiante com um motivo inventado."
         ],
         "takeaway": "Palpites iniciais viram \"fatos\" sobre os quais o resto da resposta é construído.",
@@ -1771,7 +1771,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Correção 1: dê a fonte a ele",
         "text": [
           "Com RAG, o texto da política de RH é colocado no prompt antes da pergunta. Agora a continuação \"23\" não é um palpite; ela é copiada do contexto.",
-          "As chances se concentram em uma resposta: \"23\" com 96%. O grounding (ancoragem em fontes) é a maior alavanca isolada contra a alucinação."
+          "As chances se concentram em uma resposta: \"23\" com 96%. O <b>grounding</b> (ancoragem em fontes) é a maior alavanca isolada contra a alucinação."
         ],
         "subs": {
           "probs": "23: 96% · 25: 2% · 22: 1%",
@@ -1793,7 +1793,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Correções 2 e 3: permissão para se abster, e uma checagem",
         "text": [
           "Diga ao modelo para responder só com base nas fontes fornecidas e, caso contrário, dizer \"Não tenho certeza, pergunte ao RH\". Mantenha a temperatura baixa. Depois verifique: exija uma citação e sinalize respostas cujos tokens-chave tiveram log probability baixa.",
-          "Meça. Em 200 perguntas reais de RH, a taxa de alucinação caiu de 14% para 2%. Esse número, e não uma promessa, é o que você mostra ao cliente."
+          "Meça. Em 200 perguntas reais de RH, a <b>taxa de alucinação</b> caiu de 14% para 2%. Esse número, e não uma promessa, é o que você mostra ao cliente."
         ],
         "takeaway": "Ancore em fontes, permita \"não sei\", verifique e meça a taxa.",
         "metrics": [
@@ -1819,19 +1819,19 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "O cliente diz: \"É só dizer no prompt para o modelo não alucinar.\" Qual é a melhor resposta?",
         "options": [
-          "Isso resolve completamente",
+          "Concordo: uma regra clara no system prompt elimina isso",
           "Ajuda um pouco; a correção real é ancorar em fontes, mais checagens e uma eval",
           "Use uma temperatura mais alta para ele explorar mais",
-          "Faça fine-tuning com a palavra \"verdade\""
+          "Fazer fine-tuning com respostas de RH para ele decorar cada política"
         ],
         "why": "A alucinação vem da previsão do próximo token sem os fatos. Instruções ajudam na margem; fornecer a fonte e verificar a saída é o que faz o trabalho pesado."
       },
       {
         "q": "Qual sinal pode ajudar a detectar um número provavelmente alucinado?",
         "options": [
-          "A resposta é longa",
+          "A resposta é mais longa que o trecho da fonte",
           "Uma log probability baixa no token do número",
-          "A resposta usa linguagem formal",
+          "A resposta dá o número com um tom confiante",
           "Uma temperatura alta nos logs da semana passada"
         ],
         "why": "Logprobs baixas significam que o modelo estava escolhendo entre muitas opções parecidas, um sinal clássico de palpite."

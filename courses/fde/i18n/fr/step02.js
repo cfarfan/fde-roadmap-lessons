@@ -1713,7 +1713,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Une réponse fluide, assurée et fausse",
         "text": [
           "Une entreprise teste un chatbot RH. Un employé demande combien de jours de congés a le bureau de Lisbonne. Le bot répond aussitôt : « À Lisbonne, on a 25 jours, conformément au droit portugais. »",
-          "La vraie politique, c'est 23 jours plus le jour de son anniversaire. Rien dans la réponse ne trahit le doute. Le client vous demande : « Pourquoi a-t-il menti ? »"
+          "La vraie politique, c'est 23 jours plus le jour de son anniversaire. Fluide, assurée, fausse : une <b>hallucination</b>. Le client vous demande : « Pourquoi a-t-il menti ? »"
         ],
         "takeaway": "Hallucination : un texte fluide qui n'est pas vrai et ne s'appuie sur aucune source.",
         "flows": [
@@ -1723,7 +1723,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Il prédit, il ne consulte pas",
         "text": [
-          "Le modèle n'a aucune base de faits ni aucune connaissance de cette entreprise. Après « À Lisbonne, on a », il doit produire <em>un</em> token, et le token suivant le plus plausible est un nombre.",
+          "Le modèle n'a aucune base de faits ni aucune connaissance de cette entreprise. Après « À Lisbonne, on a », il doit produire <em>un</em> token, et le <b>token suivant le plus plausible</b> est un nombre.",
           "Il a appris sur des millions de pages web parlant de jours de congés : le minimum légal portugais, les avantages d'autres entreprises, des articles de blog. C'est ce qui façonne ses cotes."
         ],
         "takeaway": "Un LLM produit la suite probable, pas la suite vérifiée.",
@@ -1735,7 +1735,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Des cotes plates, et un choix malgré tout",
         "text": [
           "La distribution est plate : aucun nombre ne se détache. Le sampler doit quand même choisir, et cette fois c'est « 25 » qui l'emporte.",
-          "Il n'existe pas de token « je ne sais pas » intégré qui se déclenche quand les cotes sont plates. La log-probabilité du token choisi (environ 24%) révélerait le doute, mais l'utilisateur ne voit que le texte."
+          "Il n'existe pas de token « je ne sais pas » intégré qui se déclenche quand les cotes sont plates. La <b>log-probabilité</b> du token choisi (environ 24%) révélerait le doute, mais l'utilisateur ne voit que le texte."
         ],
         "takeaway": "Dans la sortie, un token peu sûr ressemble exactement à un token très sûr.",
         "subs": {
@@ -1755,7 +1755,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Puis l'effet boule de neige",
         "text": [
-          "Chaque nouveau token est prédit à partir du texte qui précède, y compris sa propre supposition. Après avoir dit « 25 jours », la suite la plus fluide est une justification : « conformément au droit portugais ».",
+          "Chaque nouveau token est prédit à partir du texte qui précède, y compris <b>sa propre supposition</b>. Après avoir dit « 25 jours », la suite la plus fluide est une justification : « conformément au droit portugais ».",
           "Le modèle ne peut pas revenir en arrière pour corriger. Un token fragile se transforme en paragraphe assuré avec une raison inventée."
         ],
         "takeaway": "Les premières suppositions deviennent des « faits » sur lesquels le reste de la réponse s'appuie.",
@@ -1771,7 +1771,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Remède 1 : lui donner la source",
         "text": [
           "Avec RAG, le texte de la politique RH est placé dans le prompt avant la question. La suite « 23 » n'est plus une supposition ; elle est copiée du contexte.",
-          "Les cotes s'effondrent sur une seule réponse : « 23 » à 96%. L'ancrage dans les sources (grounding) est le levier le plus puissant contre l'hallucination."
+          "Les cotes s'effondrent sur une seule réponse : « 23 » à 96%. L'<b>ancrage dans les sources</b> (grounding) est le levier le plus puissant contre l'hallucination."
         ],
         "subs": {
           "probs": "23 : 96% · 25 : 2% · 22 : 1%",
@@ -1793,7 +1793,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Remèdes 2 et 3 : le droit de s'abstenir, et un contrôle",
         "text": [
           "Demandez au modèle de ne répondre qu'à partir des sources fournies et de dire sinon « Je ne suis pas sûr, merci de demander aux RH ». Gardez une température basse. Puis vérifiez : exigez une citation et signalez les réponses dont les tokens clés avaient une faible log-probabilité.",
-          "Mesurez-le. Sur 200 vraies questions RH, le taux d'hallucination est passé de 14% à 2%. C'est ce chiffre, et non une promesse, que vous montrez au client."
+          "Mesurez-le. Sur 200 vraies questions RH, le <b>taux d'hallucination</b> est passé de 14% à 2%. C'est ce chiffre, et non une promesse, que vous montrez au client."
         ],
         "takeaway": "Ancrez, autorisez « je ne sais pas », vérifiez et mesurez le taux.",
         "metrics": [
@@ -1819,19 +1819,19 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Le client dit : « Il suffit d'écrire dans le prompt de ne pas halluciner. » Quelle est la meilleure réponse ?",
         "options": [
-          "Ça règle complètement le problème",
+          "D'accord : une règle claire dans le system prompt l'élimine",
           "Ça aide un peu ; la vraie solution, c'est l'ancrage dans les sources, plus des contrôles et une eval",
           "Monter la température pour qu'il explore davantage",
-          "Faire un fine-tuning sur le mot « vérité »"
+          "Le fine-tuner sur des réponses RH pour qu'il mémorise chaque politique"
         ],
         "why": "L'hallucination vient de la prédiction du token suivant sans les faits. Les instructions aident à la marge ; fournir la source et vérifier la sortie font l'essentiel du travail."
       },
       {
         "q": "Quel signal peut aider à repérer un nombre probablement halluciné ?",
         "options": [
-          "La réponse est longue",
+          "La réponse est plus longue que le passage source",
           "Une faible log-probabilité sur le token du nombre",
-          "La réponse emploie un langage soutenu",
+          "La réponse donne le chiffre sur un ton assuré",
           "Un réglage de température élevé dans les logs de la semaine dernière"
         ],
         "why": "Des logprobs faibles signifient que le modèle hésitait entre de nombreuses options similaires, signe classique d'une supposition."

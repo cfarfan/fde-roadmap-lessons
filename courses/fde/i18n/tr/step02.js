@@ -1713,7 +1713,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Akıcı, kendinden emin, yanlış bir cevap",
         "text": [
           "Bir şirket bir İK chatbot'unu pilot olarak deniyor. Bir çalışan Lizbon ofisinin kaç gün izni olduğunu soruyor. Bot anında cevap veriyor: \"Lisbon staff get 25 days, in line with Portuguese law.\"",
-          "Gerçek politika 23 gün artı doğum günü izni. Cevapta hiçbir şüphe işareti yok. Müşteri sana soruyor: \"Neden yalan söyledi?\""
+          "Gerçek politika 23 gün artı doğum günü izni. Akıcı, kendinden emin ve yanlış: bir <b>halüsinasyon</b>. Müşteri sana soruyor: \"Neden yalan söyledi?\""
         ],
         "takeaway": "Halüsinasyon: doğru olmayan ve bir kaynağa dayanmayan akıcı metin.",
         "flows": [
@@ -1723,7 +1723,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tahmin ediyor, bakmıyor",
         "text": [
-          "Modelin bir bilgi veritabanı ya da bu şirket hakkında bir bilgisi yok. \"Lisbon staff get\"ten sonra <em>bir</em> token üretmek zorunda ve en makul sonraki token bir sayı.",
+          "Modelin bir bilgi veritabanı ya da bu şirket hakkında bir bilgisi yok. \"Lisbon staff get\"ten sonra <em>bir</em> token üretmek zorunda ve <b>en makul sonraki token</b> bir sayı.",
           "İzin günlerinden bahseden milyonlarca web sayfasından öğrendi: Portekiz'in yasal asgarisi, diğer şirketlerin yan hakları, blog yazıları. Olasılıklarını şekillendiren bunlar."
         ],
         "takeaway": "Bir LLM doğrulanmış devamı değil, olası devamı üretir.",
@@ -1735,7 +1735,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Düz olasılıklar ve yine de bir seçim",
         "text": [
           "Dağılım düz: hiçbir sayı öne çıkmıyor. Sampler yine de seçmek zorunda ve bu sefer \"25\" kazanıyor.",
-          "Olasılıklar düz olduğunda devreye giren yerleşik bir \"bilmiyorum\" token'ı yok. Seçilen token'ın log probability'si (yaklaşık %24) şüpheyi ortaya koyardı, ama kullanıcı sadece metni görür."
+          "Olasılıklar düz olduğunda devreye giren yerleşik bir \"bilmiyorum\" token'ı yok. Seçilen token'ın <b>log probability</b>'si (yaklaşık %24) şüpheyi ortaya koyardı, ama kullanıcı sadece metni görür."
         ],
         "takeaway": "Çıktıda düşük güvenli token'lar yüksek güvenli olanlarla tıpatıp aynı görünür.",
         "subs": {
@@ -1755,7 +1755,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sonra çığ gibi büyür",
         "text": [
-          "Her yeni token, kendi tahmini dahil önceki metinden tahmin edilir. \"25 days\" dedikten sonra en akıcı devam bir gerekçedir: \"in line with Portuguese law\".",
+          "Her yeni token, <b>kendi tahmini</b> dahil önceki metinden tahmin edilir. \"25 days\" dedikten sonra en akıcı devam bir gerekçedir: \"in line with Portuguese law\".",
           "Model geri dönüp düzeltemez. Tek bir sallantılı token, uydurma bir gerekçeyle kendinden emin bir paragrafa dönüşür."
         ],
         "takeaway": "Erken tahminler, cevabın geri kalanının üzerine kurulduğu \"gerçeklere\" dönüşür.",
@@ -1771,7 +1771,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Çözüm 1: kaynağı ver",
         "text": [
           "RAG ile İK politikası metni sorudan önce prompt'a konur. Artık \"23\" devamı bir tahmin değil; context'ten kopyalanıyor.",
-          "Olasılıklar tek bir cevapta toplanır: \"23\" %96. Grounding, halüsinasyona karşı tek başına en büyük kaldıraçtır."
+          "Olasılıklar tek bir cevapta toplanır: \"23\" %96. <b>Grounding</b>, halüsinasyona karşı tek başına en büyük kaldıraçtır."
         ],
         "subs": {
           "probs": "23: %96 · 25: %2 · 22: %1",
@@ -1793,7 +1793,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Çözüm 2 ve 3: çekimser kalma izni ve bir kontrol",
         "text": [
           "Modele sadece verilen kaynaklardan cevap vermesini, aksi halde \"Emin değilim, lütfen İK'ya sor\" demesini söyle. Temperature'ı düşük tut. Sonra doğrula: kaynak göstermeyi zorunlu kıl ve kilit token'ları düşük log probability'ye sahip cevapları işaretle.",
-          "Ölç. 200 gerçek İK sorusunda halüsinasyon oranı %14'ten %2'ye düştü. Müşteriye göstereceğin şey bir söz değil, bu sayıdır."
+          "Ölç. 200 gerçek İK sorusunda <b>halüsinasyon oranı</b> %14'ten %2'ye düştü. Müşteriye göstereceğin şey bir söz değil, bu sayıdır."
         ],
         "takeaway": "Kaynağa dayandır, \"bilmiyorum\"a izin ver, doğrula ve oranı ölç.",
         "metrics": [
@@ -1819,19 +1819,19 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Müşteri diyor ki: \"Prompt'ta modele halüsinasyon görmemesini söyleyin, yeter.\" En iyi cevap ne?",
         "options": [
-          "Bu sorunu tamamen çözer",
+          "Katılıyorum: system prompt'taki net bir kural bunu ortadan kaldırır",
           "Biraz yardımcı olur; asıl çözüm kaynaklara dayandırmak, kontroller ve bir eval",
           "Daha çok keşfetmesi için daha yüksek temperature kullan",
-          "\"Doğruluk\" kelimesiyle fine-tune et"
+          "Her politikayı ezberlesin diye İK cevaplarıyla fine-tune et"
         ],
         "why": "Halüsinasyon, bilgiler olmadan yapılan sonraki token tahmininden gelir. Talimatlar kenarda yardımcı olur; ağır işi kaynağı sağlamak ve çıktıyı doğrulamak yapar."
       },
       {
         "q": "Hangi sinyal muhtemelen halüsinasyon olan bir sayıyı tespit etmeye yardımcı olabilir?",
         "options": [
-          "Cevabın uzun olması",
+          "Cevap kaynak pasajdan daha uzun",
           "Sayı token'ında düşük bir log probability",
-          "Cevabın resmi bir dil kullanması",
+          "Cevap sayıyı kendinden emin bir tonla veriyor",
           "Geçen haftanın loglarındaki yüksek bir temperature ayarı"
         ],
         "why": "Düşük logprob'lar modelin birçok benzer seçenek arasından seçim yaptığı anlamına gelir; tahminin klasik bir işareti."
