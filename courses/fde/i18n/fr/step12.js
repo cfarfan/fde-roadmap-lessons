@@ -710,7 +710,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Comparer les paires, trouver l'écart",
         "text": [
-          "En deux semaines, 180 000 paires de réponses sont comparées par un LLM juge plus des contrôles par règles (montants de remboursement, noms de forfaits). La v2 est aussi bonne ou meilleure sur 96% d'entre elles.",
+          "En deux semaines, 240 000 paires de réponses sont comparées par un LLM juge plus des contrôles par règles (montants de remboursement, noms de forfaits). La v2 est aussi bonne ou meilleure sur 96% d'entre elles.",
           "Mais sur les litiges de facturation, elle cite de mauvais montants de remboursement 23% du temps. L'équipe ajoute 800 exemples de facturation, réentraîne et relance le shadow. Aucun client n'a été touché."
         ],
         "metrics": [

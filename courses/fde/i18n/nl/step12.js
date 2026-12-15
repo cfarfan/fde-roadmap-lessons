@@ -710,7 +710,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Vergelijk de paren, vind het gat",
         "text": [
-          "In twee weken worden 180.000 antwoordparen vergeleken door een LLM-judge plus regelchecks (terugbetalingsbedragen, abonnementsnamen). v2 is bij 96% ervan even goed of beter.",
+          "In twee weken worden 240.000 antwoordparen vergeleken door een LLM-judge plus regelchecks (terugbetalingsbedragen, abonnementsnamen). v2 is bij 96% ervan even goed of beter.",
           "Maar bij factuurgeschillen noemt hij 23% van de keren een verkeerd terugbetalingsbedrag. Het team voegt 800 factuurvoorbeelden toe, traint opnieuw en draait weer shadow. Er werd geen enkele klant geraakt."
         ],
         "metrics": [

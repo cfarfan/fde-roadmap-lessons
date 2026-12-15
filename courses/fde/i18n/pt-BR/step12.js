@@ -710,7 +710,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Compare os pares, ache a lacuna",
         "text": [
-          "Em duas semanas, 180.000 pares de respostas são comparados por um LLM juiz mais checagens de regra (valores de reembolso, nomes de planos). A v2 é igual ou melhor em 96% deles.",
+          "Em duas semanas, 240.000 pares de respostas são comparados por um LLM juiz mais checagens de regra (valores de reembolso, nomes de planos). A v2 é igual ou melhor em 96% deles.",
           "Mas em contestações de cobrança ela informa valores de reembolso errados 23% das vezes. O time adiciona 800 exemplos de cobrança, retreina e roda o shadow de novo. Nenhum cliente foi afetado."
         ],
         "metrics": [

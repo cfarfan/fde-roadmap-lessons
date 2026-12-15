@@ -710,7 +710,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Die Paare vergleichen, die Lücke finden",
         "text": [
-          "Über zwei Wochen werden 180.000 Antwortpaare von einem LLM-Judge plus Regel-Checks (Erstattungsbeträge, Tarifnamen) verglichen. v2 ist bei 96% davon gleich gut oder besser.",
+          "Über zwei Wochen werden 240.000 Antwortpaare von einem LLM-Judge plus Regel-Checks (Erstattungsbeträge, Tarifnamen) verglichen. v2 ist bei 96% davon gleich gut oder besser.",
           "Aber bei Rechnungsreklamationen nennt es in 23% der Fälle falsche Erstattungsbeträge. Das Team ergänzt 800 Abrechnungsbeispiele, trainiert neu und lässt erneut im Shadow laufen. Kein einziger Kunde war betroffen."
         ],
         "metrics": [

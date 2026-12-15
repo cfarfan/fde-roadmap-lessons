@@ -710,7 +710,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Çiftleri karşılaştır, açığı bul",
         "text": [
-          "İki hafta boyunca 180,000 cevap çifti bir LLM judge artı kural kontrolleriyle (iade tutarları, paket adları) karşılaştırılıyor. v2 bunların %96'sında eşit ya da daha iyi.",
+          "İki hafta boyunca 240,000 cevap çifti bir LLM judge artı kural kontrolleriyle (iade tutarları, paket adları) karşılaştırılıyor. v2 bunların %96'sında eşit ya da daha iyi.",
           "Ama fatura itirazlarında %23 oranında yanlış iade tutarı söylüyor. Ekip 800 fatura örneği ekliyor, yeniden eğitiyor ve tekrar shadow'a alıyor. Hiçbir müşteri etkilenmedi."
         ],
         "metrics": [

@@ -395,7 +395,7 @@ window.LESSONS.push({
     {
       title: 'Compare the pairs, find the gap',
       text: [
-        'Over two weeks, 180,000 answer pairs are compared by an LLM judge plus rule checks (refund amounts, plan names). v2 is as good or better on 96% of them.',
+        'Over two weeks, 240,000 answer pairs are compared by an LLM judge plus rule checks (refund amounts, plan names). v2 is as good or better on 96% of them.',
         'But on billing disputes it quotes wrong refund amounts 23% of the time. The team adds 800 billing examples, retrains and shadows again. Zero customers were affected.',
       ],
       focus: ['v1', 'v2', 'cmp', 'v1-c', 'v2-c'],

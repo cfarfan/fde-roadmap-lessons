@@ -710,7 +710,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Compara los pares, encuentra la brecha",
         "text": [
-          "Durante dos semanas, un LLM juez más chequeos de reglas (montos de reembolso, nombres de planes) comparan 180,000 pares de respuestas. v2 es igual o mejor en el 96% de ellos.",
+          "Durante dos semanas, un LLM juez más chequeos de reglas (montos de reembolso, nombres de planes) comparan 240,000 pares de respuestas. v2 es igual o mejor en el 96% de ellos.",
           "Pero en disputas de facturación cita montos de reembolso equivocados el 23% de las veces. El equipo agrega 800 ejemplos de facturación, reentrena y vuelve a hacer shadow. Ningún cliente se vio afectado."
         ],
         "metrics": [

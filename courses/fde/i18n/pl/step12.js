@@ -710,7 +710,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Porównaj pary, znajdź lukę",
         "text": [
-          "Przez dwa tygodnie 180 000 par odpowiedzi porównuje LLM-sędzia plus kontrole regułowe (kwoty zwrotów, nazwy planów). v2 jest tak samo dobry lub lepszy w 96% z nich.",
+          "Przez dwa tygodnie 240 000 par odpowiedzi porównuje LLM-sędzia plus kontrole regułowe (kwoty zwrotów, nazwy planów). v2 jest tak samo dobry lub lepszy w 96% z nich.",
           "Ale przy sporach o rozliczenia w 23% przypadków podaje złe kwoty zwrotu. Zespół dodaje 800 przykładów rozliczeniowych, trenuje ponownie i znowu puszcza shadow. Ucierpiało zero klientów."
         ],
         "metrics": [

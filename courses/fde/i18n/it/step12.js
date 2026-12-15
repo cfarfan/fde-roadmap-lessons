@@ -710,7 +710,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Confronta le coppie, trova il divario",
         "text": [
-          "In due settimane, 180,000 coppie di risposte vengono confrontate da un LLM giudice più controlli a regole (importi dei rimborsi, nomi dei piani). La v2 è pari o migliore nel 96% dei casi.",
+          "In due settimane, 240,000 coppie di risposte vengono confrontate da un LLM giudice più controlli a regole (importi dei rimborsi, nomi dei piani). La v2 è pari o migliore nel 96% dei casi.",
           "Ma sulle contestazioni di fatturazione cita importi di rimborso sbagliati il 23% delle volte. Il team aggiunge 800 esempi di fatturazione, riaddestra e rifà lo shadow. Zero clienti coinvolti."
         ],
         "metrics": [

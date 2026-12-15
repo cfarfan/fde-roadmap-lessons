@@ -710,7 +710,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "So sánh các cặp, tìm ra khoảng cách",
         "text": [
-          "Trong hai tuần, 180,000 cặp câu trả lời được so sánh bằng một LLM judge cộng với kiểm tra theo luật (số tiền hoàn, tên gói cước). v2 bằng hoặc tốt hơn ở 96% trong số đó.",
+          "Trong hai tuần, 240,000 cặp câu trả lời được so sánh bằng một LLM judge cộng với kiểm tra theo luật (số tiền hoàn, tên gói cước). v2 bằng hoặc tốt hơn ở 96% trong số đó.",
           "Nhưng với tranh chấp hóa đơn, nó báo sai số tiền hoàn 23% số lần. Đội thêm 800 ví dụ về thanh toán, huấn luyện lại và chạy shadow lần nữa. Không khách hàng nào bị ảnh hưởng."
         ],
         "metrics": [

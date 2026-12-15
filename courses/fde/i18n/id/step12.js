@@ -710,7 +710,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bandingkan pasangannya, temukan celahnya",
         "text": [
-          "Selama dua minggu, 180,000 pasangan jawaban dibandingkan oleh LLM judge plus cek aturan (jumlah refund, nama paket). v2 sama baik atau lebih baik pada 96% di antaranya.",
+          "Selama dua minggu, 240,000 pasangan jawaban dibandingkan oleh LLM judge plus cek aturan (jumlah refund, nama paket). v2 sama baik atau lebih baik pada 96% di antaranya.",
           "Tetapi pada sengketa tagihan, v2 menyebut jumlah refund yang salah 23% dari waktu. Tim menambahkan 800 contoh tagihan, melatih ulang, dan menjalankan shadow lagi. Tidak ada pelanggan yang terdampak."
         ],
         "metrics": [
