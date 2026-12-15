@@ -108,7 +108,7 @@ window.LESSONS.push({
   readMore: [
     { title: 'How does RAG work?', url: 'https://outcomeschool.com/blog/retrieval-augmented-generation-rag' },
     { title: 'How does a Vector Database work?', url: 'https://outcomeschool.com/blog/how-does-a-vector-database-work' },
-    { title: 'How to Chunk Documents for RAG?', url: 'https://outcomeschool.com/blog/chunking-strategies-for-rag' },
+    { title: 'How to Chunk Documents for RAG? Chunking Strategies Explained', url: 'https://outcomeschool.com/blog/chunking-strategies-for-rag' },
   ],
 });
 
