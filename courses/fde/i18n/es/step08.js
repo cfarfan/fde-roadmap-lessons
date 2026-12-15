@@ -110,7 +110,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Cambia cosas, vuelve a correr el mismo set",
         "text": [
           "v2 agrega una herramienta de estado de caídas en vivo y un reranker. Córrelo con las <b>mismas</b> 150 preguntas y el mismo calificador: 81% en general, y caídas sube a 79%.",
-          "Mira cada categoría, no solo el total. Planes bajó de 74% a 71%: el prompt nuevo acortó las respuestas y omitió condiciones del contrato. Lo detectas ahora, no después del lanzamiento."
+          "Mira cada categoría, no solo el total. Planes bajó de 73% a 71%: el prompt nuevo acortó las respuestas y omitió condiciones del contrato. Lo detectas ahora, no después del lanzamiento."
         ],
         "subs": {
           "board": "v1: 62% → v2: 81%"
@@ -126,7 +126,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Planes",
-            "value": "74→71%"
+            "value": "73→71%"
           }
         ],
         "flows": [

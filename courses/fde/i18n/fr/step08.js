@@ -110,7 +110,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Changer des choses, relancer le même jeu",
         "text": [
           "La v2 ajoute un outil d'état des pannes en direct et un reranker. Lancez-la sur les <b>mêmes</b> 150 questions avec le même scorer : 81% au global, pannes à 79%.",
-          "Regardez par catégorie, pas seulement le total. Les forfaits ont glissé de 74% à 71% : le nouveau prompt a raccourci les réponses et supprimé les conditions contractuelles. Vous l'attrapez maintenant, pas après le lancement."
+          "Regardez par catégorie, pas seulement le total. Les forfaits ont glissé de 73% à 71% : le nouveau prompt a raccourci les réponses et supprimé les conditions contractuelles. Vous l'attrapez maintenant, pas après le lancement."
         ],
         "subs": {
           "board": "v1 : 62% → v2 : 81%"
@@ -126,7 +126,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Forfaits",
-            "value": "74→71%"
+            "value": "73→71%"
           }
         ],
         "flows": [

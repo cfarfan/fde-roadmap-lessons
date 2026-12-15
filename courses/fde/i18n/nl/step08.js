@@ -110,7 +110,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Verander dingen, draai dezelfde set opnieuw",
         "text": [
           "v2 voegt een live tool voor storingsstatus en een reranker toe. Draai hem op <b>dezelfde</b> 150 vragen met dezelfde scorer: 81% totaal, storingen omhoog naar 79%.",
-          "Kijk per categorie, niet alleen naar het totaal. Abonnementen zakten van 74% naar 71%: de nieuwe prompt maakte antwoorden korter en liet contractvoorwaarden weg. Dat vang je nu, niet na de lancering."
+          "Kijk per categorie, niet alleen naar het totaal. Abonnementen zakten van 73% naar 71%: de nieuwe prompt maakte antwoorden korter en liet contractvoorwaarden weg. Dat vang je nu, niet na de lancering."
         ],
         "subs": {
           "board": "v1: 62% → v2: 81%"
@@ -126,7 +126,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Abonnementen",
-            "value": "74→71%"
+            "value": "73→71%"
           }
         ],
         "flows": [

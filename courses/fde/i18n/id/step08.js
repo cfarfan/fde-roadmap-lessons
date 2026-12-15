@@ -110,7 +110,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ubah sesuatu, jalankan ulang set yang sama",
         "text": [
           "v2 menambahkan tool status gangguan live dan sebuah reranker. Jalankan pada 150 pertanyaan yang <b>sama</b> dengan scorer yang sama: 81% keseluruhan, gangguan naik ke 79%.",
-          "Lihat per kategori, bukan hanya totalnya. Paket turun dari 74% ke 71%: prompt baru membuat jawaban lebih pendek dan menghilangkan ketentuan kontrak. Kamu menangkapnya sekarang, bukan setelah launch."
+          "Lihat per kategori, bukan hanya totalnya. Paket turun dari 73% ke 71%: prompt baru membuat jawaban lebih pendek dan menghilangkan ketentuan kontrak. Kamu menangkapnya sekarang, bukan setelah launch."
         ],
         "subs": {
           "board": "v1: 62% → v2: 81%"
@@ -126,7 +126,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Paket",
-            "value": "74→71%"
+            "value": "73→71%"
           }
         ],
         "flows": [

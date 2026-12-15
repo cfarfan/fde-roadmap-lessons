@@ -110,7 +110,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Thay đổi, chạy lại trên cùng tập",
         "text": [
           "v2 thêm một tool trạng thái sự cố trực tiếp và một reranker. Chạy nó trên <b>cùng</b> 150 câu hỏi với cùng scorer: 81% tổng thể, sự cố tăng lên 79%.",
-          "Hãy xem theo từng danh mục, không chỉ tổng. Gói cước tụt từ 74% xuống 71%: prompt mới làm câu trả lời ngắn hơn và bỏ mất điều khoản hợp đồng. Bạn bắt được điều đó ngay bây giờ, chứ không phải sau khi ra mắt."
+          "Hãy xem theo từng danh mục, không chỉ tổng. Gói cước tụt từ 73% xuống 71%: prompt mới làm câu trả lời ngắn hơn và bỏ mất điều khoản hợp đồng. Bạn bắt được điều đó ngay bây giờ, chứ không phải sau khi ra mắt."
         ],
         "subs": {
           "board": "v1: 62% → v2: 81%"
@@ -126,7 +126,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Gói cước",
-            "value": "74→71%"
+            "value": "73→71%"
           }
         ],
         "flows": [

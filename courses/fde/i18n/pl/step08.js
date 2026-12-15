@@ -110,7 +110,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Zmieniaj, uruchamiaj ten sam zbiór ponownie",
         "text": [
           "v2 dodaje narzędzie do bieżącego statusu awarii i reranker. Uruchom ją na <b>tych samych</b> 150 pytaniach z tym samym oceniaczem: 81% ogółem, awarie w górę do 79%.",
-          "Patrz per kategoria, nie tylko na sumę. Plany spadły z 74% do 71%: nowy prompt skrócił odpowiedzi i wyrzucił warunki umowy. Łapiesz to teraz, a nie po starcie."
+          "Patrz per kategoria, nie tylko na sumę. Plany spadły z 73% do 71%: nowy prompt skrócił odpowiedzi i wyrzucił warunki umowy. Łapiesz to teraz, a nie po starcie."
         ],
         "subs": {
           "board": "v1: 62% → v2: 81%"
@@ -126,7 +126,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Plany",
-            "value": "74→71%"
+            "value": "73→71%"
           }
         ],
         "flows": [

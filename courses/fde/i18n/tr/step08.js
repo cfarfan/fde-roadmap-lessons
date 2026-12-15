@@ -110,7 +110,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Bir şeyleri değiştir, aynı seti yeniden çalıştır",
         "text": [
           "v2 canlı bir kesinti durumu tool'u ve bir reranker ekliyor. <b>Aynı</b> 150 soruda aynı puanlayıcıyla çalıştır: genel %81, kesintiler %79'a çıkmış.",
-          "Sadece toplama değil, kategori bazında bak. Paketler %74'ten %71'e kaymış: yeni prompt cevapları kısaltıp sözleşme şartlarını atmış. Bunu lansmandan sonra değil, şimdi yakalarsın."
+          "Sadece toplama değil, kategori bazında bak. Paketler %73'ten %71'e kaymış: yeni prompt cevapları kısaltıp sözleşme şartlarını atmış. Bunu lansmandan sonra değil, şimdi yakalarsın."
         ],
         "subs": {
           "board": "v1: %62 → v2: %81"
@@ -126,7 +126,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Paketler",
-            "value": "%74→71"
+            "value": "%73→71"
           }
         ],
         "flows": [

@@ -66,13 +66,13 @@ Object.assign(FR_I18N.lessons, {
         "title": "Etwas ändern, dasselbe Set erneut laufen lassen",
         "text": [
           "v2 bekommt ein Live-Tool für den Störungsstatus und einen Reranker. Lass ihn auf <b>denselben</b> 150 Fragen mit demselben Scorer laufen: 81% gesamt, Störungen steigen auf 79%.",
-          "Schau pro Kategorie, nicht nur auf die Summe. Tarife sind von 74% auf 71% gefallen: Der neue Prompt machte die Antworten kürzer und ließ Vertragsbedingungen weg. Das fällt dir jetzt auf, nicht erst nach dem Launch."
+          "Schau pro Kategorie, nicht nur auf die Summe. Tarife sind von 73% auf 71% gefallen: Der neue Prompt machte die Antworten kürzer und ließ Vertragsbedingungen weg. Das fällt dir jetzt auf, nicht erst nach dem Launch."
         ],
         "subs": { "board": "v1: 62% → v2: 81%" },
         "metrics": [
           { "label": "Gesamt", "value": "81%" },
           { "label": "Störungen", "value": "79%" },
-          { "label": "Tarife", "value": "74→71%" }
+          { "label": "Tarife", "value": "73→71%" }
         ],
         "flows": ["150", "Antw.", "81%"]
       },

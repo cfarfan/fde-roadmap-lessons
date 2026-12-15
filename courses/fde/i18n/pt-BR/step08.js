@@ -66,13 +66,13 @@ Object.assign(FR_I18N.lessons, {
         "title": "Mude algo, rode o mesmo conjunto de novo",
         "text": [
           "A v2 adiciona uma ferramenta de status de quedas ao vivo e um reranker. Rode nas <b>mesmas</b> 150 perguntas com o mesmo avaliador: 81% no geral, quedas sobem para 79%.",
-          "Olhe por categoria, não só o total. Planos caiu de 74% para 71%: o prompt novo encurtou as respostas e deixou de fora as condições de contrato. Você pega isso agora, não depois do lançamento."
+          "Olhe por categoria, não só o total. Planos caiu de 73% para 71%: o prompt novo encurtou as respostas e deixou de fora as condições de contrato. Você pega isso agora, não depois do lançamento."
         ],
         "subs": { "board": "v1: 62% → v2: 81%" },
         "metrics": [
           { "label": "Geral", "value": "81%" },
           { "label": "Quedas", "value": "79%" },
-          { "label": "Planos", "value": "74→71%" }
+          { "label": "Planos", "value": "73→71%" }
         ],
         "flows": ["150", "resp", "81%"]
       },

@@ -110,7 +110,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Cambia le cose, riesegui lo stesso set",
         "text": [
           "La v2 aggiunge un tool con lo stato dei disservizi in tempo reale e un reranker. Eseguila sulle <b>stesse</b> 150 domande con lo stesso valutatore: 81% complessivo, disservizi saliti al 79%.",
-          "Guarda per categoria, non solo il totale. I piani sono scesi dal 74% al 71%: il nuovo prompt ha accorciato le risposte e tolto i termini contrattuali. Te ne accorgi ora, non dopo il lancio."
+          "Guarda per categoria, non solo il totale. I piani sono scesi dal 73% al 71%: il nuovo prompt ha accorciato le risposte e tolto i termini contrattuali. Te ne accorgi ora, non dopo il lancio."
         ],
         "subs": {
           "board": "v1: 62% → v2: 81%"
@@ -126,7 +126,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Piani",
-            "value": "74→71%"
+            "value": "73→71%"
           }
         ],
         "flows": [

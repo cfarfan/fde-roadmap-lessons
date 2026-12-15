@@ -71,7 +71,7 @@ window.LESSONS.push({
       title: 'Change things, rerun the same set',
       text: [
         'v2 adds a live outage-status tool and a reranker. Run it on the <b>same</b> 150 questions with the same scorer: 81% overall, outages up to 79%.',
-        'Look per category, not just the total. Plans slipped from 74% to 71%: the new prompt made answers shorter and dropped contract terms. You catch that now, not after launch.',
+        'Look per category, not just the total. Plans slipped from 73% to 71%: the new prompt made answers shorter and dropped contract terms. You catch that now, not after launch.',
       ],
       focus: ['golden', 'v2', 'scorer', 'board', 'g-v2', 'v2-s', 's-b'],
       flows: [
@@ -81,7 +81,7 @@ window.LESSONS.push({
       ],
       states: { board: 'good', v1: 'warn' },
       subs: { board: 'v1: 62% → v2: 81%' },
-      metrics: [{ label: 'Overall', value: '81%', tone: 'good' }, { label: 'Outages', value: '79%', tone: 'good' }, { label: 'Plans', value: '74→71%', tone: 'warn' }],
+      metrics: [{ label: 'Overall', value: '81%', tone: 'good' }, { label: 'Outages', value: '79%', tone: 'good' }, { label: 'Plans', value: '73→71%', tone: 'warn' }],
     },
     {
       title: 'Agree the bar up front, then keep running it',
