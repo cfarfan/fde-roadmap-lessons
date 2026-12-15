@@ -89,7 +89,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Her isteği doğru modele yönlendir",
         "text": [
           "Gateway kimin çağırdığını ve ne istediğini okur, sonra kuralları uygular. Zor akıl yürütme frontier modele, toplu özetler ucuz ve hızlı olana gider, müşteri kimlik verisi içeren her şey kendi barındırılan modelde kalır.",
-          "Göreve göre yönlendirmek çoğu zaman tüm sistemdeki en büyük maliyet tasarrufudur."
+          "<b>Göreve göre yönlendirmek</b> çoğu zaman tüm sistemdeki en büyük maliyet tasarrufudur."
         ],
         "labels": {
           "gw-pa": "zor akıl yürütme",
@@ -112,7 +112,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Bir sağlayıcı çökünce fallback'e geç",
         "text": [
           "10:40'ta Sağlayıcı A timeout vermeye başlıyor. Gateway her çağrıya 3 saniye tanıyor, sonra Sağlayıcı B'de tekrar deniyor. Şube personeli hata yerine biraz daha basit bir cevap görüyor.",
-          "Bir dakikada 5 hatadan sonra bir circuit breaker 60 saniye boyunca A'ya trafik göndermeyi durdurur, sonra onu yeniden test eder."
+          "Bir dakikada 5 hatadan sonra bir <b>circuit breaker</b> 60 saniye boyunca A'ya trafik göndermeyi durdurur, sonra onu yeniden test eder."
         ],
         "subs": {
           "pa": "10:40'tan beri timeout"
@@ -133,7 +133,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ekip başına rate limit ve bütçe",
         "text": [
           "Gece özetleyicisi bir keresinde dakikada 900 istek atıp bankanın sağlayıcı kotasını tüketti, bu yüzden canlı chat asistanı da çöktü.",
-          "Artık her uygulamanın kendi limiti (batch job için dakikada 300) ve aylık bir bütçesi var. Fazla batch istekleri bir kuyrukta bekler; chat trafiği asla aç kalmaz."
+          "Artık her uygulamanın kendi limiti (batch job için dakikada 300) ve <b>aylık bir bütçesi</b> var. Fazla batch istekleri bir kuyrukta bekler; chat trafiği asla aç kalmaz."
         ],
         "subs": {
           "a2": "dakikada 300 ile sınırlı",
@@ -157,7 +157,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Maliyet, latency ve denetim için tek log",
         "text": [
-          "Her çağrı ondan geçtiği için gateway uygulamayı, modeli, token'ları, latency'yi ve maliyeti müşteri verisi maskelenmiş olarak tek bir yerde loglayabilir. Finans ekip bazlı bir fatura, güvenlik bir denetim izi alır.",
+          "Her çağrı ondan geçtiği için gateway uygulamayı, modeli, token'ları, latency'yi ve maliyeti müşteri verisi maskelenmiş olarak tek bir yerde loglayabilir. Finans ekip bazlı bir fatura, güvenlik bir <b>denetim izi</b> alır.",
           "Tekrarlanan prompt'ları da cache'leyebilir: KYC kontrolcüsünün çağrılarının %12'si birebir tekrar ve artık hiçbir maliyeti yok."
         ],
         "takeaway": "Bir gateway, çok sayıda kırılgan noktadan noktaya çağrıyı routing, failover, limitler ve loglar için tek bir yere çevirir.",
@@ -196,8 +196,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Her zaman en isabetlisi o",
           "Hassas veriyi bankanın ağı içinde tutar",
-          "Rate limit'i yoktur",
-          "Caching'i mümkün kılar"
+          "Kısa kimlik kontrolleri için en ucuz modeldir",
+          "Logları bir sağlayıcınınkinden daha kolay denetlenir"
         ],
         "why": "Veri hassasiyetine göre yönlendirmek yaygın bir gateway kuralıdır: düzenlemeye tabi veri müşterinin ortamından asla çıkmaz."
       }
@@ -250,7 +250,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Model nerede yaşamalı?",
         "text": [
-          "Bir hastane ağı her muayene transkriptini klinik bir nota dönüştüren bir AI istiyor. 3,000 klinisyen, günde 40,000 not; çoğu sabah 9 ile 11 arasında. Veri hasta sağlık bilgisi.",
+          "Bir hastane ağı her muayene transkriptini klinik bir nota dönüştüren bir AI istiyor. 3,000 klinisyen, günde 40,000 not; bunların 25,000'i sabah 9 ile 11 arasında. Veri hasta sağlık bilgisi.",
           "Mimarlar FDE'ye soruyor: bu cloud'da mı, kendi donanımımızda mı, yoksa klinisyenlerin laptop'larında mı çalışmalı?"
         ],
         "metrics": [
@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Zirve",
-            "value": "≈ 8 / sn"
+            "value": "≈ 3.5 / sn"
           },
           {
             "label": "Hedef",
@@ -271,8 +271,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Seçenek 1: bir cloud API",
         "text": [
-          "En iyi model kalitesi, donanım yok, her zirveye ölçeklenir, bir haftada canlıda. Sağlayıcı onu GPU'larda (genel paralel matematik), TPU'larda (Google'ın matris çipleri) ya da LPU'larda (çok hızlı token üretimi için yapılmış çipler) çalıştırır.",
-          "Bedeli: hasta verisi binadan çıkar; bu imzalı bir veri sözleşmesi ve onaylı bir bölge gerektirir ve sonsuza kadar token başına ödersin."
+          "En iyi model kalitesi, donanım yok, her zirveye ölçeklenir. Sağlayıcı onu GPU'larda (genel paralel matematik), TPU'larda (Google'ın matris çipleri) ya da LPU'larda (çok hızlı token üretimi için yapılmış çipler) çalıştırır.",
+          "Bedeli: hasta verisi imzalı bir veri sözleşmesiyle binadan çıkar ve <b>token başına ödersin</b>: not başına 3,000 girdi ve 500 çıktı token'ı ayda ≈ $20k eder."
         ],
         "metrics": [
           {
@@ -281,7 +281,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Maliyet",
-            "value": "≈ $6k / ay"
+            "value": "≈ $20k / ay"
           },
           {
             "label": "Veri çıkar",
@@ -296,7 +296,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Seçenek 2: müşterinin kendi GPU'ları",
         "text": [
-          "Hastanenin veri merkezindeki dört GPU üzerinde quantize edilmiş, açık ağırlıklı bir 70B model. Hasta verisi asla çıkmaz ve maliyet çoğunlukla sabit donanımdır.",
+          "Hastanenin veri merkezindeki dört GPU üzerinde quantize edilmiş, <b>açık ağırlıklı</b> bir 70B model. Hasta verisi asla çıkmaz ve maliyet çoğunlukla sabit donanımdır.",
           "Ama artık hastanenin bir serving sistemi var: biri onu sabah 9 zirvesine göre boyutlandırmalı, yamalamalı, modelleri güncellemeli ve nöbet tutmalı."
         ],
         "metrics": [
@@ -321,7 +321,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Seçenek 3: cihaz üzerinde",
         "text": [
-          "Yeni laptop'larda bir NPU var: neural network'ler için düşük güçlü bir çip. Orada 3B'lik bir model çalışabilir: offline çalışır, tamamen gizlidir, not başına maliyet yoktur.",
+          "Yeni laptop'larda bir <b>NPU</b> var: neural network'ler için düşük güçlü bir çip. Orada 3B'lik bir model çalışabilir: offline çalışır, tamamen gizlidir, not başına maliyet yoktur.",
           "Ama küçük bir model daha zayıf notlar yazar, uzun transkriptlerde bataryayı tüketir ve IT ekibi model güncellemelerini 3,000 makineye dağıtmak zorundadır."
         ],
         "metrics": [
@@ -346,8 +346,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Model sunucusunun içi",
         "text": [
-          "Kendileri barındırırlarsa GPU'ları throughput'a çeviren şey model sunucusudur. Ağırlıkları GPU belleğine bir kez yükler, sonra <b>continuous batching</b> kullanır: yeni istekler her adımda batch'e katılır, böylece GPU aynı anda birçok not işler.",
-          "Önceki token'lar yeniden hesaplanmasın diye her isteğin attention durumunu bir <b>KV cache</b>'te tutar ve token'ları geri stream eder. Altta, CUDA kernel'leri asıl matris matematiğini binlerce GPU çekirdeğinde yapar."
+          "Model sunucusu GPU'ları throughput'a çevirir. Ağırlıkları GPU belleğine bir kez yükler, sonra <b>continuous batching</b> kullanır: yeni istekler her adımda batch'e katılır, böylece GPU aynı anda birçok not işler.",
+          "Önceki token'lar yeniden hesaplanmasın diye her isteğin attention durumunu bir <b>KV cache</b>'te tutar; CUDA kernel'leri de matris matematiğini binlerce GPU çekirdeğinde yapar."
         ],
         "subs": {
           "srv": "continuous batching + KV cache"
@@ -384,20 +384,20 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Bir model sunucusundaki continuous batching en çok neyi iyileştirir?",
         "options": [
-          "Her cevabın doğruluğunu",
+          "Bir batch içindeki cevapları karşılaştırarak her notun doğruluğunu",
           "Birçok isteği birlikte işleyerek GPU kullanımını ve toplam throughput'u",
-          "Veri gizliliğini",
-          "Context window boyutunu"
+          "İstekler GPU sunucusundan hiç çıkmadığı için veri gizliliğini",
+          "GPU'da tek başına çalışan bir isteğin hızını"
         ],
         "why": "Batching GPU'yu tek tek yerine aynı anda birçok istekle meşgul tutar; bu da aynı donanımda throughput'u katlar."
       },
       {
         "q": "Cihaz üzerinde dağıtımı seçmek için en güçlü sebep hangisi?",
         "options": [
-          "En iyi cevap kalitesini verir",
+          "Uzun transkriptlerde en iyi not kalitesini verir",
           "Offline çalışması ve veriyi cihazda tutması gerekiyor ve küçük bir model yeterince iyi",
-          "Güncellemesi en kolay olan",
-          "Müşterinin büyük bir GPU cluster'ı var"
+          "BT, model güncellemelerini tüm laptop'lara aynı anda gönderebilir",
+          "Sabah 9 zirvesi için bir model sunucusu işletmekten kurtarır"
         ],
         "why": "Cihaz üzerinde çalışmak gizlilikte, offline kullanımda ve sıfır çağrı başına maliyette kazanır; model boyutunda ve filo yönetiminde kaybeder."
       }
@@ -710,7 +710,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Çiftleri karşılaştır, açığı bul",
         "text": [
-          "İki hafta boyunca 240,000 cevap çifti bir LLM judge artı kural kontrolleriyle (iade tutarları, paket adları) karşılaştırılıyor. v2 bunların %96'sında eşit ya da daha iyi.",
+          "İki hafta boyunca 240,000 cevap çifti bir LLM judge artı <b>kural kontrolleriyle</b> (iade tutarları, paket adları) karşılaştırılıyor. v2 bunların %96'sında eşit ya da daha iyi.",
           "Ama fatura itirazlarında %23 oranında yanlış iade tutarı söylüyor. Ekip 800 fatura örneği ekliyor, yeniden eğitiyor ve tekrar shadow'a alıyor. Hiçbir müşteri etkilenmedi."
         ],
         "metrics": [
@@ -732,7 +732,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Canary: gerçek müşterilerin %5'i",
         "text": [
           "Fatura düzeltildikten sonra v2 artık müşterilerin %5'ine gerçekten cevap veriyor. Ekip önemli sayıları izliyor: müşteri puanı, insana yükseltmeler, latency, maliyet.",
-          "Geri alma otomatik: yükseltmeler 2 puandan fazla artarsa router bir dakika içinde herkesi v1'e geri gönderir."
+          "<b>Geri alma</b> otomatik: yükseltmeler 2 puandan fazla artarsa router bir dakika içinde herkesi v1'e geri gönderir."
         ],
         "subs": {
           "v2": "canary · %5 canlı",
@@ -756,7 +756,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kademeli artır, eskisini sıcak tut",
         "text": [
-          "Bir hafta içinde pay %25, %50, %100 oluyor. v1 iki hafta daha yedekte deploy edilmiş kalıyor, böylece geri alma yeniden deploy değil, bir router ayarı oluyor."
+          "Bir hafta içinde pay %25, %50, %100 oluyor. v1 iki hafta daha <b>yedekte</b> deploy edilmiş kalıyor, böylece geri alma yeniden deploy değil, bir router ayarı oluyor."
         ],
         "subs": {
           "v2": "canlı · %100",
@@ -779,7 +779,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLMOps: her şey bir sürümdür",
         "text": [
-          "Klasik MLOps modeli, özelliklerini ve eğitim verisini versiyonlar. LLMOps daha fazla hareketli parça ekler: prompt, retrieval index'i, tool tanımları, guardrail'ler ve judge tabanlı eval'ler.",
+          "Klasik MLOps modeli, özelliklerini ve eğitim verisini versiyonlar. <b>LLMOps</b> daha fazla hareketli parça ekler: prompt, retrieval index'i, tool tanımları, guardrail'ler ve judge tabanlı eval'ler.",
           "Bunlardan herhangi birini değiştirmek cevapları değiştirebilir, bu yüzden hepsi tek bir versiyonlu paket olarak aynı shadow → canary → kademeli artış yolundan geçer. Tek satırlık bir prompt düzenlemesi bile."
         ],
         "takeaway": "Yeni modelleri önce gölgede gerçek trafikte test et; prompt'lara ve index'lere de sürüm gibi davran.",

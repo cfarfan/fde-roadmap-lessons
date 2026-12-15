@@ -89,7 +89,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Arahkan setiap request ke model yang tepat",
         "text": [
           "Gateway membaca siapa yang memanggil dan apa yang diminta, lalu menerapkan aturan. Penalaran sulit ke model frontier, ringkasan massal ke model murah yang cepat, dan apa pun yang berisi data ID pelanggan tetap di model self-hosted.",
-          "Routing per tugas sering menjadi penghematan biaya terbesar di seluruh sistem."
+          "<b>Routing per tugas</b> sering menjadi penghematan biaya terbesar di seluruh sistem."
         ],
         "labels": {
           "gw-pa": "penalaran sulit",
@@ -112,7 +112,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Fallback saat provider gagal",
         "text": [
           "Pukul 10:40 Provider A mulai timeout. Gateway memberi setiap panggilan 3 detik, lalu mencobanya ulang di Provider B. Staf cabang melihat jawaban yang sedikit lebih sederhana, bukan error.",
-          "Setelah 5 kegagalan dalam satu menit, circuit breaker berhenti mengirim trafik ke A selama 60 detik, lalu mengujinya lagi."
+          "Setelah 5 kegagalan dalam satu menit, <b>circuit breaker</b> berhenti mengirim trafik ke A selama 60 detik, lalu mengujinya lagi."
         ],
         "subs": {
           "pa": "timeout sejak 10:40"
@@ -133,7 +133,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Rate limit dan anggaran per tim",
         "text": [
           "Peringkas malam pernah menembakkan 900 request per menit dan menghabiskan kuota provider milik bank, sehingga asisten chat live ikut gagal.",
-          "Sekarang setiap aplikasi punya limit sendiri (300 per menit untuk job batch) dan anggaran bulanan. Request batch berlebih menunggu di antrean; trafik chat tidak pernah kehabisan jatah."
+          "Sekarang setiap aplikasi punya limit sendiri (300 per menit untuk job batch) dan <b>anggaran bulanan</b>. Request batch berlebih menunggu di antrean; trafik chat tidak pernah kehabisan jatah."
         ],
         "subs": {
           "a2": "dibatasi 300 / mnt",
@@ -157,7 +157,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Satu log untuk biaya, latensi, dan audit",
         "text": [
-          "Karena setiap panggilan melewatinya, gateway bisa mencatat aplikasi, model, token, latensi, dan biaya di satu tempat, dengan data pelanggan disamarkan. Tim finance mendapat tagihan per tim; tim security mendapat audit trail.",
+          "Karena setiap panggilan melewatinya, gateway bisa mencatat aplikasi, model, token, latensi, dan biaya di satu tempat, dengan data pelanggan disamarkan. Tim finance mendapat tagihan per tim; tim security mendapat <b>audit trail</b>.",
           "Gateway juga bisa men-cache prompt yang berulang: 12% panggilan pemeriksa KYC adalah pengulangan persis dan kini tidak memakan biaya."
         ],
         "takeaway": "Gateway mengubah banyak panggilan point-to-point yang rapuh menjadi satu tempat untuk routing, failover, limit, dan log.",
@@ -196,8 +196,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Model itu selalu paling akurat",
           "Data sensitif tetap berada di dalam jaringan bank",
-          "Model itu tidak punya rate limit",
-          "Itu membuat caching menjadi mungkin"
+          "Itu model termurah untuk cek ID yang singkat",
+          "Log-nya lebih mudah diaudit daripada log provider"
         ],
         "why": "Routing berdasarkan sensitivitas data adalah aturan gateway yang umum: data yang diatur regulasi tidak pernah keluar dari lingkungan pelanggan."
       }
@@ -250,7 +250,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Di mana model sebaiknya berada?",
         "text": [
-          "Sebuah jaringan rumah sakit menginginkan AI yang mengubah setiap transkrip kunjungan menjadi catatan klinis. 3,000 klinisi, 40,000 catatan per hari, sebagian besar antara pukul 9 dan 11 pagi. Datanya adalah informasi kesehatan pasien.",
+          "Sebuah jaringan rumah sakit menginginkan AI yang mengubah setiap transkrip kunjungan menjadi catatan klinis. 3,000 klinisi, 40,000 catatan per hari, 25,000 di antaranya antara pukul 9 dan 11 pagi. Datanya adalah informasi kesehatan pasien.",
           "Para arsitek bertanya kepada FDE: sebaiknya ini berjalan di cloud, di hardware kami sendiri, atau di laptop para klinisi?"
         ],
         "metrics": [
@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Puncak",
-            "value": "≈ 8 / dtk"
+            "value": "≈ 3.5 / dtk"
           },
           {
             "label": "Target",
@@ -271,8 +271,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Opsi 1: cloud API",
         "text": [
-          "Kualitas model terbaik, tanpa hardware, sanggup menangani puncak berapa pun, live dalam seminggu. Provider menjalankannya di GPU (komputasi paralel umum), TPU (chip matriks Google), atau LPU (chip yang dibuat untuk menghasilkan token dengan sangat cepat).",
-          "Harganya: data pasien keluar dari gedung, yang butuh perjanjian data yang ditandatangani dan region yang disetujui, dan kamu membayar per token selamanya."
+          "Kualitas model terbaik, tanpa hardware, sanggup menangani puncak berapa pun. Provider menjalankannya di GPU (komputasi paralel umum), TPU (chip matriks Google), atau LPU (chip yang dibuat untuk menghasilkan token dengan sangat cepat).",
+          "Harganya: data pasien keluar dari gedung dengan perjanjian data yang ditandatangani, dan kamu <b>membayar per token</b>: 3,000 token input dan 500 output per catatan jadi ≈ $20k per bulan."
         ],
         "metrics": [
           {
@@ -281,7 +281,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Biaya",
-            "value": "≈ $6k / bln"
+            "value": "≈ $20k / bln"
           },
           {
             "label": "Data keluar",
@@ -296,7 +296,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Opsi 2: GPU milik pelanggan sendiri",
         "text": [
-          "Model open-weight 70B, terkuantisasi, di empat GPU di data center rumah sakit. Data pasien tidak pernah keluar, dan biayanya sebagian besar hardware yang tetap.",
+          "Model <b>open-weight</b> 70B, terkuantisasi, di empat GPU di data center rumah sakit. Data pasien tidak pernah keluar, dan biayanya sebagian besar hardware yang tetap.",
           "Tetapi sekarang rumah sakit memiliki sistem serving: seseorang harus menyesuaikan kapasitasnya untuk puncak pukul 9 pagi, menambalnya, meng-upgrade model, dan siaga on-call."
         ],
         "metrics": [
@@ -321,7 +321,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Opsi 3: di perangkat",
         "text": [
-          "Laptop baru dilengkapi NPU, chip hemat daya untuk neural network. Model 3B bisa berjalan di sana: bekerja offline, sepenuhnya privat, tanpa biaya per catatan.",
+          "Laptop baru dilengkapi <b>NPU</b>, chip hemat daya untuk neural network. Model 3B bisa berjalan di sana: bekerja offline, sepenuhnya privat, tanpa biaya per catatan.",
           "Tetapi model kecil menulis catatan yang lebih lemah, menguras baterai pada transkrip panjang, dan tim IT harus mengirim update model ke 3,000 mesin."
         ],
         "metrics": [
@@ -346,8 +346,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Di dalam model server",
         "text": [
-          "Jika mereka meng-host sendiri, model server-lah yang mengubah GPU menjadi throughput. Ia memuat bobot ke memori GPU sekali, lalu memakai <b>continuous batching</b>: request baru bergabung ke batch di setiap langkah, sehingga GPU mengerjakan banyak catatan sekaligus.",
-          "Ia menyimpan state attention setiap request di <b>KV cache</b> agar token sebelumnya tidak dihitung ulang, dan men-stream token kembali. Di bawahnya, kernel CUDA mengerjakan perhitungan matriks yang sebenarnya di ribuan core GPU."
+          "Model server mengubah GPU menjadi throughput. Ia memuat bobot ke memori GPU sekali, lalu memakai <b>continuous batching</b>: request baru bergabung ke batch di setiap langkah, sehingga GPU mengerjakan banyak catatan sekaligus.",
+          "Ia menyimpan state attention setiap request di <b>KV cache</b> agar token sebelumnya tidak dihitung ulang, dan kernel CUDA mengerjakan perhitungan matriks di ribuan core GPU."
         ],
         "subs": {
           "srv": "continuous batching + KV cache"
@@ -384,20 +384,20 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Apa yang paling ditingkatkan oleh continuous batching di model server?",
         "options": [
-          "Akurasi setiap jawaban",
+          "Akurasi tiap catatan, dengan membandingkan jawaban dalam satu batch",
           "Utilisasi GPU dan total throughput, dengan memproses banyak request bersamaan",
-          "Privasi data",
-          "Ukuran context window"
+          "Privasi data, karena request tidak pernah keluar dari server GPU",
+          "Kecepatan satu request yang berjalan sendirian di GPU"
         ],
         "why": "Batching membuat GPU tetap sibuk dengan banyak request sekaligus, bukan satu per satu, sehingga throughput berlipat di hardware yang sama."
       },
       {
         "q": "Mana alasan terkuat untuk memilih deployment on-device?",
         "options": [
-          "Memberikan kualitas jawaban terbaik",
+          "Memberi kualitas catatan terbaik untuk transkrip panjang",
           "Harus bisa offline dan menjaga data di perangkat, dan model kecil sudah cukup bagus",
-          "Paling mudah di-update",
-          "Pelanggan punya cluster GPU besar"
+          "Tim IT bisa mengirim update model ke semua laptop sekaligus",
+          "Tidak perlu menjalankan model server untuk puncak jam 9 pagi"
         ],
         "why": "On-device unggul dalam privasi, penggunaan offline, dan nol biaya per panggilan, tetapi kalah dalam ukuran model dan pengelolaan armada perangkat."
       }
@@ -710,7 +710,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bandingkan pasangannya, temukan celahnya",
         "text": [
-          "Selama dua minggu, 240,000 pasangan jawaban dibandingkan oleh LLM judge plus cek aturan (jumlah refund, nama paket). v2 sama baik atau lebih baik pada 96% di antaranya.",
+          "Selama dua minggu, 240,000 pasangan jawaban dibandingkan oleh LLM judge plus <b>cek aturan</b> (jumlah refund, nama paket). v2 sama baik atau lebih baik pada 96% di antaranya.",
           "Tetapi pada sengketa tagihan, v2 menyebut jumlah refund yang salah 23% dari waktu. Tim menambahkan 800 contoh tagihan, melatih ulang, dan menjalankan shadow lagi. Tidak ada pelanggan yang terdampak."
         ],
         "metrics": [
@@ -732,7 +732,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Canary: 5% pelanggan sungguhan",
         "text": [
           "Setelah masalah tagihan beres, v2 kini benar-benar menjawab 5% pelanggan. Tim memantau angka yang penting: rating pelanggan, eskalasi ke manusia, latensi, biaya.",
-          "Rollback berjalan otomatis: jika eskalasi naik lebih dari 2 poin, router mengembalikan semua orang ke v1 dalam satu menit."
+          "<b>Rollback</b> berjalan otomatis: jika eskalasi naik lebih dari 2 poin, router mengembalikan semua orang ke v1 dalam satu menit."
         ],
         "subs": {
           "v2": "canary · 5% live",
@@ -756,7 +756,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Naikkan bertahap, biarkan yang lama tetap siap",
         "text": [
-          "Selama seminggu porsinya naik ke 25%, 50%, 100%. v1 tetap ter-deploy dua minggu lagi sebagai cadangan, jadi rollback cukup lewat setelan router, bukan redeploy."
+          "Selama seminggu porsinya naik ke 25%, 50%, 100%. v1 tetap ter-deploy dua minggu lagi sebagai <b>cadangan</b>, jadi rollback cukup lewat setelan router, bukan redeploy."
         ],
         "subs": {
           "v2": "live · 100%",
@@ -779,7 +779,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLMOps: semuanya adalah rilis",
         "text": [
-          "MLOps klasik memberi versi pada model, fitur, dan data training-nya. LLMOps menambah lebih banyak bagian yang bergerak: prompt, indeks retrieval, definisi tool, guardrail, dan eval berbasis judge.",
+          "MLOps klasik memberi versi pada model, fitur, dan data training-nya. <b>LLMOps</b> menambah lebih banyak bagian yang bergerak: prompt, indeks retrieval, definisi tool, guardrail, dan eval berbasis judge.",
           "Mengubah salah satunya bisa mengubah jawaban, jadi semuanya dirilis bersama sebagai satu bundle berversi lewat jalur shadow → canary → ramp yang sama. Bahkan edit prompt satu baris."
         ],
         "takeaway": "Uji model baru pada trafik nyata secara shadow dulu; perlakukan prompt dan indeks sebagai rilis juga.",

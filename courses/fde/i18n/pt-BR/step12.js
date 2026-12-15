@@ -89,7 +89,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Roteie cada requisição para o modelo certo",
         "text": [
           "O gateway lê quem está chamando e o que está pedindo, e aplica regras. Raciocínio difícil vai para o modelo de fronteira, resumos em massa para o barato e rápido, e qualquer coisa com dados de identidade de clientes fica no modelo self-hosted.",
-          "Rotear por tarefa costuma ser a maior economia de custo do sistema inteiro."
+          "<b>Rotear por tarefa</b> costuma ser a maior economia de custo do sistema inteiro."
         ],
         "labels": {
           "gw-pa": "raciocínio difícil",
@@ -112,7 +112,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Fallback quando um provedor falha",
         "text": [
           "Às 10h40 o Provedor A começa a dar timeout. O gateway dá 3 segundos a cada chamada e depois tenta de novo no Provedor B. A equipe das agências vê uma resposta um pouco mais simples em vez de um erro.",
-          "Depois de 5 falhas em um minuto, um circuit breaker para de mandar tráfego para o A por 60 segundos e depois testa de novo."
+          "Depois de 5 falhas em um minuto, um <b>circuit breaker</b> para de mandar tráfego para o A por 60 segundos e depois testa de novo."
         ],
         "subs": {
           "pa": "timeouts desde 10h40"
@@ -133,7 +133,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Rate limits e orçamentos por time",
         "text": [
           "Certa vez, o resumidor noturno disparou 900 requisições por minuto e esgotou a cota do banco no provedor, então o assistente de chat ao vivo também falhou.",
-          "Agora cada app tem o próprio limite (300 por minuto para o job batch) e um orçamento mensal. Requisições batch extras esperam em uma fila; o tráfego do chat nunca fica sem recurso."
+          "Agora cada app tem o próprio limite (300 por minuto para o job batch) e um <b>orçamento mensal</b>. Requisições batch extras esperam em uma fila; o tráfego do chat nunca fica sem recurso."
         ],
         "subs": {
           "a2": "limite de 300 / min",
@@ -157,7 +157,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Um log para custo, latência e auditoria",
         "text": [
-          "Como toda chamada passa por ele, o gateway pode registrar app, modelo, tokens, latência e custo em um só lugar, com os dados de clientes mascarados. O financeiro recebe uma conta por time; a segurança, uma trilha de auditoria.",
+          "Como toda chamada passa por ele, o gateway pode registrar app, modelo, tokens, latência e custo em um só lugar, com os dados de clientes mascarados. O financeiro recebe uma conta por time; a segurança, uma <b>trilha de auditoria</b>.",
           "Ele também pode fazer cache de prompts repetidos: 12% das chamadas do verificador KYC são repetições exatas e agora não custam nada."
         ],
         "takeaway": "Um gateway transforma muitas chamadas frágeis ponto a ponto em um único lugar para roteamento, failover, limites e logs.",
@@ -196,8 +196,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Ele é sempre o mais preciso",
           "Mantém os dados sensíveis dentro da rede do banco",
-          "Ele não tem rate limits",
-          "Ele torna o cache possível"
+          "É o modelo mais barato para checagens curtas de ID",
+          "Os logs dele são mais fáceis de auditar que os de um provedor"
         ],
         "why": "Rotear por sensibilidade dos dados é uma regra comum de gateway: dados regulados nunca saem do ambiente do cliente."
       }
@@ -250,7 +250,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Onde o modelo deve ficar?",
         "text": [
-          "Uma rede de hospitais quer uma IA que transforme a transcrição de cada consulta em uma nota clínica. São 3.000 médicos, 40.000 notas por dia, a maioria entre 9h e 11h. Os dados são informações de saúde de pacientes.",
+          "Uma rede de hospitais quer uma IA que transforme a transcrição de cada consulta em uma nota clínica. São 3.000 médicos, 40.000 notas por dia, 25.000 delas entre 9h e 11h. Os dados são informações de saúde de pacientes.",
           "Os arquitetos perguntam ao FDE: isso deve rodar na nuvem, no nosso próprio hardware ou nos notebooks dos médicos?"
         ],
         "metrics": [
@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Pico",
-            "value": "≈ 8 / s"
+            "value": "≈ 3,5 / s"
           },
           {
             "label": "Meta",
@@ -271,8 +271,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Opção 1: uma API na nuvem",
         "text": [
-          "Melhor qualidade de modelo, nenhum hardware, escala para qualquer pico, no ar em uma semana. O provedor roda em GPUs (matemática paralela de uso geral), TPUs (os chips de matrizes do Google) ou LPUs (chips feitos para gerar tokens muito rápido).",
-          "O custo: os dados dos pacientes saem do prédio, o que exige um acordo de dados assinado e uma região aprovada, e você paga por token para sempre."
+          "Melhor qualidade de modelo, nenhum hardware, escala para qualquer pico. O provedor roda em GPUs (matemática paralela de uso geral), TPUs (os chips de matrizes do Google) ou LPUs (chips feitos para gerar tokens muito rápido).",
+          "O custo: os dados dos pacientes saem do prédio sob um acordo de dados assinado, e você <b>paga por token</b>: 3.000 tokens de entrada e 500 de saída por nota dão ≈ US$ 20 mil por mês."
         ],
         "metrics": [
           {
@@ -281,7 +281,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Custo",
-            "value": "≈ US$ 6 mil / mês"
+            "value": "≈ US$ 20 mil / mês"
           },
           {
             "label": "Dados saem",
@@ -296,7 +296,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Opção 2: as GPUs do próprio cliente",
         "text": [
-          "Um modelo open-weight de 70B, quantizado, em quatro GPUs no data center do hospital. Os dados dos pacientes nunca saem, e o custo é principalmente hardware fixo.",
+          "Um modelo <b>open-weight</b> de 70B, quantizado, em quatro GPUs no data center do hospital. Os dados dos pacientes nunca saem, e o custo é principalmente hardware fixo.",
           "Mas agora o hospital é dono de um sistema de serving: alguém precisa dimensioná-lo para o pico das 9h, aplicar patches, atualizar modelos e ficar de plantão."
         ],
         "metrics": [
@@ -321,7 +321,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Opção 3: no dispositivo",
         "text": [
-          "Notebooks novos vêm com uma NPU, um chip de baixo consumo para redes neurais. Um modelo de 3B pode rodar ali: funciona offline, totalmente privado, sem custo por nota.",
+          "Notebooks novos vêm com uma <b>NPU</b>, um chip de baixo consumo para redes neurais. Um modelo de 3B pode rodar ali: funciona offline, totalmente privado, sem custo por nota.",
           "Mas um modelo pequeno escreve notas piores, gasta bateria em transcrições longas, e o time de TI precisa distribuir atualizações do modelo para 3.000 máquinas."
         ],
         "metrics": [
@@ -346,8 +346,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Por dentro do servidor de modelo",
         "text": [
-          "Se eles hospedarem, o servidor de modelo é o que transforma GPUs em throughput. Ele carrega os pesos na memória da GPU uma vez e depois usa <b>continuous batching</b>: novas requisições entram no batch a cada passo, então a GPU processa muitas notas ao mesmo tempo.",
-          "Ele guarda o estado de atenção de cada requisição em um <b>KV cache</b> para que tokens anteriores não sejam recalculados, e devolve os tokens via streaming. Por baixo, kernels CUDA fazem a conta de matrizes de verdade em milhares de núcleos da GPU."
+          "O servidor de modelo transforma GPUs em throughput. Ele carrega os pesos na memória da GPU uma vez e depois usa <b>continuous batching</b>: novas requisições entram no batch a cada passo, então a GPU processa muitas notas ao mesmo tempo.",
+          "Ele guarda o estado de atenção de cada requisição em um <b>KV cache</b> para que tokens anteriores não sejam recalculados, e kernels CUDA fazem a conta de matrizes em milhares de núcleos da GPU."
         ],
         "subs": {
           "srv": "continuous batching e KV cache"
@@ -384,20 +384,20 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "O que o continuous batching em um servidor de modelo melhora mais?",
         "options": [
-          "A precisão de cada resposta",
+          "A precisão de cada nota, comparando respostas dentro de um batch",
           "A utilização da GPU e o throughput total, processando muitas requisições juntas",
-          "A privacidade dos dados",
-          "O tamanho da janela de contexto"
+          "A privacidade dos dados, já que as requisições nunca saem do servidor de GPU",
+          "A velocidade de uma requisição rodando sozinha na GPU"
         ],
         "why": "O batching mantém a GPU ocupada com muitas requisições ao mesmo tempo, em vez de uma por vez, o que multiplica o throughput no mesmo hardware."
       },
       {
         "q": "Qual é o motivo mais forte para escolher rodar no dispositivo?",
         "options": [
-          "Dá a melhor qualidade de resposta",
+          "Dá a melhor qualidade de nota em transcrições longas",
           "Precisa funcionar offline e manter os dados no dispositivo, e um modelo pequeno é bom o bastante",
-          "É o mais fácil de atualizar",
-          "O cliente tem um grande cluster de GPUs"
+          "A TI pode mandar atualizações do modelo para todos os notebooks de uma vez",
+          "Evita operar um servidor de modelo para o pico das 9h"
         ],
         "why": "Rodar no dispositivo ganha em privacidade, uso offline e custo zero por chamada, e perde em tamanho de modelo e gestão da frota."
       }
@@ -710,7 +710,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Compare os pares, ache a lacuna",
         "text": [
-          "Em duas semanas, 240.000 pares de respostas são comparados por um LLM juiz mais checagens de regra (valores de reembolso, nomes de planos). A v2 é igual ou melhor em 96% deles.",
+          "Em duas semanas, 240.000 pares de respostas são comparados por um LLM juiz mais <b>checagens de regra</b> (valores de reembolso, nomes de planos). A v2 é igual ou melhor em 96% deles.",
           "Mas em contestações de cobrança ela informa valores de reembolso errados 23% das vezes. O time adiciona 800 exemplos de cobrança, retreina e roda o shadow de novo. Nenhum cliente foi afetado."
         ],
         "metrics": [
@@ -732,7 +732,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Canary: 5% dos clientes reais",
         "text": [
           "Com a cobrança corrigida, a v2 agora responde de verdade a 5% dos clientes. O time acompanha os números que importam: avaliação do cliente, escalonamentos para humanos, latência, custo.",
-          "O rollback é automático: se os escalonamentos subirem mais de 2 pontos, o roteador manda todo mundo de volta para a v1 em menos de um minuto."
+          "O <b>rollback</b> é automático: se os escalonamentos subirem mais de 2 pontos, o roteador manda todo mundo de volta para a v1 em menos de um minuto."
         ],
         "subs": {
           "v2": "canary · 5% no ar",
@@ -756,7 +756,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Aumente aos poucos, mantenha o antigo aquecido",
         "text": [
-          "Ao longo de uma semana a fatia vai para 25%, 50%, 100%. A v1 continua implantada por mais duas semanas como standby, então um rollback é uma configuração do roteador, não um novo deploy."
+          "Ao longo de uma semana a fatia vai para 25%, 50%, 100%. A v1 continua implantada por mais duas semanas como <b>standby</b>, então um rollback é uma configuração do roteador, não um novo deploy."
         ],
         "subs": {
           "v2": "no ar · 100%",
@@ -779,7 +779,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLMOps: tudo é um release",
         "text": [
-          "O MLOps clássico versiona o modelo, as features e os dados de treino. O LLMOps acrescenta mais peças móveis: o prompt, o índice de recuperação, as definições de tools, os guardrails e os evals com juiz.",
+          "O MLOps clássico versiona o modelo, as features e os dados de treino. O <b>LLMOps</b> acrescenta mais peças móveis: o prompt, o índice de recuperação, as definições de tools, os guardrails e os evals com juiz.",
           "Mudar qualquer um deles pode mudar as respostas, então eles vão juntos como um único pacote versionado pelo mesmo caminho shadow → canary → aumento gradual. Até uma edição de uma linha no prompt."
         ],
         "takeaway": "Teste modelos novos em tráfego real, nas sombras, primeiro; trate prompts e índices também como releases.",

@@ -89,7 +89,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Route mỗi request tới đúng model",
         "text": [
           "Gateway đọc xem ai đang gọi và họ yêu cầu gì, rồi áp dụng luật. Suy luận khó đi tới frontier model, tóm tắt hàng loạt đi tới model rẻ và nhanh, và mọi thứ có dữ liệu định danh khách hàng ở lại trên model tự host.",
-          "Routing theo tác vụ thường là khoản tiết kiệm chi phí lớn nhất của cả hệ thống."
+          "<b>Routing theo tác vụ</b> thường là khoản tiết kiệm chi phí lớn nhất của cả hệ thống."
         ],
         "labels": {
           "gw-pa": "suy luận khó",
@@ -112,7 +112,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Fallback khi một nhà cung cấp lỗi",
         "text": [
           "Lúc 10:40, Nhà cung cấp A bắt đầu bị timeout. Gateway cho mỗi lời gọi 3 giây, rồi thử lại trên Nhà cung cấp B. Nhân viên chi nhánh thấy một câu trả lời đơn giản hơn một chút thay vì một lỗi.",
-          "Sau 5 lần lỗi trong một phút, một circuit breaker ngừng gửi lưu lượng tới A trong 60 giây, rồi thử lại."
+          "Sau 5 lần lỗi trong một phút, một <b>circuit breaker</b> ngừng gửi lưu lượng tới A trong 60 giây, rồi thử lại."
         ],
         "subs": {
           "pa": "timeout từ 10:40"
@@ -133,7 +133,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Rate limit và ngân sách cho từng đội",
         "text": [
           "Bộ tóm tắt chạy đêm từng bắn 900 request mỗi phút và dùng hết quota nhà cung cấp của ngân hàng, khiến trợ lý chat trực tiếp cũng hỏng theo.",
-          "Giờ mỗi ứng dụng có giới hạn riêng (300 mỗi phút cho batch job) và ngân sách hằng tháng. Request batch thừa chờ trong hàng đợi; lưu lượng chat không bao giờ bị bỏ đói."
+          "Giờ mỗi ứng dụng có giới hạn riêng (300 mỗi phút cho batch job) và <b>ngân sách hằng tháng</b>. Request batch thừa chờ trong hàng đợi; lưu lượng chat không bao giờ bị bỏ đói."
         ],
         "subs": {
           "a2": "giới hạn 300 / phút",
@@ -157,7 +157,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Một log cho chi phí, độ trễ và kiểm toán",
         "text": [
-          "Vì mọi lời gọi đều đi qua nó, gateway có thể log ứng dụng, model, token, độ trễ và chi phí ở một nơi, với dữ liệu khách hàng được che. Bộ phận tài chính có hóa đơn theo từng đội; bộ phận bảo mật có dấu vết kiểm toán.",
+          "Vì mọi lời gọi đều đi qua nó, gateway có thể log ứng dụng, model, token, độ trễ và chi phí ở một nơi, với dữ liệu khách hàng được che. Bộ phận tài chính có hóa đơn theo từng đội; bộ phận bảo mật có <b>dấu vết kiểm toán</b>.",
           "Nó cũng có thể cache các prompt lặp lại: 12% lời gọi của bộ kiểm tra KYC là lặp lại y hệt và giờ không tốn đồng nào."
         ],
         "takeaway": "Gateway biến nhiều lời gọi điểm-tới-điểm mong manh thành một nơi cho routing, failover, giới hạn và log.",
@@ -196,8 +196,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Nó luôn chính xác nhất",
           "Nó giữ dữ liệu nhạy cảm bên trong mạng của ngân hàng",
-          "Nó không có rate limit",
-          "Nó giúp cache được"
+          "Đó là model rẻ nhất cho các kiểm tra ID ngắn",
+          "Log của nó dễ kiểm toán hơn log của nhà cung cấp"
         ],
         "why": "Routing theo độ nhạy cảm của dữ liệu là một luật gateway phổ biến: dữ liệu bị quản lý chặt không bao giờ rời môi trường của khách hàng."
       }
@@ -250,7 +250,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Model nên sống ở đâu?",
         "text": [
-          "Một mạng lưới bệnh viện muốn có AI biến mỗi bản ghi âm buổi khám thành một ghi chú lâm sàng. 3,000 bác sĩ, 40,000 ghi chú mỗi ngày, phần lớn trong khoảng 9 đến 11 giờ sáng. Dữ liệu là thông tin sức khỏe của bệnh nhân.",
+          "Một mạng lưới bệnh viện muốn có AI biến mỗi bản ghi âm buổi khám thành một ghi chú lâm sàng. 3,000 bác sĩ, 40,000 ghi chú mỗi ngày, 25,000 trong số đó trong khoảng 9 đến 11 giờ sáng. Dữ liệu là thông tin sức khỏe của bệnh nhân.",
           "Các kiến trúc sư hỏi FDE: nên chạy cái này trên cloud, trên phần cứng của chúng tôi, hay trên laptop của bác sĩ?"
         ],
         "metrics": [
@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Cao điểm",
-            "value": "≈ 8 / s"
+            "value": "≈ 3.5 / s"
           },
           {
             "label": "Mục tiêu",
@@ -271,8 +271,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Phương án 1: một cloud API",
         "text": [
-          "Chất lượng model tốt nhất, không cần phần cứng, mở rộng cho mọi đỉnh tải, chạy được trong một tuần. Nhà cung cấp chạy nó trên GPU (tính toán song song đa năng), TPU (chip ma trận của Google) hoặc LPU (chip được xây để sinh token rất nhanh).",
-          "Cái giá: dữ liệu bệnh nhân rời khỏi tòa nhà, cần một thỏa thuận dữ liệu đã ký và một region được phê duyệt, và bạn trả tiền theo token mãi mãi."
+          "Chất lượng model tốt nhất, không cần phần cứng, mở rộng cho mọi đỉnh tải. Nhà cung cấp chạy nó trên GPU (tính toán song song đa năng), TPU (chip ma trận của Google) hoặc LPU (chip được xây để sinh token rất nhanh).",
+          "Cái giá: dữ liệu bệnh nhân rời khỏi tòa nhà theo một thỏa thuận dữ liệu đã ký, và bạn <b>trả tiền theo token</b>: 3,000 token vào và 500 token ra mỗi ghi chú là ≈ $20k mỗi tháng."
         ],
         "metrics": [
           {
@@ -281,7 +281,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Chi phí",
-            "value": "≈ $6k / tháng"
+            "value": "≈ $20k / tháng"
           },
           {
             "label": "Dữ liệu rời đi",
@@ -296,7 +296,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Phương án 2: GPU của chính khách hàng",
         "text": [
-          "Một open-weight model 70B, đã lượng tử hóa, trên bốn GPU trong data center của bệnh viện. Dữ liệu bệnh nhân không bao giờ rời đi, và chi phí chủ yếu là phần cứng cố định.",
+          "Một <b>open-weight</b> model 70B, đã lượng tử hóa, trên bốn GPU trong data center của bệnh viện. Dữ liệu bệnh nhân không bao giờ rời đi, và chi phí chủ yếu là phần cứng cố định.",
           "Nhưng giờ bệnh viện sở hữu một hệ thống serving: ai đó phải định cỡ cho đỉnh tải 9 giờ sáng, vá lỗi, nâng cấp model và trực sự cố."
         ],
         "metrics": [
@@ -321,7 +321,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Phương án 3: trên thiết bị",
         "text": [
-          "Laptop mới có NPU, một chip tiết kiệm điện dành cho mạng neural. Một model 3B có thể chạy ở đó: hoạt động offline, hoàn toàn riêng tư, không tốn chi phí cho mỗi ghi chú.",
+          "Laptop mới có <b>NPU</b>, một chip tiết kiệm điện dành cho mạng neural. Một model 3B có thể chạy ở đó: hoạt động offline, hoàn toàn riêng tư, không tốn chi phí cho mỗi ghi chú.",
           "Nhưng model nhỏ viết ghi chú kém hơn, tốn pin với các bản ghi dài, và đội IT phải đẩy bản cập nhật model tới 3,000 máy."
         ],
         "metrics": [
@@ -346,8 +346,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bên trong model server",
         "text": [
-          "Nếu họ tự host, model server là thứ biến GPU thành thông lượng. Nó nạp trọng số vào bộ nhớ GPU một lần, rồi dùng <b>continuous batching</b>: request mới vào batch ở mọi bước, nên GPU xử lý nhiều ghi chú cùng lúc.",
-          "Nó giữ trạng thái attention của mỗi request trong <b>KV cache</b> để token trước không phải tính lại, và stream token về. Bên dưới, các CUDA kernel làm phép toán ma trận thật trên hàng nghìn lõi GPU."
+          "Model server biến GPU thành thông lượng. Nó nạp trọng số vào bộ nhớ GPU một lần, rồi dùng <b>continuous batching</b>: request mới vào batch ở mọi bước, nên GPU xử lý nhiều ghi chú cùng lúc.",
+          "Nó giữ trạng thái attention của mỗi request trong <b>KV cache</b> để token trước không phải tính lại, và các CUDA kernel làm phép toán ma trận trên hàng nghìn lõi GPU."
         ],
         "subs": {
           "srv": "continuous batching + KV cache"
@@ -384,20 +384,20 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Continuous batching trong model server cải thiện điều gì nhiều nhất?",
         "options": [
-          "Độ chính xác của mỗi câu trả lời",
+          "Độ chính xác của mỗi ghi chú, nhờ so sánh câu trả lời trong một batch",
           "Mức sử dụng GPU và tổng thông lượng, nhờ xử lý nhiều request cùng lúc",
-          "Quyền riêng tư dữ liệu",
-          "Kích thước context window"
+          "Quyền riêng tư dữ liệu, vì request không bao giờ rời server GPU",
+          "Tốc độ của một request chạy một mình trên GPU"
         ],
         "why": "Batching giữ GPU bận với nhiều request cùng lúc thay vì từng cái một, nhân thông lượng lên trên cùng phần cứng."
       },
       {
         "q": "Lý do mạnh nhất để chọn triển khai trên thiết bị là gì?",
         "options": [
-          "Nó cho chất lượng trả lời tốt nhất",
+          "Cho chất lượng ghi chú tốt nhất với bản ghi dài",
           "Nó phải chạy offline và giữ dữ liệu trên thiết bị, và một model nhỏ là đủ tốt",
-          "Nó dễ cập nhật nhất",
-          "Khách hàng có một cụm GPU lớn"
+          "IT có thể đẩy bản cập nhật model tới mọi laptop cùng lúc",
+          "Khỏi phải vận hành model server cho đỉnh tải lúc 9 giờ sáng"
         ],
         "why": "Trên thiết bị thắng về quyền riêng tư, dùng offline và không tốn chi phí mỗi lời gọi, nhưng thua về kích thước model và quản lý số lượng lớn thiết bị."
       }
@@ -710,7 +710,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "So sánh các cặp, tìm ra khoảng cách",
         "text": [
-          "Trong hai tuần, 240,000 cặp câu trả lời được so sánh bằng một LLM judge cộng với kiểm tra theo luật (số tiền hoàn, tên gói cước). v2 bằng hoặc tốt hơn ở 96% trong số đó.",
+          "Trong hai tuần, 240,000 cặp câu trả lời được so sánh bằng một LLM judge cộng với <b>kiểm tra theo luật</b> (số tiền hoàn, tên gói cước). v2 bằng hoặc tốt hơn ở 96% trong số đó.",
           "Nhưng với tranh chấp hóa đơn, nó báo sai số tiền hoàn 23% số lần. Đội thêm 800 ví dụ về thanh toán, huấn luyện lại và chạy shadow lần nữa. Không khách hàng nào bị ảnh hưởng."
         ],
         "metrics": [
@@ -732,7 +732,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Canary: 5% khách hàng thật",
         "text": [
           "Khi phần thanh toán đã được sửa, v2 giờ trả lời thật cho 5% khách hàng. Đội theo dõi những con số quan trọng: đánh giá của khách hàng, số lần chuyển cho người, độ trễ, chi phí.",
-          "Rollback là tự động: nếu tỷ lệ chuyển cho người tăng hơn 2 điểm, router đưa mọi người về v1 trong vòng một phút."
+          "<b>Rollback</b> là tự động: nếu tỷ lệ chuyển cho người tăng hơn 2 điểm, router đưa mọi người về v1 trong vòng một phút."
         ],
         "subs": {
           "v2": "canary · 5% live",
@@ -756,7 +756,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tăng dần, giữ bản cũ sẵn sàng",
         "text": [
-          "Trong một tuần, tỷ lệ tăng lên 25%, 50%, 100%. v1 vẫn được triển khai thêm hai tuần làm dự phòng, nên rollback chỉ là một thiết lập trên router, không phải triển khai lại."
+          "Trong một tuần, tỷ lệ tăng lên 25%, 50%, 100%. v1 vẫn được triển khai thêm hai tuần làm <b>dự phòng</b>, nên rollback chỉ là một thiết lập trên router, không phải triển khai lại."
         ],
         "subs": {
           "v2": "live · 100%",
@@ -779,7 +779,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLMOps: mọi thứ đều là một lần phát hành",
         "text": [
-          "MLOps kinh điển quản lý phiên bản model, feature và dữ liệu huấn luyện. LLMOps thêm nhiều bộ phận chuyển động hơn: prompt, retrieval index, định nghĩa tool, guardrail và eval dựa trên judge.",
+          "MLOps kinh điển quản lý phiên bản model, feature và dữ liệu huấn luyện. <b>LLMOps</b> thêm nhiều bộ phận chuyển động hơn: prompt, retrieval index, định nghĩa tool, guardrail và eval dựa trên judge.",
           "Thay đổi bất kỳ cái nào trong số đó cũng có thể thay đổi câu trả lời, nên chúng được phát hành cùng nhau như một gói có phiên bản qua cùng con đường shadow → canary → tăng dần. Kể cả khi chỉ sửa một dòng prompt."
         ],
         "takeaway": "Kiểm thử model mới trên lưu lượng thật trong bóng tối trước; coi cả prompt và index là các lần phát hành.",

@@ -89,7 +89,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Routeer elk request naar het juiste model",
         "text": [
           "De gateway leest wie er belt en wat er gevraagd wordt, en past dan regels toe. Moeilijk redeneerwerk gaat naar het frontier model, bulksamenvattingen naar het goedkope snelle model, en alles met ID-gegevens van klanten blijft op het zelf gehoste model.",
-          "Routeren op taak is vaak de grootste kostenbesparing in het hele systeem."
+          "<b>Routeren op taak</b> is vaak de grootste kostenbesparing in het hele systeem."
         ],
         "labels": {
           "gw-pa": "moeilijk redeneren",
@@ -112,7 +112,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Val terug als een provider faalt",
         "text": [
           "Om 10:40 begint Provider A te timen-outen. De gateway geeft elke call 3 seconden en probeert hem dan opnieuw bij Provider B. Filiaalpersoneel ziet een iets eenvoudiger antwoord in plaats van een foutmelding.",
-          "Na 5 fouten binnen een minuut stopt een circuit breaker 60 seconden lang met verkeer naar A sturen, en test hem daarna opnieuw."
+          "Na 5 fouten binnen een minuut stopt een <b>circuit breaker</b> 60 seconden lang met verkeer naar A sturen, en test hem daarna opnieuw."
         ],
         "subs": {
           "pa": "timeouts sinds 10:40"
@@ -133,7 +133,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Rate limits en budgetten per team",
         "text": [
           "De nachtelijke samenvatter vuurde ooit 900 requests per minuut af en verbruikte het providerquotum van de bank, waardoor de live chatassistent ook faalde.",
-          "Nu heeft elke app een eigen limiet (300 per minuut voor de batchjob) en een maandbudget. Extra batchrequests wachten in een wachtrij; chatverkeer komt nooit tekort."
+          "Nu heeft elke app een eigen limiet (300 per minuut voor de batchjob) en een <b>maandbudget</b>. Extra batchrequests wachten in een wachtrij; chatverkeer komt nooit tekort."
         ],
         "subs": {
           "a2": "begrensd op 300 / min",
@@ -157,7 +157,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Eén log voor kosten, latency en audit",
         "text": [
-          "Omdat elke call erdoorheen gaat, kan de gateway app, model, tokens, latency en kosten op één plek loggen, met klantdata gemaskeerd. Finance krijgt een rekening per team; security krijgt een audit trail.",
+          "Omdat elke call erdoorheen gaat, kan de gateway app, model, tokens, latency en kosten op één plek loggen, met klantdata gemaskeerd. Finance krijgt een rekening per team; security krijgt een <b>audit trail</b>.",
           "Hij kan ook herhaalde prompts cachen: 12% van de calls van de KYC-checker zijn exacte herhalingen en kosten nu niets."
         ],
         "takeaway": "Een gateway maakt van veel fragiele punt-tot-puntcalls één plek voor routing, failover, limieten en logs.",
@@ -196,8 +196,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Het is altijd het nauwkeurigst",
           "Het houdt gevoelige data binnen het netwerk van de bank",
-          "Het heeft geen rate limits",
-          "Het maakt caching mogelijk"
+          "Het is het goedkoopste model voor korte ID-checks",
+          "De logs zijn makkelijker te auditen dan die van een provider"
         ],
         "why": "Routeren op gevoeligheid van data is een gangbare gatewayregel: gereguleerde data verlaat nooit de omgeving van de klant."
       }
@@ -250,7 +250,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Waar moet het model wonen?",
         "text": [
-          "Een ziekenhuisnetwerk wil een AI die elk consulttranscript omzet in een klinisch verslag. 3.000 zorgverleners, 40.000 verslagen per dag, de meeste tussen 9 en 11 uur 's ochtends. De data is medische patiëntinformatie.",
+          "Een ziekenhuisnetwerk wil een AI die elk consulttranscript omzet in een klinisch verslag. 3.000 zorgverleners, 40.000 verslagen per dag, waarvan 25.000 tussen 9 en 11 uur 's ochtends. De data is medische patiëntinformatie.",
           "De architecten vragen de FDE: moet dit in de cloud draaien, op onze eigen hardware of op de laptops van de zorgverleners?"
         ],
         "metrics": [
@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Piek",
-            "value": "≈ 8 / s"
+            "value": "≈ 3,5 / s"
           },
           {
             "label": "Doel",
@@ -271,8 +271,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Optie 1: een cloud-API",
         "text": [
-          "Beste modelkwaliteit, geen hardware, schaalt naar elke piek, binnen een week live. De provider draait het op GPU's (algemeen parallel rekenwerk), TPU's (de matrixchips van Google) of LPU's (chips gebouwd voor heel snel tokens genereren).",
-          "De prijs: patiëntdata verlaat het gebouw, wat een getekende verwerkersovereenkomst en een goedgekeurde regio vereist, en je betaalt voor altijd per token."
+          "Beste modelkwaliteit, geen hardware, schaalt naar elke piek. De provider draait het op GPU's (algemeen parallel rekenwerk), TPU's (de matrixchips van Google) of LPU's (chips gebouwd voor heel snel tokens genereren).",
+          "De prijs: patiëntdata verlaat het gebouw onder een getekende verwerkersovereenkomst, en je <b>betaalt per token</b>: 3.000 tokens in en 500 uit per verslag komt neer op ≈ $20k per maand."
         ],
         "metrics": [
           {
@@ -281,7 +281,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Kosten",
-            "value": "≈ $6k / mnd"
+            "value": "≈ $20k / mnd"
           },
           {
             "label": "Data gaat weg",
@@ -296,7 +296,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Optie 2: de eigen GPU's van de klant",
         "text": [
-          "Een open-weight model van 70B, gekwantiseerd, op vier GPU's in het datacenter van het ziekenhuis. Patiëntdata gaat nooit weg, en de kosten zijn vooral vaste hardware.",
+          "Een <b>open-weight</b> model van 70B, gekwantiseerd, op vier GPU's in het datacenter van het ziekenhuis. Patiëntdata gaat nooit weg, en de kosten zijn vooral vaste hardware.",
           "Maar nu is het ziekenhuis eigenaar van een servingsysteem: iemand moet het dimensioneren voor de piek van 9 uur, het patchen, modellen upgraden en piketdienst draaien."
         ],
         "metrics": [
@@ -321,7 +321,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Optie 3: op het apparaat",
         "text": [
-          "Nieuwe laptops hebben een NPU, een zuinige chip voor neurale netwerken. Daar kan een model van 3B draaien: werkt offline, volledig privé, geen kosten per verslag.",
+          "Nieuwe laptops hebben een <b>NPU</b>, een zuinige chip voor neurale netwerken. Daar kan een model van 3B draaien: werkt offline, volledig privé, geen kosten per verslag.",
           "Maar een klein model schrijft zwakkere verslagen, trekt de batterij leeg bij lange transcripten, en het IT-team moet modelupdates naar 3.000 machines uitrollen."
         ],
         "metrics": [
@@ -346,8 +346,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "In de modelserver",
         "text": [
-          "Als ze het zelf hosten, is de modelserver wat GPU's omzet in throughput. Hij laadt de gewichten één keer in het GPU-geheugen en gebruikt dan <b>continuous batching</b>: nieuwe requests sluiten bij elke stap aan bij de batch, zodat de GPU veel verslagen tegelijk doet.",
-          "Hij bewaart de attention-state van elk request in een <b>KV-cache</b>, zodat eerdere tokens niet opnieuw berekend worden, en streamt tokens terug. Daaronder doen CUDA-kernels het echte matrixrekenwerk op duizenden GPU-cores."
+          "De modelserver zet GPU's om in throughput. Hij laadt de gewichten één keer in het GPU-geheugen en gebruikt dan <b>continuous batching</b>: nieuwe requests sluiten bij elke stap aan bij de batch, zodat de GPU veel verslagen tegelijk doet.",
+          "Hij bewaart de attention-state van elk request in een <b>KV-cache</b>, zodat eerdere tokens niet opnieuw berekend worden, en CUDA-kernels doen het matrixrekenwerk op duizenden GPU-cores."
         ],
         "subs": {
           "srv": "continuous batching + KV-cache"
@@ -384,20 +384,20 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Wat verbetert continuous batching in een modelserver het meest?",
         "options": [
-          "De nauwkeurigheid van elk antwoord",
+          "De nauwkeurigheid van elk verslag, door antwoorden in een batch te vergelijken",
           "GPU-benutting en totale throughput, door veel requests samen te verwerken",
-          "Dataprivacy",
-          "De grootte van het contextvenster"
+          "Dataprivacy, omdat requests de GPU-server nooit verlaten",
+          "De snelheid van één request dat alleen op de GPU draait"
         ],
         "why": "Batching houdt de GPU bezig met veel requests tegelijk in plaats van één voor één, wat de throughput op dezelfde hardware vermenigvuldigt."
       },
       {
         "q": "Wat is de sterkste reden om voor on-device te kiezen?",
         "options": [
-          "Het geeft de beste antwoordkwaliteit",
+          "Het geeft de beste verslagkwaliteit bij lange transcripten",
           "Het moet offline werken en data op het apparaat houden, en een klein model is goed genoeg",
-          "Het is het makkelijkst bij te werken",
-          "De klant heeft een groot GPU-cluster"
+          "IT kan modelupdates in één keer naar elke laptop pushen",
+          "Je hoeft geen modelserver te draaien voor de piek van 9 uur"
         ],
         "why": "On-device wint op privacy, offline gebruik en nul kosten per call, en verliest op modelgrootte en vlootbeheer."
       }
@@ -710,7 +710,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Vergelijk de paren, vind het gat",
         "text": [
-          "In twee weken worden 240.000 antwoordparen vergeleken door een LLM-judge plus regelchecks (terugbetalingsbedragen, abonnementsnamen). v2 is bij 96% ervan even goed of beter.",
+          "In twee weken worden 240.000 antwoordparen vergeleken door een LLM-judge plus <b>regelchecks</b> (terugbetalingsbedragen, abonnementsnamen). v2 is bij 96% ervan even goed of beter.",
           "Maar bij factuurgeschillen noemt hij 23% van de keren een verkeerd terugbetalingsbedrag. Het team voegt 800 factuurvoorbeelden toe, traint opnieuw en draait weer shadow. Er werd geen enkele klant geraakt."
         ],
         "metrics": [
@@ -732,7 +732,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Canary: 5% van de echte klanten",
         "text": [
           "Met facturatie gerepareerd beantwoordt v2 nu echt 5% van de klanten. Het team let op de getallen die ertoe doen: klantwaardering, escalaties naar mensen, latency, kosten.",
-          "Terugdraaien gaat automatisch: als escalaties met meer dan 2 punten stijgen, stuurt de router iedereen binnen een minuut terug naar v1."
+          "<b>Terugdraaien</b> gaat automatisch: als escalaties met meer dan 2 punten stijgen, stuurt de router iedereen binnen een minuut terug naar v1."
         ],
         "subs": {
           "v2": "canary · 5% live",
@@ -756,7 +756,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Opschalen, houd de oude warm",
         "text": [
-          "In een week gaat het aandeel naar 25%, 50%, 100%. v1 blijft nog twee weken gedeployed als standby, zodat terugdraaien een routerinstelling is, geen nieuwe deploy."
+          "In een week gaat het aandeel naar 25%, 50%, 100%. v1 blijft nog twee weken gedeployed als <b>standby</b>, zodat terugdraaien een routerinstelling is, geen nieuwe deploy."
         ],
         "subs": {
           "v2": "live · 100%",
@@ -779,7 +779,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLMOps: alles is een release",
         "text": [
-          "Klassieke MLOps versioneert het model, zijn features en zijn trainingsdata. LLMOps voegt meer bewegende delen toe: de prompt, de retrievalindex, tooldefinities, guardrails en evals op basis van een judge.",
+          "Klassieke MLOps versioneert het model, zijn features en zijn trainingsdata. <b>LLMOps</b> voegt meer bewegende delen toe: de prompt, de retrievalindex, tooldefinities, guardrails en evals op basis van een judge.",
           "Elk daarvan veranderen kan antwoorden veranderen, dus ze gaan samen als één geversioneerde bundel door hetzelfde pad shadow → canary → opschalen. Zelfs een promptwijziging van één regel."
         ],
         "takeaway": "Test nieuwe modellen eerst in de schaduw op echt verkeer; behandel prompts en indexen ook als releases.",

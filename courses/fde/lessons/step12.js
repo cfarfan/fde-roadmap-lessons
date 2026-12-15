@@ -52,7 +52,7 @@ window.LESSONS.push({
       title: 'Route each request to the right model',
       text: [
         'The gateway reads who is calling and what they ask for, then applies rules. Hard reasoning goes to the frontier model, bulk summaries to the cheap fast one, and anything with customer ID data stays on the self-hosted model.',
-        'Routing by task is often the biggest cost saving in the whole system.',
+        '<b>Routing by task</b> is often the biggest cost saving in the whole system.',
       ],
       focus: ['gw', 'pa', 'pb', 'ps', 'gw-pa', 'gw-pb', 'gw-ps'],
       flows: [{ edge: 'gw-pa', label: 'hard' }, { edge: 'gw-pb', label: 'bulk', delay: 0.4 }, { edge: 'gw-ps', label: 'PII', tone: 'good', delay: 0.8 }],
@@ -63,7 +63,7 @@ window.LESSONS.push({
       title: 'Fall back when a provider fails',
       text: [
         'At 10:40 Provider A starts timing out. The gateway gives each call 3 seconds, then retries it on Provider B. Branch staff see a slightly simpler answer instead of an error.',
-        'After 5 failures in a minute, a circuit breaker stops sending traffic to A for 60 seconds, then tests it again.',
+        'After 5 failures in a minute, a <b>circuit breaker</b> stops sending traffic to A for 60 seconds, then tests it again.',
       ],
       focus: ['a1', 'gw', 'pa', 'pb', 'a1-gw', 'gw-pa', 'gw-pb'],
       flows: [{ edge: 'a1-gw', label: 'req' }, { edge: 'gw-pa', label: '✕', tone: 'bad', delay: 0.5 }, { edge: 'gw-pb', label: 'retry', tone: 'good', delay: 1.1 }],
@@ -75,7 +75,7 @@ window.LESSONS.push({
       title: 'Rate limits and budgets per team',
       text: [
         'The nightly summarizer once fired 900 requests a minute and used up the bank\'s provider quota, so the live chat assistant failed too.',
-        'Now each app has its own limit (300 a minute for the batch job) and a monthly budget. Extra batch requests wait in a queue; chat traffic is never starved.',
+        'Now each app has its own limit (300 a minute for the batch job) and a <b>monthly budget</b>. Extra batch requests wait in a queue; chat traffic is never starved.',
       ],
       focus: ['a1', 'a2', 'gw', 'a1-gw', 'a2-gw'],
       flows: [{ edge: 'a2-gw', label: '429', tone: 'warn', count: 3 }, { edge: 'a1-gw', label: 'ok', tone: 'good', delay: 0.6 }],
@@ -86,7 +86,7 @@ window.LESSONS.push({
     {
       title: 'One log for cost, latency and audit',
       text: [
-        'Because every call passes through it, the gateway can log app, model, tokens, latency and cost in one place, with customer data masked. Finance gets a per-team bill; security gets an audit trail.',
+        'Because every call passes through it, the gateway can log app, model, tokens, latency and cost in one place, with customer data masked. Finance gets a per-team bill; security gets an <b>audit trail</b>.',
         'It can also cache repeated prompts: 12% of the KYC checker\'s calls are exact repeats and now cost nothing.',
       ],
       focus: ['gw', 'logs', 'gw-l'],
@@ -105,7 +105,7 @@ window.LESSONS.push({
     },
     {
       q: 'Why route requests that contain customer ID data to the self-hosted model?',
-      options: ['It is always the most accurate', 'It keeps sensitive data inside the bank\'s network', 'It has no rate limits', 'It makes caching possible'],
+      options: ['It is always the most accurate', 'It keeps sensitive data inside the bank\'s network', 'It is the cheapest model for short ID checks', 'Its logs are easier to audit than a provider\'s'],
       answer: 1,
       why: 'Routing by data sensitivity is a common gateway rule: regulated data never leaves the customer\'s environment.',
     },
@@ -142,27 +142,27 @@ window.LESSONS.push({
     {
       title: 'Where should the model live?',
       text: [
-        'A hospital network wants an AI that turns each visit transcript into a clinical note. 3,000 clinicians, 40,000 notes a day, most of them between 9 and 11 am. The data is patient health information.',
+        'A hospital network wants an AI that turns each visit transcript into a clinical note. 3,000 clinicians, 40,000 notes a day, 25,000 of them between 9 and 11 am. The data is patient health information.',
         'The architects ask the FDE: should this run in the cloud, on our own hardware, or on the clinicians\' laptops?',
       ],
       focus: ['app'],
-      metrics: [{ label: 'Notes / day', value: '40,000' }, { label: 'Peak', value: '≈ 8 / s', tone: 'warn' }, { label: 'Target', value: '< 5 s', tone: 'info' }],
+      metrics: [{ label: 'Notes / day', value: '40,000' }, { label: 'Peak', value: '≈ 3.5 / s', tone: 'warn' }, { label: 'Target', value: '< 5 s', tone: 'info' }],
     },
     {
       title: 'Option 1: a cloud API',
       text: [
-        'Best model quality, no hardware, scales to any peak, live in a week. The provider runs it on GPUs (general parallel math), TPUs (Google\'s matrix chips) or LPUs (chips built for very fast token generation).',
-        'The cost: patient data leaves the building, which needs a signed data agreement and an approved region, and you pay per token forever.',
+        'Best quality, no hardware, scales to any peak. The provider runs it on GPUs (general parallel math), TPUs (Google\'s matrix chips) or LPUs (chips built for fast token generation).',
+        'The cost: patient data leaves the building under a signed data agreement, and you <b>pay per token</b>: 3,000 tokens in and 500 out per note comes to ≈ $20k a month.',
       ],
       focus: ['app', 'cloud', 'chips', 'a-c', 'c-h'],
       flows: [{ edge: 'a-c', label: 'note' }, { edge: 'c-h', label: 'run', delay: 0.7 }],
       states: { cloud: 'warn' },
-      metrics: [{ label: 'Quality', value: 'best', tone: 'good' }, { label: 'Cost', value: '≈ $6k / mo', tone: 'warn' }, { label: 'Data leaves', value: 'yes', tone: 'bad' }],
+      metrics: [{ label: 'Quality', value: 'best', tone: 'good' }, { label: 'Cost', value: '≈ $20k / mo', tone: 'warn' }, { label: 'Data leaves', value: 'yes', tone: 'bad' }],
     },
     {
       title: 'Option 2: the customer\'s own GPUs',
       text: [
-        'An open-weight 70B model, quantized, on four GPUs in the hospital\'s data center. Patient data never leaves, and the cost is mostly fixed hardware.',
+        'An <b>open-weight</b> 70B model, quantized, on four GPUs in the hospital\'s data center. Patient data never leaves, and the cost is mostly fixed hardware.',
         'But now the hospital owns a serving system: someone must size it for the 9 am peak, patch it, upgrade models and carry a pager.',
       ],
       focus: ['app', 'onprem', 'srv', 'a-o', 'o-s'],
@@ -173,7 +173,7 @@ window.LESSONS.push({
     {
       title: 'Option 3: on the device',
       text: [
-        'New laptops include an NPU, a low-power chip for neural networks. A 3B model can run there: works offline, fully private, no per-note cost.',
+        'New laptops include an <b>NPU</b>, a low-power chip for neural networks. A 3B model can run there: works offline, fully private, no per-note cost.',
         'But a small model writes weaker notes, drains battery on long transcripts, and the IT team must ship model updates to 3,000 machines.',
       ],
       focus: ['app', 'device', 'npu', 'a-d', 'd-n'],
@@ -184,8 +184,8 @@ window.LESSONS.push({
     {
       title: 'Inside the model server',
       text: [
-        'If they host it, the model server is what turns GPUs into throughput. It loads the weights into GPU memory once, then uses <b>continuous batching</b>: new requests join the batch at every step, so the GPU does many notes at once.',
-        'It keeps each request\'s attention state in a <b>KV cache</b> so earlier tokens are not recomputed, and streams tokens back. Underneath, CUDA kernels do the actual matrix math on thousands of GPU cores.',
+        'The model server turns GPUs into throughput. It loads the weights once, then uses <b>continuous batching</b>: new requests join the batch at every step, so the GPU does many notes at once.',
+        'It keeps each request\'s attention state in a <b>KV cache</b> so earlier tokens are not recomputed, and CUDA kernels do the matrix math on thousands of GPU cores.',
       ],
       focus: ['onprem', 'srv', 'o-s'],
       flows: [{ edge: 'o-s', label: 'batch of 32', tone: 'good', count: 3 }],
@@ -208,13 +208,13 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'What does continuous batching in a model server improve most?',
-      options: ['The accuracy of each answer', 'GPU utilization and total throughput, by processing many requests together', 'Data privacy', 'The size of the context window'],
+      options: ['The accuracy of each note, by comparing answers within a batch', 'GPU utilization and total throughput, by processing many requests together', 'Data privacy, since requests never leave the GPU server', 'The speed of one request running alone on the GPU'],
       answer: 1,
       why: 'Batching keeps the GPU busy with many requests at once instead of one at a time, which multiplies throughput on the same hardware.',
     },
     {
       q: 'Which is the strongest reason to pick on-device deployment?',
-      options: ['It gives the best answer quality', 'It must work offline and keep data on the device, and a small model is good enough', 'It is easiest to update', 'The customer has a big GPU cluster'],
+      options: ['It gives the best note quality on long transcripts', 'It must work offline and keep data on the device, and a small model is good enough', 'IT can push model updates to every laptop at once', 'It avoids running a model server for the 9 am peak'],
       answer: 1,
       why: 'On-device wins on privacy, offline use and zero per-call cost, and loses on model size and fleet management.',
     },
@@ -395,7 +395,7 @@ window.LESSONS.push({
     {
       title: 'Compare the pairs, find the gap',
       text: [
-        'Over two weeks, 240,000 answer pairs are compared by an LLM judge plus rule checks (refund amounts, plan names). v2 is as good or better on 96% of them.',
+        'Over two weeks, 240,000 answer pairs are compared by an LLM judge plus <b>rule checks</b> (refund amounts, plan names). v2 is as good or better on 96% of them.',
         'But on billing disputes it quotes wrong refund amounts 23% of the time. The team adds 800 billing examples, retrains and shadows again. Zero customers were affected.',
       ],
       focus: ['v1', 'v2', 'cmp', 'v1-c', 'v2-c'],
@@ -407,7 +407,7 @@ window.LESSONS.push({
       title: 'Canary: 5% of real customers',
       text: [
         'With billing fixed, v2 now answers 5% of customers for real. The team watches the numbers that matter: customer rating, escalations to humans, latency, cost.',
-        'Rollback is automatic: if escalations rise more than 2 points, the router sends everyone back to v1 within a minute.',
+        '<b>Rollback</b> is automatic: if escalations rise more than 2 points, the router sends everyone back to v1 within a minute.',
       ],
       focus: ['router', 'v1', 'v2', 'r-v1', 'r-v2'],
       flows: [{ edge: 'r-v1', label: '95%' }, { edge: 'r-v2', label: '5%', tone: 'good', delay: 0.5 }],
@@ -418,7 +418,7 @@ window.LESSONS.push({
     {
       title: 'Ramp up, keep the old one warm',
       text: [
-        'Over a week the share goes 25%, 50%, 100%. v1 stays deployed for two more weeks as a standby, so a rollback is a router setting, not a redeploy.',
+        'Over a week the share goes 25%, 50%, 100%. v1 stays deployed for two more weeks as a <b>standby</b>, so a rollback is a router setting, not a redeploy.',
       ],
       focus: ['router', 'v1', 'v2', 'r-v2', 'r-v1'],
       flows: [{ edge: 'r-v2', label: '100%', tone: 'good', count: 3 }],
@@ -430,7 +430,7 @@ window.LESSONS.push({
     {
       title: 'LLMOps: everything is a release',
       text: [
-        'Classic MLOps versions the model, its features and its training data. LLMOps adds more moving parts: the prompt, the retrieval index, tool definitions, guardrails and judge-based evals.',
+        'Classic MLOps versions the model, its features and its training data. <b>LLMOps</b> adds more moving parts: the prompt, the retrieval index, tool definitions, guardrails and judge-based evals.',
         'Changing any one of them can change answers, so they ship together as one versioned bundle through the same shadow → canary → ramp path. Even a one-line prompt edit.',
       ],
       focus: ['bundle', 'v2', 'b-v2'],
