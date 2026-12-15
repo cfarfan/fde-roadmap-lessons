@@ -942,7 +942,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dense search menemukan topiknya, melewatkan kodenya",
         "text": [
           "Pencarian vektor membandingkan makna. Ia dengan senang hati mengembalikan sepuluh dokumen tentang hilangnya tekanan hidraulik di pompa, tapi bagi embedding \"E-4417\" hanyalah beberapa token aneh, sehingga SB-2291 jatuh di peringkat 38.",
-          "Dense search hebat untuk parafrase (\"tidak bisa membangun tekanan\" ≈ \"tekanan turun\") dan lemah untuk identifier persis: kode error, nomor part, nama."
+          "<b>Dense search</b> hebat untuk parafrase (\"tidak bisa membangun tekanan\" ≈ \"tekanan turun\") dan lemah untuk identifier persis: kode error, nomor part, nama."
         ],
         "subs": {
           "dense": "SB-2291 di peringkat 38"
@@ -955,7 +955,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "BM25 menemukan kata yang persis",
         "text": [
-          "BM25 adalah pencarian kata kunci klasik atas inverted index: peta dari setiap kata ke dokumen-dokumen yang memuatnya. Ia memberi skor dokumen berdasarkan seberapa sering kata query muncul, dengan bobot lebih besar untuk kata yang langka.",
+          "<b>BM25</b> adalah pencarian kata kunci klasik atas inverted index dari pelajaran sebelumnya. Ia memberi skor dokumen berdasarkan seberapa sering kata query muncul, dengan bobot lebih besar untuk kata yang langka.",
           "\"E-4417\" hanya muncul di 3 dari 8,000 dokumen, jadi bobotnya besar, dan SB-2291 kembali di peringkat 1. Tapi BM25 melewatkan parafrase yang tidak berbagi kata dengan query."
         ],
         "takeaway": "Pencarian sparse (kata kunci) dan dense (makna) gagal pada query yang berbeda.",
@@ -1010,7 +1010,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Hanya lima terbaik yang sampai ke prompt",
         "text": [
           "LLM mendapat lima passage, dengan buletin di urutan pertama. Prompt yang lebih pendek lebih murah dan menyisakan lebih sedikit peluang bagi model untuk mengambil passage yang salah.",
-          "Pola yang perlu diingat: murah dan luas dulu (retrieve 50 dengan hybrid search), mahal dan presisi kemudian (rerank menjadi 5)."
+          "Pola yang perlu diingat: <b>murah dan luas dulu</b> (retrieve 50 dengan hybrid search), mahal dan presisi kemudian (rerank menjadi 5)."
         ],
         "takeaway": "Retrieve luas dengan hybrid search, lalu rerank menjadi sempit.",
         "metrics": [

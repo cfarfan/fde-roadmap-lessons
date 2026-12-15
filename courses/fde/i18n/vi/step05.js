@@ -942,7 +942,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dense search tìm ra chủ đề, bỏ lỡ mã số",
         "text": [
           "Vector search so sánh ý nghĩa. Nó vui vẻ trả về mười tài liệu về mất áp suất thủy lực trong bơm, nhưng với embedding, \"E-4417\" chỉ là vài token lạ, nên SB-2291 rơi xuống hạng 38.",
-          "Dense search rất giỏi với cách diễn đạt khác (\"không lên áp\" ≈ \"áp suất tụt\") và yếu với định danh chính xác: mã lỗi, mã linh kiện, tên riêng."
+          "<b>Dense search</b> rất giỏi với cách diễn đạt khác (\"không lên áp\" ≈ \"áp suất tụt\") và yếu với định danh chính xác: mã lỗi, mã linh kiện, tên riêng."
         ],
         "subs": {
           "dense": "SB-2291 ở hạng 38"
@@ -955,7 +955,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "BM25 tìm ra đúng từ",
         "text": [
-          "BM25 là tìm kiếm từ khóa kinh điển trên một inverted index: bảng ánh xạ từ mỗi từ đến các tài liệu chứa nó. Nó chấm điểm tài liệu theo tần suất các từ trong truy vấn xuất hiện, ưu tiên các từ hiếm hơn.",
+          "<b>BM25</b> là tìm kiếm từ khóa kinh điển trên inverted index ở bài trước. Nó chấm điểm tài liệu theo tần suất các từ trong truy vấn xuất hiện, ưu tiên các từ hiếm hơn.",
           "\"E-4417\" chỉ xuất hiện trong 3 trên 8,000 tài liệu, nên nó có trọng lượng lớn, và SB-2291 quay về ở hạng 1. Nhưng BM25 bỏ lỡ các cách diễn đạt khác không chung từ nào với truy vấn."
         ],
         "takeaway": "Tìm kiếm sparse (từ khóa) và dense (ý nghĩa) thất bại ở những truy vấn khác nhau.",
@@ -1010,7 +1010,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chỉ năm kết quả tốt nhất vào prompt",
         "text": [
           "LLM nhận năm đoạn văn, với bản tin kỹ thuật đứng đầu. Prompt ngắn hơn thì rẻ hơn và ít cơ hội để model chộp nhầm đoạn văn.",
-          "Khuôn mẫu cần nhớ: rẻ và rộng trước (truy xuất 50 bằng hybrid search), đắt và chính xác sau (rerank còn 5)."
+          "Khuôn mẫu cần nhớ: <b>rẻ và rộng trước</b> (truy xuất 50 bằng hybrid search), đắt và chính xác sau (rerank còn 5)."
         ],
         "takeaway": "Truy xuất rộng bằng hybrid search, rồi rerank cho hẹp lại.",
         "metrics": [

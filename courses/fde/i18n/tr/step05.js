@@ -942,7 +942,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dense search konuyu bulur, kodu kaçırır",
         "text": [
           "Vektör araması anlamları karşılaştırır. Pompalarda hidrolik basınç kaybıyla ilgili on dokümanı memnuniyetle döndürür, ama bir embedding için \"E-4417\" sadece birkaç tuhaf token'dır; bu yüzden SB-2291 38. sıraya düşer.",
-          "Dense search farklı ifadelerde harikadır (\"basınç oluşmuyor\" ≈ \"basınç düşüyor\") ve tam tanımlayıcılarda zayıftır: hata kodları, parça numaraları, isimler."
+          "<b>Dense search</b> farklı ifadelerde harikadır (\"basınç oluşmuyor\" ≈ \"basınç düşüyor\") ve tam tanımlayıcılarda zayıftır: hata kodları, parça numaraları, isimler."
         ],
         "subs": {
           "dense": "SB-2291 38. sırada"
@@ -955,7 +955,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "BM25 tam kelimeleri bulur",
         "text": [
-          "BM25, inverted index üzerinde klasik keyword aramasıdır: her kelimeden onu içeren dokümanlara bir harita. Dokümanları sorgu kelimelerinin ne sıklıkla geçtiğine göre puanlar ve nadir kelimelere daha çok ağırlık verir.",
+          "<b>BM25</b>, önceki dersteki inverted index üzerinde klasik keyword aramasıdır. Dokümanları sorgu kelimelerinin ne sıklıkla geçtiğine göre puanlar ve nadir kelimelere daha çok ağırlık verir.",
           "\"E-4417\" 8,000 dokümanın sadece 3'ünde geçiyor, bu yüzden çok değerli ve SB-2291 1. sırada geliyor. Ama BM25, sorguyla hiç kelime paylaşmayan farklı ifadeleri kaçırır."
         ],
         "takeaway": "Sparse (keyword) ve dense (anlam) arama farklı sorgularda başarısız olur.",
@@ -1010,7 +1010,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Prompt'a sadece en iyi beşi ulaşır",
         "text": [
           "LLM, bülten başta olmak üzere beş pasaj alır. Kısa prompt'lar daha ucuzdur ve modelin yanlış pasajı yakalamasına daha az alan bırakır.",
-          "Hatırlanacak kalıp: önce ucuz ve geniş (hybrid search ile 50 getir), sonra pahalı ve hassas (5'e rerank et)."
+          "Hatırlanacak kalıp: <b>önce ucuz ve geniş</b> (hybrid search ile 50 getir), sonra pahalı ve hassas (5'e rerank et)."
         ],
         "takeaway": "Hybrid search ile geniş getir, sonra dar rerank et.",
         "metrics": [

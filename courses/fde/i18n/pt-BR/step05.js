@@ -942,7 +942,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "A busca densa acha o tema, mas perde o código",
         "text": [
           "A busca vetorial compara significados. Ela devolve sem problemas dez documentos sobre perda de pressão hidráulica em bombas, mas para um embedding \"E-4417\" são só alguns tokens estranhos, então o SB-2291 fica na posição 38.",
-          "A busca densa é ótima com paráfrases (\"não pega pressão\" ≈ \"pressão cai\") e fraca com identificadores exatos: códigos de erro, números de peça, nomes."
+          "<b>A busca densa</b> é ótima com paráfrases (\"não pega pressão\" ≈ \"pressão cai\") e fraca com identificadores exatos: códigos de erro, números de peça, nomes."
         ],
         "subs": {
           "dense": "SB-2291 na posição 38"
@@ -955,7 +955,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "O BM25 encontra as palavras exatas",
         "text": [
-          "BM25 é a busca clássica por palavras-chave sobre um índice invertido: um mapa de cada palavra para os documentos que a contêm. Ele pontua os documentos pela frequência das palavras da query, dando mais peso às palavras raras.",
+          "<b>BM25</b> é a busca clássica por palavras-chave sobre o índice invertido da lição anterior. Ele pontua os documentos pela frequência das palavras da query, com mais peso para as palavras raras.",
           "\"E-4417\" aparece em só 3 de 8.000 documentos, então pesa muito, e o SB-2291 volta na posição 1. Mas o BM25 perde paráfrases que não compartilham palavras com a query."
         ],
         "takeaway": "Busca esparsa (palavras-chave) e densa (significado) falham em queries diferentes.",
@@ -1010,7 +1010,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Só os cinco melhores chegam ao prompt",
         "text": [
           "O LLM recebe cinco trechos, com o boletim primeiro. Prompts mais curtos são mais baratos e deixam menos espaço para o modelo pegar o trecho errado.",
-          "O padrão para lembrar: barato e amplo primeiro (recuperar 50 com busca híbrida), caro e preciso depois (rerank para 5)."
+          "O padrão para lembrar: <b>barato e amplo primeiro</b> (recuperar 50 com busca híbrida), caro e preciso depois (rerank para 5)."
         ],
         "takeaway": "Recupere amplo com busca híbrida, depois faça rerank estreito.",
         "metrics": [

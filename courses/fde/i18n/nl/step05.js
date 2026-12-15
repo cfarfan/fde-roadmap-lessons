@@ -942,7 +942,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dense search vindt het onderwerp, mist de code",
         "text": [
           "Vector search vergelijkt betekenissen. Het geeft vrolijk tien documenten terug over hydraulisch drukverlies in pompen, maar voor een embedding is \"E-4417\" gewoon een paar vreemde tokens, dus SB-2291 komt op plek 38.",
-          "Dense search is sterk in parafrases (\"bouwt geen druk op\" ≈ \"druk zakt\") en zwak in exacte identifiers: foutcodes, onderdeelnummers, namen."
+          "<b>Dense search</b> is sterk in parafrases (\"bouwt geen druk op\" ≈ \"druk zakt\") en zwak in exacte identifiers: foutcodes, onderdeelnummers, namen."
         ],
         "subs": {
           "dense": "SB-2291 op plek 38"
@@ -955,7 +955,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "BM25 vindt de exacte woorden",
         "text": [
-          "BM25 is klassiek zoeken op trefwoorden over een inverted index: een kaart van elk woord naar de documenten die het bevatten. Het scoort documenten op hoe vaak de querywoorden voorkomen, en geeft zeldzame woorden meer gewicht.",
+          "<b>BM25</b> is klassiek zoeken op trefwoorden over de inverted index uit de vorige les. Het scoort documenten op hoe vaak de querywoorden voorkomen, en weegt zeldzame woorden zwaarder.",
           "\"E-4417\" komt maar in 3 van de 8.000 documenten voor, dus het telt zwaar, en SB-2291 komt terug op plek 1. Maar BM25 mist parafrases die geen woorden met de query delen."
         ],
         "takeaway": "Sparse (keyword) en dense (betekenis) search falen op verschillende queries.",
@@ -1010,7 +1010,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Alleen de beste vijf bereiken de prompt",
         "text": [
           "Het LLM krijgt vijf passages, met het bulletin voorop. Kortere prompts zijn goedkoper en laten het model minder ruimte om de verkeerde passage te pakken.",
-          "Het patroon om te onthouden: eerst goedkoop en breed (50 ophalen met hybrid search), daarna duur en precies (reranken naar 5)."
+          "Het patroon om te onthouden: <b>eerst goedkoop en breed</b> (50 ophalen met hybrid search), daarna duur en precies (reranken naar 5)."
         ],
         "takeaway": "Haal breed op met hybrid search, rerank daarna smal.",
         "metrics": [

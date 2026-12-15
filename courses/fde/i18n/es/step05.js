@@ -942,7 +942,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "La búsqueda densa encuentra el tema, no el código",
         "text": [
           "La búsqueda vectorial compara significados. Devuelve sin problema diez documentos sobre pérdida de presión hidráulica en bombas, pero para un embedding \"E-4417\" es solo un par de tokens raros, así que SB-2291 queda en el puesto 38.",
-          "La búsqueda densa es excelente con paráfrasis (\"no levanta presión\" ≈ \"la presión cae\") y débil con identificadores exactos: códigos de error, números de pieza, nombres."
+          "<b>La búsqueda densa</b> es excelente con paráfrasis (\"no levanta presión\" ≈ \"la presión cae\") y débil con identificadores exactos: códigos de error, números de pieza, nombres."
         ],
         "subs": {
           "dense": "SB-2291 en el puesto 38"
@@ -955,7 +955,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "BM25 encuentra las palabras exactas",
         "text": [
-          "BM25 es la búsqueda clásica por palabras clave sobre un índice invertido: un mapa de cada palabra a los documentos que la contienen. Puntúa los documentos según cuántas veces aparecen las palabras de la consulta, dando más peso a las palabras raras.",
+          "<b>BM25</b> es la búsqueda clásica por palabras clave sobre el índice invertido de la lección anterior. Puntúa los documentos según cuántas veces aparecen las palabras de la consulta, con más peso para las palabras raras.",
           "\"E-4417\" aparece en solo 3 de 8,000 documentos, así que pesa mucho, y SB-2291 vuelve en el puesto 1. Pero BM25 no encuentra paráfrasis que no comparten palabras con la consulta."
         ],
         "takeaway": "La búsqueda sparse (palabras clave) y la densa (significado) fallan en consultas distintas.",
@@ -1010,7 +1010,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Solo los cinco mejores llegan al prompt",
         "text": [
           "El LLM recibe cinco pasajes, con el boletín primero. Los prompts más cortos son más baratos y dejan menos espacio para que el modelo tome el pasaje equivocado.",
-          "El patrón para recordar: primero barato y amplio (recupera 50 con búsqueda híbrida), después caro y preciso (rerank a 5)."
+          "El patrón para recordar: <b>primero barato y amplio</b> (recupera 50 con búsqueda híbrida), después caro y preciso (rerank a 5)."
         ],
         "takeaway": "Recupera amplio con búsqueda híbrida, luego haz rerank para acotar.",
         "metrics": [

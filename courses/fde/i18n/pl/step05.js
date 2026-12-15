@@ -942,7 +942,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dense search znajduje temat, gubi kod",
         "text": [
           "Wyszukiwanie wektorowe porównuje znaczenia. Chętnie zwraca dziesięć dokumentów o spadku ciśnienia hydraulicznego w pompach, ale dla embeddingu „E-4417” to tylko kilka dziwnych tokenów, więc SB-2291 ląduje na pozycji 38.",
-          "Dense search świetnie radzi sobie z parafrazami („nie buduje ciśnienia” ≈ „ciśnienie spada”), a słabo z dokładnymi identyfikatorami: kodami błędów, numerami części, nazwami."
+          "<b>Dense search</b> świetnie radzi sobie z parafrazami („nie buduje ciśnienia” ≈ „ciśnienie spada”), a słabo z dokładnymi identyfikatorami: kodami błędów, numerami części, nazwami."
         ],
         "subs": {
           "dense": "SB-2291 na pozycji 38"
@@ -955,7 +955,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "BM25 znajduje dokładne słowa",
         "text": [
-          "BM25 to klasyczne wyszukiwanie słów kluczowych po indeksie odwróconym: mapie z każdego słowa do dokumentów, które je zawierają. Ocenia dokumenty według tego, jak często występują w nich słowa z zapytania, dając większą wagę rzadkim słowom.",
+          "<b>BM25</b> to klasyczne wyszukiwanie słów kluczowych po indeksie odwróconym z poprzedniej lekcji. Ocenia dokumenty według tego, jak często występują w nich słowa z zapytania, dając większą wagę rzadkim słowom.",
           "„E-4417” występuje tylko w 3 z 8000 dokumentów, więc liczy się bardzo mocno, a SB-2291 wraca na pozycji 1. Ale BM25 gubi parafrazy, które nie mają wspólnych słów z zapytaniem."
         ],
         "takeaway": "Wyszukiwanie sparse (słowa) i dense (znaczenie) zawodzą na różnych zapytaniach.",
@@ -1010,7 +1010,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Do promptu trafia tylko najlepsza piątka",
         "text": [
           "LLM dostaje pięć fragmentów, z biuletynem na pierwszym miejscu. Krótsze prompty są tańsze i zostawiają modelowi mniej okazji, by chwycił zły fragment.",
-          "Wzorzec do zapamiętania: najpierw tanio i szeroko (pobierz 50 hybrid searchem), potem drogo i precyzyjnie (reranking do 5)."
+          "Wzorzec do zapamiętania: <b>najpierw tanio i szeroko</b> (pobierz 50 hybrid searchem), potem drogo i precyzyjnie (reranking do 5)."
         ],
         "takeaway": "Pobieraj szeroko hybrid searchem, potem zawężaj rerankingiem.",
         "metrics": [

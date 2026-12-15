@@ -942,7 +942,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "La recherche dense trouve le sujet, rate le code",
         "text": [
           "La recherche vectorielle compare des sens. Elle renvoie volontiers dix documents sur la perte de pression hydraulique dans les pompes, mais pour un embedding « E-4417 » n'est que quelques tokens bizarres : SB-2291 se retrouve au rang 38.",
-          "La recherche dense excelle sur les paraphrases (« ne monte pas en pression » ≈ « la pression chute ») et peine sur les identifiants exacts : codes d'erreur, références de pièces, noms."
+          "<b>La recherche dense</b> excelle sur les paraphrases (« ne monte pas en pression » ≈ « la pression chute ») et peine sur les identifiants exacts : codes d'erreur, références de pièces, noms."
         ],
         "subs": {
           "dense": "SB-2291 au rang 38"
@@ -955,7 +955,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "BM25 trouve les mots exacts",
         "text": [
-          "BM25 est la recherche par mots-clés classique sur un index inversé : une table qui associe chaque mot aux documents qui le contiennent. Il note les documents selon la fréquence des mots de la requête, en donnant plus de poids aux mots rares.",
+          "<b>BM25</b> est la recherche par mots-clés classique sur l'index inversé de la leçon précédente. Il note les documents selon la fréquence des mots de la requête, en pesant davantage les mots rares.",
           "« E-4417 » n'apparaît que dans 3 documents sur 8 000, donc il pèse lourd, et SB-2291 revient au rang 1. Mais BM25 rate les paraphrases qui ne partagent aucun mot avec la requête."
         ],
         "takeaway": "La recherche sparse (mots-clés) et la recherche dense (sens) échouent sur des requêtes différentes.",
@@ -1010,7 +1010,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Seuls les cinq meilleurs atteignent le prompt",
         "text": [
           "Le LLM reçoit cinq passages, le bulletin en premier. Des prompts plus courts coûtent moins cher et laissent moins de chances au modèle de saisir le mauvais passage.",
-          "Le schéma à retenir : d'abord large et bon marché (récupérer 50 avec la recherche hybride), ensuite précis et coûteux (reranker jusqu'à 5)."
+          "Le schéma à retenir : <b>d'abord large et bon marché</b> (récupérer 50 avec la recherche hybride), ensuite précis et coûteux (reranker jusqu'à 5)."
         ],
         "takeaway": "Récupérez large avec la recherche hybride, puis rerankez serré.",
         "metrics": [

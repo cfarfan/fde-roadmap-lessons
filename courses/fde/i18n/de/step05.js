@@ -942,7 +942,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dense-Suche findet das Thema, verfehlt den Code",
         "text": [
           "Vektorsuche vergleicht Bedeutungen. Sie liefert bereitwillig zehn Dokumente über hydraulischen Druckverlust in Pumpen, aber für ein Embedding ist „E-4417“ nur ein paar seltsame Tokens, also landet SB-2291 auf Rang 38.",
-          "Dense-Suche ist stark bei Umschreibungen („baut keinen Druck auf“ ≈ „Druck fällt ab“) und schwach bei exakten Kennungen: Fehlercodes, Teilenummern, Namen."
+          "<b>Dense-Suche</b> ist stark bei Umschreibungen („baut keinen Druck auf“ ≈ „Druck fällt ab“) und schwach bei exakten Kennungen: Fehlercodes, Teilenummern, Namen."
         ],
         "subs": {
           "dense": "SB-2291 auf Rang 38"
@@ -955,7 +955,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "BM25 findet die exakten Wörter",
         "text": [
-          "BM25 ist klassische Keyword-Suche über einen invertierten Index: eine Zuordnung von jedem Wort zu den Dokumenten, die es enthalten. Es bewertet Dokumente danach, wie oft die Wörter der Query vorkommen, und gewichtet seltene Wörter stärker.",
+          "<b>BM25</b> ist klassische Keyword-Suche über den invertierten Index aus der letzten Lektion. Es bewertet Dokumente danach, wie oft die Wörter der Query vorkommen, und gewichtet seltene Wörter stärker.",
           "„E-4417“ kommt nur in 3 von 8.000 Dokumenten vor, zählt also viel, und SB-2291 kommt auf Rang 1 zurück. Aber BM25 verpasst Umschreibungen, die kein Wort mit der Query teilen."
         ],
         "takeaway": "Sparse-Suche (Keywords) und Dense-Suche (Bedeutung) scheitern an unterschiedlichen Queries.",
@@ -1010,7 +1010,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Nur die besten fünf erreichen den Prompt",
         "text": [
           "Das LLM bekommt fünf Passagen, das Bulletin zuerst. Kürzere Prompts sind günstiger und lassen dem Modell weniger Raum, die falsche Passage zu greifen.",
-          "Das Muster zum Merken: erst günstig und breit (50 per hybrider Suche abrufen), dann teuer und präzise (auf 5 reranken)."
+          "Das Muster zum Merken: <b>erst günstig und breit</b> (50 per hybrider Suche abrufen), dann teuer und präzise (auf 5 reranken)."
         ],
         "takeaway": "Breit abrufen mit hybrider Suche, dann eng reranken.",
         "metrics": [

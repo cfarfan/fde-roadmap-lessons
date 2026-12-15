@@ -942,7 +942,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "La ricerca densa trova l'argomento, perde il codice",
         "text": [
           "La ricerca vettoriale confronta significati. Restituisce volentieri dieci documenti sulla perdita di pressione idraulica nelle pompe, ma per un embedding \"E-4417\" è solo qualche token strano, quindi SB-2291 finisce in posizione 38.",
-          "La ricerca densa è ottima con le parafrasi (\"non va in pressione\" ≈ \"la pressione cala\") e debole con gli identificatori esatti: codici di errore, codici ricambio, nomi."
+          "<b>La ricerca densa</b> è ottima con le parafrasi (\"non va in pressione\" ≈ \"la pressione cala\") e debole con gli identificatori esatti: codici di errore, codici ricambio, nomi."
         ],
         "subs": {
           "dense": "SB-2291 in posizione 38"
@@ -955,7 +955,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "BM25 trova le parole esatte",
         "text": [
-          "BM25 è la classica ricerca per parole chiave su un indice invertito: una mappa da ogni parola ai documenti che la contengono. Dà un punteggio ai documenti in base a quanto spesso compaiono le parole della query, dando più peso alle parole rare.",
+          "<b>BM25</b> è la classica ricerca per parole chiave sull'indice invertito della lezione precedente. Dà un punteggio ai documenti in base a quanto spesso compaiono le parole della query, pesando di più quelle rare.",
           "\"E-4417\" compare solo in 3 documenti su 8,000, quindi conta molto, e SB-2291 torna in posizione 1. Ma BM25 perde le parafrasi che non hanno parole in comune con la query."
         ],
         "takeaway": "La ricerca sparsa (parole chiave) e quella densa (significato) falliscono su query diverse.",
@@ -1010,7 +1010,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Solo i cinque migliori arrivano al prompt",
         "text": [
           "L'LLM riceve cinque passaggi, con il bollettino per primo. Prompt più corti costano meno e lasciano al modello meno spazio per afferrare il passaggio sbagliato.",
-          "Lo schema da ricordare: prima economico e ampio (recupera 50 con la ricerca ibrida), poi costoso e preciso (rerank fino a 5)."
+          "Lo schema da ricordare: <b>prima economico e ampio</b> (recupera 50 con la ricerca ibrida), poi costoso e preciso (rerank fino a 5)."
         ],
         "takeaway": "Recupera largo con la ricerca ibrida, poi fai rerank stretto.",
         "metrics": [

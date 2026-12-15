@@ -573,7 +573,7 @@ window.LESSONS.push({
       title: 'Dense search finds the topic, misses the code',
       text: [
         'Vector search compares meanings. It happily returns ten documents about hydraulic pressure loss in pumps, but to an embedding "E-4417" is just a few odd tokens, so SB-2291 lands at rank 38.',
-        'Dense search is great at paraphrases ("won\'t build pressure" ≈ "pressure drops") and weak at exact identifiers: error codes, part numbers, names.',
+        '<b>Dense search</b> is great at paraphrases ("won\'t build pressure" ≈ "pressure drops") and weak at exact identifiers: error codes, part numbers, names.',
       ],
       focus: ['tech', 'dense', 't-d'],
       flows: [{ edge: 't-d', label: 'Q' }],
@@ -584,7 +584,7 @@ window.LESSONS.push({
     {
       title: 'BM25 finds the exact words',
       text: [
-        'BM25 is classic keyword search over an inverted index: a map from each word to the documents that contain it. It scores documents by how often the query words appear, giving more weight to rare words.',
+        '<b>BM25</b> is classic keyword search over the inverted index from the last lesson. It scores documents by how often the query words appear, weighting rare words more.',
         '"E-4417" appears in only 3 of 8,000 documents, so it counts for a lot, and SB-2291 comes back at rank 1. But BM25 misses paraphrases that share no words with the query.',
       ],
       focus: ['tech', 'bm25', 't-b'],
@@ -620,7 +620,7 @@ window.LESSONS.push({
       title: 'Only the best five reach the prompt',
       text: [
         'The LLM gets five passages, with the bulletin first. Shorter prompts are cheaper and leave less room for the model to grab the wrong passage.',
-        'The pattern to remember: cheap and broad first (retrieve 50 with hybrid search), expensive and precise second (rerank to 5).',
+        'The pattern to remember: <b>cheap and broad first</b> (retrieve 50 with hybrid search), expensive and precise second (rerank to 5).',
       ],
       focus: ['rerank', 'top', 'rr-t'],
       flows: [{ edge: 'rr-t', label: '5', tone: 'good' }],
