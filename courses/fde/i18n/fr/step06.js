@@ -1219,7 +1219,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Et on recommence, 40 fois pour un formulaire",
         "text": [
           "Après chaque action, le harness prend une nouvelle capture pour que le modèle voie ce qui a changé, et la <b>boucle</b> se répète jusqu'à ce que le sinistre soit enregistré. Un sinistre demande environ 40 actions.",
-          "Chaque tour attend la page et le modèle, environ 4 secondes. Soyez honnête avec le client : c'est des milliers de fois plus lent qu'un appel d'API."
+          "Chaque tour attend la page et le modèle, environ 4 secondes. Soyez honnête avec le client : c'est des centaines de fois plus lent qu'un appel d'API."
         ],
         "takeaway": "Le computer use, c'est la boucle d'agent avec des captures comme observations et des clics comme actions.",
         "subs": {

@@ -823,7 +823,7 @@ window.LESSONS.push({
       title: 'Then again, 40 times for one form',
       text: [
         'After each action the harness takes a new screenshot so the model can see what changed, and the <b>loop</b> repeats until the claim is saved. One claim takes about 40 actions.',
-        'Each turn waits for the page and the model, about 4 seconds. Tell the customer honestly: it is slower than an API call by a factor of thousands.',
+        'Each turn waits for the page and the model, about 4 seconds. Tell the customer honestly: it is slower than an API call by a factor of hundreds.',
       ],
       focus: ['harness', 'model', 'portal', 'p-h', 'h-m', 'm-h', 'h-p'],
       flows: [

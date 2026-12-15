@@ -1219,7 +1219,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Rồi lặp lại, 40 lần cho một form",
         "text": [
           "Sau mỗi hành động, harness chụp màn hình mới để model thấy điều gì đã thay đổi, và <b>vòng lặp</b> tiếp tục cho tới khi hồ sơ được lưu. Một hồ sơ mất khoảng 40 hành động.",
-          "Mỗi lượt phải chờ trang và model, khoảng 4 giây. Hãy nói thật với khách hàng: nó chậm hơn một lần gọi API hàng nghìn lần."
+          "Mỗi lượt phải chờ trang và model, khoảng 4 giây. Hãy nói thật với khách hàng: nó chậm hơn một lần gọi API hàng trăm lần."
         ],
         "takeaway": "Computer use là agent loop với ảnh màn hình làm quan sát và cú click làm hành động.",
         "subs": {

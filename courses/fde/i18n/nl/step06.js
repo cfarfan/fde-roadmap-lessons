@@ -1219,7 +1219,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "En dan opnieuw, 40 keer voor één formulier",
         "text": [
           "Na elke actie maakt de harness een nieuwe screenshot zodat het model ziet wat er veranderde, en de <b>loop</b> herhaalt zich tot de claim is opgeslagen. Eén claim kost zo'n 40 acties.",
-          "Elke beurt wacht op de pagina en het model, zo'n 4 seconden. Wees eerlijk tegen de klant: het is duizenden keren trager dan een API-call."
+          "Elke beurt wacht op de pagina en het model, zo'n 4 seconden. Wees eerlijk tegen de klant: het is honderden keren trager dan een API-call."
         ],
         "takeaway": "Computer use is de agent-loop met screenshots als observaties en klikken als acties.",
         "subs": {

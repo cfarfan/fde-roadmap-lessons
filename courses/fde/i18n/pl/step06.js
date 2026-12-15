@@ -1219,7 +1219,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "I znowu, 40 razy na jeden formularz",
         "text": [
           "Po każdej akcji harness robi nowy zrzut ekranu, by model zobaczył, co się zmieniło, a <b>pętla</b> powtarza się, aż szkoda zostanie zapisana. Jedna szkoda to około 40 akcji.",
-          "Każda tura czeka na stronę i model, około 4 sekund. Powiedz klientowi uczciwie: to tysiące razy wolniej niż wywołanie API."
+          "Każda tura czeka na stronę i model, około 4 sekund. Powiedz klientowi uczciwie: to setki razy wolniej niż wywołanie API."
         ],
         "takeaway": "Computer use to pętla agenta ze zrzutami ekranu jako obserwacjami i kliknięciami jako akcjami.",
         "subs": {

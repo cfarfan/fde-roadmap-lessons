@@ -1219,7 +1219,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "E de novo, 40 vezes por formulário",
         "text": [
           "Depois de cada ação o harness tira um novo screenshot para o modelo ver o que mudou, e o <b>loop</b> se repete até o sinistro ser salvo. Um sinistro leva umas 40 ações.",
-          "Cada turno espera a página e o modelo, uns 4 segundos. Seja honesto com o cliente: é milhares de vezes mais lento que uma chamada de API."
+          "Cada turno espera a página e o modelo, uns 4 segundos. Seja honesto com o cliente: é centenas de vezes mais lento que uma chamada de API."
         ],
         "takeaway": "Computer use é o loop do agente com screenshots como observações e cliques como ações.",
         "subs": {

@@ -1219,7 +1219,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Lalu lagi, 40 kali untuk satu form",
         "text": [
           "Setelah setiap aksi, harness mengambil screenshot baru agar model bisa melihat apa yang berubah, dan <b>loop</b> berulang sampai klaim tersimpan. Satu klaim butuh sekitar 40 aksi.",
-          "Setiap giliran menunggu halaman dan model, sekitar 4 detik. Jujurlah ke pelanggan: ini ribuan kali lebih lambat daripada panggilan API."
+          "Setiap giliran menunggu halaman dan model, sekitar 4 detik. Jujurlah ke pelanggan: ini ratusan kali lebih lambat daripada panggilan API."
         ],
         "takeaway": "Computer use adalah agent loop dengan screenshot sebagai observasi dan klik sebagai aksi.",
         "subs": {

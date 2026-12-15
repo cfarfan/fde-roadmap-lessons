@@ -1219,7 +1219,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Und noch mal, 40-mal für ein Formular",
         "text": [
           "Nach jeder Aktion macht das Harness einen neuen Screenshot, damit das Modell sieht, was sich geändert hat, und die <b>Schleife</b> läuft, bis der Schaden gespeichert ist. Ein Schaden braucht etwa 40 Aktionen.",
-          "Jede Runde wartet auf die Seite und das Modell, etwa 4 Sekunden. Sag es dem Kunden ehrlich: Es ist tausendfach langsamer als ein API-Aufruf."
+          "Jede Runde wartet auf die Seite und das Modell, etwa 4 Sekunden. Sag es dem Kunden ehrlich: Es ist hundertfach langsamer als ein API-Aufruf."
         ],
         "takeaway": "Computer Use ist die Agent-Schleife mit Screenshots als Beobachtungen und Klicks als Aktionen.",
         "subs": {

@@ -1219,7 +1219,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Sonra yine, tek form için 40 kez",
         "text": [
           "Her eylemden sonra harness yeni bir ekran görüntüsü alır, böylece model neyin değiştiğini görür; hasar kaydedilene kadar <b>loop</b> tekrarlanır. Bir hasar yaklaşık 40 eylem sürer.",
-          "Her tur sayfayı ve modeli bekler, yaklaşık 4 saniye. Müşteriye dürüstçe söyle: bir API çağrısından binlerce kat yavaş."
+          "Her tur sayfayı ve modeli bekler, yaklaşık 4 saniye. Müşteriye dürüstçe söyle: bir API çağrısından yüzlerce kat yavaş."
         ],
         "takeaway": "Computer use, gözlem olarak ekran görüntüleri ve eylem olarak tıklamalar kullanan agent loop'udur.",
         "subs": {

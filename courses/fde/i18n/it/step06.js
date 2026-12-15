@@ -1219,7 +1219,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "E poi di nuovo, 40 volte per un form",
         "text": [
           "Dopo ogni azione l'harness fa un nuovo screenshot così il modello vede cosa è cambiato, e il <b>loop</b> si ripete finché il sinistro non è salvato. Un sinistro richiede circa 40 azioni.",
-          "Ogni turno aspetta la pagina e il modello, circa 4 secondi. Dillo onestamente al cliente: è migliaia di volte più lento di una chiamata API."
+          "Ogni turno aspetta la pagina e il modello, circa 4 secondi. Dillo onestamente al cliente: è centinaia di volte più lento di una chiamata API."
         ],
         "takeaway": "Il computer use è il loop dell'agente con screenshot come osservazioni e clic come azioni.",
         "subs": {
