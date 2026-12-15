@@ -115,7 +115,7 @@ Object.assign(FR_I18N.roadmap, {
       "intro": [
         "Skoro przeszedłeś już wszystko, od podstaw AI po dostarczenie systemu produkcyjnego u klienta, czas przygotować się do rozmów rekrutacyjnych.",
         "Rozmowy na FDE zwykle sprawdzają trzy rzeczy:",
-        "• Kodowanie z agentami AI: praktyczne, realne programowanie z coding agentami AI, by zbudować, zdebugować i dostarczyć funkcję end-to-end.",
+        "• Kodowanie z agentami AI: praktyczne, realne programowanie z coding agentami AI, by zbudować, zdebugować i dostarczyć funkcję end-to-end. Krok 7 omawia sposób pracy; dwie lekcje w tym kroku ćwiczą pozostałe dwie rundy, więc tę ćwicz na prawdziwym repo.",
         "• Projektowanie systemów AI: zaprojektowanie systemu RAG, agenta lub agenta głosowego dla konkretnego problemu klienta, z kompromisami między jakością, opóźnieniem, kosztem i bezpieczeństwem. Przygotowują do tego kroki 5–13 oraz przewodnik [AI System Design](https://github.com/amitshekhariitbhu/ai-system-design).",
         "• Scenariusze klienckie: dostajesz mglisty problem biznesowy i musisz zadać właściwe pytania, zdefiniować sukces, wybrać podejście i prosto je wyjaśnić. Przygotowują do tego krok 0 i krok 8.",
         "Dołącz do programu [AI and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning) w Outcome School, żeby nauczyć się tego wszystkiego."

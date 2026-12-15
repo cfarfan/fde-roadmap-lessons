@@ -115,7 +115,7 @@ Object.assign(FR_I18N.roadmap, {
       "intro": [
         "Jetzt, wo wir alles gelernt haben, von den KI-Grundlagen bis zum Ausliefern eines Produktivsystems beim Kunden, ist es Zeit, uns auf die Interviews vorzubereiten.",
         "FDE-Interviews prüfen meist drei Dinge:",
-        "• Coding mit KI-Agenten: praktische, realitätsnahe Entwicklung mit KI-Coding-Agenten, um ein Feature Ende zu Ende zu bauen, zu debuggen und auszuliefern.",
+        "• Coding mit KI-Agenten: praktische, realitätsnahe Entwicklung mit KI-Coding-Agenten, um ein Feature Ende zu Ende zu bauen, zu debuggen und auszuliefern. Schritt 7 behandelt den Workflow; die zwei Lektionen dieses Schritts üben die anderen beiden Runden, also übe diese an einem echten Repo.",
         "• KI-Systemdesign: ein RAG-System, einen Agenten oder einen Voice-Agenten für ein gegebenes Kundenproblem entwerfen, mit Abwägungen zu Qualität, Latenz, Kosten und Sicherheit. Die Schritte 5 bis 13 und der Leitfaden [AI System Design](https://github.com/amitshekhariitbhu/ai-system-design) bereiten uns darauf vor.",
         "• Kundenszenarien: Ein vages Geschäftsproblem wird vorgegeben, und wir müssen die richtigen Fragen stellen, Erfolg definieren, einen Ansatz wählen und ihn einfach erklären. Schritt 0 und Schritt 8 bereiten uns darauf vor.",
         "Tritt dem Programm [AI and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning) der Outcome School bei, um all das zu lernen."

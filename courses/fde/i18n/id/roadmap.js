@@ -115,7 +115,7 @@ Object.assign(FR_I18N.roadmap, {
       "intro": [
         "Setelah mempelajari semuanya, dari dasar-dasar AI hingga merilis sistem production di tempat pelanggan, kini saatnya bersiap untuk wawancara.",
         "Wawancara FDE biasanya menguji tiga hal:",
-        "• Coding dengan AI Agent: pengembangan praktis di dunia nyata menggunakan AI coding agent untuk membangun, men-debug, dan merilis sebuah fitur dari ujung ke ujung.",
+        "• Coding dengan AI Agent: pengembangan praktis di dunia nyata menggunakan AI coding agent untuk membangun, men-debug, dan merilis sebuah fitur dari ujung ke ujung. Langkah 7 membahas alur kerjanya; dua pelajaran di langkah ini melatih dua babak lainnya, jadi latih yang ini di repo sungguhan.",
         "• Desain sistem AI: mendesain sistem RAG, agent, atau voice agent untuk masalah pelanggan tertentu, dengan trade-off pada kualitas, latensi, biaya, dan keamanan. Langkah 5 sampai 13 dan panduan [AI System Design](https://github.com/amitshekhariitbhu/ai-system-design) mempersiapkan kita untuk ini.",
         "• Skenario pelanggan: diberikan masalah bisnis yang samar, dan kita harus mengajukan pertanyaan yang tepat, mendefinisikan keberhasilan, memilih pendekatan, dan menjelaskannya dengan sederhana. Langkah 0 dan Langkah 8 mempersiapkan kita untuk ini.",
         "Ikuti program [AI and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning) di Outcome School untuk mempelajari semua ini."

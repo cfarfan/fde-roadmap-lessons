@@ -115,7 +115,7 @@ Object.assign(FR_I18N.roadmap, {
       "intro": [
         "Giờ chúng ta đã học mọi thứ, từ nền tảng AI đến việc đưa một hệ thống production vào vận hành tại khách hàng, đã đến lúc chuẩn bị cho các buổi phỏng vấn.",
         "Phỏng vấn FDE thường kiểm tra ba thứ:",
-        "• Lập trình với AI Agent: phát triển thực tế, sát với công việc thật, dùng AI coding agent để xây dựng, debug và ship một tính năng từ đầu đến cuối.",
+        "• Lập trình với AI Agent: phát triển thực tế, sát với công việc thật, dùng AI coding agent để xây dựng, debug và ship một tính năng từ đầu đến cuối. Bước 7 nói về quy trình làm việc; hai bài trong bước này luyện hai vòng còn lại, nên hãy luyện vòng này trên một repo thật.",
         "• Thiết kế hệ thống AI: thiết kế một hệ thống RAG, một agent hoặc một voice agent cho một bài toán khách hàng cụ thể, cân nhắc đánh đổi giữa chất lượng, độ trễ, chi phí và bảo mật. Các bước 5 đến 13 và hướng dẫn [AI System Design](https://github.com/amitshekhariitbhu/ai-system-design) giúp chúng ta chuẩn bị cho phần này.",
         "• Tình huống khách hàng: được đưa một bài toán kinh doanh mơ hồ, chúng ta phải hỏi đúng câu hỏi, xác định thế nào là thành công, chọn cách tiếp cận và giải thích nó một cách đơn giản. Bước 0 và Bước 8 giúp chúng ta chuẩn bị cho phần này.",
         "Tham gia chương trình [AI and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning) tại Outcome School để học tất cả những điều này."

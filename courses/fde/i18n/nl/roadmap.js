@@ -115,7 +115,7 @@ Object.assign(FR_I18N.roadmap, {
       "intro": [
         "Nu we alles hebben geleerd, van de basis van AI tot het opleveren van een productiesysteem bij een klant, is het tijd om ons voor te bereiden op de sollicitatiegesprekken.",
         "FDE-sollicitaties testen meestal drie dingen:",
-        "• Programmeren met AI-agents: praktische, realistische ontwikkeling waarbij je AI coding agents gebruikt om een feature van begin tot eind te bouwen, te debuggen en op te leveren.",
+        "• Programmeren met AI-agents: praktische, realistische ontwikkeling waarbij je AI coding agents gebruikt om een feature van begin tot eind te bouwen, te debuggen en op te leveren. Stap 7 behandelt de werkwijze; de twee lessen in deze stap oefenen de andere twee rondes, dus oefen deze op een echte repo.",
         "• AI-systeemontwerp: een RAG-systeem, een agent of een voice agent ontwerpen voor een gegeven klantprobleem, met afwegingen tussen kwaliteit, latency, kosten en beveiliging. Stap 5 tot en met 13 en de gids [AI System Design](https://github.com/amitshekhariitbhu/ai-system-design) bereiden ons hierop voor.",
         "• Klantscenario's: je krijgt een vaag bedrijfsprobleem en moet de juiste vragen stellen, succes definiëren, een aanpak kiezen en die eenvoudig uitleggen. Stap 0 en stap 8 bereiden ons hierop voor.",
         "Doe mee aan het programma [AI and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning) van Outcome School om dit allemaal te leren."

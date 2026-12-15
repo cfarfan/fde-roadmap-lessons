@@ -115,7 +115,7 @@ Object.assign(FR_I18N.roadmap, {
       "intro": [
         "Ora che abbiamo imparato tutto, dalle basi dell'AI fino a mettere in produzione un sistema presso un cliente, è il momento di prepararsi ai colloqui.",
         "I colloqui da FDE di solito valutano tre cose:",
-        "• Programmare con gli agenti AI: sviluppo pratico e reale usando coding agent AI per costruire, fare debug e rilasciare una funzionalità end-to-end.",
+        "• Programmare con gli agenti AI: sviluppo pratico e reale usando coding agent AI per costruire, fare debug e rilasciare una funzionalità end-to-end. Lo step 7 copre il flusso di lavoro; le due lezioni di questo step allenano gli altri due round, quindi esercitati su questo con un repo reale.",
         "• System design AI: progettare un sistema RAG, un agente o un agente vocale per un dato problema del cliente, con trade-off su qualità, latenza, costo e sicurezza. Gli step da 5 a 13 e la guida [AI System Design](https://github.com/amitshekhariitbhu/ai-system-design) ci preparano a questo.",
         "• Scenari con il cliente: viene dato un problema di business vago, e dobbiamo fare le domande giuste, definire il successo, scegliere un approccio e spiegarlo in modo semplice. Lo step 0 e lo step 8 ci preparano a questo.",
         "Unisciti al programma [AI and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning) di Outcome School per imparare tutto questo."

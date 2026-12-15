@@ -115,7 +115,7 @@ Object.assign(FR_I18N.roadmap, {
       "intro": [
         "Maintenant que nous avons tout appris, des fondations de l'IA jusqu'à la livraison d'un système en production chez un client, il est temps de préparer les entretiens.",
         "Les entretiens FDE évaluent généralement trois choses :",
-        "• Coder avec des agents IA : du développement concret et réaliste, en utilisant des agents de code IA pour construire, déboguer et livrer une fonctionnalité de bout en bout.",
+        "• Coder avec des agents IA : du développement concret et réaliste, en utilisant des agents de code IA pour construire, déboguer et livrer une fonctionnalité de bout en bout. L'étape 7 couvre la méthode de travail ; les deux leçons de cette étape entraînent les deux autres épreuves, alors entraînez-vous à celle-ci sur un vrai dépôt.",
         "• Conception de systèmes d'IA : concevoir un système RAG, un agent ou un agent vocal pour un problème client donné, avec des compromis entre qualité, latence, coût et sécurité. Les étapes 5 à 13 et le guide [AI System Design](https://github.com/amitshekhariitbhu/ai-system-design) nous y préparent.",
         "• Scénarios client : on nous donne un problème métier flou, et nous devons poser les bonnes questions, définir le succès, choisir une approche et l'expliquer simplement. Les étapes 0 et 8 nous y préparent.",
         "Rejoignez le programme [AI and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning) d'Outcome School pour apprendre tout cela."

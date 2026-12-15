@@ -115,7 +115,7 @@ Object.assign(FR_I18N.roadmap, {
       "intro": [
         "AI temellerinden bir müşteri sahasında production sistemi çıkarmaya kadar her şeyi öğrendiğimize göre, artık mülakatlara hazırlanma zamanı.",
         "FDE mülakatları genellikle üç şeyi test eder:",
-        "• AI Agent'larla kodlama: AI coding agent'ları kullanarak bir özelliği uçtan uca inşa etmek, debug etmek ve çıkarmak üzerine pratik, gerçek dünya geliştirmesi.",
+        "• AI Agent'larla kodlama: AI coding agent'ları kullanarak bir özelliği uçtan uca inşa etmek, debug etmek ve çıkarmak üzerine pratik, gerçek dünya geliştirmesi. Adım 7 iş akışını anlatır; bu adımdaki iki ders diğer iki turu çalıştırır, bu yüzden bunu gerçek bir repo üzerinde çalış.",
         "• AI sistem tasarımı: verilen bir müşteri problemi için kalite, latency, maliyet ve güvenlik trade-off'larıyla bir RAG sistemi, bir agent ya da sesli bir agent tasarlamak. Adım 5 ile 13 arası ve [AI System Design](https://github.com/amitshekhariitbhu/ai-system-design) rehberi bizi buna hazırlar.",
         "• Müşteri senaryoları: belirsiz bir iş problemi verilir; doğru soruları sormamız, başarıyı tanımlamamız, bir yaklaşım seçmemiz ve bunu basitçe açıklamamız gerekir. Adım 0 ve Adım 8 bizi buna hazırlar.",
         "Bunların hepsini öğrenmek için Outcome School'daki [AI and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning) programına katıl."

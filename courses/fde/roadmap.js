@@ -1204,7 +1204,7 @@ window.ROADMAP = {
    "intro": [
     "Now that we have learned everything from AI foundations to shipping a production system at a customer site, it's time to prepare for the interviews.",
     "FDE interviews usually test three things:",
-    "• Coding with AI Agents: practical, real-world development using AI coding agents to build, debug, and ship a feature end to end.",
+    "• Coding with AI Agents: practical, real-world development using AI coding agents to build, debug, and ship a feature end to end. Step 7 covers the workflow; the two lessons in this step practice the other two rounds, so practice this one on a real repo.",
     "• AI system design: designing a RAG system, an agent, or a voice agent for a given customer problem, with trade-offs on quality, latency, cost, and security. Steps 5 to 13 and the [AI System Design](https://github.com/amitshekhariitbhu/ai-system-design) guide prepare us for this.",
     "• Customer scenarios: a vague business problem is given, and we must ask the right questions, define success, pick an approach, and explain it simply. Step 0 and Step 8 prepare us for this.",
     "Join the [AI and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning) program at Outcome School to learn all of these."
