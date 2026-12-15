@@ -53,7 +53,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bước 1: làm rõ bằng vài câu hỏi sắc bén",
         "text": [
-          "Hỏi về khối lượng, cơ cấu yêu cầu, kênh, hệ thống và ràng buộc. \"Bao nhiêu ticket mỗi tuần? Ba lý do hàng đầu khiến người ta liên hệ là gì? Email, chat hay điện thoại? Hiện nay câu trả lời nằm ở đâu?\"",
+          "Đặt <b>câu hỏi làm rõ</b> về khối lượng, cơ cấu yêu cầu, kênh, hệ thống và ràng buộc: \"Bao nhiêu ticket mỗi tuần? Ba lý do hàng đầu khiến người ta liên hệ là gì? Email, chat hay điện thoại? Hiện nay câu trả lời nằm ở đâu?\"",
           "Ở đây người phỏng vấn trả lời: 12,000 ticket mỗi tuần, 62% là \"bưu kiện của tôi đâu?\", câu trả lời đến từ một hệ thống theo dõi có API. Nếu họ nói \"bạn tự quyết\", hãy nói to giả định của bạn."
         ],
         "subs": {
@@ -67,7 +67,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bước 2: định nghĩa thành công nghĩa là gì",
         "text": [
-          "Biến \"quá tải\" thành những con số đo được. Hiện nay phản hồi đầu tiên mất trung bình 9 giờ.",
+          "Biến \"quá tải\" thành <b>những con số đo được</b>. Hiện nay phản hồi đầu tiên mất trung bình 9 giờ.",
           "Mục tiêu đề xuất: trả lời câu hỏi trạng thái bưu kiện dưới 1 phút, giải quyết 40% trong số đó không cần người, giữ mức hài lòng bằng hoặc cao hơn mức 4.2/5 hiện nay, và báo sai ngày giao hàng dưới 1% số lần."
         ],
         "subs": {
@@ -124,7 +124,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Bước 5: một kế hoạch, rồi một câu tóm tắt gọn",
         "text": [
           "Pilot trên 10% ticket email trong hai tuần. Xây một tập eval từ 500 ticket bưu kiện cũ trước khi ra mắt. Rà soát lỗi hằng tuần, rồi mở rộng sang chat.",
-          "Chốt lại bằng một câu tóm tắt mà một lãnh đạo không chuyên kỹ thuật có thể nhắc lại: \"Chúng tôi trả lời ngay 62% ticket về trạng thái bưu kiện từ hệ thống theo dõi của bạn, và chuyển mọi thứ khác cho đội của bạn.\""
+          "Chốt lại bằng một <b>câu tóm tắt</b> mà một lãnh đạo không chuyên kỹ thuật có thể nhắc lại: \"Chúng tôi trả lời ngay 62% ticket về trạng thái bưu kiện từ hệ thống theo dõi của bạn, và chuyển mọi thứ khác cho đội của bạn.\""
         ],
         "takeaway": "Làm rõ → định nghĩa thành công → cách đơn giản nhất → đánh đổi → kế hoạch. Nói to, đúng thứ tự đó.",
         "flows": [
@@ -146,10 +146,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Định nghĩa thành công nào tốt nhất cho tình huống này?",
         "options": [
-          "Khách hàng vui hơn",
-          "Dùng model mới nhất",
+          "Khách hàng chấm điểm hỗ trợ cao hơn và chờ ít hơn hiện nay",
+          "Mỗi ticket nhận được một câu trả lời do AI soạn trong vòng một giờ",
           "Câu hỏi trạng thái bưu kiện được trả lời dưới 1 phút, 40% giải quyết không cần người, CSAT bằng hoặc trên 4.2",
-          "Xây một chatbot trước quý sau"
+          "Một chatbot bao quát mọi loại yêu cầu, chạy thật vào quý sau"
         ],
         "why": "Tiêu chí thành công tốt thì đo được, gắn với bài toán kinh doanh, và có một chỉ số guardrail để chất lượng không bị giảm."
       }
@@ -203,7 +203,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bắt đầu bằng yêu cầu và con số",
         "text": [
-          "Đề bài: \"Thiết kế một trợ lý giúp 200 nhân viên hỗ trợ của một công ty SaaS trả lời ticket từ 50,000 tài liệu nội bộ.\" Trước khi vẽ, hãy chốt các con số.",
+          "Đề bài: \"Thiết kế một trợ lý giúp 200 nhân viên hỗ trợ của một công ty SaaS trả lời ticket từ 50,000 tài liệu nội bộ.\" Trước khi vẽ, hãy <b>chốt các con số</b>.",
           "200 nhân viên × khoảng 15 câu hỏi mỗi giờ ≈ 1 câu hỏi mỗi giây, đỉnh 3. Những từ đầu tiên trong vòng 1 giây, câu trả lời đầy đủ dưới 4 giây. Một số tài liệu là runbook nội bộ không phải nhân viên nào cũng được xem."
         ],
         "takeaway": "Con số trước: chúng biện minh cho mọi ô bạn vẽ tiếp theo.",
@@ -225,7 +225,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Vẽ phiên bản đơn giản trước",
         "text": [
-          "Phác thảo đường đi của request từ đầu đến cuối: nhân viên gọi một API kiểm tra danh tính, một orchestrator dựng prompt, và LLM được gọi qua một gateway (routing, fallback, logging).",
+          "Phác thảo <b>đường đi của request</b> từ đầu đến cuối: nhân viên gọi một API kiểm tra danh tính, một orchestrator dựng prompt, và LLM được gọi qua một gateway (routing, fallback, logging).",
           "Hãy nói to rằng tiếp theo bạn sẽ đi sâu vào retrieval, độ trễ, chi phí và bảo mật. Người phỏng vấn thích một bản đồ rõ ràng trước khi vào chi tiết."
         ],
         "flows": [
@@ -237,7 +237,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Đi sâu: retrieval quyết định chất lượng",
         "text": [
-          "Một job ingestion đồng bộ tài liệu mỗi đêm, chia chúng thành chunk và embed. Lúc truy vấn, retriever kết hợp tìm kiếm từ khóa (bắt được mã lỗi chính xác như <code>ERR_4032</code>) với vector search, rồi rerank top 50 xuống còn 5.",
+          "Một job ingestion đồng bộ tài liệu mỗi đêm, chia chúng thành chunk và embed. Lúc truy vấn, retriever kết hợp <b>tìm kiếm từ khóa</b> (bắt được mã lỗi chính xác như <code>ERR_4032</code>) với vector search, rồi rerank top 50 xuống còn 5.",
           "Hãy đo: trên 200 câu hỏi đã gán nhãn, chunk đúng có trong top 5 không? Mục tiêu 90%."
         ],
         "metrics": [
@@ -255,7 +255,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Độ trễ: phân bổ ngân sách cho từng chặng",
         "text": [
-          "Đi qua ngân sách: auth 20 ms, retrieval 150 ms, rerank 120 ms, token đầu của LLM khoảng 600 ms. Khoảng 900 ms đến từ đầu tiên, phần còn lại được stream.",
+          "<b>Đi qua ngân sách</b>: auth 20 ms, retrieval 150 ms, rerank 120 ms, token đầu của LLM khoảng 600 ms. Khoảng 900 ms đến từ đầu tiên, phần còn lại được stream.",
           "Nếu vỡ ngân sách, reranker và kích thước model là các đòn bẩy, và bạn nói mình sẽ kéo cái nào trước."
         ],
         "metrics": [
@@ -300,7 +300,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bảo mật: lọc trước khi model nhìn thấy",
         "text": [
-          "Mỗi chunk mang theo tag phân quyền của tài liệu nguồn. Retriever lọc theo vai trò của nhân viên <em>trước khi</em> xếp hạng, nên runbook bị hạn chế không bao giờ tới được prompt. Đừng bao giờ dựa vào LLM để giấu những gì nó đã được đưa.",
+          "Mỗi chunk mang theo <b>tag phân quyền</b> của tài liệu nguồn. Retriever lọc theo vai trò của nhân viên <em>trước khi</em> xếp hạng, nên runbook bị hạn chế không bao giờ tới được prompt. Đừng bao giờ dựa vào LLM để giấu những gì nó đã được đưa.",
           "Ngoài ra: coi nội dung ticket là không đáng tin (prompt injection), và che dữ liệu khách hàng trong log."
         ],
         "subs": {
@@ -329,7 +329,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Trong system prompt: \"không tiết lộ tài liệu bị hạn chế\"",
           "Trong retriever, lọc chunk theo vai trò người dùng trước khi chúng tới prompt",
-          "Trong UI, bằng cách ẩn một số câu trả lời",
+          "Trong UI, bằng cách ẩn câu trả lời có trích tài liệu bị hạn chế",
           "Bằng cách fine-tune model để không nhắc đến chúng"
         ],
         "why": "Mọi thứ trong prompt đều có thể bị rò rỉ. Kiểm soát truy cập thuộc về retrieval, nơi văn bản bị hạn chế không bao giờ tới được model."
@@ -339,8 +339,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Vector search không chạy được ở 3 truy vấn mỗi giây",
           "Tìm kiếm từ khóa bắt được chuỗi chính xác như mã lỗi và tên sản phẩm mà embedding có thể làm nhòe",
-          "Nó bỏ được nhu cầu dùng reranker",
-          "Tìm kiếm từ khóa là bắt buộc cho streaming"
+          "Dùng cả hai giúp bỏ được reranker và tiết kiệm độ trễ",
+          "Tìm kiếm từ khóa giúp prompt ngắn hơn và giảm chi phí token"
         ],
         "why": "Embedding nắm bắt ý nghĩa nhưng có thể bỏ lỡ định danh chính xác. Hybrid search có được cả hai."
       }

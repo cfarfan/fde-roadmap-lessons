@@ -53,7 +53,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Krok 1: doprecyzuj kilkoma celnymi pytaniami",
         "text": [
-          "Zapytaj o wolumen, mix zgłoszeń, kanały, systemy i ograniczenia. „Ile zgłoszeń tygodniowo? Jakie są trzy główne powody kontaktu? Mail, czat czy telefon? Gdzie dziś jest odpowiedź?”",
+          "Zadaj <b>pytania doprecyzowujące</b> o wolumen, mix zgłoszeń, kanały, systemy i ograniczenia: „Ile zgłoszeń tygodniowo? Jakie są trzy główne powody kontaktu? Mail, czat czy telefon? Gdzie dziś jest odpowiedź?”",
           "Tutaj rekruter odpowiada: 12 000 zgłoszeń tygodniowo, 62% to „gdzie jest moja paczka?”, odpowiedzi pochodzą z systemu śledzenia z API. Jeśli powie „ty zdecyduj”, wypowiedz swoje założenie na głos."
         ],
         "subs": {
@@ -67,7 +67,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Krok 2: zdefiniuj, co znaczy sukces",
         "text": [
-          "Zamień „przeciążony” w liczby, które da się zmierzyć. Dziś pierwsza odpowiedź zajmuje średnio 9 godzin.",
+          "Zamień „przeciążony” w <b>liczby, które da się zmierzyć</b>. Dziś pierwsza odpowiedź zajmuje średnio 9 godzin.",
           "Proponowane cele: odpowiadaj na pytania o status paczki w mniej niż minutę, rozwiązuj 40% z nich bez człowieka, utrzymaj satysfakcję na poziomie dzisiejszych 4,2 na 5 lub wyżej i podawaj złą datę dostawy w mniej niż 1% przypadków."
         ],
         "subs": {
@@ -124,7 +124,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Krok 5: plan, a potem podsumowanie na jednym oddechu",
         "text": [
           "Pilot na 10% zgłoszeń mailowych przez dwa tygodnie. Przed startem zbuduj zbiór eval z 500 dawnych zgłoszeń o paczki. Przeglądaj błędy co tydzień, potem rozszerz na czat.",
-          "Zakończ podsumowaniem, które nietechniczny menedżer mógłby powtórzyć: „Odpowiadamy natychmiast na 62% zgłoszeń o status paczki z waszego systemu śledzenia, a wszystko inne przekazujemy waszemu zespołowi”."
+          "Zakończ <b>podsumowaniem</b>, które nietechniczny menedżer mógłby powtórzyć: „Odpowiadamy natychmiast na 62% zgłoszeń o status paczki z waszego systemu śledzenia, a wszystko inne przekazujemy waszemu zespołowi”."
         ],
         "takeaway": "Doprecyzuj → zdefiniuj sukces → najprostsze podejście → kompromisy → plan. Na głos, w tej kolejności.",
         "flows": [
@@ -146,10 +146,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Która definicja sukcesu jest najlepsza dla tego scenariusza?",
         "options": [
-          "Klienci są szczęśliwsi",
-          "Użyć najnowszego modelu",
+          "Klienci lepiej oceniają wsparcie i czekają krócej niż dziś",
+          "Każde zgłoszenie dostaje w ciągu godziny odpowiedź napisaną przez AI",
           "Pytania o status paczki z odpowiedzią w mniej niż minutę, 40% rozwiązanych bez człowieka, CSAT na poziomie 4,2 lub wyżej",
-          "Zbudować chatbota do następnego kwartału"
+          "Chatbot obsługujący wszystkie typy zgłoszeń, działający w następnym kwartale"
         ],
         "why": "Dobre kryteria sukcesu są mierzalne, powiązane z problemem biznesowym i zawierają metrykę-zabezpieczenie, żeby jakość nie spadła."
       }
@@ -203,7 +203,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zacznij od wymagań i liczb",
         "text": [
-          "Zadanie: „Zaprojektuj asystenta, który pomaga 200 konsultantom supportu firmy SaaS odpowiadać na zgłoszenia na podstawie 50 000 wewnętrznych dokumentów”. Zanim zaczniesz rysować, ustal liczby.",
+          "Zadanie: „Zaprojektuj asystenta, który pomaga 200 konsultantom supportu firmy SaaS odpowiadać na zgłoszenia na podstawie 50 000 wewnętrznych dokumentów”. Zanim zaczniesz rysować, <b>ustal liczby</b>.",
           "200 konsultantów × około 15 pytań na godzinę ≈ 1 pytanie na sekundę, w szczycie 3. Pierwsze słowa w ciągu 1 sekundy, pełna odpowiedź poniżej 4. Część dokumentów to wewnętrzne runbooki, których nie każdy konsultant może widzieć."
         ],
         "takeaway": "Najpierw liczby: uzasadniają każde pudełko, które narysujesz potem.",
@@ -225,7 +225,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Najpierw narysuj prostą wersję",
         "text": [
-          "Naszkicuj ścieżkę zapytania od początku do końca: konsultanci wywołują API, które sprawdza, kim są, orkiestrator buduje prompt, a do LLM dociera się przez gateway (routing, fallbacki, logowanie).",
+          "Naszkicuj <b>ścieżkę zapytania</b> od początku do końca: konsultanci wywołują API, które sprawdza, kim są, orkiestrator buduje prompt, a do LLM dociera się przez gateway (routing, fallbacki, logowanie).",
           "Powiedz na głos, że w następnej kolejności zagłębisz się w retrieval, opóźnienia, koszt i bezpieczeństwo. Rekruterzy lubią czytelną mapę przed szczegółami."
         ],
         "flows": [
@@ -237,7 +237,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zagłębienie: retrieval decyduje o jakości",
         "text": [
-          "Zadanie importu co noc synchronizuje dokumenty, tnie je na chunki i tworzy embeddingi. W chwili zapytania retriever łączy wyszukiwanie słów kluczowych (łapie dokładne kody błędów jak <code>ERR_4032</code>) z wyszukiwaniem wektorowym, a potem rerankuje top 50 do 5.",
+          "Zadanie importu co noc synchronizuje dokumenty, tnie je na chunki i tworzy embeddingi. W chwili zapytania retriever łączy <b>wyszukiwanie słów kluczowych</b> (łapie dokładne kody błędów jak <code>ERR_4032</code>) z wyszukiwaniem wektorowym, a potem rerankuje top 50 do 5.",
           "Zmierz to: czy na 200 oznaczonych pytaniach właściwy chunk jest w top 5? Cel to 90%."
         ],
         "metrics": [
@@ -255,7 +255,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Opóźnienie: budżet na każdy przeskok",
         "text": [
-          "Przejdź przez budżet: auth 20 ms, retrieval 150 ms, rerank 120 ms, pierwszy token LLM około 600 ms. To mniej więcej 900 ms do pierwszego słowa, a reszta jest streamowana.",
+          "<b>Przejdź przez budżet</b>: auth 20 ms, retrieval 150 ms, rerank 120 ms, pierwszy token LLM około 600 ms. To mniej więcej 900 ms do pierwszego słowa, a reszta jest streamowana.",
           "Jeśli budżet się nie domyka, dźwigniami są reranker i rozmiar modelu, a ty mówisz, za którą pociągnąłbyś najpierw."
         ],
         "metrics": [
@@ -300,7 +300,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bezpieczeństwo: filtruj, zanim model to zobaczy",
         "text": [
-          "Każdy chunk niesie tagi dostępu swojego dokumentu źródłowego. Retriever filtruje według roli konsultanta <em>przed</em> rankingiem, więc zastrzeżone runbooki nigdy nie trafiają do promptu. Nigdy nie licz na to, że LLM ukryje to, co dostał.",
+          "Każdy chunk niesie <b>tagi dostępu</b> swojego dokumentu źródłowego. Retriever filtruje według roli konsultanta <em>przed</em> rankingiem, więc zastrzeżone runbooki nigdy nie trafiają do promptu. Nigdy nie licz na to, że LLM ukryje to, co dostał.",
           "Poza tym: traktuj treść zgłoszeń jako niezaufaną (prompt injection) i maskuj dane klientów w logach."
         ],
         "subs": {
@@ -329,7 +329,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "W system prompcie: „nie ujawniaj zastrzeżonych dokumentów”",
           "W retrieverze, filtrując chunki według roli użytkownika, zanim trafią do promptu",
-          "W UI, ukrywając niektóre odpowiedzi",
+          "W UI, ukrywając odpowiedzi cytujące zastrzeżone dokumenty",
           "Robiąc fine-tuning, żeby model o nich nie wspominał"
         ],
         "why": "Wszystko, co jest w prompcie, może wyciec. Kontrola dostępu należy do retrievalu, gdzie zastrzeżony tekst nigdy nie dociera do modelu."
@@ -339,8 +339,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Wyszukiwanie wektorowe nie wytrzyma 3 zapytań na sekundę",
           "Wyszukiwanie słów łapie dokładne ciągi jak kody błędów i nazwy produktów, które embeddingi mogą rozmyć",
-          "Eliminuje potrzebę rerankera",
-          "Wyszukiwanie słów jest wymagane do streamingu"
+          "Oba razem pozwalają usunąć reranker i zaoszczędzić na opóźnieniu",
+          "Wyszukiwanie słów skraca prompty i obniża koszt tokenów"
         ],
         "why": "Embeddingi oddają znaczenie, ale mogą pominąć dokładne identyfikatory. Hybrid search daje jedno i drugie."
       }

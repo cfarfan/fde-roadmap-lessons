@@ -27,7 +27,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Passo 1: esclareça com poucas perguntas certeiras",
         "text": [
-          "Pergunte sobre volume, mix de solicitações, canais, sistemas e restrições. \"Quantos tickets por semana? Quais são os três principais motivos de contato? E-mail, chat ou telefone? Onde está a resposta hoje?\"",
+          "Faça <b>perguntas de esclarecimento</b> sobre volume, mix de solicitações, canais, sistemas e restrições: \"Quantos tickets por semana? Quais são os três principais motivos de contato? E-mail, chat ou telefone? Onde está a resposta hoje?\"",
           "Aqui o entrevistador responde: 12.000 tickets por semana, 62% são \"cadê minha encomenda?\", e as respostas vêm de um sistema de rastreamento com API. Se ele disser \"você decide\", diga sua suposição em voz alta."
         ],
         "subs": {
@@ -39,7 +39,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Passo 2: defina o que é sucesso",
         "text": [
-          "Transforme \"sobrecarregado\" em números que você consegue medir. Hoje a primeira resposta leva 9 horas, em média.",
+          "Transforme \"sobrecarregado\" em <b>números que você consegue medir</b>. Hoje a primeira resposta leva 9 horas, em média.",
           "Metas propostas: responder perguntas sobre status de encomenda em menos de 1 minuto, resolver 40% delas sem um humano, manter a satisfação igual ou acima dos 4,2 de 5 de hoje, e informar uma data de entrega errada menos de 1% das vezes."
         ],
         "subs": { "success": "resposta < 1 min · 40% resolvidos · CSAT ≥ 4,2" },
@@ -74,7 +74,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Passo 5: um plano, depois um resumo de um fôlego só",
         "text": [
           "Piloto em 10% dos tickets por e-mail durante duas semanas. Monte um eval set com 500 tickets antigos de encomendas antes do lançamento. Revise as falhas toda semana e depois expanda para o chat.",
-          "Feche com um resumo que um executivo não técnico conseguiria repetir: \"Respondemos na hora os 62% de tickets sobre status de encomenda a partir do seu sistema de rastreamento, e passamos todo o resto para o seu time.\""
+          "Feche com um <b>resumo</b> que um executivo não técnico conseguiria repetir: \"Respondemos na hora os 62% de tickets sobre status de encomenda a partir do seu sistema de rastreamento, e passamos todo o resto para o seu time.\""
         ],
         "takeaway": "Esclarecer → definir sucesso → abordagem mais simples → trade-offs → plano. Em voz alta, nessa ordem.",
         "flows": ["plano"]
@@ -94,10 +94,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Qual é a melhor definição de sucesso para este cenário?",
         "options": [
-          "Clientes mais felizes",
-          "Usar o modelo mais recente",
+          "Os clientes avaliam melhor o suporte e esperam menos que hoje",
+          "Todo ticket recebe em até uma hora uma resposta redigida por IA",
           "Perguntas sobre status de encomenda respondidas em menos de 1 minuto, 40% resolvidas sem um humano, CSAT igual ou acima de 4,2",
-          "Construir um chatbot até o próximo trimestre"
+          "Um chatbot cobrindo todos os tipos de solicitação, no ar no próximo trimestre"
         ],
         "why": "Bons critérios de sucesso são mensuráveis, ligados ao problema de negócio e incluem uma métrica de proteção para a qualidade não cair."
       }
@@ -127,7 +127,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Comece pelos requisitos e números",
         "text": [
-          "Pergunta: \"Projete um assistente que ajude os 200 atendentes de suporte de uma empresa SaaS a responder tickets com base em 50.000 docs internos.\" Antes de desenhar, fixe os números.",
+          "Pergunta: \"Projete um assistente que ajude os 200 atendentes de suporte de uma empresa SaaS a responder tickets com base em 50.000 docs internos.\" Antes de desenhar, <b>fixe os números</b>.",
           "200 atendentes × cerca de 15 perguntas por hora ≈ 1 pergunta por segundo, com pico de 3. Primeiras palavras em até 1 segundo, resposta completa em menos de 4. Alguns docs são runbooks internos que nem todo atendente pode ver."
         ],
         "takeaway": "Números primeiro: eles justificam cada caixa que você desenhar depois.",
@@ -140,7 +140,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Desenhe primeiro a versão simples",
         "text": [
-          "Esboce o caminho da requisição de ponta a ponta: os atendentes chamam uma API que verifica quem são, um orquestrador monta o prompt, e o LLM é acessado por um gateway (roteamento, fallbacks, logging).",
+          "Esboce o <b>caminho da requisição</b> de ponta a ponta: os atendentes chamam uma API que verifica quem são, um orquestrador monta o prompt, e o LLM é acessado por um gateway (roteamento, fallbacks, logging).",
           "Diga em voz alta que, em seguida, você vai aprofundar recuperação, latência, custo e segurança. Entrevistadores gostam de um mapa claro antes dos detalhes."
         ],
         "flows": ["P", "P", "prompt"]
@@ -148,7 +148,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Aprofundando: a recuperação define a qualidade",
         "text": [
-          "Um job de ingestão sincroniza os docs toda noite, divide em chunks e gera embeddings. Na hora da consulta, o retriever combina busca por palavra-chave (que pega códigos de erro exatos como <code>ERR_4032</code>) com busca vetorial, e depois faz rerank dos 50 primeiros para 5.",
+          "Um job de ingestão sincroniza os docs toda noite, divide em chunks e gera embeddings. Na hora da consulta, o retriever combina <b>busca por palavra-chave</b> (que pega códigos de erro exatos como <code>ERR_4032</code>) com busca vetorial, e depois faz rerank dos 50 primeiros para 5.",
           "Meça: em 200 perguntas rotuladas, o chunk certo está no top 5? Meta de 90%."
         ],
         "metrics": [
@@ -159,7 +159,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Latência: orce cada salto",
         "text": [
-          "Percorra o orçamento: auth 20 ms, recuperação 150 ms, rerank 120 ms, primeiro token do LLM uns 600 ms. Isso dá cerca de 900 ms até a primeira palavra, e o resto vai via streaming.",
+          "<b>Percorra o orçamento</b>: auth 20 ms, recuperação 150 ms, rerank 120 ms, primeiro token do LLM uns 600 ms. Isso dá cerca de 900 ms até a primeira palavra, e o resto vai via streaming.",
           "Se o orçamento estourar, o reranker e o tamanho do modelo são as alavancas, e você diz qual puxaria primeiro."
         ],
         "metrics": [
@@ -184,7 +184,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Segurança: filtre antes de o modelo ver",
         "text": [
-          "Cada chunk carrega as tags de acesso do doc de origem. O retriever filtra pelo papel do atendente <em>antes</em> do ranking, então runbooks restritos nunca chegam ao prompt. Nunca confie no LLM para esconder o que recebeu.",
+          "Cada chunk carrega as <b>tags de acesso</b> do doc de origem. O retriever filtra pelo papel do atendente <em>antes</em> do ranking, então runbooks restritos nunca chegam ao prompt. Nunca confie no LLM para esconder o que recebeu.",
           "Além disso: trate o texto dos tickets como não confiável (prompt injection) e mascare dados de clientes nos logs."
         ],
         "subs": {
@@ -209,7 +209,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "No system prompt: \"não revele docs restritos\"",
           "No retriever, filtrando chunks pelo papel do usuário antes que cheguem ao prompt",
-          "Na interface, escondendo algumas respostas",
+          "Na interface, escondendo respostas que citam docs restritos",
           "Fazendo fine-tuning para o modelo não mencioná-los"
         ],
         "why": "Qualquer coisa no prompt pode vazar. O controle de acesso pertence à recuperação, onde o texto restrito nunca chega ao modelo."
@@ -219,8 +219,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "A busca vetorial não roda a 3 consultas por segundo",
           "A busca por palavra-chave pega strings exatas, como códigos de erro e nomes de produto, que os embeddings podem borrar",
-          "Elimina a necessidade de um reranker",
-          "A busca por palavra-chave é obrigatória para streaming"
+          "Usar as duas permite tirar o reranker e economizar latência",
+          "A busca por palavra-chave encurta os prompts e reduz o custo em tokens"
         ],
         "why": "Embeddings capturam significado, mas podem perder identificadores exatos. A busca híbrida pega os dois."
       }

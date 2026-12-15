@@ -53,7 +53,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Étape 1 : clarifier avec quelques questions précises",
         "text": [
-          "Interrogez sur le volume, la répartition des demandes, les canaux, les systèmes et les contraintes. « Combien de tickets par semaine ? Quelles sont les trois principales raisons de contact ? E-mail, chat ou téléphone ? Où se trouve la réponse aujourd'hui ? »",
+          "Posez des <b>questions de clarification</b> sur le volume, la répartition des demandes, les canaux, les systèmes et les contraintes : « Combien de tickets par semaine ? Quelles sont les trois principales raisons de contact ? E-mail, chat ou téléphone ? Où se trouve la réponse aujourd'hui ? »",
           "Ici, le recruteur répond : 12 000 tickets par semaine, 62% sont des « où est mon colis ? », les réponses viennent d'un système de suivi doté d'une API. S'il dit « à vous de voir », énoncez votre hypothèse à voix haute."
         ],
         "subs": {
@@ -67,7 +67,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Étape 2 : définir ce que signifie le succès",
         "text": [
-          "Transformez « débordé » en chiffres mesurables. Aujourd'hui, la première réponse prend 9 heures en moyenne.",
+          "Transformez « débordé » en <b>chiffres mesurables</b>. Aujourd'hui, la première réponse prend 9 heures en moyenne.",
           "Objectifs proposés : répondre aux questions de suivi de colis en moins d'une minute, en résoudre 40% sans humain, maintenir la satisfaction au niveau actuel de 4,2 sur 5 ou au-dessus, et annoncer une mauvaise date de livraison moins de 1% du temps."
         ],
         "subs": {
@@ -124,7 +124,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Étape 5 : un plan, puis un résumé d'une traite",
         "text": [
           "Pilote sur 10% des tickets e-mail pendant deux semaines. Construire un jeu d'eval à partir de 500 anciens tickets colis avant le lancement. Revoir les échecs chaque semaine, puis étendre au chat.",
-          "Concluez par un résumé qu'un dirigeant non technique pourrait répéter : « Nous répondons instantanément, depuis votre système de suivi, aux 62% de tickets sur le statut des colis, et nous transmettons tout le reste à votre équipe. »"
+          "Concluez par un <b>résumé</b> qu'un dirigeant non technique pourrait répéter : « Nous répondons instantanément, depuis votre système de suivi, aux 62% de tickets sur le statut des colis, et nous transmettons tout le reste à votre équipe. »"
         ],
         "takeaway": "Clarifier → définir le succès → approche la plus simple → compromis → plan. À voix haute, dans cet ordre.",
         "flows": [
@@ -146,10 +146,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Quelle est la meilleure définition du succès pour ce scénario ?",
         "options": [
-          "Les clients sont plus contents",
-          "Utiliser le dernier modèle",
+          "Les clients notent mieux le support et attendent moins qu'aujourd'hui",
+          "Chaque ticket reçoit en moins d'une heure une réponse rédigée par l'IA",
           "Questions de suivi de colis traitées en moins d'une minute, 40% résolues sans humain, CSAT à 4,2 ou plus",
-          "Construire un chatbot d'ici le prochain trimestre"
+          "Un chatbot couvrant tous les types de demandes, en ligne au prochain trimestre"
         ],
         "why": "De bons critères de succès sont mesurables, liés au problème métier, et incluent une métrique garde-fou pour que la qualité ne baisse pas."
       }
@@ -203,7 +203,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Commencer par les exigences et les chiffres",
         "text": [
-          "Énoncé : « Concevez un assistant qui aide les 200 agents support d'un éditeur SaaS à répondre aux tickets à partir de 50 000 docs internes. » Avant de dessiner, fixez les chiffres.",
+          "Énoncé : « Concevez un assistant qui aide les 200 agents support d'un éditeur SaaS à répondre aux tickets à partir de 50 000 docs internes. » Avant de dessiner, <b>fixez les chiffres</b>.",
           "200 agents × environ 15 questions par heure ≈ 1 question par seconde, avec des pics à 3. Premiers mots en moins d'1 seconde, réponse complète en moins de 4. Certains docs sont des runbooks internes que tous les agents ne peuvent pas voir."
         ],
         "takeaway": "Les chiffres d'abord : ils justifient chaque boîte que vous dessinerez ensuite.",
@@ -225,7 +225,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Dessiner d'abord la version simple",
         "text": [
-          "Esquissez le chemin de la requête de bout en bout : les agents appellent une API qui vérifie leur identité, un orchestrateur construit le prompt, et le LLM est joint via une gateway (routage, fallbacks, logs).",
+          "Esquissez le <b>chemin de la requête</b> de bout en bout : les agents appellent une API qui vérifie leur identité, un orchestrateur construit le prompt, et le LLM est joint via une gateway (routage, fallbacks, logs).",
           "Annoncez à voix haute que vous approfondirez ensuite le retrieval, la latence, le coût et la sécurité. Les recruteurs aiment une carte claire avant les détails."
         ],
         "flows": [
@@ -237,7 +237,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Approfondir : le retrieval décide de la qualité",
         "text": [
-          "Un job d'ingestion synchronise les docs chaque nuit, les découpe en chunks et les embedde. Au moment de la requête, le retriever combine recherche par mots-clés (elle attrape les codes d'erreur exacts comme <code>ERR_4032</code>) et recherche vectorielle, puis rerank les 50 premiers jusqu'à 5.",
+          "Un job d'ingestion synchronise les docs chaque nuit, les découpe en chunks et les embedde. Au moment de la requête, le retriever combine <b>recherche par mots-clés</b> (elle attrape les codes d'erreur exacts comme <code>ERR_4032</code>) et recherche vectorielle, puis rerank les 50 premiers jusqu'à 5.",
           "Mesurez-le : sur 200 questions étiquetées, le bon chunk est-il dans le top 5 ? Objectif 90%."
         ],
         "metrics": [
@@ -255,7 +255,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Latence : budgéter chaque étape",
         "text": [
-          "Déroulez le budget : auth 20 ms, retrieval 150 ms, rerank 120 ms, premier token du LLM environ 600 ms. Cela fait environ 900 ms jusqu'au premier mot, et le reste est streamé.",
+          "<b>Déroulez le budget</b> : auth 20 ms, retrieval 150 ms, rerank 120 ms, premier token du LLM environ 600 ms. Cela fait environ 900 ms jusqu'au premier mot, et le reste est streamé.",
           "Si le budget explose, le reranker et la taille du modèle sont les leviers, et vous dites lequel vous actionneriez en premier."
         ],
         "metrics": [
@@ -300,7 +300,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sécurité : filtrer avant que le modèle ne voie",
         "text": [
-          "Chaque chunk porte les tags d'accès de son doc source. Le retriever filtre selon le rôle de l'agent <em>avant</em> le classement, si bien que les runbooks restreints n'atteignent jamais le prompt. Ne comptez jamais sur le LLM pour cacher ce qu'on lui a donné.",
+          "Chaque chunk porte les <b>tags d'accès</b> de son doc source. Le retriever filtre selon le rôle de l'agent <em>avant</em> le classement, si bien que les runbooks restreints n'atteignent jamais le prompt. Ne comptez jamais sur le LLM pour cacher ce qu'on lui a donné.",
           "Aussi : traitez le texte des tickets comme non fiable (prompt injection), et masquez les données clients dans les logs."
         ],
         "subs": {
@@ -329,7 +329,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Dans le system prompt : « ne révèle pas les docs restreints »",
           "Dans le retriever, en filtrant les chunks selon le rôle de l'utilisateur avant qu'ils n'atteignent le prompt",
-          "Dans l'interface, en masquant certaines réponses",
+          "Dans l'interface, en masquant les réponses qui citent des docs restreints",
           "En fine-tunant le modèle pour qu'il ne les mentionne pas"
         ],
         "why": "Tout ce qui est dans le prompt peut fuiter. Le contrôle d'accès a sa place dans le retrieval, où le texte restreint n'atteint jamais le modèle."
@@ -339,8 +339,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "La recherche vectorielle ne tient pas 3 requêtes par seconde",
           "La recherche par mots-clés attrape les chaînes exactes comme les codes d'erreur et les noms de produits, que les embeddings peuvent brouiller",
-          "Cela supprime le besoin d'un reranker",
-          "La recherche par mots-clés est requise pour le streaming"
+          "Combiner les deux permet de retirer le reranker et de gagner en latence",
+          "La recherche par mots-clés raccourcit les prompts et réduit le coût en tokens"
         ],
         "why": "Les embeddings capturent le sens mais peuvent rater les identifiants exacts. La recherche hybride obtient les deux."
       }

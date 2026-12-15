@@ -27,7 +27,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Schritt 1: mit ein paar scharfen Fragen klären",
         "text": [
-          "Frag nach Volumen, Mix der Anfragen, Kanälen, Systemen und Einschränkungen. „Wie viele Tickets pro Woche? Was sind die drei häufigsten Gründe, warum Leute schreiben? E-Mail, Chat oder Telefon? Wo liegt die Antwort heute?“",
+          "Stell <b>klärende Fragen</b> zu Volumen, Mix der Anfragen, Kanälen, Systemen und Einschränkungen: „Wie viele Tickets pro Woche? Was sind die drei häufigsten Gründe, warum Leute schreiben? E-Mail, Chat oder Telefon? Wo liegt die Antwort heute?“",
           "Hier antwortet der Interviewer: 12.000 Tickets pro Woche, 62% sind „Wo ist mein Paket?“, die Antworten kommen aus einem Tracking-System mit API. Sagt er „das entscheidest du“, sprich deine Annahme laut aus."
         ],
         "subs": {
@@ -39,7 +39,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Schritt 2: festlegen, was Erfolg bedeutet",
         "text": [
-          "Mach aus „überlastet“ Zahlen, die du messen kannst. Heute dauert die erste Antwort im Schnitt 9 Stunden.",
+          "Mach aus „überlastet“ <b>Zahlen, die du messen kannst</b>. Heute dauert die erste Antwort im Schnitt 9 Stunden.",
           "Vorgeschlagene Ziele: Fragen zum Paketstatus in unter 1 Minute beantworten, 40% davon ohne Menschen lösen, die Zufriedenheit bei mindestens den heutigen 4,2 von 5 halten und in weniger als 1% der Fälle ein falsches Lieferdatum nennen."
         ],
         "subs": {
@@ -78,7 +78,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Schritt 5: ein Plan, dann eine Zusammenfassung in einem Atemzug",
         "text": [
           "Pilot auf 10% der E-Mail-Tickets für zwei Wochen. Vor dem Launch ein Eval-Set aus 500 früheren Paket-Tickets bauen. Fehler wöchentlich reviewen, dann auf Chat ausweiten.",
-          "Schließ mit einer Zusammenfassung, die eine nicht-technische Führungskraft wiederholen könnte: „Wir beantworten die 62% der Tickets zum Paketstatus sofort aus eurem Tracking-System und geben alles andere an euer Team weiter.“"
+          "Schließ mit einer <b>Zusammenfassung</b>, die eine nicht-technische Führungskraft wiederholen könnte: „Wir beantworten die 62% der Tickets zum Paketstatus sofort aus eurem Tracking-System und geben alles andere an euer Team weiter.“"
         ],
         "takeaway": "Klären → Erfolg definieren → einfachster Ansatz → Trade-offs → Plan. Laut, in dieser Reihenfolge.",
         "flows": ["Plan"]
@@ -98,10 +98,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Welche Erfolgsdefinition ist für dieses Szenario die beste?",
         "options": [
-          "Die Kunden sind zufriedener",
-          "Das neueste Modell nutzen",
+          "Kunden bewerten den Support besser und warten kürzer als heute",
+          "Jedes Ticket bekommt binnen einer Stunde eine KI-entworfene Antwort",
           "Fragen zum Paketstatus in unter 1 Minute beantwortet, 40% ohne Menschen gelöst, CSAT bei mindestens 4,2",
-          "Bis zum nächsten Quartal einen Chatbot bauen"
+          "Ein Chatbot für alle Anfragearten, live bis zum nächsten Quartal"
         ],
         "why": "Gute Erfolgskriterien sind messbar, an das Geschäftsproblem gebunden und enthalten eine Guardrail-Metrik, damit die Qualität nicht sinkt."
       }
@@ -131,7 +131,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Mit Anforderungen und Zahlen beginnen",
         "text": [
-          "Aufgabe: „Entwirf einen Assistenten, der den 200 Support-Mitarbeitern einer SaaS-Firma hilft, Tickets anhand von 50.000 internen Dokumenten zu beantworten.“ Leg vor dem Zeichnen die Zahlen fest.",
+          "Aufgabe: „Entwirf einen Assistenten, der den 200 Support-Mitarbeitern einer SaaS-Firma hilft, Tickets anhand von 50.000 internen Dokumenten zu beantworten.“ Leg vor dem Zeichnen <b>die Zahlen fest</b>.",
           "200 Mitarbeiter × etwa 15 Fragen pro Stunde ≈ 1 Frage pro Sekunde, in der Spitze 3. Erste Wörter innerhalb von 1 Sekunde, vollständige Antwort unter 4. Manche Dokumente sind interne Runbooks, die nicht jeder Mitarbeiter sehen darf."
         ],
         "takeaway": "Zahlen zuerst: Sie rechtfertigen jede Box, die du danach zeichnest.",
@@ -144,7 +144,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zuerst die einfache Version zeichnen",
         "text": [
-          "Skizziere den Request-Pfad von Anfang bis Ende: Mitarbeiter rufen eine API auf, die prüft, wer sie sind, ein Orchestrator baut den Prompt, und das LLM wird über ein Gateway erreicht (Routing, Fallbacks, Logging).",
+          "Skizziere den <b>Request-Pfad</b> von Anfang bis Ende: Mitarbeiter rufen eine API auf, die prüft, wer sie sind, ein Orchestrator baut den Prompt, und das LLM wird über ein Gateway erreicht (Routing, Fallbacks, Logging).",
           "Sag laut, dass du als Nächstes tiefer auf Retrieval, Latenz, Kosten und Sicherheit eingehst. Interviewer mögen eine klare Landkarte vor den Details."
         ],
         "flows": ["F", "F", "Prompt"]
@@ -152,7 +152,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Deep Dive: Retrieval entscheidet über Qualität",
         "text": [
-          "Ein Ingestion-Job synchronisiert die Dokumente nächtlich, teilt sie in Chunks und embeddet sie. Zur Abfragezeit kombiniert der Retriever Keyword-Suche (sie findet exakte Fehlercodes wie <code>ERR_4032</code>) mit Vektorsuche und rerankt dann die Top 50 auf 5.",
+          "Ein Ingestion-Job synchronisiert die Dokumente nächtlich, teilt sie in Chunks und embeddet sie. Zur Abfragezeit kombiniert der Retriever <b>Keyword-Suche</b> (sie findet exakte Fehlercodes wie <code>ERR_4032</code>) mit Vektorsuche und rerankt dann die Top 50 auf 5.",
           "Miss es: Ist bei 200 gelabelten Fragen der richtige Chunk in den Top 5? Ziel: 90%."
         ],
         "metrics": [
@@ -163,7 +163,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Latenz: jeden Hop budgetieren",
         "text": [
-          "Geh das Budget durch: Auth 20 ms, Retrieval 150 ms, Rerank 120 ms, erstes Token des LLM etwa 600 ms. Das sind rund 900 ms bis zum ersten Wort, und der Rest wird gestreamt.",
+          "<b>Geh das Budget durch</b>: Auth 20 ms, Retrieval 150 ms, Rerank 120 ms, erstes Token des LLM etwa 600 ms. Das sind rund 900 ms bis zum ersten Wort, und der Rest wird gestreamt.",
           "Wenn das Budget reißt, sind Reranker und Modellgröße die Hebel, und du sagst, welchen du zuerst ziehen würdest."
         ],
         "metrics": [
@@ -188,7 +188,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sicherheit: filtern, bevor das Modell es sieht",
         "text": [
-          "Jeder Chunk trägt die Zugriffs-Tags seines Quelldokuments. Der Retriever filtert <em>vor</em> dem Ranking nach der Rolle des Mitarbeiters, also erreichen gesperrte Runbooks nie den Prompt. Verlass dich nie darauf, dass das LLM verbirgt, was es bekommen hat.",
+          "Jeder Chunk trägt die <b>Zugriffs-Tags</b> seines Quelldokuments. Der Retriever filtert <em>vor</em> dem Ranking nach der Rolle des Mitarbeiters, also erreichen gesperrte Runbooks nie den Prompt. Verlass dich nie darauf, dass das LLM verbirgt, was es bekommen hat.",
           "Außerdem: Behandle Tickettext als nicht vertrauenswürdig (Prompt Injection) und maskiere Kundendaten in den Logs."
         ],
         "subs": {
@@ -213,7 +213,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Im System-Prompt: „Gib keine gesperrten Dokumente preis“",
           "Im Retriever, der Chunks nach der Rolle des Nutzers filtert, bevor sie den Prompt erreichen",
-          "In der UI, indem manche Antworten ausgeblendet werden",
+          "In der UI, indem Antworten mit gesperrten Dokumenten ausgeblendet werden",
           "Durch Fine-Tuning, damit das Modell sie nicht erwähnt"
         ],
         "why": "Alles im Prompt kann leaken. Zugriffskontrolle gehört ins Retrieval, wo gesperrter Text das Modell nie erreicht."
@@ -223,8 +223,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Vektorsuche schafft keine 3 Abfragen pro Sekunde",
           "Keyword-Suche findet exakte Strings wie Fehlercodes und Produktnamen, die Embeddings verwischen können",
-          "Sie macht einen Reranker überflüssig",
-          "Keyword-Suche ist für Streaming nötig"
+          "Mit beiden kann man den Reranker weglassen und Latenz sparen",
+          "Keyword-Suche hält Prompts kürzer und senkt die Token-Kosten"
         ],
         "why": "Embeddings erfassen Bedeutung, können aber exakte Bezeichner verfehlen. Hybride Suche bekommt beides."
       }

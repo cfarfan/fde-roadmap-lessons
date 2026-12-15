@@ -53,7 +53,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Langkah 1: klarifikasi dengan beberapa pertanyaan tajam",
         "text": [
-          "Tanyakan volume, komposisi permintaan, kanal, sistem, dan batasan. \"Berapa tiket per minggu? Apa tiga alasan teratas orang menghubungi? Email, chat, atau telepon? Di mana jawabannya berada saat ini?\"",
+          "Ajukan <b>pertanyaan klarifikasi</b> tentang volume, komposisi permintaan, kanal, sistem, dan batasan: \"Berapa tiket per minggu? Apa tiga alasan teratas orang menghubungi? Email, chat, atau telepon? Di mana jawabannya berada saat ini?\"",
           "Di sini pewawancara menjawab: 12,000 tiket per minggu, 62% adalah \"paket saya di mana?\", jawabannya berasal dari sistem pelacakan yang punya API. Jika mereka bilang \"terserah kamu\", ucapkan asumsimu dengan lantang."
         ],
         "subs": {
@@ -67,7 +67,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Langkah 2: tetapkan arti keberhasilan",
         "text": [
-          "Ubah \"kewalahan\" menjadi angka yang bisa diukur. Saat ini balasan pertama butuh rata-rata 9 jam.",
+          "Ubah \"kewalahan\" menjadi <b>angka yang bisa diukur</b>. Saat ini balasan pertama butuh rata-rata 9 jam.",
           "Usulan target: jawab pertanyaan status paket dalam kurang dari 1 menit, selesaikan 40% tanpa manusia, pertahankan kepuasan di atau di atas 4.2 dari 5 seperti sekarang, dan sebut tanggal pengiriman yang salah kurang dari 1% dari waktu."
         ],
         "subs": {
@@ -124,7 +124,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Langkah 5: rencana, lalu ringkasan satu tarikan napas",
         "text": [
           "Pilot pada 10% tiket email selama dua minggu. Bangun set eval dari 500 tiket paket sebelumnya sebelum peluncuran. Tinjau kegagalan setiap minggu, lalu perluas ke chat.",
-          "Tutup dengan ringkasan yang bisa diulang oleh eksekutif non-teknis: \"Kami menjawab 62% tiket tentang status paket secara instan dari sistem pelacakan Anda, dan menyerahkan sisanya ke tim Anda.\""
+          "Tutup dengan <b>ringkasan</b> yang bisa diulang oleh eksekutif non-teknis: \"Kami menjawab 62% tiket tentang status paket secara instan dari sistem pelacakan Anda, dan menyerahkan sisanya ke tim Anda.\""
         ],
         "takeaway": "Klarifikasi → tetapkan sukses → pendekatan paling sederhana → trade-off → rencana. Diucapkan, dengan urutan itu.",
         "flows": [
@@ -146,10 +146,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Mana definisi keberhasilan terbaik untuk skenario ini?",
         "options": [
-          "Pelanggan lebih senang",
-          "Pakai model terbaru",
+          "Pelanggan menilai support lebih tinggi dan menunggu lebih singkat dari sekarang",
+          "Setiap tiket mendapat balasan buatan AI dalam satu jam",
           "Pertanyaan status paket dijawab dalam kurang dari 1 menit, 40% selesai tanpa manusia, CSAT di atau di atas 4.2",
-          "Bangun chatbot paling lambat kuartal depan"
+          "Chatbot yang mencakup semua jenis permintaan, live kuartal depan"
         ],
         "why": "Kriteria keberhasilan yang baik bisa diukur, terkait dengan masalah bisnis, dan menyertakan metrik guardrail agar kualitas tidak turun."
       }
@@ -203,7 +203,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Mulai dari kebutuhan dan angka",
         "text": [
-          "Soal: \"Rancang asisten yang membantu 200 agen support sebuah perusahaan SaaS menjawab tiket dari 50,000 dokumen internal.\" Sebelum menggambar, tetapkan angkanya.",
+          "Soal: \"Rancang asisten yang membantu 200 agen support sebuah perusahaan SaaS menjawab tiket dari 50,000 dokumen internal.\" Sebelum menggambar, <b>tetapkan angkanya</b>.",
           "200 agen × sekitar 15 pertanyaan per jam ≈ 1 pertanyaan per detik, puncaknya 3. Kata pertama dalam 1 detik, jawaban penuh di bawah 4. Sebagian dokumen adalah runbook internal yang tidak boleh dilihat semua agen."
         ],
         "takeaway": "Angka dulu: angka itulah yang membenarkan setiap kotak yang kamu gambar berikutnya.",
@@ -225,7 +225,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Gambar versi sederhananya dulu",
         "text": [
-          "Sketsakan jalur request dari ujung ke ujung: agen memanggil API yang memeriksa identitas mereka, orchestrator menyusun prompt, dan LLM dijangkau lewat gateway (routing, fallback, logging).",
+          "Sketsakan <b>jalur request</b> dari ujung ke ujung: agen memanggil API yang memeriksa identitas mereka, orchestrator menyusun prompt, dan LLM dijangkau lewat gateway (routing, fallback, logging).",
           "Katakan dengan lantang bahwa berikutnya kamu akan mendalami retrieval, latensi, biaya, dan keamanan. Pewawancara suka peta yang jelas sebelum detail."
         ],
         "flows": [
@@ -237,7 +237,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pendalaman: retrieval menentukan kualitas",
         "text": [
-          "Job ingestion menyinkronkan dokumen setiap malam, memecahnya menjadi chunk, dan membuat embedding-nya. Saat query, retriever menggabungkan pencarian keyword (menangkap kode error persis seperti <code>ERR_4032</code>) dengan pencarian vektor, lalu me-rerank 50 teratas menjadi 5.",
+          "Job ingestion menyinkronkan dokumen setiap malam, memecahnya menjadi chunk, dan membuat embedding-nya. Saat query, retriever menggabungkan <b>pencarian keyword</b> (menangkap kode error persis seperti <code>ERR_4032</code>) dengan pencarian vektor, lalu me-rerank 50 teratas menjadi 5.",
           "Ukur: pada 200 pertanyaan berlabel, apakah chunk yang benar ada di 5 teratas? Target 90%."
         ],
         "metrics": [
@@ -255,7 +255,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Latensi: anggarkan setiap hop",
         "text": [
-          "Telusuri anggarannya: auth 20 ms, retrieval 150 ms, rerank 120 ms, token pertama LLM sekitar 600 ms. Itu kira-kira 900 ms sampai kata pertama, dan sisanya di-stream.",
+          "<b>Telusuri anggarannya</b>: auth 20 ms, retrieval 150 ms, rerank 120 ms, token pertama LLM sekitar 600 ms. Itu kira-kira 900 ms sampai kata pertama, dan sisanya di-stream.",
           "Jika anggarannya jebol, reranker dan ukuran model adalah tuasnya, dan kamu sebutkan mana yang akan kamu tarik lebih dulu."
         ],
         "metrics": [
@@ -300,7 +300,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Keamanan: filter sebelum model melihatnya",
         "text": [
-          "Setiap chunk membawa tag akses dari dokumen sumbernya. Retriever memfilter berdasarkan peran agen <em>sebelum</em> ranking, sehingga runbook terbatas tidak pernah sampai ke prompt. Jangan pernah mengandalkan LLM untuk menyembunyikan apa yang diberikan kepadanya.",
+          "Setiap chunk membawa <b>tag akses</b> dari dokumen sumbernya. Retriever memfilter berdasarkan peran agen <em>sebelum</em> ranking, sehingga runbook terbatas tidak pernah sampai ke prompt. Jangan pernah mengandalkan LLM untuk menyembunyikan apa yang diberikan kepadanya.",
           "Juga: perlakukan teks tiket sebagai tidak tepercaya (prompt injection), dan samarkan data pelanggan di log."
         ],
         "subs": {
@@ -329,7 +329,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Di system prompt: \"jangan ungkap dokumen terbatas\"",
           "Di retriever, dengan memfilter chunk berdasarkan peran pengguna sebelum sampai ke prompt",
-          "Di UI, dengan menyembunyikan sebagian jawaban",
+          "Di UI, dengan menyembunyikan jawaban yang mengutip dokumen terbatas",
           "Dengan fine-tuning model agar tidak menyebutkannya"
         ],
         "why": "Apa pun yang ada di prompt bisa bocor. Kontrol akses tempatnya di retrieval, sehingga teks terbatas tidak pernah sampai ke model."
@@ -339,8 +339,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Pencarian vektor tidak bisa berjalan pada 3 query per detik",
           "Pencarian keyword menangkap string persis seperti kode error dan nama produk yang bisa dikaburkan embedding",
-          "Itu menghilangkan kebutuhan akan reranker",
-          "Pencarian keyword wajib untuk streaming"
+          "Memakai keduanya memungkinkan reranker dibuang dan latensi dihemat",
+          "Pencarian keyword membuat prompt lebih pendek dan memangkas biaya token"
         ],
         "why": "Embedding menangkap makna tetapi bisa melewatkan identifier yang persis. Hybrid search mendapatkan keduanya."
       }

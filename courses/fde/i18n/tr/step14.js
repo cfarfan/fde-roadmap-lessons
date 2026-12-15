@@ -53,7 +53,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Adım 1: birkaç keskin soruyla netleştir",
         "text": [
-          "Hacmi, taleplerin dağılımını, kanalları, sistemleri ve kısıtları sor. \"Haftada kaç ticket? İnsanların yazmasının ilk üç sebebi ne? E-posta, chat mi, telefon mu? Cevap bugün nerede duruyor?\"",
+          "Hacim, taleplerin dağılımı, kanallar, sistemler ve kısıtlar hakkında <b>netleştirici sorular</b> sor: \"Haftada kaç ticket? İnsanların yazmasının ilk üç sebebi ne? E-posta, chat mi, telefon mu? Cevap bugün nerede duruyor?\"",
           "Burada mülakatçı cevap veriyor: haftada 12,000 ticket, %62'si \"kargom nerede?\", cevaplar API'si olan bir takip sisteminden geliyor. \"Sen karar ver\" derlerse varsayımını yüksek sesle söyle."
         ],
         "subs": {
@@ -67,7 +67,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Adım 2: başarının ne demek olduğunu tanımla",
         "text": [
-          "\"Bunalmış\" kelimesini ölçebileceğin sayılara çevir. Bugün ilk cevap ortalama 9 saat sürüyor.",
+          "\"Bunalmış\" kelimesini <b>ölçebileceğin sayılara</b> çevir. Bugün ilk cevap ortalama 9 saat sürüyor.",
           "Önerilen hedefler: kargo durumu sorularını 1 dakikanın altında cevaplamak, %40'ını insan olmadan çözmek, memnuniyeti bugünkü 5 üzerinden 4.2'de ya da üstünde tutmak ve zamanın %1'inden azında yanlış teslim tarihi söylemek."
         ],
         "subs": {
@@ -124,7 +124,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Adım 5: bir plan, sonra tek nefeslik bir özet",
         "text": [
           "İki hafta boyunca e-posta ticket'larının %10'unda pilot. Lansmandan önce 500 eski kargo ticket'ından bir eval set kur. Hataları haftalık incele, sonra chat'e genişlet.",
-          "Teknik olmayan bir yöneticinin tekrarlayabileceği bir özetle kapat: \"Kargo durumuyla ilgili ticket'ların %62'sini takip sisteminizden anında cevaplıyoruz ve geri kalan her şeyi ekibinize devrediyoruz.\""
+          "Teknik olmayan bir yöneticinin tekrarlayabileceği bir <b>özetle</b> kapat: \"Kargo durumuyla ilgili ticket'ların %62'sini takip sisteminizden anında cevaplıyoruz ve geri kalan her şeyi ekibinize devrediyoruz.\""
         ],
         "takeaway": "Netleştir → başarıyı tanımla → en basit yaklaşım → trade-off'lar → plan. Yüksek sesle, bu sırayla.",
         "flows": [
@@ -146,10 +146,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Bu senaryo için en iyi başarı tanımı hangisi?",
         "options": [
-          "Müşteriler daha mutlu",
-          "En yeni modeli kullanmak",
+          "Müşteriler desteği daha yüksek puanlıyor ve bugünkünden az bekliyor",
+          "Her ticket bir saat içinde AI tarafından yazılmış bir cevap alıyor",
           "Kargo durumu soruları 1 dakikanın altında cevaplanıyor, %40'ı insansız çözülüyor, CSAT 4.2'de ya da üstünde",
-          "Gelecek çeyreğe kadar bir chatbot kurmak"
+          "Tüm talep türlerini kapsayan bir chatbot, gelecek çeyrekte canlıda"
         ],
         "why": "İyi başarı kriterleri ölçülebilir, iş problemine bağlıdır ve kalitenin düşmemesi için bir guardrail metriği içerir."
       }
@@ -203,7 +203,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Gereksinimler ve sayılarla başla",
         "text": [
-          "Soru: \"Bir SaaS şirketinin 200 destek temsilcisinin 50,000 iç dokümandan ticket'ları cevaplamasına yardım eden bir asistan tasarla.\" Çizmeden önce sayıları netleştir.",
+          "Soru: \"Bir SaaS şirketinin 200 destek temsilcisinin 50,000 iç dokümandan ticket'ları cevaplamasına yardım eden bir asistan tasarla.\" Çizmeden önce <b>sayıları netleştir</b>.",
           "200 temsilci × saatte yaklaşık 15 soru ≈ saniyede 1 soru, zirvede 3. İlk kelimeler 1 saniye içinde, tam cevap 4'ün altında. Bazı dokümanlar her temsilcinin göremeyeceği iç runbook'lar."
         ],
         "takeaway": "Önce sayılar: sonra çizeceğin her kutuyu onlar gerekçelendirir.",
@@ -225,7 +225,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Önce basit versiyonu çiz",
         "text": [
-          "İstek yolunu uçtan uca çiz: temsilciler kim olduklarını kontrol eden bir API'yi çağırır, bir orchestrator prompt'u kurar ve LLM'e bir gateway (routing, fallback'ler, loglama) üzerinden ulaşılır.",
+          "<b>İstek yolunu</b> uçtan uca çiz: temsilciler kim olduklarını kontrol eden bir API'yi çağırır, bir orchestrator prompt'u kurar ve LLM'e bir gateway (routing, fallback'ler, loglama) üzerinden ulaşılır.",
           "Sonra retrieval, latency, maliyet ve güvenliğe daha derin gireceğini yüksek sesle söyle. Mülakatçılar detaylardan önce net bir harita sever."
         ],
         "flows": [
@@ -237,7 +237,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Derinlemesine: kaliteye retrieval karar verir",
         "text": [
-          "Bir ingestion job dokümanları her gece senkronize eder, chunk'lara böler ve embed eder. Sorgu anında retriever keyword aramasını (<code>ERR_4032</code> gibi tam hata kodlarını yakalar) vektör aramasıyla birleştirir, sonra ilk 50'yi 5'e rerank eder.",
+          "Bir ingestion job dokümanları her gece senkronize eder, chunk'lara böler ve embed eder. Sorgu anında retriever <b>keyword aramasını</b> (<code>ERR_4032</code> gibi tam hata kodlarını yakalar) vektör aramasıyla birleştirir, sonra ilk 50'yi 5'e rerank eder.",
           "Ölç: 200 etiketli soruda doğru chunk ilk 5'te mi? Hedef %90."
         ],
         "metrics": [
@@ -255,7 +255,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Latency: her adımı bütçele",
         "text": [
-          "Bütçeyi yürüt: auth 20 ms, retrieval 150 ms, rerank 120 ms, LLM ilk token yaklaşık 600 ms. İlk kelimeye kadar kabaca 900 ms ve gerisi stream edilir.",
+          "<b>Bütçeyi yürüt</b>: auth 20 ms, retrieval 150 ms, rerank 120 ms, LLM ilk token yaklaşık 600 ms. İlk kelimeye kadar kabaca 900 ms ve gerisi stream edilir.",
           "Bütçe aşılırsa kaldıraçlar reranker ve model boyutudur; hangisini önce çekeceğini söylersin."
         ],
         "metrics": [
@@ -300,7 +300,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Güvenlik: model görmeden önce filtrele",
         "text": [
-          "Her chunk kaynak dokümanının erişim etiketlerini taşır. Retriever sıralamadan <em>önce</em> temsilcinin rolüne göre filtreler, böylece kısıtlı runbook'lar prompt'a asla ulaşmaz. Kendisine verileni saklaması için asla LLM'e güvenme.",
+          "Her chunk kaynak dokümanının <b>erişim etiketlerini</b> taşır. Retriever sıralamadan <em>önce</em> temsilcinin rolüne göre filtreler, böylece kısıtlı runbook'lar prompt'a asla ulaşmaz. Kendisine verileni saklaması için asla LLM'e güvenme.",
           "Ayrıca: ticket metnini güvenilmez say (prompt injection) ve loglarda müşteri verisini maskele."
         ],
         "subs": {
@@ -329,7 +329,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "System prompt'ta: \"kısıtlı dokümanları açıklama\"",
           "Retriever'da, chunk'ları prompt'a ulaşmadan önce kullanıcının rolüne göre filtreleyerek",
-          "UI'da, bazı cevapları gizleyerek",
+          "UI'da, kısıtlı dokümanlara atıf yapan cevapları gizleyerek",
           "Modeli onlardan bahsetmeyecek şekilde fine-tune ederek"
         ],
         "why": "Prompt'taki her şey sızabilir. Erişim kontrolü, kısıtlı metnin modele asla ulaşmadığı retrieval'a aittir."
@@ -339,8 +339,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Vektör araması saniyede 3 sorguda çalışamaz",
           "Keyword araması, embedding'lerin bulanıklaştırabileceği hata kodları ve ürün adları gibi tam ifadeleri yakalar",
-          "Reranker ihtiyacını ortadan kaldırır",
-          "Streaming için keyword araması gerekir"
+          "İkisini birlikte kullanmak reranker'ı kaldırıp latency kazandırır",
+          "Keyword araması prompt'ları kısaltır ve token maliyetini düşürür"
         ],
         "why": "Embedding'ler anlamı yakalar ama tam tanımlayıcıları kaçırabilir. Hybrid search ikisini de alır."
       }

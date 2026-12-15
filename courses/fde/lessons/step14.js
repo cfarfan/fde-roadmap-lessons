@@ -35,8 +35,8 @@ window.LESSONS.push({
     {
       title: 'Step 1: clarify with a few sharp questions',
       text: [
-        'Ask about volume, the mix of requests, channels, systems and constraints. "How many tickets a week? What are the top three reasons people write in? Email, chat or phone? Where does the answer live today?"',
-        'Here the interviewer answers: 12,000 tickets a week, 62% are "where is my parcel?", answers come from a tracking system with an API. If they say "you decide", state your assumption out loud.',
+        'Ask <b>clarifying questions</b> about volume, request mix, channels, systems and constraints: "How many tickets a week? Top three reasons? Email, chat or phone? Where does the answer live today?"',
+        'The interviewer answers: 12,000 tickets a week, 62% are "where is my parcel?", and answers come from a tracking API. If they say "you decide", state your assumption aloud.',
       ],
       focus: ['prompt', 'clarify', 'p-c'],
       flows: [{ edge: 'p-c', label: '?', count: 3 }],
@@ -46,7 +46,7 @@ window.LESSONS.push({
     {
       title: 'Step 2: define what success means',
       text: [
-        'Turn "overwhelmed" into numbers you can measure. Today the first reply takes 9 hours on average.',
+        'Turn "overwhelmed" into <b>numbers you can measure</b>. Today the first reply takes 9 hours on average.',
         'Proposed goals: answer parcel-status questions in under 1 minute, resolve 40% of them without a human, keep satisfaction at or above today\'s 4.2 out of 5, and quote a wrong delivery date less than 1% of the time.',
       ],
       focus: ['clarify', 'success', 'c-s'],
@@ -81,7 +81,7 @@ window.LESSONS.push({
       title: 'Step 5: a plan, then a one-breath summary',
       text: [
         'Pilot on 10% of email tickets for two weeks. Build an eval set from 500 past parcel tickets before launch. Review failures weekly, then expand to chat.',
-        'Close with a summary a non-technical executive could repeat: "We answer the 62% of tickets about parcel status instantly from your tracking system, and hand everything else to your team."',
+        'Close with a <b>summary</b> a non-technical executive could repeat: "We answer the 62% of tickets about parcel status instantly from your tracking system, and hand everything else to your team."',
       ],
       focus: ['clarify', 'success', 'approach', 'trade', 'plan', 't-p'],
       flows: [{ edge: 't-p', label: 'plan', tone: 'good' }],
@@ -98,7 +98,7 @@ window.LESSONS.push({
     },
     {
       q: 'Which is the best success definition for this scenario?',
-      options: ['Customers are happier', 'Use the latest model', 'Parcel-status questions answered in under 1 minute, 40% resolved without a human, CSAT at or above 4.2', 'Build a chatbot by next quarter'],
+      options: ['Customers rate support higher and wait less than today', 'Every ticket gets an AI-drafted reply within an hour', 'Parcel-status questions answered in under 1 minute, 40% resolved without a human, CSAT at or above 4.2', 'A chatbot covering all request types live by next quarter'],
       answer: 2,
       why: 'Good success criteria are measurable, tied to the business problem, and include a guardrail metric so quality does not drop.',
     },
@@ -133,7 +133,7 @@ window.LESSONS.push({
     {
       title: 'Start with requirements and numbers',
       text: [
-        'Prompt: "Design an assistant that helps a SaaS company\'s 200 support agents answer tickets from 50,000 internal docs." Before drawing, pin down the numbers.',
+        'Prompt: "Design an assistant that helps a SaaS company\'s 200 support agents answer tickets from 50,000 internal docs." Before drawing, <b>pin down the numbers</b>.',
         '200 agents × about 15 questions an hour ≈ 1 question a second, peaking at 3. First words within 1 second, full answer under 4. Some docs are internal runbooks that not every agent may see.',
       ],
       focus: ['user'],
@@ -143,7 +143,7 @@ window.LESSONS.push({
     {
       title: 'Draw the simple version first',
       text: [
-        'Sketch the request path end to end: agents call an API that checks who they are, an orchestrator builds the prompt, and the LLM is reached through a gateway (routing, fallbacks, logging).',
+        'Sketch the <b>request path</b> end to end: agents call an API that checks who they are, an orchestrator builds the prompt, and the LLM is reached through a gateway (routing, fallbacks, logging).',
         'Say out loud that you will go deeper on retrieval, latency, cost and security next. Interviewers like a clear map before the details.',
       ],
       focus: ['user', 'api', 'orch', 'llm', 'u-a', 'a-o', 'o-l'],
@@ -152,7 +152,7 @@ window.LESSONS.push({
     {
       title: 'Deep dive: retrieval decides quality',
       text: [
-        'An ingestion job syncs docs nightly, splits them into chunks and embeds them. At query time, the retriever combines keyword search (it catches exact error codes like <code>ERR_4032</code>) with vector search, then reranks the top 50 down to 5.',
+        'An ingestion job syncs docs nightly, splits them into chunks and embeds them. At query time, the retriever combines <b>keyword search</b> (it catches exact error codes like <code>ERR_4032</code>) with vector search, then reranks the top 50 down to 5.',
         'Measure it: on 200 labeled questions, is the right chunk in the top 5? Target 90%.',
       ],
       focus: ['orch', 'ret', 'idx', 'ingest', 'o-r', 'r-i', 'in-i'],
@@ -162,7 +162,7 @@ window.LESSONS.push({
     {
       title: 'Latency: budget each hop',
       text: [
-        'Walk the budget: auth 20 ms, retrieval 150 ms, rerank 120 ms, LLM first token about 600 ms. That is roughly 900 ms to the first word, and the rest is streamed.',
+        '<b>Walk the budget</b>: auth 20 ms, retrieval 150 ms, rerank 120 ms, LLM first token about 600 ms. That is roughly 900 ms to the first word, and the rest is streamed.',
         'If the budget breaks, the reranker and the model size are the levers, and you say which you would pull first.',
       ],
       focus: ['api', 'orch', 'ret', 'llm', 'a-o', 'o-r', 'o-l'],
@@ -183,7 +183,7 @@ window.LESSONS.push({
     {
       title: 'Security: filter before the model sees it',
       text: [
-        'Each chunk carries the access tags of its source doc. The retriever filters by the agent\'s role <em>before</em> ranking, so restricted runbooks never reach the prompt. Never rely on the LLM to hide what it was given.',
+        'Each chunk carries the <b>access tags</b> of its source doc. The retriever filters by the agent\'s role <em>before</em> ranking, so restricted runbooks never reach the prompt. Never rely on the LLM to hide what it was given.',
         'Also: treat ticket text as untrusted (prompt injection), and mask customer data in logs.',
       ],
       focus: ['api', 'ret', 'idx', 'r-i', 'a-o'],
@@ -206,13 +206,13 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'Some docs are restricted to senior agents. Where should that be enforced?',
-      options: ['In the system prompt: "do not reveal restricted docs"', 'In the retriever, filtering chunks by the user\'s role before they reach the prompt', 'In the UI, by hiding some answers', 'By fine-tuning the model not to mention them'],
+      options: ['In the system prompt: "do not reveal restricted docs"', 'In the retriever, filtering chunks by the user\'s role before they reach the prompt', 'In the UI, by hiding answers that cite restricted docs', 'By fine-tuning the model not to mention them'],
       answer: 1,
       why: 'Anything in the prompt can leak. Access control belongs in retrieval, where restricted text never reaches the model.',
     },
     {
       q: 'Why combine keyword search with vector search here?',
-      options: ['Vector search cannot run at 3 queries a second', 'Keyword search catches exact strings like error codes and product names that embeddings can blur', 'It removes the need for a reranker', 'Keyword search is required for streaming'],
+      options: ['Vector search cannot run at 3 queries a second', 'Keyword search catches exact strings like error codes and product names that embeddings can blur', 'Using both lets you drop the reranker and save latency', 'Keyword search keeps prompts shorter, which cuts token cost'],
       answer: 1,
       why: 'Embeddings capture meaning but can miss exact identifiers. Hybrid search gets both.',
     },
