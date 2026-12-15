@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chain-of-thought: redeneer vóór het antwoord",
         "text": [
           "Verander de instructie: noem eerst de feiten (datum, oorzaak, hoe lang het lek liep), citeer dan de polisclausule die van toepassing is, en geef daarna de beslissing.",
-          "Door de stappen uit te schrijven kan het model voortbouwen op zijn eigen tussenresultaten in plaats van naar een oordeel te springen. De overeenstemming stijgt naar 86%, en de behandelaar kan nu de redenering lezen en zien waar het misging."
+          "Door de stappen uit te schrijven (<b>chain-of-thought</b>) kan het model voortbouwen op zijn eigen tussenresultaten in plaats van naar een oordeel te springen. De overeenstemming stijgt naar 86%, en de behandelaar kan nu de redenering lezen en zien waar het misging."
         ],
         "subs": {
           "llm1": "feiten → clausule → beslissing"
@@ -293,7 +293,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Self-consistency: vraag het vijf keer, neem de meerderheid",
         "text": [
-          "Draai voor twijfelgevallen dezelfde redeneerprompt vijf keer met wat willekeur (temperature 0,7) en houd de meest voorkomende beslissing. Eén ongelukkig redeneerpad wordt weggestemd.",
+          "Gebruik voor twijfelgevallen <b>self-consistency</b>: draai dezelfde redeneerprompt vijf keer met wat willekeur (temperature 0,7) en houd de meest voorkomende beslissing. Eén ongelukkig redeneerpad wordt weggestemd.",
           "Het kost vijf keer zoveel per claim, dus gebruik het waar een fout antwoord duur is, niet overal."
         ],
         "takeaway": "Self-consistency koopt accuracy met geld: gebruik het voor de beslissingen die ertoe doen.",
@@ -339,7 +339,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Gewone code tussen de schakels",
         "text": [
-          "Tussen de stappen kun je gewone code draaien. Controleer na de extractie of de schadedatum en het polisnummer er zijn en of de polis op die dag actief was.",
+          "Tussen de stappen kun je <b>gewone code</b> draaien. Controleer na de extractie of de schadedatum en het polisnummer er zijn en of de polis op die dag actief was.",
           "Faalt een check, dan gaat de claim naar een behandelaar in plaats van met slechte input bij de dekkingsstap te belanden. Dit is de grootste praktische winst van chaining: fouten stoppen waar ze ontstaan."
         ],
         "metrics": [

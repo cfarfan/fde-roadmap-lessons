@@ -160,8 +160,8 @@ window.LESSONS.push({
     {
       title: 'Chain-of-thought: reason before answering',
       text: [
-        'Change the instruction: first list the facts (date, cause, how long the leak ran), then quote the policy clause that applies, then give the decision.',
-        'Writing the steps out lets the model build on its own intermediate results instead of jumping to a verdict. Agreement rises to 86%, and the adjuster can now read the reasoning and spot where it went wrong.',
+        'Change the instruction: list the facts (date, cause, how long the leak ran), quote the policy clause that applies, then decide.',
+        'Writing the steps out, called <b>chain-of-thought</b>, lets the model build on its own intermediate results instead of jumping to a verdict. Agreement rises to 86%, and the adjuster can now read the reasoning and spot where it went wrong.',
       ],
       focus: ['claim', 'llm1', 'out', 'c-l', 'l-o'],
       flows: [{ edge: 'c-l', label: 'file' }, { edge: 'l-o', label: 'reasons + no', tone: 'good', delay: 0.8 }],
@@ -173,7 +173,7 @@ window.LESSONS.push({
     {
       title: 'Self-consistency: ask five times, take the majority',
       text: [
-        'For borderline claims, run the same reasoning prompt five times with some randomness (temperature 0.7) and keep the most common decision. A single unlucky reasoning path gets outvoted.',
+        'For borderline claims, use <b>self-consistency</b>: run the same reasoning prompt five times with some randomness (temperature 0.7) and keep the most common decision. A single unlucky reasoning path gets outvoted.',
         'It costs five times as much per claim, so use it where a wrong answer is expensive, not everywhere.',
       ],
       focus: ['llm1', 'vote', 'out', 'l-v', 'v-o'],
@@ -207,7 +207,7 @@ window.LESSONS.push({
     {
       title: 'Plain code between the links',
       text: [
-        'Between steps you can run ordinary code. After extraction, check that the date of loss and policy number exist and that the policy was active that day.',
+        'Between steps you can run <b>ordinary code</b>. After extraction, check that the date of loss and policy number exist and that the policy was active that day.',
         'If a check fails, the claim goes to an adjuster instead of reaching the coverage step with bad input. This is the biggest practical win of chaining: errors stop where they happen.',
       ],
       focus: ['ex', 'gate', 'adj', 'ex-g', 'g-a'],

@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chain-of-thought: cevaplamadan önce düşün",
         "text": [
           "Talimatı değiştir: önce bilgileri listele (tarih, sebep, sızıntının ne kadar sürdüğü), sonra geçerli poliçe maddesini alıntıla, sonra kararı ver.",
-          "Adımları yazmak, modelin bir hükme atlamak yerine kendi ara sonuçlarının üzerine inşa etmesini sağlar. Uyum %86'ya çıkıyor ve eksper artık akıl yürütmeyi okuyup nerede yanlış gittiğini görebiliyor."
+          "Adımları yazmak, yani <b>chain-of-thought</b>,, modelin bir hükme atlamak yerine kendi ara sonuçlarının üzerine inşa etmesini sağlar. Uyum %86'ya çıkıyor ve eksper artık akıl yürütmeyi okuyup nerede yanlış gittiğini görebiliyor."
         ],
         "subs": {
           "llm1": "bilgiler → madde → karar"
@@ -293,7 +293,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Self-consistency: beş kez sor, çoğunluğu al",
         "text": [
-          "Sınırdaki hasarlar için aynı akıl yürütme prompt'unu biraz rastgelelikle (temperature 0.7) beş kez çalıştır ve en sık çıkan kararı tut. Tek bir şanssız akıl yürütme yolu oylamada kaybeder.",
+          "Sınırdaki hasarlar için <b>self-consistency</b> kullan: aynı akıl yürütme prompt'unu biraz rastgelelikle (temperature 0.7) beş kez çalıştır ve en sık çıkan kararı tut. Tek bir şanssız akıl yürütme yolu oylamada kaybeder.",
           "Hasar başına beş kat maliyetli, bu yüzden her yerde değil, yanlış cevabın pahalı olduğu yerde kullan."
         ],
         "takeaway": "Self-consistency doğruluğu parayla satın alır: önemli kararlarda kullan.",
@@ -339,7 +339,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Halkalar arasında düz kod",
         "text": [
-          "Adımlar arasında sıradan kod çalıştırabilirsin. Extraction'dan sonra hasar tarihinin ve poliçe numarasının var olduğunu ve poliçenin o gün aktif olduğunu kontrol et.",
+          "Adımlar arasında <b>sıradan kod</b> çalıştırabilirsin. Extraction'dan sonra hasar tarihinin ve poliçe numarasının var olduğunu ve poliçenin o gün aktif olduğunu kontrol et.",
           "Bir kontrol başarısız olursa hasar, kötü girdiyle teminat adımına ulaşmak yerine bir eksper'e gider. Chaining'in en büyük pratik kazancı bu: hatalar oluştukları yerde durur."
         ],
         "metrics": [

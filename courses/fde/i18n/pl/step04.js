@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chain-of-thought: rozumuj przed odpowiedzią",
         "text": [
           "Zmień instrukcję: najpierw wypisz fakty (data, przyczyna, jak długo trwał wyciek), potem zacytuj pasującą klauzulę polisy, a dopiero potem podaj decyzję.",
-          "Wypisanie kroków pozwala modelowi budować na własnych wynikach pośrednich, zamiast skakać do werdyktu. Zgodność rośnie do 86%, a likwidator może teraz przeczytać rozumowanie i zobaczyć, gdzie poszło nie tak."
+          "Wypisanie kroków, czyli <b>chain-of-thought</b>, pozwala modelowi budować na własnych wynikach pośrednich, zamiast skakać do werdyktu. Zgodność rośnie do 86%, a likwidator może teraz przeczytać rozumowanie i zobaczyć, gdzie poszło nie tak."
         ],
         "subs": {
           "llm1": "fakty → klauzula → decyzja"
@@ -293,7 +293,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Self-consistency: zapytaj pięć razy, weź większość",
         "text": [
-          "Przy granicznych szkodach uruchom ten sam prompt z rozumowaniem pięć razy z odrobiną losowości (temperature 0.7) i zachowaj najczęstszą decyzję. Jedna pechowa ścieżka rozumowania zostaje przegłosowana.",
+          "Przy granicznych szkodach użyj <b>self-consistency</b>: uruchom ten sam prompt z rozumowaniem pięć razy z odrobiną losowości (temperature 0.7) i zachowaj najczęstszą decyzję. Jedna pechowa ścieżka rozumowania zostaje przegłosowana.",
           "Kosztuje to pięć razy więcej na szkodę, więc używaj tego tam, gdzie zła odpowiedź jest droga, a nie wszędzie."
         ],
         "takeaway": "Self-consistency kupuje trafność za pieniądze: używaj jej przy decyzjach, które mają znaczenie.",
@@ -339,7 +339,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zwykły kod między ogniwami",
         "text": [
-          "Między krokami możesz uruchamiać zwykły kod. Po ekstrakcji sprawdź, czy istnieją data szkody i numer polisy oraz czy polisa była tego dnia aktywna.",
+          "Między krokami możesz uruchamiać <b>zwykły kod</b>. Po ekstrakcji sprawdź, czy istnieją data szkody i numer polisy oraz czy polisa była tego dnia aktywna.",
           "Jeśli kontrola nie przejdzie, szkoda trafia do likwidatora, zamiast dotrzeć do oceny pokrycia ze złymi danymi. To największa praktyczna korzyść z łańcuchów: błędy zatrzymują się tam, gdzie powstają."
         ],
         "metrics": [

@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chain-of-thought: ragiona prima di rispondere",
         "text": [
           "Cambia l'istruzione: prima elenca i fatti (data, causa, per quanto è durata la perdita), poi cita la clausola della polizza che si applica, poi dai la decisione.",
-          "Scrivere i passaggi permette al modello di costruire sui propri risultati intermedi invece di saltare a un verdetto. La concordanza sale all'86%, e il perito ora può leggere il ragionamento e vedere dove ha sbagliato."
+          "Scrivere i passaggi, la cosiddetta <b>chain-of-thought</b>, permette al modello di costruire sui propri risultati intermedi invece di saltare a un verdetto. La concordanza sale all'86%, e il perito ora può leggere il ragionamento e vedere dove ha sbagliato."
         ],
         "subs": {
           "llm1": "fatti → clausola → decisione"
@@ -293,7 +293,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Self-consistency: chiedi cinque volte, prendi la maggioranza",
         "text": [
-          "Per i sinistri al limite, esegui lo stesso prompt di ragionamento cinque volte con un po' di casualità (temperature 0.7) e tieni la decisione più frequente. Un singolo percorso di ragionamento sfortunato viene messo in minoranza.",
+          "Per i sinistri al limite, usa la <b>self-consistency</b>: esegui lo stesso prompt di ragionamento cinque volte con un po' di casualità (temperature 0.7) e tieni la decisione più frequente. Un singolo percorso di ragionamento sfortunato viene messo in minoranza.",
           "Costa cinque volte tanto per sinistro, quindi usalo dove una risposta sbagliata costa cara, non ovunque."
         ],
         "takeaway": "La self-consistency compra accuratezza con i soldi: usala sulle decisioni che contano.",
@@ -339,7 +339,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Codice normale tra gli anelli",
         "text": [
-          "Tra un passo e l'altro puoi eseguire codice ordinario. Dopo l'estrazione, controlla che la data del sinistro e il numero di polizza esistano e che la polizza fosse attiva quel giorno.",
+          "Tra un passo e l'altro puoi eseguire <b>codice ordinario</b>. Dopo l'estrazione, controlla che la data del sinistro e il numero di polizza esistano e che la polizza fosse attiva quel giorno.",
           "Se un controllo fallisce, il sinistro va a un perito invece di arrivare al passo di copertura con input sbagliati. È il vantaggio pratico più grande del chaining: gli errori si fermano dove nascono."
         ],
         "metrics": [

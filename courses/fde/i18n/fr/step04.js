@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chain-of-thought : raisonner avant de répondre",
         "text": [
           "Changez l'instruction : d'abord lister les faits (date, cause, durée de la fuite), puis citer la clause de la police qui s'applique, puis donner la décision.",
-          "Écrire les étapes permet au modèle de s'appuyer sur ses propres résultats intermédiaires au lieu de sauter au verdict. L'accord monte à 86%, et le gestionnaire peut désormais lire le raisonnement et repérer où il a déraillé."
+          "Écrire les étapes, ce qu'on appelle la <b>chain-of-thought</b>, permet au modèle de s'appuyer sur ses propres résultats intermédiaires au lieu de sauter au verdict. L'accord monte à 86%, et le gestionnaire peut désormais lire le raisonnement et repérer où il a déraillé."
         ],
         "subs": {
           "llm1": "faits → clause → décision"
@@ -293,7 +293,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Self-consistency : demander cinq fois, garder la majorité",
         "text": [
-          "Pour les sinistres limites, lancez le même prompt de raisonnement cinq fois avec un peu d'aléatoire (température 0,7) et gardez la décision la plus fréquente. Un chemin de raisonnement malchanceux se retrouve mis en minorité.",
+          "Pour les sinistres limites, utilisez la <b>self-consistency</b> : lancez le même prompt de raisonnement cinq fois avec un peu d'aléatoire (température 0,7) et gardez la décision la plus fréquente. Un chemin de raisonnement malchanceux se retrouve mis en minorité.",
           "Cela coûte cinq fois plus par sinistre : utilisez-le là où une mauvaise réponse coûte cher, pas partout."
         ],
         "takeaway": "La self-consistency achète de la précision avec de l'argent : réservez-la aux décisions qui comptent.",
@@ -339,7 +339,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Du code simple entre les maillons",
         "text": [
-          "Entre les étapes, vous pouvez exécuter du code ordinaire. Après l'extraction, vérifiez que la date du sinistre et le numéro de police existent, et que la police était active ce jour-là.",
+          "Entre les étapes, vous pouvez exécuter du <b>code ordinaire</b>. Après l'extraction, vérifiez que la date du sinistre et le numéro de police existent, et que la police était active ce jour-là.",
           "Si un contrôle échoue, le sinistre part chez un gestionnaire au lieu d'atteindre l'étape de couverture avec une entrée erronée. C'est le plus gros gain pratique du chaining : les erreurs s'arrêtent là où elles se produisent."
         ],
         "metrics": [

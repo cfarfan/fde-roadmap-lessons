@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chain-of-thought: bernalar sebelum menjawab",
         "text": [
           "Ubah instruksinya: pertama sebutkan faktanya (tanggal, penyebab, berapa lama kebocoran berlangsung), lalu kutip klausul polis yang berlaku, lalu berikan keputusannya.",
-          "Menuliskan langkah-langkahnya memungkinkan model membangun di atas hasil antaranya sendiri alih-alih langsung melompat ke vonis. Kesepakatan naik ke 86%, dan adjuster kini bisa membaca penalarannya dan melihat di mana ia keliru."
+          "Menuliskan langkah-langkahnya, yang disebut <b>chain-of-thought</b>, memungkinkan model membangun di atas hasil antaranya sendiri alih-alih langsung melompat ke vonis. Kesepakatan naik ke 86%, dan adjuster kini bisa membaca penalarannya dan melihat di mana ia keliru."
         ],
         "subs": {
           "llm1": "fakta → klausul → keputusan"
@@ -293,7 +293,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Self-consistency: tanya lima kali, ambil mayoritas",
         "text": [
-          "Untuk klaim yang meragukan, jalankan prompt penalaran yang sama lima kali dengan sedikit keacakan (temperature 0.7) dan ambil keputusan yang paling sering muncul. Satu jalur penalaran yang sial akan kalah suara.",
+          "Untuk klaim yang meragukan, gunakan <b>self-consistency</b>: jalankan prompt penalaran yang sama lima kali dengan sedikit keacakan (temperature 0.7) dan ambil keputusan yang paling sering muncul. Satu jalur penalaran yang sial akan kalah suara.",
           "Biayanya lima kali lipat per klaim, jadi pakai di tempat jawaban salah itu mahal, bukan di mana-mana."
         ],
         "takeaway": "Self-consistency membeli akurasi dengan uang: pakai pada keputusan yang penting.",
@@ -339,7 +339,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kode biasa di antara mata rantai",
         "text": [
-          "Di antara langkah-langkah, kamu bisa menjalankan kode biasa. Setelah ekstraksi, cek bahwa tanggal kerugian dan nomor polis ada, dan bahwa polis aktif pada hari itu.",
+          "Di antara langkah-langkah, kamu bisa menjalankan <b>kode biasa</b>. Setelah ekstraksi, cek bahwa tanggal kerugian dan nomor polis ada, dan bahwa polis aktif pada hari itu.",
           "Jika pengecekan gagal, klaim dikirim ke adjuster alih-alih sampai ke langkah pertanggungan dengan input yang buruk. Inilah kemenangan praktis terbesar dari chaining: kesalahan berhenti di tempat terjadinya."
         ],
         "metrics": [

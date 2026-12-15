@@ -160,7 +160,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chain-of-thought: raciocine antes de responder",
         "text": [
           "Mude a instrução: primeiro liste os fatos (data, causa, por quanto tempo o vazamento durou), depois cite a cláusula da apólice que se aplica e então dê a decisão.",
-          "Escrever os passos permite que o modelo se apoie nos próprios resultados intermediários em vez de pular para um veredito. A concordância sobe para 86%, e o regulador agora consegue ler o raciocínio e ver onde ele errou."
+          "Escrever os passos, o chamado <b>chain-of-thought</b>, permite que o modelo se apoie nos próprios resultados intermediários em vez de pular para um veredito. A concordância sobe para 86%, e o regulador agora consegue ler o raciocínio e ver onde ele errou."
         ],
         "subs": { "llm1": "fatos → cláusula → decisão" },
         "metrics": [
@@ -172,7 +172,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Self-consistency: pergunte cinco vezes, fique com a maioria",
         "text": [
-          "Para sinistros limítrofes, rode o mesmo prompt de raciocínio cinco vezes com alguma aleatoriedade (temperatura 0,7) e fique com a decisão mais comum. Um único caminho de raciocínio azarado é vencido no voto.",
+          "Para sinistros limítrofes, use <b>self-consistency</b>: rode o mesmo prompt de raciocínio cinco vezes com alguma aleatoriedade (temperatura 0,7) e fique com a decisão mais comum. Um único caminho de raciocínio azarado é vencido no voto.",
           "Custa cinco vezes mais por sinistro, então use onde uma resposta errada sai caro, não em todo lugar."
         ],
         "takeaway": "Self-consistency compra acurácia com dinheiro: use nas decisões que importam.",
@@ -196,7 +196,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Código comum entre os elos",
         "text": [
-          "Entre os passos, você pode rodar código comum. Depois da extração, verifique se a data do sinistro e o número da apólice existem e se a apólice estava ativa naquele dia.",
+          "Entre os passos, você pode rodar <b>código comum</b>. Depois da extração, verifique se a data do sinistro e o número da apólice existem e se a apólice estava ativa naquele dia.",
           "Se uma checagem falha, o sinistro vai para um regulador em vez de chegar ao passo de cobertura com entrada ruim. Esse é o maior ganho prático do chaining: os erros param onde acontecem."
         ],
         "metrics": [

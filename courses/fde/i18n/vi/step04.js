@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chain-of-thought: suy luận trước khi trả lời",
         "text": [
           "Đổi chỉ dẫn: trước tiên liệt kê các dữ kiện (ngày, nguyên nhân, rò rỉ kéo dài bao lâu), sau đó trích điều khoản hợp đồng áp dụng, rồi mới đưa ra quyết định.",
-          "Viết ra các bước giúp model xây dựng trên kết quả trung gian của chính nó thay vì nhảy thẳng đến phán quyết. Mức đồng thuận tăng lên 86%, và giám định viên giờ đọc được lập luận và thấy nó sai ở đâu."
+          "Viết ra các bước, gọi là <b>chain-of-thought</b>, giúp model xây dựng trên kết quả trung gian của chính nó thay vì nhảy thẳng đến phán quyết. Mức đồng thuận tăng lên 86%, và giám định viên giờ đọc được lập luận và thấy nó sai ở đâu."
         ],
         "subs": {
           "llm1": "dữ kiện → điều khoản → quyết định"
@@ -293,7 +293,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Self-consistency: hỏi năm lần, lấy đa số",
         "text": [
-          "Với các hồ sơ ranh giới, chạy cùng prompt suy luận năm lần với một chút ngẫu nhiên (temperature 0.7) và giữ quyết định phổ biến nhất. Một đường suy luận xui xẻo sẽ bị áp đảo bởi số đông.",
+          "Với các hồ sơ ranh giới, hãy dùng <b>self-consistency</b>: chạy cùng prompt suy luận năm lần với một chút ngẫu nhiên (temperature 0.7) và giữ quyết định phổ biến nhất. Một đường suy luận xui xẻo sẽ bị áp đảo bởi số đông.",
           "Mỗi hồ sơ tốn gấp năm lần, nên hãy dùng nó ở nơi câu trả lời sai là đắt giá, không phải ở mọi nơi."
         ],
         "takeaway": "Self-consistency mua độ chính xác bằng tiền: dùng nó cho những quyết định quan trọng.",
@@ -339,7 +339,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Code thông thường giữa các mắt xích",
         "text": [
-          "Giữa các bước, bạn có thể chạy code bình thường. Sau bước trích xuất, kiểm tra xem ngày tổn thất và số hợp đồng có tồn tại không, và hợp đồng có hiệu lực vào ngày đó không.",
+          "Giữa các bước, bạn có thể chạy <b>code bình thường</b>. Sau bước trích xuất, kiểm tra xem ngày tổn thất và số hợp đồng có tồn tại không, và hợp đồng có hiệu lực vào ngày đó không.",
           "Nếu một bước kiểm tra thất bại, hồ sơ chuyển đến giám định viên thay vì đi tới bước xét phạm vi với đầu vào hỏng. Đây là lợi ích thực tế lớn nhất của chaining: lỗi dừng lại ngay nơi nó xảy ra."
         ],
         "metrics": [

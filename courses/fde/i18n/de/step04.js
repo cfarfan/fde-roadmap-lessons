@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chain-of-Thought: erst nachdenken, dann antworten",
         "text": [
           "Ändere die Anweisung: Liste zuerst die Fakten auf (Datum, Ursache, wie lange das Leck lief), zitiere dann die zutreffende Policenklausel und gib dann die Entscheidung.",
-          "Wenn das Modell die Schritte ausschreibt, kann es auf seinen eigenen Zwischenergebnissen aufbauen, statt direkt zu einem Urteil zu springen. Die Übereinstimmung steigt auf 86%, und der Sachbearbeiter kann jetzt die Begründung lesen und erkennen, wo sie falschlag."
+          "Wenn das Modell die Schritte ausschreibt (<b>Chain-of-Thought</b>), kann es auf seinen eigenen Zwischenergebnissen aufbauen, statt direkt zu einem Urteil zu springen. Die Übereinstimmung steigt auf 86%, und der Sachbearbeiter kann jetzt die Begründung lesen und erkennen, wo sie falschlag."
         ],
         "subs": {
           "llm1": "Fakten → Klausel → Entscheidung"
@@ -293,7 +293,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Self-Consistency: fünfmal fragen, Mehrheit nehmen",
         "text": [
-          "Bei Grenzfällen lässt du denselben Reasoning-Prompt fünfmal mit etwas Zufall laufen (Temperature 0,7) und behältst die häufigste Entscheidung. Ein einzelner unglücklicher Denkweg wird überstimmt.",
+          "Bei Grenzfällen nutzt du <b>Self-Consistency</b>: Du lässt denselben Reasoning-Prompt fünfmal mit etwas Zufall laufen (Temperature 0,7) und behältst die häufigste Entscheidung. Ein einzelner unglücklicher Denkweg wird überstimmt.",
           "Das kostet pro Fall fünfmal so viel, also nutze es dort, wo eine falsche Antwort teuer ist, nicht überall."
         ],
         "takeaway": "Self-Consistency kauft Genauigkeit mit Geld: Setz sie bei den Entscheidungen ein, die zählen.",
@@ -339,7 +339,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Normaler Code zwischen den Gliedern",
         "text": [
-          "Zwischen den Schritten kannst du gewöhnlichen Code ausführen. Prüf nach der Extraktion, ob Schadensdatum und Policennummer vorhanden sind und ob die Police an dem Tag aktiv war.",
+          "Zwischen den Schritten kannst du <b>gewöhnlichen Code</b> ausführen. Prüf nach der Extraktion, ob Schadensdatum und Policennummer vorhanden sind und ob die Police an dem Tag aktiv war.",
           "Schlägt eine Prüfung fehl, geht der Fall an einen Sachbearbeiter, statt mit schlechten Eingaben beim Deckungsschritt zu landen. Das ist der größte praktische Gewinn von Chaining: Fehler stoppen dort, wo sie entstehen."
         ],
         "metrics": [

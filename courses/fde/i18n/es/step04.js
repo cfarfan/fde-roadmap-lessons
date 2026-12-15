@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chain-of-thought: razonar antes de responder",
         "text": [
           "Cambia la instrucción: primero enumera los hechos (fecha, causa, cuánto duró la fuga), luego cita la cláusula de la póliza que aplica y después da la decisión.",
-          "Escribir los pasos permite que el modelo construya sobre sus propios resultados intermedios en vez de saltar a un veredicto. La coincidencia sube a 86%, y el ajustador ahora puede leer el razonamiento y ver dónde falló."
+          "Escribir los pasos, lo que se llama <b>chain-of-thought</b>, permite que el modelo construya sobre sus propios resultados intermedios en vez de saltar a un veredicto. La coincidencia sube a 86%, y el ajustador ahora puede leer el razonamiento y ver dónde falló."
         ],
         "subs": {
           "llm1": "hechos → cláusula → decisión"
@@ -293,7 +293,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Self-consistency: pregunta cinco veces, quédate con la mayoría",
         "text": [
-          "Para reclamos en el límite, corre el mismo prompt de razonamiento cinco veces con algo de aleatoriedad (temperature 0.7) y quédate con la decisión más común. Un camino de razonamiento con mala suerte queda en minoría.",
+          "Para reclamos en el límite, usa <b>self-consistency</b>: corre el mismo prompt de razonamiento cinco veces con algo de aleatoriedad (temperature 0.7) y quédate con la decisión más común. Un camino de razonamiento con mala suerte queda en minoría.",
           "Cuesta cinco veces más por reclamo, así que úsalo donde una respuesta equivocada sale cara, no en todas partes."
         ],
         "takeaway": "La self-consistency compra precisión con dinero: úsala en las decisiones que importan.",
@@ -339,7 +339,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Código común entre los eslabones",
         "text": [
-          "Entre pasos puedes correr código normal. Después de la extracción, verifica que existan la fecha del siniestro y el número de póliza, y que la póliza estuviera activa ese día.",
+          "Entre pasos puedes correr <b>código normal</b>. Después de la extracción, verifica que existan la fecha del siniestro y el número de póliza, y que la póliza estuviera activa ese día.",
           "Si una verificación falla, el reclamo va a un ajustador en vez de llegar al paso de cobertura con datos malos. Esta es la mayor ventaja práctica del chaining: los errores se detienen donde ocurren."
         ],
         "metrics": [
