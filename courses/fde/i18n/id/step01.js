@@ -472,7 +472,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pelanggan punya data historis, dan ingin satu angka",
         "text": [
-          "Sebuah perusahaan asuransi memberimu 100,000 klaim lama, masing-masing dilabeli \"fraud\" atau \"sah\" oleh investigator. Mereka ingin model yang menandai fraud baru, dan ingin tahu seberapa bagus model itu <em>sebelum</em> go-live.",
+          "Sebuah perusahaan asuransi memberimu 100,000 klaim lama, masing-masing dilabeli \"fraud\" atau \"sah\" oleh investigator. Mereka ingin model yang menandai fraud baru, dan ingin tahu <em>sebelum</em> go-live berapa banyak fraud yang akan ia tangkap.",
           "Jebakannya: jika kamu mengukur model dengan klaim yang sama yang dipakainya untuk belajar, kamu menilai murid dengan soal ujian yang persis sama dengan yang ia pelajari."
         ],
         "takeaway": "Skor hanya bermakna pada data yang belum pernah dilihat model.",
@@ -491,7 +491,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Bagi data sebelum melakukan apa pun",
         "text": [
           "Sebelum training, bagi datanya: sekitar 70% untuk belajar, 15% untuk mengambil keputusan, 15% disimpan untuk satu pengecekan terakhir.",
-          "Jaga tingkat fraud 2% tetap sama di setiap bagian (stratified split); kalau tidak, test set bisa kebagian terlalu sedikit kasus fraud untuk menyimpulkan apa pun."
+          "Jaga tingkat fraud 2% tetap sama di setiap bagian (<b>stratified split</b>); kalau tidak, test set bisa kebagian terlalu sedikit kasus fraud untuk menyimpulkan apa pun."
         ],
         "takeaway": "Bagi dulu, supaya tidak ada keputusan yang menyentuh test set.",
         "flows": [
@@ -503,16 +503,16 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Train: model belajar dari 70,000 klaim",
         "text": [
-          "Model menyesuaikan dirinya agar cocok dengan klaim training. Di data itu ia mencapai akurasi 99%, yang terdengar hebat tapi nyaris tidak berarti apa-apa.",
+          "Model menyesuaikan dirinya agar cocok dengan klaim training. Di data itu ia menangkap 99% fraud, yang terdengar hebat tapi nyaris tidak berarti apa-apa.",
           "Model bisa menghafal keanehan data training-nya (kebiasaan mengetik seorang adjuster, pola ID klaim) alih-alih mempelajari seperti apa fraud itu. Itulah <b>overfitting</b>, atau variance yang tinggi."
         ],
         "takeaway": "Skor training yang tinggi itu wajar. Itu belum membuktikan apa pun.",
         "subs": {
-          "model": "akurasi training 99%"
+          "model": "menangkap 99% fraud training"
         },
         "metrics": [
           {
-            "label": "Akurasi train",
+            "label": "Fraud tertangkap (train)",
             "value": "99%"
           }
         ],
@@ -523,8 +523,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Validate: memilih di antara beberapa versi",
         "text": [
-          "Kamu mencoba tiga versi: yang sederhana, yang dalam, dan satu di antaranya. Masing-masing dilatih di training set dan diberi skor di validation set.",
-          "Versi dalam turun dari 99% ke 88% di validation (ia overfit). Versi sederhana mendapat 90% (terlalu sederhana, bias tinggi). Versi tengah mendapat 94% dan menang. Validation adalah tempat kamu membuat pilihan."
+          "Kamu mencoba tiga versi: yang sederhana, yang dalam, dan satu di antaranya. Masing-masing dilatih di training set dan diberi skor di <b>validation set</b>.",
+          "Versi dalam menangkap 99% fraud training, tetapi hanya 88% di validation (ia overfit). Versi sederhana menangkap 90% (terlalu sederhana, bias tinggi). Versi tengah menangkap 94% dan menang."
         ],
         "takeaway": "Data validation memilih model dan pengaturannya.",
         "subs": {
@@ -551,12 +551,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Test sekali, laporkan angka itu",
         "text": [
-          "Baru sekarang kamu membuka test set dan memberi skor pada model yang dipilih, sekali saja. Hasilnya 93%, sedikit di bawah validation, dan itu normal: kamu melakukan tuning di validation, jadi skornya sedikit optimistis.",
-          "Angka 93% inilah yang kamu taruh di slide untuk pelanggan. Jika kamu kembali dan mengutak-atik setelah melihatnya, test set berubah menjadi validation set kedua dan kehilangan nilainya."
+          "Baru sekarang kamu membuka <b>test set</b> dan memberi skor pada model yang dipilih, sekali saja. Ia menangkap 93% fraud, sedikit di bawah validation, dan itu normal: kamu melakukan tuning di validation, jadi skornya sedikit optimistis.",
+          "Angka 93% ini masuk ke slide pelanggan. Utak-atik setelah melihatnya, dan test set berubah menjadi validation set kedua dan kehilangan nilainya."
         ],
         "takeaway": "Test set dipakai sekali, di akhir.",
         "subs": {
-          "score": "93% pada klaim baru"
+          "score": "93% tertangkap pada klaim baru"
         },
         "flows": [
           "15k",
@@ -566,8 +566,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Waspadai leakage, bagi berdasarkan waktu",
         "text": [
-          "Enam bulan setelah peluncuran, akurasi nyata hanya 81%. Penyebabnya: penggugat yang sama muncul di training dan test, dan beberapa fitur baru diisi <em>setelah</em> investigasi. Test set-nya bocor.",
-          "Untuk apa pun yang memprediksi masa depan, bagi berdasarkan tanggal: train dengan klaim 2023–2024, test dengan klaim 2025. Hasilnya angka yang lebih rendah tapi jujur sebelum peluncuran, bukan kejutan setelahnya."
+          "Enam bulan setelah peluncuran, model hanya menangkap 81% fraud. Penggugat yang sama muncul di training dan test, dan beberapa fitur baru diisi <em>setelah</em> investigasi. Itulah <b>leakage</b>.",
+          "Saat memprediksi masa depan, bagi berdasarkan tanggal: train dengan klaim 2023–2024, test dengan klaim 2025. Kamu mendapat angka yang lebih rendah tapi jujur sebelum peluncuran, bukan kejutan setelahnya."
         ],
         "takeaway": "Jika test set bisa mengintip masa depan, skornya bohong.",
         "subs": {

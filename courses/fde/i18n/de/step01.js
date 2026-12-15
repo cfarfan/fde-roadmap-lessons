@@ -472,7 +472,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Der Kunde hat Historie und will eine Zahl",
         "text": [
-          "Ein Versicherer gibt dir 100.000 alte Schadensfälle, jeder von Ermittlern als „Betrug“ oder „legitim“ gelabelt. Er will ein Modell, das neuen Betrug markiert, und er will wissen, wie gut es sein wird, <em>bevor</em> es live geht.",
+          "Ein Versicherer gibt dir 100.000 alte Schadensfälle, jeder von Ermittlern als „Betrug“ oder „legitim“ gelabelt. Er will ein Modell, das neuen Betrug markiert, und er will <em>vor</em> dem Launch wissen, wie viel des Betrugs es erkennt.",
           "Die Falle: Wenn du das Modell an denselben Fällen misst, aus denen es gelernt hat, bewertest du einen Schüler mit genau der Prüfung, die er auswendig gelernt hat."
         ],
         "takeaway": "Ein Wert ist nur auf Daten aussagekräftig, die das Modell nie gesehen hat.",
@@ -491,7 +491,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Teile auf, bevor du irgendetwas anderes tust",
         "text": [
           "Vor dem Training teilst du die Daten auf: etwa 70% zum Lernen, 15% für Entscheidungen, 15% zurückgehalten für eine letzte Prüfung.",
-          "Halte die Betrugsrate von 2% in jedem Teil gleich (ein stratifizierter Split), sonst bekommt das Testset vielleicht zu wenige Betrugsfälle, um etwas auszusagen."
+          "Halte die Betrugsrate von 2% in jedem Teil gleich (ein <b>stratifizierter Split</b>), sonst bekommt das Testset vielleicht zu wenige Betrugsfälle, um etwas auszusagen."
         ],
         "takeaway": "Zuerst aufteilen, damit keine Entscheidung je das Testset berührt.",
         "flows": [
@@ -503,16 +503,16 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Training: Das Modell lernt aus 70.000 Fällen",
         "text": [
-          "Das Modell passt sich an die Trainingsfälle an. Auf ihnen erreicht es 99% Accuracy, was großartig klingt und sehr wenig bedeutet.",
+          "Das Modell passt sich an die Trainingsfälle an. Auf ihnen erkennt es 99% des Betrugs, was großartig klingt und sehr wenig bedeutet.",
           "Ein Modell kann Eigenheiten seiner Trainingsdaten auswendig lernen (die Tippgewohnheiten eines Sachbearbeiters, ein Muster in den Fall-IDs), statt zu lernen, wie Betrug aussieht. Das ist <b>Overfitting</b>, also hohe Varianz."
         ],
         "takeaway": "Hohe Trainingswerte sind zu erwarten. Sie beweisen noch nichts.",
         "subs": {
-          "model": "Trainings-Accuracy 99%"
+          "model": "erkennt 99% des Trainingsbetrugs"
         },
         "metrics": [
           {
-            "label": "Train-Accuracy",
+            "label": "Betrug erkannt (Train)",
             "value": "99%"
           }
         ],
@@ -523,8 +523,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Validierung: zwischen Versionen wählen",
         "text": [
-          "Du probierst drei Versionen: eine einfache, eine tiefe und eine dazwischen. Jede wird auf dem Trainingsset trainiert und auf dem Validierungsset bewertet.",
-          "Die tiefe fällt bei der Validierung von 99% auf 88% (sie hat overfittet). Die einfache kommt auf 90% (zu einfach, hoher Bias). Die mittlere erreicht 94% und gewinnt. In der Validierung triffst du deine Entscheidungen."
+          "Du probierst drei Versionen: eine einfache, eine tiefe und eine dazwischen. Jede wird auf dem Trainingsset trainiert und auf dem <b>Validierungsset</b> bewertet.",
+          "Die tiefe erkennt 99% des Trainingsbetrugs, aber nur 88% bei der Validierung (sie hat overfittet). Die einfache erkennt 90% (zu einfach, hoher Bias). Die mittlere erkennt 94% und gewinnt."
         ],
         "takeaway": "Validierungsdaten wählen das Modell und seine Einstellungen aus.",
         "subs": {
@@ -551,12 +551,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Einmal testen, diese Zahl melden",
         "text": [
-          "Erst jetzt entsperrst du das Testset und bewertest das gewählte Modell, ein einziges Mal. Es erreicht 93%, etwas unter der Validierung, und das ist normal: Du hast auf der Validierung getunt, also ist sie etwas optimistisch.",
-          "Diese 93% kommen auf die Folie für den Kunden. Wenn du nach dem Blick darauf noch nachbesserst, wird das Testset zu einem zweiten Validierungsset und verliert seinen Wert."
+          "Erst jetzt entsperrst du das <b>Testset</b> und bewertest das gewählte Modell, ein einziges Mal. Es erkennt 93% des Betrugs, etwas unter der Validierung, und das ist normal: Du hast auf der Validierung getunt, also ist sie etwas optimistisch.",
+          "Diese 93% kommen auf die Folie für den Kunden. Besserst du danach nach, wird das Testset zu einem zweiten Validierungsset und verliert seinen Wert."
         ],
         "takeaway": "Das Testset wird einmal benutzt, ganz am Ende.",
         "subs": {
-          "score": "93% auf ungesehenen Fällen"
+          "score": "93% erkannt, ungesehene Fälle"
         },
         "flows": [
           "15k",
@@ -566,8 +566,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Auf Leakage achten, nach Zeit aufteilen",
         "text": [
-          "Sechs Monate nach dem Launch liegt die echte Accuracy bei 81%. Die Ursache: Derselbe Anspruchsteller tauchte im Training und im Test auf, und einige Features wurden erst <em>nach</em> der Ermittlung ausgefüllt. Das Testset war undicht.",
-          "Für alles, was die Zukunft vorhersagt, teilst du nach Datum auf: Training auf Fällen von 2023–2024, Test auf Fällen von 2025. Das liefert vor dem Launch eine niedrigere, ehrliche Zahl statt einer Überraschung danach."
+          "Sechs Monate nach dem Launch erkennt das Modell nur noch 81% des Betrugs. Derselbe Anspruchsteller tauchte im Training und im Test auf, und einige Features wurden erst <em>nach</em> der Ermittlung ausgefüllt. Das ist <b>Leakage</b>.",
+          "Wenn du die Zukunft vorhersagst, teil nach Datum auf: Training auf Fällen von 2023–2024, Test auf Fällen von 2025. Du bekommst vor dem Launch eine niedrigere, ehrliche Zahl statt einer Überraschung danach."
         ],
         "takeaway": "Wenn das Testset in die Zukunft schauen kann, lügt der Wert.",
         "subs": {

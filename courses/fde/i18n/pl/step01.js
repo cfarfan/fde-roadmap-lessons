@@ -472,7 +472,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Klient ma historię i chce liczby",
         "text": [
-          "Ubezpieczyciel daje ci 100 000 dawnych zgłoszeń szkód, każde oznaczone przez śledczych jako „oszustwo” lub „uczciwe”. Chce modelu, który wyłapie nowe oszustwa, i chce wiedzieć, jak dobry będzie, <em>zanim</em> trafi na produkcję.",
+          "Ubezpieczyciel daje ci 100 000 dawnych zgłoszeń szkód, każde oznaczone przez śledczych jako „oszustwo” lub „uczciwe”. Chce modelu, który wyłapie nowe oszustwa, i chce wiedzieć, <em>zanim</em> trafi na produkcję, jaką część oszustw złapie.",
           "Pułapka: jeśli mierzysz model na tych samych zgłoszeniach, na których się uczył, oceniasz ucznia dokładnie tym egzaminem, z którego się przygotowywał."
         ],
         "takeaway": "Wynik ma sens tylko na danych, których model nigdy nie widział.",
@@ -491,7 +491,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Podziel dane, zanim zrobisz cokolwiek innego",
         "text": [
           "Przed treningiem podziel dane: około 70% do nauki, 15% do podejmowania decyzji, 15% odłożone na jedno końcowe sprawdzenie.",
-          "Zachowaj ten sam 2% odsetek oszustw w każdej części (podział warstwowy, stratified split), inaczej zbiór testowy może dostać za mało przypadków oszustw, żeby cokolwiek powiedzieć."
+          "Zachowaj ten sam 2% odsetek oszustw w każdej części (<b>podział warstwowy</b>, stratified split), inaczej zbiór testowy może dostać za mało przypadków oszustw, żeby cokolwiek powiedzieć."
         ],
         "takeaway": "Najpierw podział, żeby żadna decyzja nie dotknęła zbioru testowego.",
         "flows": [
@@ -503,16 +503,16 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Trening: model uczy się na 70 000 zgłoszeń",
         "text": [
-          "Model dopasowuje się do zgłoszeń treningowych. Osiąga na nich 99% accuracy, co brzmi świetnie i znaczy bardzo niewiele.",
+          "Model dopasowuje się do zgłoszeń treningowych. Łapie na nich 99% oszustw, co brzmi świetnie i znaczy bardzo niewiele.",
           "Model może zapamiętać dziwactwa danych treningowych (nawyki pisania jednego likwidatora, wzorzec ID zgłoszeń), zamiast nauczyć się, jak wygląda oszustwo. To <b>overfitting</b> (przeuczenie), czyli wysoka wariancja."
         ],
         "takeaway": "Wysokie wyniki treningowe są oczekiwane. Jeszcze niczego nie dowodzą.",
         "subs": {
-          "model": "accuracy treningowe 99%"
+          "model": "łapie 99% oszustw treningowych"
         },
         "metrics": [
           {
-            "label": "Accuracy trening",
+            "label": "Złapane oszustwa (trening)",
             "value": "99%"
           }
         ],
@@ -523,8 +523,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Walidacja: wybierz między wersjami",
         "text": [
-          "Próbujesz trzech wersji: prostej, głębokiej i czegoś pośrodku. Każda jest trenowana na zbiorze treningowym i oceniana na walidacyjnym.",
-          "Głęboka spada z 99% do 88% na walidacji (przeuczyła się). Prosta ma 90% (zbyt prosta, wysoki bias). Środkowa ma 94% i wygrywa. Walidacja to miejsce, gdzie podejmujesz decyzje."
+          "Próbujesz trzech wersji: prostej, głębokiej i czegoś pośrodku. Każda jest trenowana na zbiorze treningowym i oceniana na <b>zbiorze walidacyjnym</b>.",
+          "Głęboka łapie 99% oszustw treningowych, ale tylko 88% na walidacji (przeuczyła się). Prosta łapie 90% (zbyt prosta, wysoki bias). Środkowa łapie 94% i wygrywa."
         ],
         "takeaway": "Dane walidacyjne wybierają model i jego ustawienia.",
         "subs": {
@@ -551,12 +551,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Przetestuj raz, zaraportuj tę liczbę",
         "text": [
-          "Dopiero teraz odblokowujesz zbiór testowy i oceniasz wybrany model, jeden raz. Wynik to 93%, nieco poniżej walidacji, co jest normalne: stroiłeś na walidacji, więc jest ona trochę optymistyczna.",
-          "Te 93% trafia na slajd dla klienta. Jeśli wrócisz i coś poprawisz po jego zobaczeniu, zbiór testowy staje się drugim zbiorem walidacyjnym i traci wartość."
+          "Dopiero teraz odblokowujesz <b>zbiór testowy</b> i oceniasz wybrany model, jeden raz. Łapie 93% oszustw, nieco poniżej walidacji, co jest normalne: stroiłeś na walidacji, więc jest ona trochę optymistyczna.",
+          "Te 93% trafia na slajd dla klienta. Poprawisz coś po jego zobaczeniu, a zbiór testowy staje się drugim zbiorem walidacyjnym i traci wartość."
         ],
         "takeaway": "Zbioru testowego używasz raz, na końcu.",
         "subs": {
-          "score": "93% na niewidzianych"
+          "score": "93% złapanych na niewidzianych"
         },
         "flows": [
           "15k",
@@ -566,8 +566,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Uważaj na wycieki, dziel po czasie",
         "text": [
-          "Pół roku po starcie realne accuracy wynosi 81%. Przyczyna: ten sam zgłaszający pojawił się i w treningu, i w teście, a część cech uzupełniano <em>po</em> dochodzeniu. Zbiór testowy przeciekał.",
-          "Przy wszystkim, co przewiduje przyszłość, dziel po dacie: trenuj na zgłoszeniach z lat 2023–2024, testuj na zgłoszeniach z 2025. Dostajesz niższą, uczciwą liczbę przed startem zamiast niespodzianki po nim."
+          "Pół roku po starcie model łapie już tylko 81% oszustw. Ten sam zgłaszający pojawił się i w treningu, i w teście, a część cech uzupełniano <em>po</em> dochodzeniu. To <b>wyciek danych</b> (leakage).",
+          "Gdy przewidujesz przyszłość, dziel po dacie: trenuj na zgłoszeniach z lat 2023–2024, testuj na zgłoszeniach z 2025. Dostajesz niższą, uczciwą liczbę przed startem, a nie niespodziankę po nim."
         ],
         "takeaway": "Jeśli zbiór testowy może zajrzeć w przyszłość, wynik kłamie.",
         "subs": {

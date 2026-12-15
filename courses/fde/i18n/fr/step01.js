@@ -472,7 +472,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Le client a un historique et veut un chiffre",
         "text": [
-          "Un assureur vous confie 100 000 sinistres passés, chacun étiqueté « fraude » ou « légitime » par des enquêteurs. Il veut un modèle qui signale les nouvelles fraudes, et il veut savoir quelle sera sa qualité <em>avant</em> la mise en production.",
+          "Un assureur vous confie 100 000 sinistres passés, chacun étiqueté « fraude » ou « légitime » par des enquêteurs. Il veut un modèle qui signale les nouvelles fraudes, et savoir <em>avant</em> le lancement quelle part de la fraude il détectera.",
           "Le piège : si vous mesurez le modèle sur les sinistres mêmes dont il a appris, vous notez un élève sur l'examen exact qu'il a révisé."
         ],
         "takeaway": "Un score n'a de sens que sur des données que le modèle n'a jamais vues.",
@@ -491,7 +491,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Découpez avant toute autre chose",
         "text": [
           "Avant l'entraînement, divisez les données : environ 70% pour apprendre, 15% pour prendre des décisions, 15% mis de côté pour une ultime vérification.",
-          "Gardez le même taux de fraude de 2% dans chaque tranche (découpage stratifié), sinon le jeu de test risque d'avoir trop peu de cas de fraude pour conclure quoi que ce soit."
+          "Gardez le même taux de fraude de 2% dans chaque tranche (<b>découpage stratifié</b>), sinon le jeu de test risque d'avoir trop peu de cas de fraude pour conclure quoi que ce soit."
         ],
         "takeaway": "Découpez d'abord, pour qu'aucune décision ne touche jamais le jeu de test.",
         "flows": [
@@ -503,16 +503,16 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Entraînement : le modèle apprend sur 70 000 sinistres",
         "text": [
-          "Le modèle s'ajuste aux sinistres d'entraînement. Sur ceux-ci, il atteint 99% d'accuracy, ce qui sonne bien et ne veut pas dire grand-chose.",
+          "Le modèle s'ajuste aux sinistres d'entraînement. Sur ceux-ci, il détecte 99% de la fraude, ce qui sonne bien et ne veut pas dire grand-chose.",
           "Un modèle peut mémoriser des bizarreries de ses données d'entraînement (les habitudes de frappe d'un gestionnaire, un motif dans les identifiants) au lieu d'apprendre à quoi ressemble la fraude. C'est le <b>surapprentissage</b> (overfitting), ou forte variance."
         ],
         "takeaway": "Des scores d'entraînement élevés sont attendus. Ils ne prouvent encore rien.",
         "subs": {
-          "model": "accuracy entraînement 99%"
+          "model": "détecte 99% de la fraude d'entraînement"
         },
         "metrics": [
           {
-            "label": "Accuracy train",
+            "label": "Fraude détectée (train)",
             "value": "99%"
           }
         ],
@@ -523,8 +523,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Validation : choisir entre plusieurs versions",
         "text": [
-          "Vous essayez trois versions : une simple, une profonde et une intermédiaire. Chacune est entraînée sur le jeu d'entraînement et évaluée sur le jeu de validation.",
-          "La profonde chute de 99% à 88% en validation (elle a surappris). La simple obtient 90% (trop simple, fort biais). L'intermédiaire obtient 94% et l'emporte. C'est en validation que l'on fait des choix."
+          "Vous essayez trois versions : une simple, une profonde et une intermédiaire. Chacune est entraînée sur le jeu d'entraînement et évaluée sur le <b>jeu de validation</b>.",
+          "La profonde détecte 99% de la fraude d'entraînement, mais seulement 88% en validation (elle a surappris). La simple détecte 90% (trop simple, fort biais). L'intermédiaire détecte 94% et l'emporte."
         ],
         "takeaway": "Les données de validation choisissent le modèle et ses réglages.",
         "subs": {
@@ -551,12 +551,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Testez une fois, annoncez ce chiffre",
         "text": [
-          "C'est seulement maintenant que vous déverrouillez le jeu de test et évaluez le modèle choisi, une seule fois. Il obtient 93%, un peu moins qu'en validation, ce qui est normal : vous avez réglé sur la validation, donc elle est un peu optimiste.",
-          "Ce 93% est le chiffre qui va sur la slide du client. Si vous revenez ajuster après l'avoir vu, le jeu de test devient un second jeu de validation et perd sa valeur."
+          "C'est seulement maintenant que vous déverrouillez le <b>jeu de test</b> et évaluez le modèle choisi, une seule fois. Il détecte 93% de la fraude, un peu moins qu'en validation, ce qui est normal : vous avez réglé sur la validation, donc elle est un peu optimiste.",
+          "Ce 93% va sur la slide du client. Ajustez après l'avoir vu, et le jeu de test devient un second jeu de validation et perd sa valeur."
         ],
         "takeaway": "Le jeu de test ne sert qu'une fois, à la fin.",
         "subs": {
-          "score": "93% sur sinistres inédits"
+          "score": "93% détectée, sinistres inédits"
         },
         "flows": [
           "15k",
@@ -566,8 +566,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Attention aux fuites : découpez par date",
         "text": [
-          "Six mois après le lancement, l'accuracy réelle est de 81%. La cause : le même assuré apparaissait à la fois dans l'entraînement et le test, et certaines variables étaient remplies <em>après</em> l'enquête. Le jeu de test a fuité.",
-          "Pour tout ce qui prédit l'avenir, découpez par date : entraînez sur les sinistres 2023–2024, testez sur ceux de 2025. Vous obtenez un chiffre plus bas mais honnête avant le lancement, plutôt qu'une mauvaise surprise après."
+          "Six mois après le lancement, le modèle ne détecte plus que 81% de la fraude. Le même assuré apparaissait à la fois dans l'entraînement et le test, et certaines variables étaient remplies <em>après</em> l'enquête. C'est une <b>fuite de données</b> (leakage).",
+          "Pour prédire l'avenir, découpez par date : entraînez sur les sinistres 2023–2024, testez sur ceux de 2025. Vous obtenez un chiffre plus bas mais honnête avant le lancement, pas une surprise après."
         ],
         "takeaway": "Si le jeu de test peut lorgner sur le futur, le score ment.",
         "subs": {

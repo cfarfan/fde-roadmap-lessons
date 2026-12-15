@@ -286,7 +286,7 @@ window.LESSONS.push({
     {
       title: 'The customer has history, and wants a number',
       text: [
-        'An insurer hands you 100,000 past claims, each labeled "fraud" or "legit" by investigators. They want a model that flags new fraud, and they want to know how good it will be <em>before</em> it goes live.',
+        'An insurer hands you 100,000 past claims, each labeled "fraud" or "legit" by investigators. They want a model that flags new fraud, and to know <em>before</em> launch how much of the fraud it will catch.',
         'The trap: if you measure the model on the same claims it learned from, you are grading a student with the exact exam they studied.',
       ],
       focus: ['data'],
@@ -297,7 +297,7 @@ window.LESSONS.push({
       title: 'Split before you do anything else',
       text: [
         'Before training, divide the data: about 70% to learn from, 15% to make decisions with, 15% held back for one final check.',
-        'Keep the 2% fraud rate the same in each slice (a stratified split), otherwise the test set might get too few fraud cases to say anything.',
+        'Keep the 2% fraud rate the same in each slice (a <b>stratified split</b>), otherwise the test set might get too few fraud cases to say anything.',
       ],
       focus: ['data', 'train', 'val', 'test', 'd-tr', 'd-va', 'd-te'],
       flows: [{ edge: 'd-tr', label: '70k' }, { edge: 'd-va', label: '15k', delay: 0.4 }, { edge: 'd-te', label: '15k', delay: 0.8 }],
@@ -306,21 +306,21 @@ window.LESSONS.push({
     {
       title: 'Train: the model learns from 70,000 claims',
       text: [
-        'The model adjusts itself to fit the training claims. On those it reaches 99% accuracy, which sounds great and means very little.',
+        'The model adjusts itself to fit the training claims. On those it catches 99% of the fraud, which sounds great and means very little.',
         'A model can memorize quirks of its training data (one adjuster\'s typing habits, a claim ID pattern) instead of learning what fraud looks like. That is <b>overfitting</b>, or high variance.',
       ],
       focus: ['train', 'model', 'tr-m'],
       flows: [{ edge: 'tr-m', label: 'batch', count: 3 }],
-      subs: { model: 'training accuracy 99%' },
+      subs: { model: 'catches 99% of training fraud' },
       states: { model: 'warn' },
-      metrics: [{ label: 'Train accuracy', value: '99%', tone: 'warn' }],
+      metrics: [{ label: 'Fraud caught (train)', value: '99%', tone: 'warn' }],
       takeaway: 'High training scores are expected. They prove nothing yet.',
     },
     {
       title: 'Validate: choose between versions',
       text: [
-        'You try three versions: a simple one, a deep one, and one in between. Each is trained on the training set and scored on the validation set.',
-        'The deep one drops from 99% to 88% on validation (it overfit). The simple one gets 90% (too simple, high bias). The middle one gets 94% and wins. Validation is where you make choices.',
+        'You try three versions: a simple one, a deep one, and one in between. Each is trained on the training set and scored on the <b>validation set</b>.',
+        'The deep one catches 99% of training fraud but only 88% on validation (it overfit). The simple one catches 90% (too simple, high bias). The middle one catches 94% and wins.',
       ],
       focus: ['val', 'model', 'va-m', 'tr-m'],
       flows: [{ edge: 'va-m', label: 'A·B·C', tone: 'info' }],
@@ -332,20 +332,20 @@ window.LESSONS.push({
     {
       title: 'Test once, report that number',
       text: [
-        'Only now do you unlock the test set and score the chosen model, once. It gets 93%, slightly below validation, which is normal: you tuned on validation, so it is a bit optimistic.',
-        'This 93% is the number you put in the customer\'s slide. If you go back and tweak after seeing it, the test set becomes a second validation set and loses its value.',
+        'Only now do you unlock the <b>test set</b> and score the chosen model, once. It catches 93% of the fraud, slightly below validation, which is normal: you tuned on validation, so it is a bit optimistic.',
+        'This 93% goes on the customer\'s slide. Tweak after seeing it, and the test set becomes a second validation set and loses its value.',
       ],
       focus: ['test', 'model', 'score', 'm-s', 'te-s'],
       flows: [{ edge: 'te-s', label: '15k' }, { edge: 'm-s', label: 'B', tone: 'good', delay: 0.5 }],
-      subs: { score: '93% on unseen claims' },
+      subs: { score: '93% caught on unseen claims' },
       states: { score: 'good' },
       takeaway: 'The test set is used once, at the end.',
     },
     {
       title: 'Watch for leakage, split by time',
       text: [
-        'Six months after launch, real accuracy is 81%. The cause: the same claimant appeared in both training and test, and some features were filled in <em>after</em> the investigation. The test set leaked.',
-        'For anything that predicts the future, split by date: train on 2023–2024 claims, test on 2025 claims. It gives a lower, honest number before launch instead of a surprise after.',
+        'Six months after launch, the model catches only 81% of fraud. The same claimant appeared in both training and test, and some features were filled in <em>after</em> the investigation. That is <b>leakage</b>.',
+        'When predicting the future, split by date: train on 2023–2024 claims, test on 2025 claims. You get a lower, honest number before launch, not a surprise after.',
       ],
       focus: ['train', 'test', 'score', 'data'],
       subs: { train: '2023–2024 claims', test: '2025 claims only', score: '89% · honest' },

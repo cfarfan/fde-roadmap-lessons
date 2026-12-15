@@ -472,7 +472,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "De klant heeft historie en wil een getal",
         "text": [
-          "Een verzekeraar geeft je 100.000 oude claims, elk door onderzoekers gelabeld als \"fraude\" of \"legitiem\". Ze willen een model dat nieuwe fraude signaleert, en ze willen weten hoe goed het is <em>voordat</em> het live gaat.",
+          "Een verzekeraar geeft je 100.000 oude claims, elk door onderzoekers gelabeld als \"fraude\" of \"legitiem\". Ze willen een model dat nieuwe fraude signaleert, en ze willen <em>vóór</em> de lancering weten hoeveel van de fraude het vangt.",
           "De valkuil: als je het model meet op dezelfde claims waarvan het leerde, beoordeel je een student met precies het examen dat hij heeft geleerd."
         ],
         "takeaway": "Een score betekent alleen iets op data die het model nooit heeft gezien.",
@@ -491,7 +491,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Splits voordat je iets anders doet",
         "text": [
           "Verdeel de data vóór het trainen: ongeveer 70% om van te leren, 15% om beslissingen mee te nemen, 15% achtergehouden voor één laatste controle.",
-          "Houd het fraudepercentage van 2% in elk deel gelijk (een gestratificeerde split), anders krijgt de testset misschien te weinig fraudegevallen om iets te zeggen."
+          "Houd het fraudepercentage van 2% in elk deel gelijk (een <b>gestratificeerde split</b>), anders krijgt de testset misschien te weinig fraudegevallen om iets te zeggen."
         ],
         "takeaway": "Splits eerst, zodat geen enkele beslissing de testset raakt.",
         "flows": [
@@ -503,16 +503,16 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Trainen: het model leert van 70.000 claims",
         "text": [
-          "Het model past zich aan de trainingsclaims aan. Daarop haalt het 99% accuracy, wat geweldig klinkt en heel weinig betekent.",
+          "Het model past zich aan de trainingsclaims aan. Daarop vangt het 99% van de fraude, wat geweldig klinkt en heel weinig betekent.",
           "Een model kan eigenaardigheden van zijn trainingsdata uit het hoofd leren (de typgewoontes van één schadebehandelaar, een patroon in claimnummers) in plaats van te leren hoe fraude eruitziet. Dat is <b>overfitting</b>, of hoge variantie."
         ],
         "takeaway": "Hoge trainingsscores zijn te verwachten. Ze bewijzen nog niets.",
         "subs": {
-          "model": "trainingsaccuracy 99%"
+          "model": "vangt 99% van de trainingsfraude"
         },
         "metrics": [
           {
-            "label": "Train-accuracy",
+            "label": "Fraude gevangen (train)",
             "value": "99%"
           }
         ],
@@ -523,8 +523,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Valideren: kiezen tussen versies",
         "text": [
-          "Je probeert drie versies: een eenvoudige, een diepe en een ertussenin. Elk wordt getraind op de trainingsset en gescoord op de validatieset.",
-          "De diepe zakt van 99% naar 88% op validatie (die overfitte). De eenvoudige haalt 90% (te simpel, hoge bias). De middelste haalt 94% en wint. Op validatie maak je keuzes."
+          "Je probeert drie versies: een eenvoudige, een diepe en een ertussenin. Elk wordt getraind op de trainingsset en gescoord op de <b>validatieset</b>.",
+          "De diepe vangt 99% van de trainingsfraude, maar maar 88% op validatie (die overfitte). De eenvoudige vangt 90% (te simpel, hoge bias). De middelste vangt 94% en wint."
         ],
         "takeaway": "Validatiedata kiest het model en zijn instellingen.",
         "subs": {
@@ -551,12 +551,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Test één keer, rapporteer dat getal",
         "text": [
-          "Pas nu haal je de testset van het slot en scoor je het gekozen model, één keer. Het haalt 93%, iets onder validatie, en dat is normaal: je hebt op validatie getuned, dus die is wat optimistisch.",
-          "Deze 93% zet je op de slide voor de klant. Ga je na het zien ervan nog terug om te tweaken, dan wordt de testset een tweede validatieset en verliest hij zijn waarde."
+          "Pas nu haal je de <b>testset</b> van het slot en scoor je het gekozen model, één keer. Het vangt 93% van de fraude, iets onder validatie, en dat is normaal: je hebt op validatie getuned, dus die is wat optimistisch.",
+          "Deze 93% komt op de slide voor de klant. Tweak je na het zien ervan, dan wordt de testset een tweede validatieset en verliest hij zijn waarde."
         ],
         "takeaway": "De testset gebruik je één keer, aan het eind.",
         "subs": {
-          "score": "93% op ongeziene claims"
+          "score": "93% gevangen op ongeziene claims"
         },
         "flows": [
           "15k",
@@ -566,8 +566,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Let op leakage, splits op tijd",
         "text": [
-          "Zes maanden na de lancering is de echte accuracy 81%. De oorzaak: dezelfde claimant stond zowel in training als in test, en sommige features werden pas <em>na</em> het onderzoek ingevuld. De testset lekte.",
-          "Voor alles wat de toekomst voorspelt, splits je op datum: train op claims uit 2023–2024, test op claims uit 2025. Dat geeft vóór de lancering een lager, eerlijk getal in plaats van een verrassing erna."
+          "Zes maanden na de lancering vangt het model nog maar 81% van de fraude. Dezelfde claimant stond zowel in training als in test, en sommige features werden pas <em>na</em> het onderzoek ingevuld. Dat is <b>leakage</b>.",
+          "Voorspel je de toekomst, splits dan op datum: train op claims uit 2023–2024, test op claims uit 2025. Je krijgt vóór de lancering een lager, eerlijk getal, geen verrassing erna."
         ],
         "takeaway": "Als de testset in de toekomst kan kijken, is de score een leugen.",
         "subs": {

@@ -472,7 +472,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Il cliente ha uno storico e vuole un numero",
         "text": [
-          "Un'assicurazione ti consegna 100,000 sinistri passati, ognuno etichettato come \"frode\" o \"legittimo\" dagli ispettori. Vogliono un modello che segnali le nuove frodi, e vogliono sapere quanto sarà buono <em>prima</em> che vada live.",
+          "Un'assicurazione ti consegna 100,000 sinistri passati, ognuno etichettato come \"frode\" o \"legittimo\" dagli ispettori. Vogliono un modello che segnali le nuove frodi, e sapere <em>prima</em> del lancio quanta parte delle frodi troverà.",
           "La trappola: se misuri il modello sugli stessi sinistri da cui ha imparato, stai valutando uno studente con lo stesso identico esame su cui ha studiato."
         ],
         "takeaway": "Un punteggio ha senso solo su dati che il modello non ha mai visto.",
@@ -491,7 +491,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dividi prima di fare qualsiasi altra cosa",
         "text": [
           "Prima del training, dividi i dati: circa il 70% per imparare, il 15% per prendere decisioni, il 15% tenuto da parte per un'unica verifica finale.",
-          "Mantieni lo stesso 2% di frodi in ogni parte (uno split stratificato), altrimenti il test set potrebbe avere troppo pochi casi di frode per dire qualcosa."
+          "Mantieni lo stesso 2% di frodi in ogni parte (uno <b>split stratificato</b>), altrimenti il test set potrebbe avere troppo pochi casi di frode per dire qualcosa."
         ],
         "takeaway": "Dividi per primo, così nessuna decisione tocca mai il test set.",
         "flows": [
@@ -503,16 +503,16 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Training: il modello impara da 70,000 sinistri",
         "text": [
-          "Il modello si adatta ai sinistri di training. Su quelli raggiunge il 99% di accuratezza, che suona benissimo e significa ben poco.",
+          "Il modello si adatta ai sinistri di training. Su quelli trova il 99% delle frodi, che suona benissimo e significa ben poco.",
           "Un modello può memorizzare stranezze dei dati di training (le abitudini di battitura di un perito, uno schema negli ID dei sinistri) invece di imparare che aspetto ha una frode. Questo è l'<b>overfitting</b>, o alta varianza."
         ],
         "takeaway": "Punteggi alti in training sono normali. Ancora non dimostrano nulla.",
         "subs": {
-          "model": "accuratezza training 99%"
+          "model": "trova 99% delle frodi di training"
         },
         "metrics": [
           {
-            "label": "Accuratezza train",
+            "label": "Frodi trovate (train)",
             "value": "99%"
           }
         ],
@@ -523,8 +523,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Validation: scegli tra le versioni",
         "text": [
-          "Provi tre versioni: una semplice, una profonda e una intermedia. Ognuna viene addestrata sul training set e valutata sul validation set.",
-          "Quella profonda scende dal 99% all'88% in validation (overfitting). Quella semplice fa 90% (troppo semplice, alto bias). Quella intermedia fa 94% e vince. La validation è dove fai le scelte."
+          "Provi tre versioni: una semplice, una profonda e una intermedia. Ognuna viene addestrata sul training set e valutata sul <b>validation set</b>.",
+          "Quella profonda trova il 99% delle frodi di training, ma solo l'88% in validation (overfitting). Quella semplice ne trova il 90% (troppo semplice, alto bias). Quella intermedia il 94% e vince."
         ],
         "takeaway": "I dati di validation scelgono il modello e i suoi parametri.",
         "subs": {
@@ -551,12 +551,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Testa una volta, riporta quel numero",
         "text": [
-          "Solo ora sblocchi il test set e valuti il modello scelto, una volta sola. Ottiene 93%, poco sotto la validation, ed è normale: hai fatto tuning sulla validation, quindi è un po' ottimista.",
-          "Questo 93% è il numero che metti nella slide per il cliente. Se torni indietro a ritoccare dopo averlo visto, il test set diventa un secondo validation set e perde il suo valore."
+          "Solo ora sblocchi il <b>test set</b> e valuti il modello scelto, una volta sola. Trova il 93% delle frodi, poco sotto la validation, ed è normale: hai fatto tuning sulla validation, quindi è un po' ottimista.",
+          "Questo 93% va nella slide per il cliente. Se ritocchi dopo averlo visto, il test set diventa un secondo validation set e perde il suo valore."
         ],
         "takeaway": "Il test set si usa una volta, alla fine.",
         "subs": {
-          "score": "93% su sinistri mai visti"
+          "score": "93% trovate su sinistri mai visti"
         },
         "flows": [
           "15k",
@@ -566,8 +566,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Attento al leakage, dividi per tempo",
         "text": [
-          "Sei mesi dopo il lancio, l'accuratezza reale è 81%. La causa: lo stesso richiedente compariva sia nel training sia nel test, e alcune feature venivano compilate <em>dopo</em> l'indagine. Il test set aveva delle fughe.",
-          "Per tutto ciò che predice il futuro, dividi per data: training sui sinistri 2023–2024, test sui sinistri 2025. Ti dà un numero più basso e onesto prima del lancio invece di una sorpresa dopo."
+          "Sei mesi dopo il lancio, il modello trova solo l'81% delle frodi. Lo stesso richiedente compariva sia nel training sia nel test, e alcune feature venivano compilate <em>dopo</em> l'indagine. Questo è <b>leakage</b>.",
+          "Quando predici il futuro, dividi per data: training sui sinistri 2023–2024, test sui sinistri 2025. Ottieni un numero più basso e onesto prima del lancio, non una sorpresa dopo."
         ],
         "takeaway": "Se il test set può sbirciare il futuro, il punteggio è una bugia.",
         "subs": {

@@ -472,7 +472,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "El cliente tiene historial y quiere un número",
         "text": [
-          "Una aseguradora te entrega 100,000 reclamos pasados, cada uno etiquetado como \"fraude\" o \"legítimo\" por investigadores. Quieren un modelo que detecte fraude nuevo, y quieren saber qué tan bueno será <em>antes</em> de salir a producción.",
+          "Una aseguradora te entrega 100,000 reclamos pasados, cada uno etiquetado como \"fraude\" o \"legítimo\" por investigadores. Quieren un modelo que detecte fraude nuevo, y saber <em>antes</em> del lanzamiento cuánto del fraude atrapará.",
           "La trampa: si mides el modelo con los mismos reclamos de los que aprendió, estás calificando a un alumno con el mismo examen que estudió."
         ],
         "takeaway": "Un puntaje solo tiene sentido con datos que el modelo nunca ha visto.",
@@ -491,7 +491,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Divide antes de hacer cualquier otra cosa",
         "text": [
           "Antes de entrenar, divide los datos: cerca de 70% para aprender, 15% para tomar decisiones y 15% reservado para una única verificación final.",
-          "Mantén la misma tasa de fraude de 2% en cada parte (una división estratificada); si no, el conjunto de prueba podría quedar con muy pocos casos de fraude para concluir algo."
+          "Mantén la misma tasa de fraude de 2% en cada parte (una <b>división estratificada</b>); si no, el conjunto de prueba podría quedar con muy pocos casos de fraude para concluir algo."
         ],
         "takeaway": "Divide primero, para que ninguna decisión toque nunca el conjunto de prueba.",
         "flows": [
@@ -503,16 +503,16 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Entrenar: el modelo aprende de 70,000 reclamos",
         "text": [
-          "El modelo se ajusta a los reclamos de entrenamiento. En ellos llega a 99% de accuracy, lo que suena genial y significa muy poco.",
+          "El modelo se ajusta a los reclamos de entrenamiento. En ellos atrapa el 99% del fraude, lo que suena genial y significa muy poco.",
           "Un modelo puede memorizar rarezas de sus datos de entrenamiento (los hábitos de escritura de un ajustador, un patrón en el ID del reclamo) en vez de aprender cómo se ve el fraude. Eso es <b>overfitting</b> (sobreajuste), o alta varianza."
         ],
         "takeaway": "Los puntajes altos en entrenamiento son esperables. Todavía no prueban nada.",
         "subs": {
-          "model": "accuracy de entrenamiento 99%"
+          "model": "atrapa 99% del fraude de entrenamiento"
         },
         "metrics": [
           {
-            "label": "Accuracy train",
+            "label": "Fraude atrapado (train)",
             "value": "99%"
           }
         ],
@@ -523,8 +523,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Validar: elegir entre versiones",
         "text": [
-          "Pruebas tres versiones: una simple, una profunda y una intermedia. Cada una se entrena con el conjunto de entrenamiento y se evalúa con el de validación.",
-          "La profunda cae de 99% a 88% en validación (hizo overfitting). La simple saca 90% (demasiado simple, alto sesgo). La intermedia saca 94% y gana. La validación es donde tomas decisiones."
+          "Pruebas tres versiones: una simple, una profunda y una intermedia. Cada una se entrena con el conjunto de entrenamiento y se evalúa con el <b>conjunto de validación</b>.",
+          "La profunda atrapa el 99% del fraude de entrenamiento, pero solo 88% en validación (hizo overfitting). La simple atrapa 90% (demasiado simple, alto sesgo). La intermedia atrapa 94% y gana."
         ],
         "takeaway": "Los datos de validación eligen el modelo y su configuración.",
         "subs": {
@@ -551,12 +551,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Prueba una vez y reporta ese número",
         "text": [
-          "Solo ahora abres el conjunto de prueba y evalúas el modelo elegido, una sola vez. Saca 93%, un poco menos que en validación, lo cual es normal: ajustaste con validación, así que ese número es algo optimista.",
-          "Este 93% es el número que pones en la presentación del cliente. Si vuelves a ajustar después de verlo, el conjunto de prueba se convierte en un segundo conjunto de validación y pierde su valor."
+          "Solo ahora abres el <b>conjunto de prueba</b> y evalúas el modelo elegido, una sola vez. Atrapa el 93% del fraude, un poco menos que en validación, lo cual es normal: ajustaste con validación, así que es algo optimista.",
+          "Este 93% va en la presentación del cliente. Si ajustas después de verlo, el conjunto de prueba se convierte en un segundo conjunto de validación y pierde su valor."
         ],
         "takeaway": "El conjunto de prueba se usa una vez, al final.",
         "subs": {
-          "score": "93% en reclamos no vistos"
+          "score": "93% atrapado en reclamos no vistos"
         },
         "flows": [
           "15k",
@@ -566,8 +566,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cuidado con la fuga de datos: divide por tiempo",
         "text": [
-          "Seis meses después del lanzamiento, la accuracy real es 81%. La causa: el mismo reclamante aparecía en entrenamiento y en prueba, y algunas variables se llenaban <em>después</em> de la investigación. El conjunto de prueba tuvo una fuga (leakage).",
-          "Para todo lo que predice el futuro, divide por fecha: entrena con reclamos de 2023–2024 y prueba con los de 2025. Te da un número más bajo y honesto antes del lanzamiento, en vez de una sorpresa después."
+          "Seis meses después del lanzamiento, el modelo atrapa solo el 81% del fraude. El mismo reclamante aparecía en entrenamiento y en prueba, y algunas variables se llenaban <em>después</em> de la investigación. Eso es <b>leakage</b> (fuga de datos).",
+          "Cuando predices el futuro, divide por fecha: entrena con reclamos de 2023–2024 y prueba con los de 2025. Obtienes un número más bajo y honesto antes del lanzamiento, no una sorpresa después."
         ],
         "takeaway": "Si el conjunto de prueba puede espiar el futuro, el puntaje es mentira.",
         "subs": {

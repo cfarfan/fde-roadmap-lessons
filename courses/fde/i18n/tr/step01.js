@@ -472,7 +472,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Müşterinin geçmiş verisi var ve bir sayı istiyor",
         "text": [
-          "Bir sigorta şirketi sana 100,000 eski hasar dosyası veriyor; her biri müfettişler tarafından \"fraud\" ya da \"temiz\" olarak etiketlenmiş. Yeni fraud'ları işaretleyen bir model istiyorlar ve canlıya çıkmadan <em>önce</em> ne kadar iyi olacağını bilmek istiyorlar.",
+          "Bir sigorta şirketi sana 100,000 eski hasar dosyası veriyor; her biri müfettişler tarafından \"fraud\" ya da \"temiz\" olarak etiketlenmiş. Yeni fraud'ları işaretleyen bir model istiyorlar ve canlıya çıkmadan <em>önce</em> fraud'un ne kadarını yakalayacağını bilmek istiyorlar.",
           "Tuzak şu: modeli öğrendiği hasarların aynısıyla ölçersen, öğrenciyi çalıştığı sınavın birebir aynısıyla değerlendirmiş olursun."
         ],
         "takeaway": "Bir skor ancak modelin hiç görmediği veride anlamlıdır.",
@@ -491,7 +491,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Her şeyden önce böl",
         "text": [
           "Eğitimden önce veriyi böl: yaklaşık %70 öğrenmek için, %15 karar vermek için, %15 tek bir son kontrol için kenarda.",
-          "%2 fraud oranını her dilimde aynı tut (stratified split); yoksa test setine bir şey söyleyemeyecek kadar az fraud vakası düşebilir."
+          "%2 fraud oranını her dilimde aynı tut (<b>stratified split</b>); yoksa test setine bir şey söyleyemeyecek kadar az fraud vakası düşebilir."
         ],
         "takeaway": "Önce böl, böylece hiçbir karar test setine dokunmaz.",
         "flows": [
@@ -503,16 +503,16 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Train: model 70,000 hasardan öğrenir",
         "text": [
-          "Model kendini training hasarlarına uyacak şekilde ayarlar. Onlarda %99 accuracy'ye ulaşır; kulağa harika gelir ama çok az şey ifade eder.",
+          "Model kendini training hasarlarına uyacak şekilde ayarlar. Onlarda fraud'un %99'unu yakalar; kulağa harika gelir ama çok az şey ifade eder.",
           "Bir model fraud'un neye benzediğini öğrenmek yerine training verisinin tuhaflıklarını ezberleyebilir (bir eksperin yazım alışkanlıkları, bir hasar ID kalıbı). Buna <b>overfitting</b> ya da yüksek variance denir."
         ],
         "takeaway": "Yüksek training skorları beklenir. Henüz hiçbir şey kanıtlamazlar.",
         "subs": {
-          "model": "training accuracy %99"
+          "model": "training fraud'unun %99'unu yakalar"
         },
         "metrics": [
           {
-            "label": "Train accuracy",
+            "label": "Yakalanan fraud (train)",
             "value": "%99"
           }
         ],
@@ -523,8 +523,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Validate: versiyonlar arasında seç",
         "text": [
-          "Üç versiyon deniyorsun: basit bir tane, derin bir tane ve ikisinin arası. Her biri training set üzerinde eğitilir ve validation set üzerinde puanlanır.",
-          "Derin olan validation'da %99'dan %88'e düşer (overfit oldu). Basit olan %90 alır (fazla basit, yüksek bias). Ortadaki %94 alır ve kazanır. Seçimleri validation'da yaparsın."
+          "Üç versiyon deniyorsun: basit bir tane, derin bir tane ve ikisinin arası. Her biri training set üzerinde eğitilir ve <b>validation set</b> üzerinde puanlanır.",
+          "Derin olan training fraud'unun %99'unu yakalar ama validation'da yalnızca %88'ini (overfit oldu). Basit olan %90 yakalar (fazla basit, yüksek bias). Ortadaki %94 yakalar ve kazanır."
         ],
         "takeaway": "Validation verisi modeli ve ayarlarını seçer.",
         "subs": {
@@ -551,12 +551,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bir kez test et, o sayıyı raporla",
         "text": [
-          "Ancak şimdi test setinin kilidini açar ve seçilen modeli bir kez puanlarsın. %93 alır, validation'ın biraz altında; bu normal: validation üzerinde ayar yaptın, o yüzden biraz iyimser.",
-          "Bu %93, müşterinin sunumuna koyacağın sayıdır. Onu gördükten sonra geri dönüp ince ayar yaparsan test set ikinci bir validation set'e dönüşür ve değerini kaybeder."
+          "Ancak şimdi <b>test set</b>'in kilidini açar ve seçilen modeli bir kez puanlarsın. Fraud'un %93'ünü yakalar, validation'ın biraz altında; bu normal: validation üzerinde ayar yaptın, o yüzden biraz iyimser.",
+          "Bu %93 müşterinin sunumuna girer. Onu gördükten sonra ince ayar yaparsan test set ikinci bir validation set'e dönüşür ve değerini kaybeder."
         ],
         "takeaway": "Test set bir kez, en sonda kullanılır.",
         "subs": {
-          "score": "görülmemiş hasarlarda %93"
+          "score": "görülmemiş hasarlarda %93 yakalanır"
         },
         "flows": [
           "15k",
@@ -566,8 +566,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Leakage'a dikkat et, zamana göre böl",
         "text": [
-          "Lansmandan altı ay sonra gerçek accuracy %81. Sebep: aynı hak sahibi hem training'de hem test'te vardı ve bazı özellikler soruşturmadan <em>sonra</em> doldurulmuştu. Test set sızdırdı.",
-          "Geleceği tahmin eden her şey için tarihe göre böl: 2023–2024 hasarlarıyla eğit, 2025 hasarlarıyla test et. Lansmandan sonra sürpriz yerine lansmandan önce daha düşük ama dürüst bir sayı verir."
+          "Lansmandan altı ay sonra model fraud'un yalnızca %81'ini yakalıyor. Aynı hak sahibi hem training'de hem test'te vardı ve bazı özellikler soruşturmadan <em>sonra</em> doldurulmuştu. Buna <b>leakage</b> denir.",
+          "Geleceği tahmin ederken tarihe göre böl: 2023–2024 hasarlarıyla eğit, 2025 hasarlarıyla test et. Lansmandan sonra sürpriz yerine lansmandan önce daha düşük ama dürüst bir sayı alırsın."
         ],
         "takeaway": "Test set geleceğe göz atabiliyorsa, skor yalandır.",
         "subs": {

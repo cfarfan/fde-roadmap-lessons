@@ -472,7 +472,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Khách hàng có dữ liệu lịch sử và muốn một con số",
         "text": [
-          "Một công ty bảo hiểm giao cho bạn 100,000 hồ sơ bồi thường cũ, mỗi hồ sơ được điều tra viên gán nhãn \"gian lận\" hoặc \"hợp lệ\". Họ muốn một model gắn cờ gian lận mới, và muốn biết nó sẽ tốt đến đâu <em>trước khi</em> đưa vào vận hành.",
+          "Một công ty bảo hiểm giao cho bạn 100,000 hồ sơ bồi thường cũ, mỗi hồ sơ được điều tra viên gán nhãn \"gian lận\" hoặc \"hợp lệ\". Họ muốn một model gắn cờ gian lận mới, và muốn biết <em>trước khi</em> ra mắt nó sẽ bắt được bao nhiêu phần gian lận.",
           "Cái bẫy: nếu bạn đo model trên chính các hồ sơ nó đã học, bạn đang chấm điểm học sinh bằng đúng đề thi mà em đó đã ôn."
         ],
         "takeaway": "Một con số chỉ có ý nghĩa trên dữ liệu model chưa từng thấy.",
@@ -491,7 +491,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chia dữ liệu trước khi làm bất cứ việc gì",
         "text": [
           "Trước khi huấn luyện, hãy chia dữ liệu: khoảng 70% để học, 15% để ra quyết định, 15% giữ lại cho một lần kiểm tra cuối cùng.",
-          "Giữ tỷ lệ gian lận 2% như nhau ở mỗi phần (stratified split), nếu không tập test có thể có quá ít ca gian lận để kết luận được gì."
+          "Giữ tỷ lệ gian lận 2% như nhau ở mỗi phần (<b>stratified split</b>), nếu không tập test có thể có quá ít ca gian lận để kết luận được gì."
         ],
         "takeaway": "Chia trước, để không quyết định nào chạm vào tập test.",
         "flows": [
@@ -503,16 +503,16 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Train: model học từ 70,000 hồ sơ",
         "text": [
-          "Model tự điều chỉnh để khớp với các hồ sơ train. Trên tập đó nó đạt độ chính xác 99%, nghe rất ấn tượng nhưng gần như chẳng nói lên gì.",
+          "Model tự điều chỉnh để khớp với các hồ sơ train. Trên tập đó nó bắt được 99% gian lận, nghe rất ấn tượng nhưng gần như chẳng nói lên gì.",
           "Model có thể học thuộc các đặc điểm riêng của dữ liệu train (thói quen gõ phím của một nhân viên giám định, một mẫu ID hồ sơ) thay vì học xem gian lận trông như thế nào. Đó là <b>overfitting</b>, hay variance cao."
         ],
         "takeaway": "Điểm train cao là chuyện bình thường. Nó chưa chứng minh được gì.",
         "subs": {
-          "model": "độ chính xác train 99%"
+          "model": "bắt 99% gian lận tập train"
         },
         "metrics": [
           {
-            "label": "Độ chính xác train",
+            "label": "Bắt được (train)",
             "value": "99%"
           }
         ],
@@ -523,8 +523,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Validate: chọn giữa các phiên bản",
         "text": [
-          "Bạn thử ba phiên bản: một bản đơn giản, một bản sâu và một bản ở giữa. Mỗi bản được huấn luyện trên tập train và chấm điểm trên tập validation.",
-          "Bản sâu tụt từ 99% xuống 88% trên validation (nó bị overfit). Bản đơn giản đạt 90% (quá đơn giản, bias cao). Bản ở giữa đạt 94% và thắng. Validation là nơi bạn đưa ra lựa chọn."
+          "Bạn thử ba phiên bản: một bản đơn giản, một bản sâu và một bản ở giữa. Mỗi bản được huấn luyện trên tập train và chấm điểm trên <b>tập validation</b>.",
+          "Bản sâu bắt 99% gian lận trên train nhưng chỉ 88% trên validation (nó bị overfit). Bản đơn giản bắt 90% (quá đơn giản, bias cao). Bản ở giữa bắt 94% và thắng."
         ],
         "takeaway": "Dữ liệu validation dùng để chọn model và các thiết lập của nó.",
         "subs": {
@@ -551,12 +551,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Test một lần, báo cáo con số đó",
         "text": [
-          "Chỉ đến lúc này bạn mới mở khóa tập test và chấm điểm model đã chọn, đúng một lần. Nó đạt 93%, thấp hơn validation một chút, điều này là bình thường: bạn đã tinh chỉnh trên validation nên con số đó hơi lạc quan.",
-          "93% này là con số bạn đưa vào slide cho khách hàng. Nếu bạn quay lại chỉnh sửa sau khi đã thấy nó, tập test trở thành tập validation thứ hai và mất giá trị."
+          "Chỉ đến lúc này bạn mới mở khóa <b>tập test</b> và chấm điểm model đã chọn, đúng một lần. Nó bắt được 93% gian lận, thấp hơn validation một chút, điều này là bình thường: bạn đã tinh chỉnh trên validation nên con số đó hơi lạc quan.",
+          "Con số 93% này đi vào slide cho khách hàng. Chỉnh sửa sau khi đã thấy nó, tập test sẽ thành tập validation thứ hai và mất giá trị."
         ],
         "takeaway": "Tập test chỉ dùng một lần, ở cuối cùng.",
         "subs": {
-          "score": "93% trên hồ sơ chưa thấy"
+          "score": "bắt 93% trên hồ sơ chưa thấy"
         },
         "flows": [
           "15k",
@@ -566,8 +566,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cẩn thận rò rỉ dữ liệu, chia theo thời gian",
         "text": [
-          "Sáu tháng sau khi ra mắt, độ chính xác thực tế là 81%. Nguyên nhân: cùng một người yêu cầu bồi thường xuất hiện ở cả train lẫn test, và một số feature được điền <em>sau khi</em> điều tra. Tập test đã bị rò rỉ (leakage).",
-          "Với bất cứ thứ gì dự đoán tương lai, hãy chia theo ngày: train trên hồ sơ 2023–2024, test trên hồ sơ 2025. Bạn nhận được một con số thấp hơn nhưng trung thực trước khi ra mắt, thay vì một bất ngờ sau đó."
+          "Sáu tháng sau khi ra mắt, model chỉ bắt được 81% gian lận. Cùng một người yêu cầu bồi thường xuất hiện ở cả train lẫn test, và một số feature được điền <em>sau khi</em> điều tra. Đó là <b>leakage</b> (rò rỉ dữ liệu).",
+          "Khi dự đoán tương lai, hãy chia theo ngày: train trên hồ sơ 2023–2024, test trên hồ sơ 2025. Bạn có một con số thấp hơn nhưng trung thực trước khi ra mắt, thay vì bất ngờ sau đó."
         ],
         "takeaway": "Nếu tập test nhìn trộm được tương lai, con số đó là dối trá.",
         "subs": {

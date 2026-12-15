@@ -472,7 +472,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "O cliente tem histórico e quer um número",
         "text": [
-          "Uma seguradora entrega a você 100.000 sinistros antigos, cada um rotulado como \"fraude\" ou \"legítimo\" pelos investigadores. Eles querem um modelo que sinalize novas fraudes e querem saber o quão bom ele será <em>antes</em> de entrar em produção.",
+          "Uma seguradora entrega a você 100.000 sinistros antigos, cada um rotulado como \"fraude\" ou \"legítimo\" pelos investigadores. Eles querem um modelo que sinalize novas fraudes e saber <em>antes</em> do lançamento quanto da fraude ele vai pegar.",
           "A armadilha: se você mede o modelo nos mesmos sinistros com que ele aprendeu, está avaliando um aluno com exatamente a prova que ele estudou."
         ],
         "takeaway": "Um score só tem significado em dados que o modelo nunca viu.",
@@ -491,7 +491,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Divida antes de fazer qualquer outra coisa",
         "text": [
           "Antes de treinar, divida os dados: cerca de 70% para aprender, 15% para tomar decisões e 15% guardados para uma única checagem final.",
-          "Mantenha a taxa de fraude de 2% igual em cada fatia (uma divisão estratificada); caso contrário, o conjunto de teste pode ficar com poucos casos de fraude para dizer qualquer coisa."
+          "Mantenha a taxa de fraude de 2% igual em cada fatia (uma <b>divisão estratificada</b>); caso contrário, o conjunto de teste pode ficar com poucos casos de fraude para dizer qualquer coisa."
         ],
         "takeaway": "Divida primeiro, para que nenhuma decisão jamais toque o conjunto de teste.",
         "flows": [
@@ -503,16 +503,16 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Treino: o modelo aprende com 70.000 sinistros",
         "text": [
-          "O modelo se ajusta aos sinistros de treino. Neles, chega a 99% de acurácia, o que parece ótimo e significa muito pouco.",
+          "O modelo se ajusta aos sinistros de treino. Neles, pega 99% da fraude, o que parece ótimo e significa muito pouco.",
           "Um modelo pode decorar peculiaridades dos dados de treino (os hábitos de digitação de um regulador, um padrão no ID do sinistro) em vez de aprender como é uma fraude. Isso é <b>overfitting</b>, ou alta variância."
         ],
         "takeaway": "Scores altos no treino são esperados. Ainda não provam nada.",
         "subs": {
-          "model": "acurácia de treino 99%"
+          "model": "pega 99% da fraude de treino"
         },
         "metrics": [
           {
-            "label": "Acurácia treino",
+            "label": "Fraude pega (treino)",
             "value": "99%"
           }
         ],
@@ -523,8 +523,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Validação: escolha entre versões",
         "text": [
-          "Você testa três versões: uma simples, uma profunda e uma intermediária. Cada uma é treinada no conjunto de treino e avaliada no conjunto de validação.",
-          "A profunda cai de 99% para 88% na validação (deu overfitting). A simples fica com 90% (simples demais, alto viés). A intermediária fica com 94% e vence. A validação é onde você faz as escolhas."
+          "Você testa três versões: uma simples, uma profunda e uma intermediária. Cada uma é treinada no conjunto de treino e avaliada no <b>conjunto de validação</b>.",
+          "A profunda pega 99% da fraude de treino, mas só 88% na validação (deu overfitting). A simples pega 90% (simples demais, alto viés). A intermediária pega 94% e vence."
         ],
         "takeaway": "Os dados de validação escolhem o modelo e suas configurações.",
         "subs": {
@@ -551,12 +551,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Teste uma vez e reporte esse número",
         "text": [
-          "Só agora você destranca o conjunto de teste e avalia o modelo escolhido, uma única vez. Ele obtém 93%, um pouco abaixo da validação, o que é normal: você ajustou com a validação, então ela é um pouco otimista.",
-          "Esses 93% são o número que vai no slide do cliente. Se você voltar e ajustar depois de vê-lo, o conjunto de teste vira um segundo conjunto de validação e perde seu valor."
+          "Só agora você destranca o <b>conjunto de teste</b> e avalia o modelo escolhido, uma única vez. Ele pega 93% da fraude, um pouco abaixo da validação, o que é normal: você ajustou com a validação, então ela é um pouco otimista.",
+          "Esses 93% vão no slide do cliente. Ajuste depois de vê-los e o conjunto de teste vira um segundo conjunto de validação e perde seu valor."
         ],
         "takeaway": "O conjunto de teste é usado uma vez, no final.",
         "subs": {
-          "score": "93% em sinistros inéditos"
+          "score": "93% pega em sinistros inéditos"
         },
         "flows": [
           "15k",
@@ -566,8 +566,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cuidado com vazamento: divida por tempo",
         "text": [
-          "Seis meses após o lançamento, a acurácia real é 81%. A causa: o mesmo segurado apareceu no treino e no teste, e algumas features eram preenchidas <em>depois</em> da investigação. O conjunto de teste vazou.",
-          "Para tudo que prevê o futuro, divida por data: treine com sinistros de 2023–2024 e teste com os de 2025. Isso dá um número menor e honesto antes do lançamento, em vez de uma surpresa depois."
+          "Seis meses após o lançamento, o modelo pega só 81% da fraude. O mesmo segurado apareceu no treino e no teste, e algumas features eram preenchidas <em>depois</em> da investigação. Isso é <b>vazamento</b> (leakage).",
+          "Quando o modelo prevê o futuro, divida por data: treine com sinistros de 2023–2024 e teste com os de 2025. Você tem um número menor e honesto antes do lançamento, não uma surpresa depois."
         ],
         "takeaway": "Se o conjunto de teste consegue espiar o futuro, o score é uma mentira.",
         "subs": {
