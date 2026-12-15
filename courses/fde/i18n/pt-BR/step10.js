@@ -988,14 +988,14 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Uma requisição tem 2.000 tokens de entrada e 500 de saída, a US$ 3 e US$ 15 por milhão. Quanto ela custa?",
+        "q": "Uma requisição tem 1.000 tokens de entrada e 600 de saída, a US$ 3 e US$ 15 por milhão. Quanto ela custa?",
         "options": [
-          "US$ 0,0060",
-          "US$ 0,0135",
-          "US$ 0,0315",
-          "US$ 0,0075"
+          "US$ 0,0030",
+          "US$ 0,0120",
+          "US$ 0,0168",
+          "US$ 0,0090"
         ],
-        "why": "2.000 × US$ 3/1M = US$ 0,006 e 500 × US$ 15/1M = US$ 0,0075, então US$ 0,0135. Os tokens de saída costumam ser a parte mais cara."
+        "why": "1.000 × US$ 3/1M = US$ 0,003 e 600 × US$ 15/1M = US$ 0,009, então US$ 0,012. Os tokens de saída costumam ser a parte mais cara."
       },
       {
         "q": "Você quantiza um modelo de 16 bits para 4 bits. O que precisa fazer antes de colocá-lo em produção?",

@@ -570,10 +570,10 @@ window.LESSONS.push({
   ],
   quiz: [
     {
-      q: 'A request has 2,000 input and 500 output tokens, priced at $3 and $15 per million. What does it cost?',
-      options: ['$0.0060', '$0.0135', '$0.0315', '$0.0075'],
+      q: 'A request has 1,000 input and 600 output tokens, priced at $3 and $15 per million. What does it cost?',
+      options: ['$0.0030', '$0.0120', '$0.0168', '$0.0090'],
       answer: 1,
-      why: '2,000 × $3/1M = $0.006 and 500 × $15/1M = $0.0075, so $0.0135. Output tokens are often the pricier part.',
+      why: '1,000 × $3/1M = $0.003 and 600 × $15/1M = $0.009, so $0.012. Output tokens are often the pricier part.',
     },
     {
       q: 'You quantize a model from 16-bit to 4-bit. What must you do before shipping it?',

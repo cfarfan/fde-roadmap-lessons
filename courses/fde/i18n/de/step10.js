@@ -988,14 +988,14 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Eine Anfrage hat 2.000 Input- und 500 Output-Tokens, bepreist mit 3 $ und 15 $ pro Million. Was kostet sie?",
+        "q": "Eine Anfrage hat 1.000 Input- und 600 Output-Tokens, bepreist mit 3 $ und 15 $ pro Million. Was kostet sie?",
         "options": [
-          "0,0060 $",
-          "0,0135 $",
-          "0,0315 $",
-          "0,0075 $"
+          "0,0030 $",
+          "0,0120 $",
+          "0,0168 $",
+          "0,0090 $"
         ],
-        "why": "2.000 × 3 $/1 Mio. = 0,006 $ und 500 × 15 $/1 Mio. = 0,0075 $, also 0,0135 $. Output-Tokens sind oft der teurere Teil."
+        "why": "1.000 × 3 $/1 Mio. = 0,003 $ und 600 × 15 $/1 Mio. = 0,009 $, also 0,012 $. Output-Tokens sind oft der teurere Teil."
       },
       {
         "q": "Du quantisierst ein Modell von 16 Bit auf 4 Bit. Was musst du tun, bevor du es auslieferst?",

@@ -988,14 +988,14 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Une requête a 2 000 tokens d'entrée et 500 de sortie, facturés 3 $ et 15 $ par million. Combien coûte-t-elle ?",
+        "q": "Une requête a 1 000 tokens d'entrée et 600 de sortie, facturés 3 $ et 15 $ par million. Combien coûte-t-elle ?",
         "options": [
-          "0,0060 $",
-          "0,0135 $",
-          "0,0315 $",
-          "0,0075 $"
+          "0,0030 $",
+          "0,0120 $",
+          "0,0168 $",
+          "0,0090 $"
         ],
-        "why": "2 000 × 3 $/1M = 0,006 $ et 500 × 15 $/1M = 0,0075 $, donc 0,0135 $. Les tokens de sortie sont souvent la partie la plus chère."
+        "why": "1 000 × 3 $/1M = 0,003 $ et 600 × 15 $/1M = 0,009 $, donc 0,012 $. Les tokens de sortie sont souvent la partie la plus chère."
       },
       {
         "q": "Vous quantifiez un modèle de 16 bits à 4 bits. Que devez-vous faire avant de le livrer ?",

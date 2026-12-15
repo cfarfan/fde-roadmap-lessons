@@ -988,14 +988,14 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Sebuah request punya 2,000 token input dan 500 token output, dengan harga $3 dan $15 per juta. Berapa biayanya?",
+        "q": "Sebuah request punya 1,000 token input dan 600 token output, dengan harga $3 dan $15 per juta. Berapa biayanya?",
         "options": [
-          "$0.0060",
-          "$0.0135",
-          "$0.0315",
-          "$0.0075"
+          "$0.0030",
+          "$0.0120",
+          "$0.0168",
+          "$0.0090"
         ],
-        "why": "2,000 × $3/1M = $0.006 dan 500 × $15/1M = $0.0075, jadi $0.0135. Token output sering menjadi bagian yang lebih mahal."
+        "why": "1,000 × $3/1M = $0.003 dan 600 × $15/1M = $0.009, jadi $0.012. Token output sering menjadi bagian yang lebih mahal."
       },
       {
         "q": "Kamu mengkuantisasi model dari 16-bit ke 4-bit. Apa yang harus kamu lakukan sebelum merilisnya?",

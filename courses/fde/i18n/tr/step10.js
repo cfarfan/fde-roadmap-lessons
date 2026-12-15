@@ -988,14 +988,14 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Bir isteğin 2,000 girdi ve 500 çıktı token'ı var; fiyatı milyon başına $3 ve $15. Maliyeti ne?",
+        "q": "Bir isteğin 1,000 girdi ve 600 çıktı token'ı var; fiyatı milyon başına $3 ve $15. Maliyeti ne?",
         "options": [
-          "$0.0060",
-          "$0.0135",
-          "$0.0315",
-          "$0.0075"
+          "$0.0030",
+          "$0.0120",
+          "$0.0168",
+          "$0.0090"
         ],
-        "why": "2,000 × $3/1M = $0.006 ve 500 × $15/1M = $0.0075, yani $0.0135. Çıktı token'ları çoğu zaman daha pahalı kısımdır."
+        "why": "1,000 × $3/1M = $0.003 ve 600 × $15/1M = $0.009, yani $0.012. Çıktı token'ları çoğu zaman daha pahalı kısımdır."
       },
       {
         "q": "Bir modeli 16-bit'ten 4-bit'e quantize ediyorsun. Yayına almadan önce ne yapmalısın?",

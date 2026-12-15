@@ -988,14 +988,14 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Una solicitud tiene 2,000 tokens de entrada y 500 de salida, a $3 y $15 por millón. ¿Cuánto cuesta?",
+        "q": "Una solicitud tiene 1,000 tokens de entrada y 600 de salida, a $3 y $15 por millón. ¿Cuánto cuesta?",
         "options": [
-          "$0.0060",
-          "$0.0135",
-          "$0.0315",
-          "$0.0075"
+          "$0.0030",
+          "$0.0120",
+          "$0.0168",
+          "$0.0090"
         ],
-        "why": "2,000 × $3/1M = $0.006 y 500 × $15/1M = $0.0075, así que $0.0135. Los tokens de salida suelen ser la parte más cara."
+        "why": "1,000 × $3/1M = $0.003 y 600 × $15/1M = $0.009, así que $0.012. Los tokens de salida suelen ser la parte más cara."
       },
       {
         "q": "Cuantizas un modelo de 16 bits a 4 bits. ¿Qué debes hacer antes de lanzarlo?",

@@ -988,14 +988,14 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Zapytanie ma 2000 tokenów wejściowych i 500 wyjściowych, wycenionych na 3 $ i 15 $ za milion. Ile kosztuje?",
+        "q": "Zapytanie ma 1000 tokenów wejściowych i 600 wyjściowych, wycenionych na 3 $ i 15 $ za milion. Ile kosztuje?",
         "options": [
-          "0,0060 $",
-          "0,0135 $",
-          "0,0315 $",
-          "0,0075 $"
+          "0,0030 $",
+          "0,0120 $",
+          "0,0168 $",
+          "0,0090 $"
         ],
-        "why": "2000 × 3 $/1M = 0,006 $ i 500 × 15 $/1M = 0,0075 $, więc 0,0135 $. Tokeny wyjściowe są często droższą częścią."
+        "why": "1000 × 3 $/1M = 0,003 $ i 600 × 15 $/1M = 0,009 $, więc 0,012 $. Tokeny wyjściowe są często droższą częścią."
       },
       {
         "q": "Kwantyzujesz model z 16 bitów do 4 bitów. Co musisz zrobić przed wdrożeniem?",

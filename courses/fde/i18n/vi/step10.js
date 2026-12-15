@@ -988,14 +988,14 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Một request có 2,000 token đầu vào và 500 token đầu ra, giá $3 và $15 mỗi triệu. Nó tốn bao nhiêu?",
+        "q": "Một request có 1,000 token đầu vào và 600 token đầu ra, giá $3 và $15 mỗi triệu. Nó tốn bao nhiêu?",
         "options": [
-          "$0.0060",
-          "$0.0135",
-          "$0.0315",
-          "$0.0075"
+          "$0.0030",
+          "$0.0120",
+          "$0.0168",
+          "$0.0090"
         ],
-        "why": "2,000 × $3/1M = $0.006 và 500 × $15/1M = $0.0075, nên là $0.0135. Token đầu ra thường là phần đắt hơn."
+        "why": "1,000 × $3/1M = $0.003 và 600 × $15/1M = $0.009, nên là $0.012. Token đầu ra thường là phần đắt hơn."
       },
       {
         "q": "Bạn lượng tử hóa một model từ 16-bit xuống 4-bit. Bạn phải làm gì trước khi đưa nó lên?",

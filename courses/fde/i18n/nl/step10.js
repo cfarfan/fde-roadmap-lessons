@@ -988,14 +988,14 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Een request heeft 2.000 input- en 500 outputtokens, geprijsd op $3 en $15 per miljoen. Wat kost het?",
+        "q": "Een request heeft 1.000 input- en 600 outputtokens, geprijsd op $3 en $15 per miljoen. Wat kost het?",
         "options": [
-          "$0,0060",
-          "$0,0135",
-          "$0,0315",
-          "$0,0075"
+          "$0,0030",
+          "$0,0120",
+          "$0,0168",
+          "$0,0090"
         ],
-        "why": "2.000 × $3/1M = $0,006 en 500 × $15/1M = $0,0075, dus $0,0135. Outputtokens zijn vaak het duurste deel."
+        "why": "1.000 × $3/1M = $0,003 en 600 × $15/1M = $0,009, dus $0,012. Outputtokens zijn vaak het duurste deel."
       },
       {
         "q": "Je kwantiseert een model van 16-bit naar 4-bit. Wat moet je doen voordat je het uitrolt?",
