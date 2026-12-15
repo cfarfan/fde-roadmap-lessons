@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Listeleri en kısadan başlayarak kesiştir",
         "text": [
           "Her kelimenin id listesi onun <b>posting list</b>'idir. \"bp-7731\"in sadece 3 id'si var, yani sadece bu 3'ü \"arka\" ve \"balata\" listelerine karşı kontrol et. İkisi kalır: chunk 18802 ve 90233.",
-          "Müşteriye anlat: BM25'in SKU'ları, kodları ve isimleri yaklaşık 3 ms'de tam isabetle bulmasının nedeni bu."
+          "Müşteriye anlat: standart keyword sıralaması BM25'in SKU'ları, kodları ve isimleri yaklaşık 3 ms'de tam isabetle bulmasının nedeni bu."
         ],
         "takeaway": "Tam ID'ler, kodlar, isimler: inverted index onları hızlı bulur ve hiçbir eşleşmeyi kaçırmaz.",
         "metrics": [

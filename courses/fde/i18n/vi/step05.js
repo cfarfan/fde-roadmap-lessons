@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Giao các danh sách, bắt đầu từ danh sách ngắn nhất",
         "text": [
           "Danh sách id của mỗi từ là <b>posting list</b> của nó. \"bp-7731\" chỉ có 3 id, nên chỉ cần đối chiếu 3 id đó với danh sách \"sau\" và \"má phanh\". Còn lại hai: chunk 18802 và 90233.",
-          "Hãy giải thích cho khách hàng: đây là lý do BM25 bắt trúng SKU, mã và tên trong khoảng 3 ms."
+          "Hãy giải thích cho khách hàng: đây là lý do BM25 (cách xếp hạng từ khóa chuẩn) bắt trúng SKU, mã và tên trong khoảng 3 ms."
         ],
         "takeaway": "ID chính xác, mã, tên: inverted index tìm chúng rất nhanh và không bao giờ bỏ sót kết quả khớp.",
         "metrics": [

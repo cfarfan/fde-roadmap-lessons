@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Intersecter les listes, en partant de la plus courte",
         "text": [
           "La liste d'ids de chaque mot est sa <b>posting list</b>. « bp-7731 » n'a que 3 ids : il suffit de vérifier ces 3 dans les listes « arrière » et « plaquettes ». Deux restent : les chunks 18802 et 90233.",
-          "À dire au client : c'est pour cela que BM25 trouve références, codes et noms en environ 3 ms."
+          "À dire au client : c'est pour cela que BM25 (le classement standard par mots-clés) trouve références, codes et noms en environ 3 ms."
         ],
         "takeaway": "IDs exacts, codes, noms : un index inversé les trouve vite et ne rate jamais une correspondance.",
         "metrics": [

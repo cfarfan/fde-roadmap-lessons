@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Interseca las listas, empezando por la más corta",
         "text": [
           "La lista de ids de cada palabra es su <b>posting list</b>. \"bp-7731\" tiene solo 3 ids, así que revisas solo esos 3 contra las listas de \"traseras\" y \"pastillas\". Sobreviven dos: los chunks 18802 y 90233.",
-          "Explícale al cliente: por eso BM25 acierta SKUs, códigos y nombres en unos 3 ms."
+          "Explícale al cliente: por eso BM25 (el ranking estándar por palabras clave) acierta SKUs, códigos y nombres en unos 3 ms."
         ],
         "takeaway": "IDs exactos, códigos, nombres: un índice invertido los encuentra rápido y nunca se salta una coincidencia.",
         "metrics": [

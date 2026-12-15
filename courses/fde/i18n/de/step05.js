@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Die Listen schneiden, die kürzeste zuerst",
         "text": [
           "Die ID-Liste eines Wortes ist seine <b>Posting-Liste</b>. „bp-7731“ hat nur 3 IDs, also prüfst du nur diese 3 gegen die Listen von „hinten“ und „Beläge“. Zwei bleiben übrig: Chunks 18802 und 90233.",
-          "Sag dem Kunden: Deshalb trifft BM25 Artikelnummern, Codes und Namen in etwa 3 ms."
+          "Sag dem Kunden: Deshalb trifft BM25 (das Standard-Keyword-Ranking) Artikelnummern, Codes und Namen in etwa 3 ms."
         ],
         "takeaway": "Exakte IDs, Codes, Namen: Ein invertierter Index findet sie schnell und verpasst keinen Treffer.",
         "metrics": [

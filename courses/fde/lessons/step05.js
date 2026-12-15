@@ -460,7 +460,7 @@ window.LESSONS.push({
       title: 'Intersect the lists, starting with the shortest',
       text: [
         'Each word\'s list of ids is its <b>posting list</b>. "bp-7731" has only 3 ids, so check just those 3 against the "rear" and "pads" lists. Two survive: chunks 18802 and 90233.',
-        'Tell the customer: this is why BM25 nails SKUs, codes and names in about 3 ms.',
+        'Tell the customer: this is why BM25 (standard keyword ranking) nails SKUs, codes and names in about 3 ms.',
       ],
       focus: ['t1', 't2', 't3', 'res', '1-r', '2-r', '3-r'],
       flows: [{ edge: '1-r', label: '3 ids', tone: 'good', delay: 0 }, { edge: '2-r', tone: 'info', delay: 0.3 }, { edge: '3-r', tone: 'info', delay: 0.6 }],

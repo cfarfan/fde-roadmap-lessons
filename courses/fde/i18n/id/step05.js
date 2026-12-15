@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Iris daftarnya, mulai dari yang terpendek",
         "text": [
           "Daftar id setiap kata adalah <b>posting list</b>-nya. \"bp-7731\" hanya punya 3 id, jadi cukup cek 3 itu terhadap daftar \"belakang\" dan \"kampas\". Dua yang lolos: chunk 18802 dan 90233.",
-          "Jelaskan ke pelanggan: inilah kenapa BM25 jitu untuk SKU, kode, dan nama, dalam sekitar 3 ms."
+          "Jelaskan ke pelanggan: inilah kenapa BM25 (ranking kata kunci standar) jitu untuk SKU, kode, dan nama, dalam sekitar 3 ms."
         ],
         "takeaway": "ID persis, kode, nama: inverted index menemukannya dengan cepat dan tak pernah melewatkan yang cocok.",
         "metrics": [

@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Przetnij listy, zaczynając od najkrótszej",
         "text": [
           "Lista id każdego słowa to jego <b>posting list</b>. „bp-7731” ma tylko 3 id, więc sprawdź tylko te 3 na listach „tył” i „klocki”. Zostają dwa: chunki 18802 i 90233.",
-          "Powiedz klientowi: dlatego BM25 trafia w SKU, kody i nazwy w około 3 ms."
+          "Powiedz klientowi: dlatego BM25 (standardowy ranking słów kluczowych) trafia w SKU, kody i nazwy w około 3 ms."
         ],
         "takeaway": "Dokładne ID, kody, nazwy: indeks odwrócony znajduje je szybko i nie pomija żadnego dopasowania.",
         "metrics": [

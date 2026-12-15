@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Neem de doorsnede, te beginnen bij de kortste lijst",
         "text": [
           "De lijst id's van elk woord is zijn <b>posting list</b>. \"bp-7731\" heeft maar 3 id's, dus check alleen die 3 tegen de lijsten van \"achter\" en \"remblokken\". Er blijven er twee over: chunks 18802 en 90233.",
-          "Vertel de klant: daarom vindt BM25 SKU's, codes en namen feilloos in zo'n 3 ms."
+          "Vertel de klant: daarom vindt BM25 (de standaard keyword-ranking) SKU's, codes en namen feilloos in zo'n 3 ms."
         ],
         "takeaway": "Exacte id's, codes, namen: een inverted index vindt ze snel en mist nooit een match.",
         "metrics": [
