@@ -293,7 +293,7 @@ window.LESSONS.push({
       title: 'Two hours later, the window is full',
       text: [
         'By turn 60 the history alone is 150k tokens: old accounts, pasted logs, abandoned threads. Each turn now costs more and is slower, and answers start mixing up the current customer with one from an hour ago.',
-        'Models also pay less attention to details buried in the middle of a very long context. More context is not better context.',
+        'Models also pay less attention to details buried in the middle of a very long context. <b>More context is not better context.</b>',
       ],
       focus: ['hist', 'h-l'],
       flows: [{ edge: 'h-l', label: '150k', tone: 'bad' }],
@@ -304,7 +304,7 @@ window.LESSONS.push({
     {
       title: 'Compaction: summarize the old turns',
       text: [
-        'When the history passes a threshold (say 60k tokens), a cheaper model rewrites turns 1–50 into a short summary: which customer, what was found, what was promised. The last 10 turns stay word for word.',
+        'When the history passes a threshold (say 60k tokens), <b>compaction</b> kicks in: a cheaper model rewrites turns 1–50 into a short summary: which customer, what was found, what was promised. The last 10 turns stay word for word.',
         'The window drops back to around 30k tokens, and the current customer is front and center again.',
       ],
       focus: ['hist', 'summ', 'h-s', 's-h'],
@@ -317,7 +317,7 @@ window.LESSONS.push({
     {
       title: 'Select, don\'t dump',
       text: [
-        'The same discipline applies to everything else in the window. The billing API returns 40k tokens of JSON per account; the copilot needs six fields of it. Trim tool results before they enter the context.',
+        'The same discipline applies to everything else in the window. The billing API returns 40k tokens of JSON per account; the copilot needs six fields of it. <b>Trim tool results</b> before they enter the context.',
         'Retrieve the 3 most relevant docs, not 20. Every token you add competes for the model\'s attention.',
       ],
       focus: ['docs', 'd-l'],
@@ -341,7 +341,7 @@ window.LESSONS.push({
     {
       title: 'Order the window from stable to changing',
       text: [
-        'The cache only matches an exact prefix. If you put today\'s timestamp or the customer\'s name at the top of the system prompt, every request looks new and the hit rate falls to zero.',
+        'The cache only matches an <b>exact prefix</b>. If you put today\'s timestamp or the customer\'s name at the top of the system prompt, every request looks new and the hit rate falls to zero.',
         'So the FDE orders the context deliberately: fixed instructions and tools first, then the parts that change from turn to turn, and the new question last.',
       ],
       focus: ['sys', 'docs', 'hist', 'q', 'cache'],

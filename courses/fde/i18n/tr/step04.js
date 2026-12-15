@@ -467,7 +467,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "İki saat sonra pencere dolu",
         "text": [
           "60. turda sadece geçmiş 150k token: eski hesaplar, yapıştırılmış loglar, yarım kalmış konular. Her tur artık daha pahalı ve yavaş, cevaplar da mevcut müşteriyi bir saat önceki biriyle karıştırmaya başlıyor.",
-          "Modeller çok uzun bir context'in ortasına gömülü detaylara da daha az dikkat eder. Daha fazla context daha iyi context değildir."
+          "Modeller çok uzun bir context'in ortasına gömülü detaylara da daha az dikkat eder. <b>Daha fazla context daha iyi context değildir.</b>"
         ],
         "subs": {
           "hist": "tur 60 · 150k token · 7 müşteri karışık"
@@ -493,7 +493,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Compaction: eski turları özetle",
         "text": [
-          "Geçmiş bir eşiği (örneğin 60k token) geçtiğinde, daha ucuz bir model 1–50. turları kısa bir özete dönüştürür: hangi müşteri, ne bulundu, ne söz verildi. Son 10 tur kelimesi kelimesine kalır.",
+          "Geçmiş bir eşiği (örneğin 60k token) geçtiğinde <b>compaction</b> devreye girer: daha ucuz bir model 1–50. turları kısa bir özete dönüştürür: hangi müşteri, ne bulundu, ne söz verildi. Son 10 tur kelimesi kelimesine kalır.",
           "Pencere yaklaşık 30k token'a geri düşer ve mevcut müşteri yeniden merkezde olur."
         ],
         "takeaway": "Compaction kararları ve bilgileri tutar, etrafındaki gürültüyü atar.",
@@ -518,7 +518,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Seç, boşaltma",
         "text": [
-          "Aynı disiplin penceredeki diğer her şey için de geçerli. Fatura API'si hesap başına 40k token JSON döndürüyor; copilot'un bunun altı alanına ihtiyacı var. Araç sonuçlarını context'e girmeden önce kırp.",
+          "Aynı disiplin penceredeki diğer her şey için de geçerli. Fatura API'si hesap başına 40k token JSON döndürüyor; copilot'un bunun altı alanına ihtiyacı var. <b>Araç sonuçlarını</b> context'e girmeden önce kırp.",
           "20 değil, en alakalı 3 dokümanı getir. Eklediğin her token modelin dikkati için yarışır."
         ],
         "subs": {
@@ -560,7 +560,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pencereyi sabitten değişkene doğru sırala",
         "text": [
-          "Cache sadece birebir aynı prefix'i eşleştirir. System prompt'un en üstüne bugünün zaman damgasını ya da müşterinin adını koyarsan her istek yeni görünür ve hit oranı sıfıra düşer.",
+          "Cache sadece <b>birebir aynı prefix</b>'i eşleştirir. System prompt'un en üstüne bugünün zaman damgasını ya da müşterinin adını koyarsan her istek yeni görünür ve hit oranı sıfıra düşer.",
           "Bu yüzden FDE context'i bilinçli olarak sıralar: önce sabit talimatlar ve araçlar, sonra turdan tura değişen kısımlar, en sonda yeni soru."
         ],
         "takeaway": "Sabit içerik önce, değişken içerik sonra: caching'e yardımcı olur ve prompt'ları okunabilir tutar.",

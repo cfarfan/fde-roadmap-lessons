@@ -467,7 +467,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Hai giờ sau, cửa sổ đã đầy",
         "text": [
           "Đến lượt 60, riêng lịch sử đã là 150k token: tài khoản cũ, log được dán vào, các luồng bỏ dở. Mỗi lượt giờ tốn hơn và chậm hơn, và câu trả lời bắt đầu nhầm khách hàng hiện tại với một khách từ một giờ trước.",
-          "Model cũng ít chú ý hơn đến những chi tiết bị vùi giữa một context rất dài. Nhiều context hơn không có nghĩa là context tốt hơn."
+          "Model cũng ít chú ý hơn đến những chi tiết bị vùi giữa một context rất dài. <b>Nhiều context hơn không có nghĩa là context tốt hơn.</b>"
         ],
         "subs": {
           "hist": "lượt 60 · 150k token · lẫn 7 khách"
@@ -493,7 +493,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Compaction: tóm tắt các lượt cũ",
         "text": [
-          "Khi lịch sử vượt một ngưỡng (giả sử 60k token), một model rẻ hơn viết lại lượt 1–50 thành một bản tóm tắt ngắn: khách hàng nào, đã tìm ra gì, đã hứa gì. 10 lượt gần nhất được giữ nguyên văn.",
+          "Khi lịch sử vượt một ngưỡng (giả sử 60k token) thì <b>compaction</b> bắt đầu: một model rẻ hơn viết lại lượt 1–50 thành một bản tóm tắt ngắn: khách hàng nào, đã tìm ra gì, đã hứa gì. 10 lượt gần nhất được giữ nguyên văn.",
           "Cửa sổ giảm về khoảng 30k token, và khách hàng hiện tại lại trở thành trung tâm."
         ],
         "takeaway": "Compaction giữ lại quyết định và dữ kiện, bỏ đi phần nhiễu xung quanh.",
@@ -518,7 +518,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chọn lọc, đừng đổ hết vào",
         "text": [
-          "Kỷ luật tương tự áp dụng cho mọi thứ khác trong cửa sổ. API thanh toán trả về 40k token JSON cho mỗi tài khoản; copilot chỉ cần sáu trường trong đó. Hãy cắt gọn kết quả tool trước khi chúng vào context.",
+          "Kỷ luật tương tự áp dụng cho mọi thứ khác trong cửa sổ. API thanh toán trả về 40k token JSON cho mỗi tài khoản; copilot chỉ cần sáu trường trong đó. Hãy <b>cắt gọn kết quả tool</b> trước khi chúng vào context.",
           "Truy xuất 3 tài liệu liên quan nhất, không phải 20. Mỗi token bạn thêm vào đều tranh giành sự chú ý của model."
         ],
         "subs": {
@@ -560,7 +560,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sắp xếp cửa sổ từ ổn định đến thay đổi",
         "text": [
-          "Cache chỉ khớp với một prefix giống hệt. Nếu bạn đặt timestamp hôm nay hay tên khách hàng ở đầu system prompt, mọi request đều trông như mới và tỷ lệ hit rơi về 0.",
+          "Cache chỉ khớp với một <b>prefix giống hệt</b>. Nếu bạn đặt timestamp hôm nay hay tên khách hàng ở đầu system prompt, mọi request đều trông như mới và tỷ lệ hit rơi về 0.",
           "Vì vậy FDE sắp xếp context có chủ đích: chỉ dẫn cố định và tool trước, sau đó là những phần thay đổi giữa các lượt, và câu hỏi mới ở cuối cùng."
         ],
         "takeaway": "Nội dung ổn định trước, nội dung hay đổi sau: giúp caching và giữ prompt dễ đọc.",

@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Duas horas depois, a janela está cheia",
         "text": [
           "No turno 60, só o histórico já tem 150k tokens: contas antigas, logs colados, conversas abandonadas. Cada turno agora custa mais e é mais lento, e as respostas começam a misturar o cliente atual com um de uma hora atrás.",
-          "Os modelos também prestam menos atenção a detalhes enterrados no meio de um contexto muito longo. Mais contexto não é contexto melhor."
+          "Os modelos também prestam menos atenção a detalhes enterrados no meio de um contexto muito longo. <b>Mais contexto não é contexto melhor.</b>"
         ],
         "subs": { "hist": "turno 60 · 150k tokens · 7 clientes misturados" },
         "metrics": [
@@ -292,7 +292,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Compactação: resuma os turnos antigos",
         "text": [
-          "Quando o histórico passa de um limite (digamos, 60k tokens), um modelo mais barato reescreve os turnos 1–50 em um resumo curto: qual cliente, o que foi encontrado, o que foi prometido. Os últimos 10 turnos ficam palavra por palavra.",
+          "Quando o histórico passa de um limite (digamos, 60k tokens) entra a <b>compactação</b>: um modelo mais barato reescreve os turnos 1–50 em um resumo curto: qual cliente, o que foi encontrado, o que foi prometido. Os últimos 10 turnos ficam palavra por palavra.",
           "A janela volta para cerca de 30k tokens, e o cliente atual fica de novo em primeiro plano."
         ],
         "takeaway": "A compactação mantém decisões e fatos e descarta o ruído em volta deles.",
@@ -306,7 +306,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Selecione, não despeje",
         "text": [
-          "A mesma disciplina vale para todo o resto da janela. A API de faturamento devolve 40k tokens de JSON por conta; o copiloto precisa de seis campos. Corte os resultados das ferramentas antes que entrem no contexto.",
+          "A mesma disciplina vale para todo o resto da janela. A API de faturamento devolve 40k tokens de JSON por conta; o copiloto precisa de seis campos. <b>Corte os resultados das ferramentas</b> antes que entrem no contexto.",
           "Recupere os 3 docs mais relevantes, não 20. Cada token que você adiciona disputa a atenção do modelo."
         ],
         "subs": { "docs": "3 docs + 6 campos de cobrança · 4k tokens" },
@@ -331,7 +331,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ordene a janela do estável para o variável",
         "text": [
-          "O cache só casa com um prefixo exato. Se você coloca o horário de hoje ou o nome do cliente no topo do system prompt, toda requisição parece nova e a taxa de hit cai para zero.",
+          "O cache só casa com um <b>prefixo exato</b>. Se você coloca o horário de hoje ou o nome do cliente no topo do system prompt, toda requisição parece nova e a taxa de hit cai para zero.",
           "Por isso o FDE ordena o contexto de propósito: instruções fixas e ferramentas primeiro, depois as partes que mudam de turno para turno e, por último, a nova pergunta."
         ],
         "takeaway": "Conteúdo estável primeiro, conteúdo volátil por último: ajuda o cache e mantém os prompts legíveis.",

@@ -467,7 +467,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dwie godziny później okno jest pełne",
         "text": [
           "W 60. turze sama historia to 150k tokenów: stare konta, wklejone logi, porzucone wątki. Każda tura kosztuje teraz więcej i jest wolniejsza, a odpowiedzi zaczynają mylić obecnego klienta z tym sprzed godziny.",
-          "Modele zwracają też mniejszą uwagę na szczegóły zakopane w środku bardzo długiego kontekstu. Więcej kontekstu to nie lepszy kontekst."
+          "Modele zwracają też mniejszą uwagę na szczegóły zakopane w środku bardzo długiego kontekstu. <b>Więcej kontekstu to nie lepszy kontekst.</b>"
         ],
         "subs": {
           "hist": "tura 60 · 150k tokenów · 7 klientów naraz"
@@ -493,7 +493,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kompakcja: streść stare tury",
         "text": [
-          "Gdy historia przekroczy próg (powiedzmy 60k tokenów), tańszy model przepisuje tury 1–50 w krótkie streszczenie: który klient, co ustalono, co obiecano. Ostatnie 10 tur zostaje słowo w słowo.",
+          "Gdy historia przekroczy próg (powiedzmy 60k tokenów) włącza się <b>kompakcja</b>: tańszy model przepisuje tury 1–50 w krótkie streszczenie: który klient, co ustalono, co obiecano. Ostatnie 10 tur zostaje słowo w słowo.",
           "Okno wraca do około 30k tokenów, a obecny klient znów jest na pierwszym planie."
         ],
         "takeaway": "Kompakcja zachowuje decyzje i fakty, a wyrzuca szum wokół nich.",
@@ -518,7 +518,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Wybieraj, nie zrzucaj",
         "text": [
-          "Ta sama dyscyplina dotyczy wszystkiego innego w oknie. API rozliczeń zwraca 40k tokenów JSON-a na konto; copilot potrzebuje z tego sześciu pól. Przycinaj wyniki narzędzi, zanim trafią do kontekstu.",
+          "Ta sama dyscyplina dotyczy wszystkiego innego w oknie. API rozliczeń zwraca 40k tokenów JSON-a na konto; copilot potrzebuje z tego sześciu pól. <b>Przycinaj wyniki narzędzi</b>, zanim trafią do kontekstu.",
           "Pobieraj 3 najtrafniejsze dokumenty, nie 20. Każdy dodany token konkuruje o uwagę modelu."
         ],
         "subs": {
@@ -560,7 +560,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Układaj okno od stałego do zmiennego",
         "text": [
-          "Cache dopasowuje tylko dokładny prefiks. Jeśli na górze system promptu wstawisz dzisiejszy timestamp albo imię klienta, każde zapytanie wygląda na nowe i hit rate spada do zera.",
+          "Cache dopasowuje tylko <b>dokładny prefiks</b>. Jeśli na górze system promptu wstawisz dzisiejszy timestamp albo imię klienta, każde zapytanie wygląda na nowe i hit rate spada do zera.",
           "Dlatego FDE celowo układa kontekst: najpierw stałe instrukcje i narzędzia, potem części zmieniające się z tury na turę, a nowe pytanie na końcu."
         ],
         "takeaway": "Stała treść najpierw, zmienna na końcu: pomaga to cache'owi i utrzymuje prompty czytelnymi.",

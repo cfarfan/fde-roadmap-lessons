@@ -467,7 +467,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Twee uur later zit het venster vol",
         "text": [
           "Bij beurt 60 is de geschiedenis alleen al 150k tokens: oude accounts, geplakte logs, verlaten draadjes. Elke beurt kost nu meer en is trager, en antwoorden gaan de huidige klant verwarren met een van een uur geleden.",
-          "Modellen letten ook minder op details die diep in het midden van een heel lange context zitten. Meer context is niet betere context."
+          "Modellen letten ook minder op details die diep in het midden van een heel lange context zitten. <b>Meer context is niet betere context.</b>"
         ],
         "subs": {
           "hist": "beurt 60 · 150k tokens · 7 klanten door elkaar"
@@ -493,7 +493,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Compaction: vat de oude beurten samen",
         "text": [
-          "Als de geschiedenis een drempel passeert (zeg 60k tokens), herschrijft een goedkoper model beurt 1–50 tot een korte samenvatting: welke klant, wat er gevonden is, wat er is beloofd. De laatste 10 beurten blijven woord voor woord staan.",
+          "Als de geschiedenis een drempel passeert (zeg 60k tokens) begint <b>compaction</b>: een goedkoper model herschrijft beurt 1–50 tot een korte samenvatting: welke klant, wat er gevonden is, wat er is beloofd. De laatste 10 beurten blijven woord voor woord staan.",
           "Het venster zakt terug naar zo'n 30k tokens, en de huidige klant staat weer centraal."
         ],
         "takeaway": "Compaction bewaart beslissingen en feiten, en gooit de ruis eromheen weg.",
@@ -518,7 +518,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Selecteer, dump niet",
         "text": [
-          "Dezelfde discipline geldt voor al het andere in het venster. De facturatie-API geeft per account 40k tokens JSON terug; de copilot heeft daar zes velden van nodig. Kort toolresultaten in voordat ze de context in gaan.",
+          "Dezelfde discipline geldt voor al het andere in het venster. De facturatie-API geeft per account 40k tokens JSON terug; de copilot heeft daar zes velden van nodig. <b>Kort toolresultaten in</b> voordat ze de context in gaan.",
           "Haal de 3 relevantste docs op, niet 20. Elk token dat je toevoegt, concurreert om de aandacht van het model."
         ],
         "subs": {
@@ -560,7 +560,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Orden het venster van stabiel naar veranderlijk",
         "text": [
-          "De cache matcht alleen een exacte prefix. Zet je de tijdstempel van vandaag of de naam van de klant bovenaan de system prompt, dan lijkt elk request nieuw en zakt de hitrate naar nul.",
+          "De cache matcht alleen een <b>exacte prefix</b>. Zet je de tijdstempel van vandaag of de naam van de klant bovenaan de system prompt, dan lijkt elk request nieuw en zakt de hitrate naar nul.",
           "Dus ordent de FDE de context bewust: vaste instructies en tools eerst, dan de delen die per beurt veranderen, en de nieuwe vraag als laatste."
         ],
         "takeaway": "Stabiele inhoud eerst, veranderlijke inhoud als laatste: dat helpt caching en houdt prompts leesbaar.",

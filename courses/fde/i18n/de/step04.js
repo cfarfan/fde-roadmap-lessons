@@ -467,7 +467,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Zwei Stunden später ist das Fenster voll",
         "text": [
           "Bei Runde 60 umfasst allein der Verlauf 150k Tokens: alte Kundenkonten, eingefügte Logs, abgebrochene Stränge. Jede Runde kostet jetzt mehr und ist langsamer, und die Antworten verwechseln den aktuellen Kunden mit einem von vor einer Stunde.",
-          "Modelle achten außerdem weniger auf Details, die in der Mitte eines sehr langen Kontexts vergraben sind. Mehr Kontext ist nicht besserer Kontext."
+          "Modelle achten außerdem weniger auf Details, die in der Mitte eines sehr langen Kontexts vergraben sind. <b>Mehr Kontext ist nicht besserer Kontext.</b>"
         ],
         "subs": {
           "hist": "Runde 60 · 150k Tokens · 7 Kunden vermischt"
@@ -493,7 +493,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Compaction: alte Runden zusammenfassen",
         "text": [
-          "Wenn der Verlauf eine Schwelle überschreitet (sagen wir 60k Tokens), schreibt ein günstigeres Modell die Runden 1–50 in eine kurze Zusammenfassung um: welcher Kunde, was gefunden wurde, was versprochen wurde. Die letzten 10 Runden bleiben wortwörtlich erhalten.",
+          "Wenn der Verlauf eine Schwelle überschreitet (sagen wir 60k Tokens) greift die <b>Compaction</b>: Ein günstigeres Modell schreibt die Runden 1–50 in eine kurze Zusammenfassung um: welcher Kunde, was gefunden wurde, was versprochen wurde. Die letzten 10 Runden bleiben wortwörtlich erhalten.",
           "Das Fenster fällt zurück auf etwa 30k Tokens, und der aktuelle Kunde steht wieder im Mittelpunkt."
         ],
         "takeaway": "Compaction behält Entscheidungen und Fakten und wirft das Rauschen drumherum weg.",
@@ -518,7 +518,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Auswählen statt abkippen",
         "text": [
-          "Dieselbe Disziplin gilt für alles andere im Fenster. Die Billing-API liefert 40k Tokens JSON pro Konto; der Copilot braucht davon sechs Felder. Kürze Tool-Ergebnisse, bevor sie in den Kontext gelangen.",
+          "Dieselbe Disziplin gilt für alles andere im Fenster. Die Billing-API liefert 40k Tokens JSON pro Konto; der Copilot braucht davon sechs Felder. <b>Kürze Tool-Ergebnisse</b>, bevor sie in den Kontext gelangen.",
           "Hol die 3 relevantesten Docs, nicht 20. Jedes Token, das du hinzufügst, konkurriert um die Aufmerksamkeit des Modells."
         ],
         "subs": {
@@ -560,7 +560,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ordne das Fenster von stabil nach veränderlich",
         "text": [
-          "Der Cache trifft nur bei einem exakten Präfix. Wenn du den heutigen Zeitstempel oder den Namen des Kunden ganz oben in den System-Prompt setzt, sieht jede Anfrage neu aus und die Trefferquote fällt auf null.",
+          "Der Cache trifft nur bei einem <b>exakten Präfix</b>. Wenn du den heutigen Zeitstempel oder den Namen des Kunden ganz oben in den System-Prompt setzt, sieht jede Anfrage neu aus und die Trefferquote fällt auf null.",
           "Also ordnet der FDE den Kontext bewusst: feste Anweisungen und Tools zuerst, dann die Teile, die sich von Runde zu Runde ändern, und die neue Frage zuletzt."
         ],
         "takeaway": "Stabiles zuerst, Veränderliches zuletzt: Das hilft dem Caching und hält Prompts lesbar.",

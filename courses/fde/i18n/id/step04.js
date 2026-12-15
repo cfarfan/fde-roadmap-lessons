@@ -467,7 +467,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dua jam kemudian, window-nya penuh",
         "text": [
           "Pada giliran ke-60, riwayatnya saja sudah 150k token: akun-akun lama, log yang ditempel, utas yang ditinggalkan. Setiap giliran kini lebih mahal dan lebih lambat, dan jawaban mulai mencampuradukkan pelanggan saat ini dengan pelanggan sejam yang lalu.",
-          "Model juga kurang memperhatikan detail yang terkubur di tengah konteks yang sangat panjang. Konteks lebih banyak bukan berarti konteks lebih baik."
+          "Model juga kurang memperhatikan detail yang terkubur di tengah konteks yang sangat panjang. <b>Konteks lebih banyak bukan berarti konteks lebih baik.</b>"
         ],
         "subs": {
           "hist": "giliran 60 · 150k token · 7 pelanggan tercampur"
@@ -493,7 +493,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Compaction: ringkas giliran-giliran lama",
         "text": [
-          "Saat riwayat melewati ambang batas (misalnya 60k token), model yang lebih murah menulis ulang giliran 1–50 menjadi ringkasan pendek: pelanggan yang mana, apa yang ditemukan, apa yang dijanjikan. 10 giliran terakhir tetap kata per kata.",
+          "Saat riwayat melewati ambang batas (misalnya 60k token) <b>compaction</b> berjalan: model yang lebih murah menulis ulang giliran 1–50 menjadi ringkasan pendek: pelanggan yang mana, apa yang ditemukan, apa yang dijanjikan. 10 giliran terakhir tetap kata per kata.",
           "Window turun kembali ke sekitar 30k token, dan pelanggan saat ini kembali menjadi pusat perhatian."
         ],
         "takeaway": "Compaction menyimpan keputusan dan fakta, dan membuang kebisingan di sekitarnya.",
@@ -518,7 +518,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pilih, jangan tumpahkan semuanya",
         "text": [
-          "Disiplin yang sama berlaku untuk semua hal lain di window. API billing mengembalikan 40k token JSON per akun; copilot hanya butuh enam field darinya. Pangkas hasil tool sebelum masuk ke konteks.",
+          "Disiplin yang sama berlaku untuk semua hal lain di window. API billing mengembalikan 40k token JSON per akun; copilot hanya butuh enam field darinya. <b>Pangkas hasil tool</b> sebelum masuk ke konteks.",
           "Ambil 3 dokumen paling relevan, bukan 20. Setiap token yang kamu tambahkan bersaing memperebutkan perhatian model."
         ],
         "subs": {
@@ -560,7 +560,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Urutkan window dari yang stabil ke yang berubah",
         "text": [
-          "Cache hanya cocok dengan prefix yang persis sama. Jika kamu menaruh timestamp hari ini atau nama pelanggan di bagian atas system prompt, setiap request terlihat baru dan hit rate turun ke nol.",
+          "Cache hanya cocok dengan <b>prefix yang persis sama</b>. Jika kamu menaruh timestamp hari ini atau nama pelanggan di bagian atas system prompt, setiap request terlihat baru dan hit rate turun ke nol.",
           "Jadi FDE menyusun konteks dengan sengaja: instruksi dan tool yang tetap lebih dulu, lalu bagian yang berubah dari giliran ke giliran, dan pertanyaan baru paling akhir."
         ],
         "takeaway": "Konten stabil di awal, konten yang berubah-ubah di akhir: membantu caching dan menjaga prompt tetap mudah dibaca.",

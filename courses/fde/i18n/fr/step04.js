@@ -467,7 +467,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Deux heures plus tard, la fenêtre est pleine",
         "text": [
           "Au tour 60, l'historique seul fait 150k tokens : anciens comptes, logs collés, fils abandonnés. Chaque tour coûte désormais plus cher et est plus lent, et les réponses commencent à confondre le client actuel avec celui d'il y a une heure.",
-          "Les modèles prêtent aussi moins attention aux détails enfouis au milieu d'un très long contexte. Plus de contexte n'est pas un meilleur contexte."
+          "Les modèles prêtent aussi moins attention aux détails enfouis au milieu d'un très long contexte. <b>Plus de contexte n'est pas un meilleur contexte.</b>"
         ],
         "subs": {
           "hist": "tour 60 · 150k tokens · 7 clients mélangés"
@@ -493,7 +493,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Compaction : résumer les anciens tours",
         "text": [
-          "Quand l'historique dépasse un seuil (disons 60k tokens), un modèle moins cher réécrit les tours 1 à 50 en un court résumé : quel client, ce qui a été trouvé, ce qui a été promis. Les 10 derniers tours restent mot pour mot.",
+          "Quand l'historique dépasse un seuil (disons 60k tokens) la <b>compaction</b> s'enclenche : un modèle moins cher réécrit les tours 1 à 50 en un court résumé : quel client, ce qui a été trouvé, ce qui a été promis. Les 10 derniers tours restent mot pour mot.",
           "La fenêtre redescend vers 30k tokens, et le client actuel est de nouveau au premier plan."
         ],
         "takeaway": "La compaction garde décisions et faits, et élimine le bruit autour.",
@@ -518,7 +518,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sélectionner, pas déverser",
         "text": [
-          "La même discipline s'applique à tout le reste de la fenêtre. L'API de facturation renvoie 40k tokens de JSON par compte ; le copilote en a besoin de six champs. Élaguez les résultats d'outils avant qu'ils n'entrent dans le contexte.",
+          "La même discipline s'applique à tout le reste de la fenêtre. L'API de facturation renvoie 40k tokens de JSON par compte ; le copilote en a besoin de six champs. <b>Élaguez les résultats d'outils</b> avant qu'ils n'entrent dans le contexte.",
           "Récupérez les 3 docs les plus pertinents, pas 20. Chaque token ajouté se dispute l'attention du modèle."
         ],
         "subs": {
@@ -560,7 +560,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ordonner la fenêtre du stable au changeant",
         "text": [
-          "Le cache ne correspond qu'à un préfixe exact. Si vous mettez l'horodatage du jour ou le nom du client en tête du system prompt, chaque requête paraît nouvelle et le taux de hit tombe à zéro.",
+          "Le cache ne correspond qu'à un <b>préfixe exact</b>. Si vous mettez l'horodatage du jour ou le nom du client en tête du system prompt, chaque requête paraît nouvelle et le taux de hit tombe à zéro.",
           "Le FDE ordonne donc le contexte délibérément : instructions fixes et outils d'abord, puis les parties qui changent d'un tour à l'autre, et la nouvelle question en dernier."
         ],
         "takeaway": "Le stable d'abord, le volatil en dernier : cela aide le cache et garde les prompts lisibles.",
