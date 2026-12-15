@@ -699,7 +699,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Un nuovo messaggio trova i vicini più prossimi",
         "text": [
           "Un cliente scrive: \"Ancora al gate 12, non siamo partiti\". Fanne l'embedding con lo stesso modello, confrontalo con ogni vettore salvato, ordina, tieni i migliori.",
-          "Vincono i ticket B (0.87) e A (0.84), anche se il messaggio non dice mai \"ritardo\" o \"ritardato\". Questi <b>nearest neighbour</b> sono ciò che la ricerca semantica, e il RAG, passano all'LLM."
+          "Vincono i ticket B (0.87) e A (0.84), anche se il messaggio non dice mai \"ritardo\" o \"ritardato\". Questi <b>nearest neighbor</b> sono ciò che la ricerca semantica, e il RAG, passano all'LLM."
         ],
         "takeaway": "Ricerca semantica = embedding della query, poi ordina i vettori salvati per coseno.",
         "subs": {
@@ -788,7 +788,7 @@ Object.assign(FR_I18N.lessons, {
           "Aggiungi uno score minimo, testato su query reali, e sotto mostri \"nessun risultato\"",
           "Usi un embedding model più grande con 4,096 numeri"
         ],
-        "why": "La ricerca nearest neighbour restituisce sempre gli elementi più vicini, anche se nessuno è davvero vicino. Una soglia testata trasforma i punteggi bassi in un onesto \"nessun risultato\"."
+        "why": "La ricerca nearest neighbor restituisce sempre gli elementi più vicini, anche se nessuno è davvero vicino. Una soglia testata trasforma i punteggi bassi in un onesto \"nessun risultato\"."
       }
     ]
   },

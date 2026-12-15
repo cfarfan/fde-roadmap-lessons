@@ -699,7 +699,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Nowa wiadomość znajduje najbliższych sąsiadów",
         "text": [
           "Klient pisze: \"Dalej przy bramce 12, nie odlecieliśmy\". Zrób embedding tym samym modelem, porównaj z każdym zapisanym wektorem, posortuj, zostaw najlepsze.",
-          "Wygrywają zgłoszenia B (0.87) i A (0.84), choć wiadomość nigdzie nie mówi \"spóźnia\" ani \"opóźniony\". Ci <b>najbliżsi sąsiedzi</b> (nearest neighbours) to to, co wyszukiwanie semantyczne, a także RAG, przekazuje do LLM."
+          "Wygrywają zgłoszenia B (0.87) i A (0.84), choć wiadomość nigdzie nie mówi \"spóźnia\" ani \"opóźniony\". Ci <b>najbliżsi sąsiedzi</b> (nearest neighbors) to to, co wyszukiwanie semantyczne, a także RAG, przekazuje do LLM."
         ],
         "takeaway": "Wyszukiwanie semantyczne = embedding zapytania, ranking zapisanych wektorów po cosinusie.",
         "subs": {

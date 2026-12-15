@@ -388,10 +388,10 @@ window.LESSONS.push({
       takeaway: 'Direction carries meaning; cosine compares direction only.',
     },
     {
-      title: 'A new message finds its nearest neighbours',
+      title: 'A new message finds its nearest neighbors',
       text: [
         'A customer writes: "Still at gate 12, we haven\'t left". Embed it with the same model, score it against every stored vector, sort, keep the best.',
-        'Tickets B (0.87) and A (0.84) win, though the message never says "late" or "delayed". These <b>nearest neighbours</b> are what semantic search, and RAG, hand to the LLM.',
+        'Tickets B (0.87) and A (0.84) win, though the message never says "late" or "delayed". These <b>nearest neighbors</b> are what semantic search, and RAG, hand to the LLM.',
       ],
       focus: ['q', 'emb', 'vq', 'v1', 'v2', 'v3', 'q-e', 'e-vq', 'vq-v1', 'vq-v2', 'vq-v3', 'space'],
       flows: [
@@ -434,7 +434,7 @@ window.LESSONS.push({
       q: 'An insurer\'s help search always shows 3 articles. For "What\'s the weather in Paris?" it shows 3 policy articles scoring 0.22–0.28. What do you change?',
       options: ['Raise top-k to 10 so the right article is included', 'Switch to keyword search', 'Add a minimum score, tested on real queries, and show "no match" below it', 'Use a bigger embedding model with 4,096 numbers'],
       answer: 2,
-      why: 'Nearest-neighbour search always returns the closest items, even if none is close. A tested threshold turns low scores into an honest "no match".',
+      why: 'Nearest-neighbor search always returns the closest items, even if none is close. A tested threshold turns low scores into an honest "no match".',
     },
   ],
   readMore: [

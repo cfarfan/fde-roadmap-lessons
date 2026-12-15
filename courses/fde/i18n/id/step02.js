@@ -788,7 +788,7 @@ Object.assign(FR_I18N.lessons, {
           "Tambahkan skor minimum, diuji pada query asli, dan tampilkan \"tidak ada yang cocok\" di bawahnya",
           "Pakai model embedding lebih besar dengan 4,096 angka"
         ],
-        "why": "Nearest-neighbour search selalu mengembalikan item terdekat, meski tidak ada yang dekat. Threshold yang sudah diuji mengubah skor rendah menjadi \"tidak ada yang cocok\" yang jujur."
+        "why": "Nearest-neighbor search selalu mengembalikan item terdekat, meski tidak ada yang dekat. Threshold yang sudah diuji mengubah skor rendah menjadi \"tidak ada yang cocok\" yang jujur."
       }
     ]
   },
