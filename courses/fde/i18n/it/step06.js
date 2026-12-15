@@ -639,7 +639,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Discovery: il client chiede cosa c'è a disposizione",
         "text": [
-          "Quando l'agente si connette, chiede a ogni server la sua lista di tool. Ogni tool torna con un nome, una descrizione e uno schema di input, pronto da passare al modello, proprio come nella lezione sul function calling.",
+          "Quando l'agente si connette, chiede a ogni server la sua <b>lista di tool</b>. Ogni tool torna con un nome, una descrizione e uno schema di input, pronto da passare al modello, proprio come nella lezione sul function calling.",
           "I server possono anche offrire <em>resource</em> (dati leggibili come un file di contratto) e <em>prompt</em> (template riutilizzabili)."
         ],
         "subs": {
@@ -680,8 +680,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Il server è dove metti i guardrail",
         "text": [
-          "Ogni server MCP è codice che l'FDE controlla, quindi è il posto naturale per la sicurezza. Il server ordini usa un ruolo di database in sola lettura e restituisce al massimo 200 righe; il server ticket agisce con i permessi dell'utente autenticato; ogni chiamata viene registrata.",
-          "Il modello può fare solo ciò che il server espone. Se non c'è un tool <code>delete_order</code>, non c'è modo di cancellare un ordine."
+          "Ogni server MCP è codice che l'FDE controlla, quindi è il posto naturale per i <b>guardrail</b>. Il server ordini usa un ruolo di database in sola lettura e restituisce al massimo 200 righe; il server ticket agisce con i permessi dell'utente autenticato; ogni chiamata viene registrata.",
+          "Il modello può fare solo ciò che il server espone: senza un tool <code>delete_order</code>, non può cancellare un ordine."
         ],
         "takeaway": "Esponi il set di tool più piccolo che fa il lavoro, con i permessi più ristretti.",
         "subs": {
@@ -710,9 +710,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Cosa scopre un client MCP quando si connette a un server MCP?",
         "options": [
-          "La password del database",
-          "La lista dei tool offerti dal server, con descrizioni e schemi di input",
-          "I pesi del modello",
+          "Le credenziali per chiamare direttamente il sistema",
+          "I suoi tool, ognuno con descrizione e input schema",
+          "La cronologia di tutte le chiamate fatte a quel server",
           "L'intero contenuto del sistema sottostante"
         ],
         "why": "La discovery restituisce nomi, descrizioni e schemi dei tool. Le credenziali restano dentro il server."
@@ -722,8 +722,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Nel system prompt (\"non modificare mai gli ordini\")",
           "Nel server MCP: un ruolo DB in sola lettura ed esposti solo tool di lettura",
-          "Nella domanda dell'utente",
-          "Nelle impostazioni del provider dell'LLM"
+          "In un modello addestrato a non scrivere mai",
+          "Nelle impostazioni di sicurezza del provider del LLM"
         ],
         "why": "I prompt possono essere ignorati o aggirati. È il server a decidere cosa è possibile in assoluto, quindi è lì che va applicato il vincolo."
       }

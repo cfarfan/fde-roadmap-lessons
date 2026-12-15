@@ -639,7 +639,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Discovery: client menanyakan apa yang tersedia",
         "text": [
-          "Saat agent terhubung, ia meminta daftar tool dari setiap server. Setiap tool kembali dengan nama, deskripsi, dan input schema, siap diberikan ke model, persis seperti di pelajaran function calling.",
+          "Saat agent terhubung, ia meminta <b>daftar tool</b> dari setiap server. Setiap tool kembali dengan nama, deskripsi, dan input schema, siap diberikan ke model, persis seperti di pelajaran function calling.",
           "Server juga bisa menawarkan <em>resources</em> (data yang bisa dibaca, seperti file kontrak) dan <em>prompts</em> (template yang bisa dipakai ulang)."
         ],
         "subs": {
@@ -680,8 +680,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Server adalah tempat menaruh guardrail",
         "text": [
-          "Setiap server MCP adalah kode yang dikendalikan FDE, jadi ia tempat alami untuk keamanan. Server order memakai role database read-only dan mengembalikan paling banyak 200 baris; server tiket bertindak dengan izin milik user yang sedang login; setiap panggilan dicatat di log.",
-          "Model hanya bisa melakukan apa yang diekspos server. Kalau tidak ada tool <code>delete_order</code>, tidak ada cara untuk menghapus order."
+          "Setiap server MCP adalah kode yang dikendalikan FDE, jadi ia tempat alami untuk <b>guardrail</b>. Server order memakai role database read-only dan mengembalikan paling banyak 200 baris; server tiket bertindak dengan izin milik user yang sedang login; setiap panggilan dicatat di log.",
+          "Model hanya bisa melakukan apa yang diekspos server: tanpa tool <code>delete_order</code>, ia tidak bisa menghapus order."
         ],
         "takeaway": "Ekspos set tool terkecil yang cukup untuk tugasnya, dengan izin paling sempit.",
         "subs": {
@@ -710,9 +710,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Apa yang dipelajari MCP client saat terhubung ke server MCP?",
         "options": [
-          "Password database",
-          "Daftar tool yang ditawarkan server, beserta deskripsi dan input schema",
-          "Bobot model",
+          "Kredensial untuk memanggil sistem itu secara langsung",
+          "Tool-nya, masing-masing dengan deskripsi dan input schema",
+          "Riwayat semua panggilan sebelumnya ke server itu",
           "Seluruh isi sistem di belakangnya"
         ],
         "why": "Discovery mengembalikan nama tool, deskripsi, dan schema. Kredensial tetap berada di dalam server."
@@ -722,8 +722,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Di system prompt (\"jangan pernah mengubah order\")",
           "Di server MCP: role DB read-only dan hanya tool baca yang diekspos",
-          "Di pertanyaan user",
-          "Di pengaturan provider LLM"
+          "Di model yang di-fine-tune agar tak pernah menulis",
+          "Di pengaturan keamanan penyedia LLM"
         ],
         "why": "Prompt bisa diabaikan atau diakali. Server menentukan apa yang mungkin dilakukan sama sekali, jadi di sanalah penegakan aturan seharusnya berada."
       }

@@ -639,7 +639,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Discovery: klient pyta, co jest dostępne",
         "text": [
-          "Gdy agent się łączy, prosi każdy serwer o listę narzędzi. Każde narzędzie wraca z nazwą, opisem i schematem wejścia, gotowe do przekazania modelowi, dokładnie jak w lekcji o function calling.",
+          "Gdy agent się łączy, prosi każdy serwer o <b>listę narzędzi</b>. Każde narzędzie wraca z nazwą, opisem i schematem wejścia, gotowe do przekazania modelowi, dokładnie jak w lekcji o function calling.",
           "Serwery mogą też oferować <em>zasoby</em> (dane do odczytu, np. plik umowy) i <em>prompty</em> (szablony wielokrotnego użytku)."
         ],
         "subs": {
@@ -680,8 +680,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Serwer to miejsce na guardraile",
         "text": [
-          "Każdy serwer MCP to kod, nad którym FDE ma kontrolę, więc to naturalne miejsce na bezpieczeństwo. Serwer zamówień używa roli bazy tylko do odczytu i zwraca maksymalnie 200 wierszy; serwer zgłoszeń działa z uprawnieniami zalogowanego użytkownika; każde wywołanie jest logowane.",
-          "Model może zrobić tylko to, co wystawia serwer. Jeśli nie ma narzędzia <code>delete_order</code>, nie ma jak usunąć zamówienia."
+          "Każdy serwer MCP to kod, nad którym FDE ma kontrolę, więc to naturalne miejsce na <b>guardrails</b> (zabezpieczenia). Serwer zamówień używa roli bazy tylko do odczytu i zwraca maksymalnie 200 wierszy; serwer zgłoszeń działa z uprawnieniami zalogowanego użytkownika; każde wywołanie jest logowane.",
+          "Model może zrobić tylko to, co wystawia serwer: bez narzędzia <code>delete_order</code> nie usunie zamówienia."
         ],
         "takeaway": "Wystaw najmniejszy zestaw narzędzi, który wykona zadanie, z najwęższymi uprawnieniami.",
         "subs": {
@@ -710,9 +710,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Czego dowiaduje się klient MCP, gdy łączy się z serwerem MCP?",
         "options": [
-          "Hasła do bazy danych",
-          "Listy narzędzi, które oferuje serwer, z opisami i schematami wejścia",
-          "Wag modelu",
+          "Dane logowania do bezpośredniego wywołania systemu",
+          "Jego narzędzia, każde z opisem i input schema",
+          "Historię wszystkich wcześniejszych wywołań tego serwera",
           "Pełnej zawartości systemu pod spodem"
         ],
         "why": "Discovery zwraca nazwy narzędzi, opisy i schematy. Poświadczenia zostają wewnątrz serwera."
@@ -722,8 +722,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "W system prompcie („nigdy nie modyfikuj zamówień”)",
           "W serwerze MCP: rola bazy tylko do odczytu i wystawione wyłącznie narzędzia do odczytu",
-          "W pytaniu użytkownika",
-          "W ustawieniach dostawcy LLM"
+          "W modelu dostrojonym tak, by nigdy nie zapisywał",
+          "W ustawieniach bezpieczeństwa dostawcy LLM"
         ],
         "why": "Prompty można zignorować lub obejść. To serwer decyduje, co w ogóle jest możliwe, więc tam należy egzekwowanie."
       }

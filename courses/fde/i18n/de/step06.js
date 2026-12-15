@@ -639,7 +639,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Discovery: Der Client fragt, was verfügbar ist",
         "text": [
-          "Wenn sich der Agent verbindet, fragt er jeden Server nach seiner Tool-Liste. Jedes Tool kommt mit Namen, Beschreibung und Input-Schema zurück, bereit zur Übergabe an das Modell, genau wie in der Lektion zu Function Calling.",
+          "Wenn sich der Agent verbindet, fragt er jeden Server nach seiner <b>Tool-Liste</b>. Jedes Tool kommt mit Namen, Beschreibung und Input-Schema zurück, bereit zur Übergabe an das Modell, genau wie in der Lektion zu Function Calling.",
           "Server können außerdem <em>Resources</em> (lesbare Daten wie eine Vertragsdatei) und <em>Prompts</em> (wiederverwendbare Vorlagen) anbieten."
         ],
         "subs": {
@@ -680,8 +680,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Im Server setzt du die Guardrails",
         "text": [
-          "Jeder MCP-Server ist Code, den der FDE kontrolliert, also ist er der natürliche Ort für Sicherheit. Der Order-Server nutzt eine Datenbankrolle mit reinem Lesezugriff und liefert höchstens 200 Zeilen; der Ticket-Server handelt mit den eigenen Berechtigungen des angemeldeten Nutzers; jeder Aufruf wird geloggt.",
-          "Das Modell kann nur tun, was der Server bereitstellt. Gibt es kein <code>delete_order</code>-Tool, gibt es keinen Weg, eine Bestellung zu löschen."
+          "Jeder MCP-Server ist Code, den der FDE kontrolliert, also ist er der natürliche Ort für <b>Guardrails</b>. Der Order-Server nutzt eine Datenbankrolle mit reinem Lesezugriff und liefert höchstens 200 Zeilen; der Ticket-Server handelt mit den eigenen Berechtigungen des angemeldeten Nutzers; jeder Aufruf wird geloggt.",
+          "Das Modell kann nur tun, was der Server bereitstellt: Ohne <code>delete_order</code>-Tool kann es keine Bestellung löschen."
         ],
         "takeaway": "Stell die kleinste Menge an Tools bereit, die den Job erledigt, mit den engsten Berechtigungen.",
         "subs": {
@@ -710,9 +710,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Was erfährt ein MCP-Client, wenn er sich mit einem MCP-Server verbindet?",
         "options": [
-          "Das Datenbankpasswort",
-          "Die Liste der Tools, die der Server anbietet, mit Beschreibungen und Input-Schemas",
-          "Die Modellgewichte",
+          "Die Zugangsdaten, um das System direkt aufzurufen",
+          "Seine Tools, jeweils mit Beschreibung und Input-Schema",
+          "Den Verlauf aller früheren Aufrufe an diesen Server",
           "Den vollständigen Inhalt des dahinterliegenden Systems"
         ],
         "why": "Discovery liefert Tool-Namen, Beschreibungen und Schemas. Zugangsdaten bleiben im Server."
@@ -722,8 +722,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Im System-Prompt („ändere niemals Bestellungen“)",
           "Im MCP-Server: eine DB-Rolle mit reinem Lesezugriff und nur lesende Tools bereitgestellt",
-          "In der Frage des Nutzers",
-          "In den Einstellungen des LLM-Anbieters"
+          "In einem Modell, das per Fine-Tuning nie schreibt",
+          "In den Sicherheitseinstellungen des LLM-Anbieters"
         ],
         "why": "Prompts können ignoriert oder umgangen werden. Der Server entscheidet, was überhaupt möglich ist, also gehört die Durchsetzung dorthin."
       }

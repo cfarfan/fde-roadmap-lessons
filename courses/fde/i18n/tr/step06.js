@@ -639,7 +639,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Discovery: client neyin mevcut olduğunu sorar",
         "text": [
-          "Agent bağlandığında her sunucudan tool listesini ister. Her tool bir ad, bir açıklama ve bir input schema ile döner; function calling dersindeki gibi modele verilmeye hazır.",
+          "Agent bağlandığında her sunucudan <b>tool listesini</b> ister. Her tool bir ad, bir açıklama ve bir input schema ile döner; function calling dersindeki gibi modele verilmeye hazır.",
           "Sunucular ayrıca <em>resource</em>'lar (bir sözleşme dosyası gibi okunabilir veri) ve <em>prompt</em>'lar (yeniden kullanılabilir şablonlar) da sunabilir."
         ],
         "subs": {
@@ -680,8 +680,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Guardrail'leri koyacağın yer sunucudur",
         "text": [
-          "Her MCP sunucusu FDE'nin kontrol ettiği koddur, bu yüzden güvenlik için doğal yerdir. Sipariş sunucusu salt okunur bir veritabanı rolü kullanır ve en fazla 200 satır döndürür; ticket sunucusu giriş yapmış kullanıcının kendi izinleriyle çalışır; her çağrı loglanır.",
-          "Model sadece sunucunun sunduğunu yapabilir. <code>delete_order</code> tool'u yoksa bir siparişi silmenin hiçbir yolu yoktur."
+          "Her MCP sunucusu FDE'nin kontrol ettiği koddur, bu yüzden <b>guardrail</b>'ler için doğal yerdir. Sipariş sunucusu salt okunur bir veritabanı rolü kullanır ve en fazla 200 satır döndürür; ticket sunucusu giriş yapmış kullanıcının kendi izinleriyle çalışır; her çağrı loglanır.",
+          "Model sadece sunucunun sunduğunu yapabilir: <code>delete_order</code> tool'u yoksa bir siparişi silemez."
         ],
         "takeaway": "İşi gören en küçük tool setini, en dar izinlerle sun.",
         "subs": {
@@ -710,9 +710,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Bir MCP client, bir MCP sunucusuna bağlandığında ne öğrenir?",
         "options": [
-          "Veritabanı şifresini",
-          "Sunucunun sunduğu tool listesini, açıklamaları ve input schema'larıyla",
-          "Model ağırlıklarını",
+          "Sistemi doğrudan çağırmak için gereken kimlik bilgileri",
+          "Tool'ları; her biri açıklama ve input schema ile",
+          "O sunucuya yapılmış tüm geçmiş çağrıların kaydı",
           "Alttaki sistemin tüm içeriğini"
         ],
         "why": "Discovery tool adlarını, açıklamalarını ve schema'larını döndürür. Kimlik bilgileri sunucunun içinde kalır."
@@ -722,8 +722,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "System prompt'ta (\"siparişleri asla değiştirme\")",
           "MCP sunucusunda: salt okunur bir DB rolü ve sadece okuma tool'ları sunulur",
-          "Kullanıcının sorusunda",
-          "LLM sağlayıcısı ayarlarında"
+          "Asla yazma yapmayacak şekilde fine-tune edilmiş modelde",
+          "LLM sağlayıcısının hesap güvenlik ayarlarında"
         ],
         "why": "Prompt'lar yok sayılabilir ya da atlatılabilir. Neyin mümkün olduğuna sunucu karar verir, bu yüzden uygulama yeri orasıdır."
       }

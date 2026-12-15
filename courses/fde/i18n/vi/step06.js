@@ -639,7 +639,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Discovery: client hỏi có những gì",
         "text": [
-          "Khi agent kết nối, nó hỏi mỗi server danh sách tool. Mỗi tool trả về kèm tên, mô tả và input schema, sẵn sàng đưa cho model, giống hệt bài function calling.",
+          "Khi agent kết nối, nó hỏi mỗi server <b>danh sách tool</b>. Mỗi tool trả về kèm tên, mô tả và input schema, sẵn sàng đưa cho model, giống hệt bài function calling.",
           "Server cũng có thể cung cấp <em>resource</em> (dữ liệu đọc được, như một file hợp đồng) và <em>prompt</em> (template dùng lại được)."
         ],
         "subs": {
@@ -680,8 +680,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Server là nơi đặt guardrail",
         "text": [
-          "Mỗi MCP server là code do FDE kiểm soát, nên nó là chỗ tự nhiên cho bảo mật. Orders server dùng một database role chỉ đọc và trả về tối đa 200 dòng; tickets server hành động với chính quyền hạn của người dùng đang đăng nhập; mọi lời gọi đều được log.",
-          "Model chỉ làm được những gì server cung cấp. Nếu không có tool <code>delete_order</code>, thì không có cách nào xóa đơn hàng."
+          "Mỗi MCP server là code do FDE kiểm soát, nên nó là chỗ tự nhiên cho <b>guardrail</b>. Orders server dùng một database role chỉ đọc và trả về tối đa 200 dòng; tickets server hành động với chính quyền hạn của người dùng đang đăng nhập; mọi lời gọi đều được log.",
+          "Model chỉ làm được những gì server cung cấp: không có tool <code>delete_order</code> thì nó không thể xóa đơn hàng."
         ],
         "takeaway": "Cung cấp tập tool nhỏ nhất đủ làm việc, với quyền hạn hẹp nhất.",
         "subs": {
@@ -710,9 +710,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "MCP client biết được gì khi kết nối tới một MCP server?",
         "options": [
-          "Mật khẩu cơ sở dữ liệu",
-          "Danh sách tool server cung cấp, kèm mô tả và input schema",
-          "Trọng số của model",
+          "Thông tin đăng nhập để gọi thẳng vào hệ thống",
+          "Các tool của nó, mỗi tool có mô tả và input schema",
+          "Lịch sử mọi lời gọi trước đây tới server đó",
           "Toàn bộ nội dung của hệ thống bên dưới"
         ],
         "why": "Discovery trả về tên tool, mô tả và schema. Thông tin xác thực nằm yên bên trong server."
@@ -722,8 +722,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Trong system prompt (\"không bao giờ sửa đơn hàng\")",
           "Trong MCP server: một DB role chỉ đọc và chỉ cung cấp tool đọc",
-          "Trong câu hỏi của người dùng",
-          "Trong thiết lập của nhà cung cấp LLM"
+          "Trong một model được fine-tune để không bao giờ ghi",
+          "Trong cài đặt bảo mật của nhà cung cấp LLM"
         ],
         "why": "Prompt có thể bị phớt lờ hoặc vượt qua. Server quyết định điều gì là khả thi ngay từ đầu, nên việc thực thi thuộc về nó."
       }

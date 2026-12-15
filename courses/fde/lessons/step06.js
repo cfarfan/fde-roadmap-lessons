@@ -416,7 +416,7 @@ window.LESSONS.push({
     {
       title: 'Discovery: the client asks what is available',
       text: [
-        'When the agent connects, it asks each server for its tool list. Each tool comes back with a name, a description and an input schema, ready to hand to the model, just like the function-calling lesson.',
+        'When the agent connects, it asks each server for its <b>tool list</b>. Each tool comes back with a name, a description and an input schema, ready to hand to the model, just like the function-calling lesson.',
         'Servers can also offer <em>resources</em> (readable data such as a contract file) and <em>prompts</em> (reusable templates).',
       ],
       focus: ['agent', 'sCrm', 'sTix', 'sOrd', 'sDoc', 'a1', 'a2', 'a3', 'a4'],
@@ -447,8 +447,8 @@ window.LESSONS.push({
     {
       title: 'The server is where you put the guardrails',
       text: [
-        'Each MCP server is code the FDE controls, so it is the natural place for security. The orders server uses a read-only database role and returns at most 200 rows; the tickets server acts with the signed-in user\'s own permissions; every call is logged.',
-        'The model can only do what the server exposes. If there is no <code>delete_order</code> tool, there is no way to delete an order.',
+        'Each MCP server is code the FDE controls, so it is the natural place for <b>guardrails</b>. The orders server uses a read-only database role and returns at most 200 rows; the tickets server acts with the signed-in user\'s permissions; every call is logged.',
+        'The model can only do what the server exposes: with no <code>delete_order</code> tool, it cannot delete an order.',
       ],
       focus: ['sCrm', 'sTix', 'sOrd', 'sDoc'],
       states: { sCrm: 'good', sTix: 'good', sOrd: 'good', sDoc: 'good' },
@@ -470,13 +470,13 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'What does an MCP client learn when it connects to an MCP server?',
-      options: ['The database password', 'The list of tools the server offers, with descriptions and input schemas', 'The model weights', 'The full contents of the underlying system'],
+      options: ['The credentials to call the system directly', 'Its tools, each with a description and an input schema', 'The history of every past call made to that server', 'The full contents of the underlying system'],
       answer: 1,
       why: 'Discovery returns tool names, descriptions and schemas. Credentials stay inside the server.',
     },
     {
       q: 'Where should a read-only restriction on the orders database live?',
-      options: ['In the system prompt ("never modify orders")', 'In the MCP server: a read-only DB role and only read tools exposed', 'In the user\'s question', 'In the LLM provider settings'],
+      options: ['In the system prompt ("never modify orders")', 'In the MCP server: a read-only DB role and only read tools exposed', 'In a model fine-tuned to never issue write queries', 'In the LLM provider\'s safety settings for the account'],
       answer: 1,
       why: 'Prompts can be ignored or bypassed. The server decides what is possible at all, so it is where enforcement belongs.',
     },

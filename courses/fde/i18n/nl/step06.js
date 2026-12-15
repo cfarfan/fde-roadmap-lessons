@@ -639,7 +639,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Discovery: de client vraagt wat er beschikbaar is",
         "text": [
-          "Als de agent verbindt, vraagt hij elke server om zijn toollijst. Elke tool komt terug met een naam, een beschrijving en een inputschema, klaar om aan het model te geven, net als in de les over function calling.",
+          "Als de agent verbindt, vraagt hij elke server om zijn <b>toollijst</b>. Elke tool komt terug met een naam, een beschrijving en een inputschema, klaar om aan het model te geven, net als in de les over function calling.",
           "Servers kunnen ook <em>resources</em> aanbieden (leesbare data zoals een contractbestand) en <em>prompts</em> (herbruikbare templates)."
         ],
         "subs": {
@@ -680,8 +680,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "De server is waar je de guardrails neerzet",
         "text": [
-          "Elke MCP-server is code die de FDE beheert, dus het is de natuurlijke plek voor beveiliging. De orderserver gebruikt een alleen-lezen databaserol en geeft hoogstens 200 rijen terug; de ticketserver handelt met de eigen permissies van de ingelogde gebruiker; elke call wordt gelogd.",
-          "Het model kan alleen doen wat de server aanbiedt. Als er geen tool <code>delete_order</code> is, kan een order op geen enkele manier verwijderd worden."
+          "Elke MCP-server is code die de FDE beheert, dus het is de natuurlijke plek voor <b>guardrails</b>. De orderserver gebruikt een alleen-lezen databaserol en geeft hoogstens 200 rijen terug; de ticketserver handelt met de eigen permissies van de ingelogde gebruiker; elke call wordt gelogd.",
+          "Het model kan alleen doen wat de server aanbiedt: zonder tool <code>delete_order</code> kan het geen order verwijderen."
         ],
         "takeaway": "Bied de kleinste set tools aan die het werk doet, met de smalste permissies.",
         "subs": {
@@ -710,9 +710,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Wat leert een MCP-client als hij met een MCP-server verbindt?",
         "options": [
-          "Het databasewachtwoord",
-          "De lijst tools die de server aanbiedt, met beschrijvingen en inputschema's",
-          "De modelgewichten",
+          "De inloggegevens om het systeem direct aan te roepen",
+          "Zijn tools, elk met een beschrijving en een input schema",
+          "De geschiedenis van alle eerdere calls naar die server",
           "De volledige inhoud van het onderliggende systeem"
         ],
         "why": "Discovery geeft toolnamen, beschrijvingen en schema's terug. Credentials blijven in de server."
@@ -722,8 +722,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "In de system prompt (\"wijzig nooit orders\")",
           "In de MCP-server: een alleen-lezen DB-rol en alleen leestools aangeboden",
-          "In de vraag van de gebruiker",
-          "In de instellingen van de LLM-provider"
+          "In een model dat is gefinetuned om nooit te schrijven",
+          "In de beveiligingsinstellingen van de LLM-provider"
         ],
         "why": "Prompts kunnen genegeerd of omzeild worden. De server bepaalt wat überhaupt mogelijk is, dus daar hoort de handhaving."
       }

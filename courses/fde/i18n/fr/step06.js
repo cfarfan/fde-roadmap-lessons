@@ -639,7 +639,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Découverte : le client demande ce qui est disponible",
         "text": [
-          "À la connexion, l'agent demande à chaque serveur sa liste d'outils. Chaque outil revient avec un nom, une description et un schéma d'entrée, prêts à être donnés au modèle, exactement comme dans la leçon sur le function calling.",
+          "À la connexion, l'agent demande à chaque serveur sa <b>liste d'outils</b>. Chaque outil revient avec un nom, une description et un schéma d'entrée, prêts à être donnés au modèle, exactement comme dans la leçon sur le function calling.",
           "Les serveurs peuvent aussi proposer des <em>resources</em> (données lisibles comme un fichier de contrat) et des <em>prompts</em> (modèles réutilisables)."
         ],
         "subs": {
@@ -680,8 +680,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Le serveur est l'endroit où placer les garde-fous",
         "text": [
-          "Chaque serveur MCP est du code que le FDE contrôle : c'est donc l'endroit naturel pour la sécurité. Le serveur commandes utilise un rôle de base de données en lecture seule et renvoie au plus 200 lignes ; le serveur tickets agit avec les permissions propres de l'utilisateur connecté ; chaque appel est journalisé.",
-          "Le modèle ne peut faire que ce que le serveur expose. S'il n'y a pas d'outil <code>delete_order</code>, il n'y a aucun moyen de supprimer une commande."
+          "Chaque serveur MCP est du code que le FDE contrôle : c'est donc l'endroit naturel pour les <b>garde-fous</b>. Le serveur commandes utilise un rôle de base de données en lecture seule et renvoie au plus 200 lignes ; le serveur tickets agit avec les permissions propres de l'utilisateur connecté ; chaque appel est journalisé.",
+          "Le modèle ne peut faire que ce que le serveur expose : sans outil <code>delete_order</code>, il ne peut pas supprimer de commande."
         ],
         "takeaway": "Exposez le plus petit ensemble d'outils qui fait le travail, avec les permissions les plus étroites.",
         "subs": {
@@ -710,9 +710,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Qu'apprend un client MCP quand il se connecte à un serveur MCP ?",
         "options": [
-          "Le mot de passe de la base de données",
-          "La liste des outils proposés par le serveur, avec descriptions et schémas d'entrée",
-          "Les poids du modèle",
+          "Les identifiants pour appeler le système directement",
+          "Ses outils, chacun avec une description et un input schema",
+          "L'historique de tous les appels passés à ce serveur",
           "Tout le contenu du système sous-jacent"
         ],
         "why": "La découverte renvoie les noms, descriptions et schémas des outils. Les identifiants restent dans le serveur."
@@ -722,8 +722,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Dans le system prompt (« ne jamais modifier les commandes »)",
           "Dans le serveur MCP : un rôle BDD en lecture seule et uniquement des outils de lecture exposés",
-          "Dans la question de l'utilisateur",
-          "Dans les paramètres du fournisseur de LLM"
+          "Dans un modèle fine-tuné pour ne jamais écrire",
+          "Dans les réglages de sécurité du fournisseur du LLM"
         ],
         "why": "Les prompts peuvent être ignorés ou contournés. C'est le serveur qui décide de ce qui est possible tout court, c'est donc là que doit se faire l'application des règles."
       }

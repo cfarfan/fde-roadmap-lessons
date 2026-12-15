@@ -639,7 +639,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Descubrimiento: el cliente pregunta qué hay disponible",
         "text": [
-          "Cuando el agente se conecta, le pide a cada servidor su lista de tools. Cada tool vuelve con un nombre, una descripción y un input schema, lista para dársela al modelo, igual que en la lección de function calling.",
+          "Cuando el agente se conecta, le pide a cada servidor su <b>lista de tools</b>. Cada tool vuelve con un nombre, una descripción y un input schema, lista para dársela al modelo, igual que en la lección de function calling.",
           "Los servidores también pueden ofrecer <em>resources</em> (datos legibles, como un archivo de contrato) y <em>prompts</em> (plantillas reutilizables)."
         ],
         "subs": {
@@ -680,8 +680,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "El servidor es donde pones los guardrails",
         "text": [
-          "Cada servidor MCP es código que controla el FDE, así que es el lugar natural para la seguridad. El servidor de pedidos usa un rol de base de datos de solo lectura y devuelve máximo 200 filas; el servidor de tickets actúa con los permisos del propio usuario conectado; cada llamada queda registrada.",
-          "El modelo solo puede hacer lo que el servidor expone. Si no hay una tool <code>delete_order</code>, no hay forma de borrar un pedido."
+          "Cada servidor MCP es código que controla el FDE, así que es el lugar natural para los <b>guardrails</b>. El servidor de pedidos usa un rol de base de datos de solo lectura y devuelve máximo 200 filas; el servidor de tickets actúa con los permisos del propio usuario conectado; cada llamada queda registrada.",
+          "El modelo solo puede hacer lo que el servidor expone: sin una tool <code>delete_order</code>, no puede borrar un pedido."
         ],
         "takeaway": "Expón el conjunto mínimo de tools que hace el trabajo, con los permisos más acotados.",
         "subs": {
@@ -710,9 +710,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "¿Qué aprende un cliente MCP cuando se conecta a un servidor MCP?",
         "options": [
-          "La contraseña de la base de datos",
-          "La lista de tools que ofrece el servidor, con descripciones e input schemas",
-          "Los pesos del modelo",
+          "Las credenciales para llamar al sistema directamente",
+          "Sus tools, cada una con descripción y un input schema",
+          "El historial de todas las llamadas pasadas a ese servidor",
           "Todo el contenido del sistema subyacente"
         ],
         "why": "El descubrimiento devuelve nombres de tools, descripciones y schemas. Las credenciales se quedan dentro del servidor."
@@ -722,8 +722,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "En el system prompt (\"nunca modifiques pedidos\")",
           "En el servidor MCP: un rol de BD de solo lectura y solo tools de lectura expuestas",
-          "En la pregunta del usuario",
-          "En la configuración del proveedor del LLM"
+          "En un modelo afinado para no emitir nunca escrituras",
+          "En la configuración de seguridad del proveedor del LLM"
         ],
         "why": "Los prompts se pueden ignorar o evadir. El servidor decide qué es posible en absoluto, así que ahí va el control."
       }
