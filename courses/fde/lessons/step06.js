@@ -268,7 +268,7 @@ window.LESSONS.push({
         'At turn 12, all 12 turns go out again: about 1,800 tokens, and it grows with every message.',
       ],
       focus: ['hist', 'app', 'llm', 'h-a', 'a-l'],
-      flows: [{ edge: 'h-a', label: '12 turns' }, { edge: 'a-l', label: '≈1,800 tokens', delay: 0.7 }],
+      flows: [{ edge: 'h-a', label: '12 turns' }, { edge: 'a-l', label: '≈ 1,800 tokens', delay: 0.7 }],
       metrics: [{ label: 'Tokens per call', value: '≈ 1,800', tone: 'info' }],
     },
     {
@@ -914,7 +914,7 @@ window.LESSONS.push({
     { id: 'notes', label: 'Notes', sub: '120 pages read · 85 notes', kind: 'data', icon: 'book', x: 790, y: 300, w: 220, appear: 2 },
     { id: 'report', label: 'Report', sub: '14 pages · 34 citations', kind: 'data', tag: 'output', icon: 'file', x: 790, y: 455, w: 220, appear: 4 },
     { id: 'checks', label: 'Checks', sub: 'claim ↔ source · filings over blogs · stop: 3 rounds or 600k tokens', kind: 'note', x: 450, y: 460, w: 240, appear: 5 },
-    { id: 'rag', label: 'Plain RAG', sub: 'internal docs · ≈3 s', kind: 'service', icon: 'database', x: 125, y: 320, w: 200, appear: 6 },
+    { id: 'rag', label: 'Plain RAG', sub: 'internal docs · ≈ 3 s', kind: 'service', icon: 'database', x: 125, y: 320, w: 200, appear: 6 },
   ],
   edges: [
     { id: 'a-g', from: 'analyst', to: 'agent' },
@@ -935,7 +935,7 @@ window.LESSONS.push({
       ],
       focus: ['analyst', 'agent', 'a-g'],
       flows: [{ edge: 'a-g', label: 'open Q' }],
-      metrics: [{ label: 'Analyst time today', value: '≈2 days / brief', tone: 'bad' }],
+      metrics: [{ label: 'Analyst time today', value: '≈ 2 days / brief', tone: 'bad' }],
     },
     {
       title: 'First, break it into sub-questions',
@@ -991,7 +991,7 @@ window.LESSONS.push({
       flows: [{ edge: 'n-r', label: 'draft', tone: 'good' }],
       states: { report: 'good', agent: 'good' },
       subs: { agent: 'done after 3 rounds' },
-      metrics: [{ label: 'Time', value: '≈9 min', tone: 'warn' }, { label: 'Tokens', value: '≈500k', tone: 'warn' }, { label: 'Citations', value: '34' }],
+      metrics: [{ label: 'Time', value: '≈ 9 min', tone: 'warn' }, { label: 'Tokens', value: '≈ 500k', tone: 'warn' }, { label: 'Citations', value: '34' }],
       takeaway: 'Minutes and many tokens buy breadth. Budget for both.',
     },
     {
@@ -1017,7 +1017,7 @@ window.LESSONS.push({
       flows: [{ edge: 'a-r', label: 'policy Q', tone: 'info' }, { edge: 'a-g', label: 'open Q', delay: 0.6 }],
       states: { rag: 'good', report: 'good' },
       subs: { report: '14 pages · every claim checked' },
-      metrics: [{ label: 'Deep research', value: '≈9 min · ≈500k tok', tone: 'info' }, { label: 'Plain RAG', value: '≈3 s · ≈8k tok', tone: 'good' }],
+      metrics: [{ label: 'Deep research', value: '≈ 9 min · ≈ 500k tok', tone: 'info' }, { label: 'Plain RAG', value: '≈ 3 s · ≈ 8k tok', tone: 'good' }],
       takeaway: 'Open question, minutes OK → deep research. Known docs, seconds needed → RAG.',
     },
   ],
@@ -1029,7 +1029,7 @@ window.LESSONS.push({
       why: 'Known internal documents and a user waiting in seconds is the RAG case. Deep research is for open questions where minutes are acceptable.',
     },
     {
-      q: 'A deep research report on a medical-device market says "growth of 18 % a year" and cites a page that never mentions 18 %. What fixes this class of error?',
+      q: 'A deep research report on a medical-device market says "growth of 18% a year" and cites a page that never mentions 18%. What fixes this class of error?',
       options: ['Run more search rounds so there are more sources', 'Check each claim against the quoted passage of its source before the report ships', 'Remove citations so readers are not confused', 'Use a model with a bigger context window'],
       answer: 1,
       why: 'More sources or more context do not make a citation true. Verifying claim against passage catches unsupported statements.',

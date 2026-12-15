@@ -38,7 +38,7 @@ window.LESSONS.push({
       flows: [{ edge: 'c-r', label: '$14,200' }, { edge: 'r-q', label: 'flag', tone: 'warn', delay: 0.9 }],
       states: { rule: 'warn' },
       callout: { node: 'rule', text: 'if amount > 10000: flag()', below: true },
-      metrics: [{ label: 'Fraud caught', value: '≈35%', tone: 'bad' }],
+      metrics: [{ label: 'Fraud caught', value: '≈ 35%', tone: 'bad' }],
     },
     {
       title: 'The ML way: show examples, get the rule',
@@ -49,7 +49,7 @@ window.LESSONS.push({
       focus: ['labeled', 'model', 'queue', 'l-m', 'm-q'],
       flows: [{ edge: 'l-m', label: 'examples', count: 3 }, { edge: 'm-q', label: 'flag', tone: 'good', delay: 1.2 }],
       states: { model: 'good', rule: 'bad' },
-      metrics: [{ label: 'Rule', value: '≈35%', tone: 'bad' }, { label: 'Learned', value: '≈70%', tone: 'good' }],
+      metrics: [{ label: 'Rule', value: '≈ 35%', tone: 'bad' }, { label: 'Learned', value: '≈ 70%', tone: 'good' }],
       takeaway: 'Rules come from people; ML learns the rule from examples.',
     },
     {

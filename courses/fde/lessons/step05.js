@@ -195,7 +195,7 @@ window.LESSONS.push({
       states: { vdb: ['bad', 'pulse'] },
       subs: { vdb: 'checks all 5,000,000' },
       callout: { node: 'vdb', text: '5,000,000 × 1,024 ≈ 5 billion multiplications', below: true },
-      metrics: [{ label: 'Vectors checked', value: '5,000,000', tone: 'bad' }, { label: 'Latency', value: '≈ 400 ms', tone: 'bad' }, { label: 'Recall', value: '100 %', tone: 'good' }],
+      metrics: [{ label: 'Vectors checked', value: '5,000,000', tone: 'bad' }, { label: 'Latency', value: '≈ 400 ms', tone: 'bad' }, { label: 'Recall', value: '100%', tone: 'good' }],
     },
     {
       title: 'Approximate: skip almost everything',
@@ -207,7 +207,7 @@ window.LESSONS.push({
       flows: [{ edge: 'e-v', label: 'query', tone: 'good', duration: 1 }],
       states: { vdb: 'good' },
       subs: { vdb: 'ANN index · checks ≈ 2,000' },
-      metrics: [{ label: 'Vectors checked', value: '≈ 2,000', tone: 'good' }, { label: 'Latency', value: '≈ 5 ms', tone: 'good' }, { label: 'Recall', value: '≈ 98 %', tone: 'warn' }],
+      metrics: [{ label: 'Vectors checked', value: '≈ 2,000', tone: 'good' }, { label: 'Latency', value: '≈ 5 ms', tone: 'good' }, { label: 'Recall', value: '≈ 98%', tone: 'warn' }],
       takeaway: 'ANN gives up a little recall for a lot of speed.',
     },
     {
@@ -233,7 +233,7 @@ window.LESSONS.push({
       title: 'Tune it on the customer\'s queries',
       text: [
         'Two knobs set the trade: <code>M</code>, links per vector (more memory, better paths), and <code>ef</code>, candidates kept while searching (slower, higher recall).',
-        'Measure <b>recall@k</b>: of the exact top 10, how many did HNSW return? Run 500 real queries both ways, then pick the smallest <code>ef</code> that clears the target, here 97 %.',
+        'Measure <b>recall@k</b>: of the exact top 10, how many did HNSW return? Run 500 real queries both ways, then pick the smallest <code>ef</code> that clears the target, here 97%.',
       ],
       focus: ['knobs', 'enc', 'a2', 'b2', 'b1', 'c1', 'c0', 'd0', 'e-a', 'a-b', 'b-b', 'b-c', 'c-c', 'c-d'],
       flows: [
@@ -245,8 +245,8 @@ window.LESSONS.push({
         { edge: 'c-d', tone: 'good', delay: 2.5 },
       ],
       states: { knobs: 'pulse', d0: 'good' },
-      subs: { knobs: 'M 16 · ef 100 → recall@10 98 %' },
-      metrics: [{ label: 'ef 40', value: '91 % · 2 ms', tone: 'bad' }, { label: 'ef 100', value: '98 % · 5 ms', tone: 'good' }, { label: 'ef 400', value: '99.6 % · 14 ms', tone: 'info' }],
+      subs: { knobs: 'M 16 · ef 100 → recall@10 98%' },
+      metrics: [{ label: 'ef 40', value: '91% · 2 ms', tone: 'bad' }, { label: 'ef 100', value: '98% · 5 ms', tone: 'good' }, { label: 'ef 400', value: '99.6% · 14 ms', tone: 'info' }],
       takeaway: 'Never ship index defaults: test recall@k on real queries and pick the setting.',
     },
   ],
@@ -258,7 +258,7 @@ window.LESSONS.push({
       why: 'Each model has its own coordinates. Queries and chunks must come from the same model, so a model change means re-embedding the whole collection.',
     },
     {
-      q: 'A retailer\'s HNSW search answers in 3 ms, but recall@10 on 500 test queries is 88 %. The target is 97 % and latency may go up to 20 ms. What do you try first?',
+      q: 'A retailer\'s HNSW search answers in 3 ms, but recall@10 on 500 test queries is 88%. The target is 97% and latency may go up to 20 ms. What do you try first?',
       options: ['Raise ef and measure recall@10 again', 'Switch to exact search over all vectors', 'Re-chunk every document into smaller pieces', 'Return top 5 instead of top 10'],
       answer: 0,
       why: 'ef sets how many candidates the search keeps. There is latency room to spare, so trade some of it for recall, and confirm with the same test queries.',
@@ -873,7 +873,7 @@ window.LESSONS.push({
         { edge: 's-pg', label: 'p. 212', tone: 'good', delay: 1.2 },
       ],
       states: { page: 'good' },
-      callout: { node: 'page', text: '§14.3: 0.5 % of order value per late day, max 10 %', below: true },
+      callout: { node: 'page', text: '§14.3: 0.5% of order value per late day, max 10%', below: true },
       metrics: [{ label: 'Embeddings', value: '0', tone: 'info' }, { label: 'LLM calls', value: '3', tone: 'good' }],
     },
     {
@@ -1042,7 +1042,7 @@ window.LESSONS.push({
       states: { scache: 'good', ecache: 'good', app: 'good', rules: 'pulse' },
       flows: [{ edge: 'a-s', label: 'vector' }, { edge: 's-a', label: 'hit', tone: 'good', delay: 0.8 }],
       subs: { user: '"Where is my order?"' },
-      metrics: [{ label: 'Hit rate', value: '30 %', tone: 'good' }, { label: 'Saved / day', value: '≈ $120', tone: 'good' }, { label: 'Wrong hits', value: '≈ 0.2 %', tone: 'warn' }],
+      metrics: [{ label: 'Hit rate', value: '30%', tone: 'good' }, { label: 'Saved / day', value: '≈ $120', tone: 'good' }, { label: 'Wrong hits', value: '≈ 0.2%', tone: 'warn' }],
       takeaway: 'Cache vectors freely; cache answers carefully, and report hit rate next to wrong-hit rate.',
     },
   ],
