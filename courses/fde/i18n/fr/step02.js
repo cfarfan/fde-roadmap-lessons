@@ -1614,7 +1614,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Envoyez moins, et placez-le là où le modèle regarde",
         "text": [
-          "La solution, c'est le retrieval, pas une fenêtre plus grande : trouvez les 8 pages les plus pertinentes (environ 6 000 tokens), placez-les en haut, et la question à la fin.",
+          "La solution, c'est le retrieval, pas une fenêtre plus grande : trouvez les 8 pages les plus pertinentes (environ 4 000 tokens), placez-les en haut, et la question à la fin.",
           "Le modèle répond maintenant « 90 jours, §14.2 » en moins de 2 secondes, pour une fraction du coût. Dites-le au client : une grande fenêtre est un plafond, pas une stratégie."
         ],
         "takeaway": "Un contexte court et pertinent bat une fenêtre bourrée.",
@@ -1627,7 +1627,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Prompt",
-            "value": "6k tokens"
+            "value": "4k tokens"
           },
           {
             "label": "Latence",
@@ -1635,7 +1635,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Coût / question",
-            "value": "≈ 25× moins"
+            "value": "≈ 35× moins"
           }
         ],
         "flows": [
@@ -1650,20 +1650,20 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Un document de 120k tokens tient dans la fenêtre de 200k, mais le modèle rate un fait clé page 60. Quelle est la cause probable ?",
         "options": [
-          "Le document était trop court",
-          "Perdu au milieu : les faits au milieu du contexte reçoivent moins d'attention",
-          "La température était à 0",
-          "Le modèle d'embedding est différent du LLM"
+          "La fenêtre compte aussi la réponse, donc la page 60 a été coupée",
+          "Lost in the middle : les faits au milieu du contexte reçoivent moins d'attention",
+          "À température 0, le modèle saute les passages moins probables",
+          "Le modèle d'embedding lit un autre texte que le LLM"
         ],
         "why": "Les modèles à long contexte exploitent le début et la fin du prompt plus fiablement que le milieu. Récupérez et réordonnez plutôt la partie pertinente."
       },
       {
         "q": "Pourquoi des prompts plus longs coûtent-ils plus de temps, et pas seulement plus d'argent ?",
         "options": [
-          "La self-attention compare les tokens deux à deux, donc le travail croît vite avec la longueur",
-          "Le modèle lit le prompt à un mot par seconde",
-          "Des prompts plus longs produisent toujours des réponses plus longues",
-          "Le tokenizer est lent"
+          "La self-attention compare chaque paire de tokens, donc le travail croît vite avec la longueur",
+          "Le modèle lit le prompt un token à la fois, comme sa sortie",
+          "Un long prompt pousse toujours le modèle à écrire une longue réponse",
+          "Le tokenizer doit découper chaque mot avant que le modèle démarre"
         ],
         "why": "Chaque token prête attention à tous les autres, donc le travail de traitement du prompt croît à peu près avec le carré de sa longueur."
       }

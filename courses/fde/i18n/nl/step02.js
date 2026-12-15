@@ -1614,7 +1614,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Stuur minder, en zet het waar het model kijkt",
         "text": [
-          "De oplossing is retrieval, niet een groter venster: vind de 8 relevantste pagina's (zo'n 6.000 tokens), zet ze bovenaan en de vraag aan het eind.",
+          "De oplossing is retrieval, niet een groter venster: vind de 8 relevantste pagina's (zo'n 4.000 tokens), zet ze bovenaan en de vraag aan het eind.",
           "Het model antwoordt nu \"90 dagen, §14.2\" in minder dan 2 seconden, voor een fractie van de kosten. Vertel de klant: een groot venster is een plafond, geen strategie."
         ],
         "takeaway": "Korte, relevante context wint van een volgepropt venster.",
@@ -1627,7 +1627,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Prompt",
-            "value": "6k tokens"
+            "value": "4k tokens"
           },
           {
             "label": "Latency",
@@ -1635,7 +1635,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Kosten / vraag",
-            "value": "≈ 25× minder"
+            "value": "≈ 35× minder"
           }
         ],
         "flows": [
@@ -1650,20 +1650,20 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Een document van 120k tokens past in het venster van 200k, toch mist het model een belangrijk feit op pagina 60. Wat is de waarschijnlijke oorzaak?",
         "options": [
-          "Het document was te kort",
+          "Het venster telt ook het antwoord, dus pagina 60 is afgekapt",
           "Lost in the middle: feiten midden in de context krijgen minder aandacht",
-          "Temperature stond op 0",
-          "Het embeddingmodel verschilt van het LLM"
+          "Bij temperature 0 slaat het model minder waarschijnlijke passages over",
+          "Het embeddingmodel leest een andere tekst dan het LLM"
         ],
         "why": "Long-context-modellen gebruiken het begin en eind van de prompt betrouwbaarder dan het midden. Haal het relevante deel op en zet het op een betere plek."
       },
       {
         "q": "Waarom kosten langere prompts meer tijd, en niet alleen meer geld?",
         "options": [
-          "Self-attention vergelijkt tokens paarsgewijs, dus het werk groeit snel met de lengte",
-          "Het model leest de prompt met één woord per seconde",
-          "Langere prompts geven altijd langere antwoorden",
-          "De tokenizer is traag"
+          "Self-attention vergelijkt elk paar tokens, dus het werk groeit snel met de lengte",
+          "Het model leest de prompt token voor token, net als zijn output",
+          "Lange prompts laten het model altijd lange antwoorden schrijven",
+          "De tokenizer moet elk woord splitsen voordat het model begint"
         ],
         "why": "Elk token let op elk ander, dus het werk om de prompt te verwerken groeit ruwweg met het kwadraat van de lengte."
       }

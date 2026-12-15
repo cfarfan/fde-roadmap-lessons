@@ -1614,7 +1614,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Gửi ít hơn, và đặt nó ở nơi model nhìn",
         "text": [
-          "Cách sửa là retrieval, không phải cửa sổ lớn hơn: tìm 8 trang liên quan nhất (khoảng 6,000 token), đặt chúng gần đầu, và câu hỏi ở cuối.",
+          "Cách sửa là retrieval, không phải cửa sổ lớn hơn: tìm 8 trang liên quan nhất (khoảng 4,000 token), đặt chúng gần đầu, và câu hỏi ở cuối.",
           "Giờ model trả lời \"90 ngày, §14.2\" trong chưa đầy 2 giây, với chi phí chỉ bằng một phần nhỏ. Hãy nói với khách hàng: cửa sổ lớn là trần, không phải chiến lược."
         ],
         "takeaway": "Context ngắn và liên quan thắng một cửa sổ nhồi đầy.",
@@ -1627,7 +1627,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Prompt",
-            "value": "6k token"
+            "value": "4k token"
           },
           {
             "label": "Độ trễ",
@@ -1635,7 +1635,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Chi phí / câu hỏi",
-            "value": "≈ ít hơn 25×"
+            "value": "≈ ít hơn 35×"
           }
         ],
         "flows": [
@@ -1650,20 +1650,20 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Một tài liệu 120k token vừa với cửa sổ 200k, nhưng model bỏ sót một dữ kiện quan trọng ở trang 60. Nguyên nhân khả dĩ là gì?",
         "options": [
-          "Tài liệu quá ngắn",
-          "Lạc mất ở phần giữa: dữ kiện giữa context được chú ý ít hơn",
-          "Temperature bằng 0",
-          "Model embedding khác với LLM"
+          "Cửa sổ tính cả câu trả lời, nên trang 60 bị cắt",
+          "Lost in the middle: dữ kiện ở giữa ngữ cảnh nhận ít sự chú ý hơn",
+          "Với temperature 0, model bỏ qua các đoạn ít khả năng hơn",
+          "Model embedding đọc một văn bản khác với LLM"
         ],
         "why": "Model context dài dùng phần đầu và phần cuối prompt đáng tin hơn phần giữa. Hãy truy xuất và sắp xếp lại phần liên quan."
       },
       {
         "q": "Vì sao prompt dài hơn tốn nhiều thời gian hơn, chứ không chỉ tốn nhiều tiền hơn?",
         "options": [
-          "Self-attention so sánh các token theo từng cặp, nên khối lượng việc tăng nhanh theo độ dài",
-          "Model đọc prompt mỗi giây một từ",
-          "Prompt dài luôn tạo ra câu trả lời dài",
-          "Tokenizer chạy chậm"
+          "Self-attention so sánh từng cặp token, nên khối lượng việc tăng nhanh theo độ dài",
+          "Model đọc prompt từng token một, giống như khi viết đầu ra",
+          "Prompt dài luôn khiến model viết câu trả lời dài",
+          "Tokenizer phải tách từng từ trước khi model bắt đầu"
         ],
         "why": "Mọi token đều chú ý đến mọi token khác, nên khối lượng xử lý prompt tăng xấp xỉ theo bình phương độ dài."
       }

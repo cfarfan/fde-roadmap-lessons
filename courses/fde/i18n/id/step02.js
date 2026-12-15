@@ -1614,7 +1614,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kirim lebih sedikit, dan taruh di tempat yang dilihat model",
         "text": [
-          "Solusinya adalah retrieval, bukan window yang lebih besar: temukan 8 halaman paling relevan (sekitar 6,000 token), taruh di dekat awal, dan pertanyaannya di akhir.",
+          "Solusinya adalah retrieval, bukan window yang lebih besar: temukan 8 halaman paling relevan (sekitar 4,000 token), taruh di dekat awal, dan pertanyaannya di akhir.",
           "Model kini menjawab \"90 hari, §14.2\" dalam waktu kurang dari 2 detik, dengan biaya yang jauh lebih kecil. Sampaikan kepada pelanggan: window yang besar adalah batas atas, bukan strategi."
         ],
         "takeaway": "Konteks yang pendek dan relevan mengalahkan window yang dijejali.",
@@ -1627,7 +1627,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Prompt",
-            "value": "6k token"
+            "value": "4k token"
           },
           {
             "label": "Latensi",
@@ -1635,7 +1635,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Biaya / pertanyaan",
-            "value": "≈ 25× lebih murah"
+            "value": "≈ 35× lebih murah"
           }
         ],
         "flows": [
@@ -1650,20 +1650,20 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Dokumen 120k token muat di window 200k, tapi model melewatkan fakta kunci di halaman 60. Apa penyebab yang paling mungkin?",
         "options": [
-          "Dokumennya terlalu pendek",
-          "Lost in the middle: fakta di tengah konteks kurang mendapat perhatian",
-          "Temperature-nya 0",
-          "Model embedding berbeda dengan LLM-nya"
+          "Window juga menghitung jawaban, jadi halaman 60 terpotong",
+          "Lost in the middle: fakta di tengah konteks mendapat lebih sedikit perhatian",
+          "Dengan temperature 0 model melewatkan bagian yang kurang mungkin",
+          "Model embedding membaca teks yang berbeda dari LLM"
         ],
         "why": "Model konteks panjang memakai awal dan akhir prompt lebih andal daripada bagian tengah. Lakukan retrieval dan susun ulang bagian yang relevan."
       },
       {
         "q": "Mengapa prompt yang lebih panjang memakan lebih banyak waktu, bukan hanya lebih banyak biaya?",
         "options": [
-          "Self-attention membandingkan token berpasangan, jadi kerjanya tumbuh cepat seiring panjang",
-          "Model membaca prompt satu kata per detik",
-          "Prompt yang lebih panjang selalu menghasilkan jawaban yang lebih panjang",
-          "Tokenizer-nya lambat"
+          "Self-attention membandingkan setiap pasangan token, jadi kerjanya tumbuh cepat seiring panjang",
+          "Model membaca prompt satu token demi satu, seperti output-nya",
+          "Prompt panjang selalu membuat model menulis jawaban panjang",
+          "Tokenizer harus memecah setiap kata sebelum model mulai"
         ],
         "why": "Setiap token memperhatikan semua token lain, sehingga kerja pemrosesan prompt tumbuh kira-kira sebesar kuadrat panjangnya."
       }

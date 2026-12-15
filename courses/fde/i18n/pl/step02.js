@@ -1614,7 +1614,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Wysyłaj mniej i kładź to tam, gdzie model patrzy",
         "text": [
-          "Rozwiązaniem jest retrieval, nie większe okno: znajdź 8 najtrafniejszych stron (około 6000 tokenów), umieść je blisko początku, a pytanie na końcu.",
+          "Rozwiązaniem jest retrieval, nie większe okno: znajdź 8 najtrafniejszych stron (około 4000 tokenów), umieść je blisko początku, a pytanie na końcu.",
           "Model odpowiada teraz „90 dni, §14.2” w mniej niż 2 sekundy, za ułamek kosztu. Powiedz klientowi: duże okno to sufit, nie strategia."
         ],
         "takeaway": "Krótki, trafny kontekst wygrywa z zapchanym oknem.",
@@ -1627,7 +1627,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Prompt",
-            "value": "6k tokenów"
+            "value": "4k tokenów"
           },
           {
             "label": "Opóźnienie",
@@ -1635,7 +1635,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Koszt / pytanie",
-            "value": "≈ 25× mniej"
+            "value": "≈ 35× mniej"
           }
         ],
         "flows": [
@@ -1650,20 +1650,20 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Dokument na 120k tokenów mieści się w oknie 200k, a jednak model pomija kluczowy fakt ze strony 60. Jaka jest prawdopodobna przyczyna?",
         "options": [
-          "Dokument był za krótki",
-          "Lost in the middle: fakty ze środka kontekstu dostają mniej uwagi",
-          "Temperature wynosiła 0",
-          "Model embeddingów różni się od LLM"
+          "Okno liczy też odpowiedź, więc strona 60 została ucięta",
+          "Lost in the middle: fakty w środku kontekstu dostają mniej uwagi",
+          "Przy temperature 0 model pomija mniej prawdopodobne fragmenty",
+          "Model embeddingów czyta inny tekst niż LLM"
         ],
         "why": "Modele z długim kontekstem pewniej korzystają z początku i końca promptu niż ze środka. Zamiast tego pobierz i przestaw istotny fragment."
       },
       {
         "q": "Dlaczego dłuższe prompty kosztują więcej czasu, a nie tylko pieniędzy?",
         "options": [
-          "Self-attention porównuje tokeny parami, więc praca szybko rośnie z długością",
-          "Model czyta prompt z prędkością jednego słowa na sekundę",
-          "Dłuższe prompty zawsze dają dłuższe odpowiedzi",
-          "Tokenizer jest wolny"
+          "Self-attention porównuje każdą parę tokenów, więc praca szybko rośnie z długością",
+          "Model czyta prompt token po tokenie, tak jak pisze odpowiedź",
+          "Długie prompty zawsze sprawiają, że model pisze długie odpowiedzi",
+          "Tokenizer musi podzielić każde słowo, zanim model zacznie"
         ],
         "why": "Każdy token zwraca uwagę na każdy inny, więc praca przy przetwarzaniu promptu rośnie mniej więcej z kwadratem jego długości."
       }

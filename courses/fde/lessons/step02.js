@@ -917,27 +917,27 @@ window.LESSONS.push({
     {
       title: 'Send less, and put it where the model looks',
       text: [
-        'The fix is retrieval, not a bigger window: find the 8 most relevant pages (about 6,000 tokens), put them near the top, and the question at the end.',
+        'The fix is retrieval, not a bigger window: find the 8 most relevant pages (about 4,000 tokens), put them near the top, and the question at the end.',
         'The model now answers "90 days, §14.2" in under 2 seconds, at a fraction of the cost. Tell the customer: a big window is a ceiling, not a strategy.',
       ],
       focus: ['start', 'end', 'emb', 'attn', 'ans', 's-e', 'e-e', 'e-a', 'a-ans'],
       flows: [{ edge: 's-e', label: '8 pages', tone: 'good' }, { edge: 'e-e', label: 'Q', delay: 0.3 }, { edge: 'e-a', delay: 0.5 }, { edge: 'a-ans', label: '90', tone: 'good', delay: 1 }],
       subs: { start: 'retrieved: §14.2 + 7 related pages', mid: 'not sent', ans: '"90 days, §14.2" ✓', end: 'the question, placed last' },
       states: { start: 'good', ans: 'good', end: 'good' },
-      metrics: [{ label: 'Prompt', value: '6k tokens', tone: 'good' }, { label: 'Latency', value: '1.8 s', tone: 'good' }, { label: 'Cost / question', value: '≈ 25× less', tone: 'good' }],
+      metrics: [{ label: 'Prompt', value: '4k tokens', tone: 'good' }, { label: 'Latency', value: '1.8 s', tone: 'good' }, { label: 'Cost / question', value: '≈ 35× less', tone: 'good' }],
       takeaway: 'Short, relevant context beats a stuffed window.',
     },
   ],
   quiz: [
     {
       q: 'A 120k-token document fits the 200k window, yet the model misses a key fact on page 60. What is the likely cause?',
-      options: ['The document was too short', 'Lost in the middle: facts mid-context get less attention', 'Temperature was 0', 'The embedding model is different from the LLM'],
+      options: ['The window counts the reply too, so page 60 was cut off', 'Lost in the middle: facts mid-context get less attention', 'Temperature 0 made the model skip less likely passages', 'The embedding model reads a different text than the LLM'],
       answer: 1,
       why: 'Long-context models use the start and end of the prompt more reliably than the middle. Retrieve and reorder the relevant part instead.',
     },
     {
       q: 'Why do longer prompts cost more time, not just more money?',
-      options: ['Self-attention compares tokens pairwise, so work grows quickly with length', 'The model reads the prompt one word per second', 'Longer prompts always produce longer answers', 'The tokenizer is slow'],
+      options: ['Self-attention compares every token pair, so work grows fast with length', 'The model reads the prompt one token at a time, like its output', 'Longer prompts always make the model write longer answers', 'The tokenizer has to split every word before the model starts'],
       answer: 0,
       why: 'Every token attends to every other, so the prompt-processing work grows roughly with the square of its length.',
     },

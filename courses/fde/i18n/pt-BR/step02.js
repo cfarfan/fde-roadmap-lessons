@@ -1614,7 +1614,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Envie menos, e coloque onde o modelo olha",
         "text": [
-          "A solução é recuperação, não uma janela maior: encontre as 8 páginas mais relevantes (cerca de 6.000 tokens), coloque-as perto do topo e a pergunta no final.",
+          "A solução é recuperação, não uma janela maior: encontre as 8 páginas mais relevantes (cerca de 4.000 tokens), coloque-as perto do topo e a pergunta no final.",
           "Agora o modelo responde \"90 dias, §14.2\" em menos de 2 segundos, por uma fração do custo. Diga ao cliente: uma janela grande é um teto, não uma estratégia."
         ],
         "takeaway": "Contexto curto e relevante vence uma janela entupida.",
@@ -1627,7 +1627,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Prompt",
-            "value": "6k tokens"
+            "value": "4k tokens"
           },
           {
             "label": "Latência",
@@ -1635,7 +1635,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Custo / pergunta",
-            "value": "≈ 25× menor"
+            "value": "≈ 35× menor"
           }
         ],
         "flows": [
@@ -1650,20 +1650,20 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Um documento de 120k tokens cabe na janela de 200k, mas o modelo deixa passar um fato importante na página 60. Qual é a causa provável?",
         "options": [
-          "O documento era curto demais",
-          "Perdido no meio: fatos no meio do contexto recebem menos atenção",
-          "A temperatura era 0",
-          "O modelo de embedding é diferente do LLM"
+          "A janela conta também a resposta, e a página 60 foi cortada",
+          "Lost in the middle: fatos no meio do contexto recebem menos atenção",
+          "Com temperatura 0 o modelo pula os trechos menos prováveis",
+          "O modelo de embeddings lê um texto diferente do LLM"
         ],
         "why": "Modelos de contexto longo usam o início e o fim do prompt de forma mais confiável que o meio. Recupere e reordene a parte relevante."
       },
       {
         "q": "Por que prompts mais longos custam mais tempo, e não só mais dinheiro?",
         "options": [
-          "A self-attention compara tokens aos pares, então o trabalho cresce rápido com o tamanho",
-          "O modelo lê o prompt a uma palavra por segundo",
-          "Prompts mais longos sempre produzem respostas mais longas",
-          "O tokenizer é lento"
+          "A self-attention compara cada par de tokens, então o trabalho cresce rápido com o tamanho",
+          "O modelo lê o prompt um token por vez, como faz com a saída",
+          "Prompts longos sempre fazem o modelo escrever respostas longas",
+          "O tokenizer precisa dividir cada palavra antes de o modelo começar"
         ],
         "why": "Cada token presta atenção a todos os outros, então o trabalho de processar o prompt cresce mais ou menos com o quadrado do tamanho."
       }

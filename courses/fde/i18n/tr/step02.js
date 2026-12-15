@@ -1614,7 +1614,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Daha az gönder ve modelin baktığı yere koy",
         "text": [
-          "Çözüm daha büyük bir pencere değil, retrieval: en alakalı 8 sayfayı bul (yaklaşık 6,000 token), en üste yakın koy ve soruyu sona koy.",
+          "Çözüm daha büyük bir pencere değil, retrieval: en alakalı 8 sayfayı bul (yaklaşık 4,000 token), en üste yakın koy ve soruyu sona koy.",
           "Model artık 2 saniyenin altında, maliyetin küçük bir kısmıyla \"90 gün, §14.2\" cevabını veriyor. Müşteriye söyle: büyük bir pencere bir tavan, strateji değil."
         ],
         "takeaway": "Kısa ve alakalı context, tıka basa dolu bir pencereyi yener.",
@@ -1627,7 +1627,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Prompt",
-            "value": "6k token"
+            "value": "4k token"
           },
           {
             "label": "Latency",
@@ -1635,7 +1635,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Maliyet / soru",
-            "value": "≈ 25× daha az"
+            "value": "≈ 35× daha az"
           }
         ],
         "flows": [
@@ -1650,20 +1650,20 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "120k token'lık bir doküman 200k'lık pencereye sığıyor, ama model 60. sayfadaki kilit bir bilgiyi kaçırıyor. Olası sebep ne?",
         "options": [
-          "Doküman çok kısaydı",
-          "Ortada kaybolmak: context ortasındaki bilgiler daha az attention alır",
-          "Temperature 0'dı",
-          "Embedding modeli LLM'den farklı"
+          "Pencere cevabı da sayar, bu yüzden 60. sayfa kesildi",
+          "Lost in the middle: bağlamın ortasındaki bilgiler daha az dikkat alır",
+          "Temperature 0 iken model daha az olası pasajları atlar",
+          "Embedding modeli LLM'den farklı bir metin okur"
         ],
         "why": "Uzun context modelleri prompt'un başını ve sonunu ortasından daha güvenilir kullanır. Bunun yerine ilgili kısmı getir ve yeniden sırala."
       },
       {
         "q": "Uzun prompt'lar neden sadece daha fazla para değil, daha fazla zaman da harcar?",
         "options": [
-          "Self-attention token'ları ikişer ikişer karşılaştırır, iş uzunlukla hızla büyür",
-          "Model prompt'u saniyede bir kelime okur",
-          "Uzun prompt'lar her zaman uzun cevaplar üretir",
-          "Tokenizer yavaştır"
+          "Self-attention her token çiftini karşılaştırır, bu yüzden iş uzunlukla hızla büyür",
+          "Model prompt'u çıktısı gibi token token okur",
+          "Uzun prompt'lar modele her zaman uzun cevaplar yazdırır",
+          "Tokenizer model başlamadan önce her kelimeyi bölmek zorunda"
         ],
         "why": "Her token diğer her token'a attention uygular; bu yüzden prompt işleme yükü kabaca uzunluğunun karesiyle büyür."
       }

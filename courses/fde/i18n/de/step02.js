@@ -1614,7 +1614,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Weniger senden und es dorthin legen, wo das Modell hinschaut",
         "text": [
-          "Die Lösung ist Retrieval, kein größeres Fenster: Finde die 8 relevantesten Seiten (etwa 6.000 Tokens), setz sie nach oben und die Frage ans Ende.",
+          "Die Lösung ist Retrieval, kein größeres Fenster: Finde die 8 relevantesten Seiten (etwa 4.000 Tokens), setz sie nach oben und die Frage ans Ende.",
           "Das Modell antwortet jetzt „90 Tage, §14.2“ in unter 2 Sekunden, zu einem Bruchteil der Kosten. Sag dem Kunden: Ein großes Fenster ist eine Obergrenze, keine Strategie."
         ],
         "takeaway": "Kurzer, relevanter Kontext schlägt ein vollgestopftes Fenster.",
@@ -1627,7 +1627,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Prompt",
-            "value": "6k Tokens"
+            "value": "4k Tokens"
           },
           {
             "label": "Latenz",
@@ -1635,7 +1635,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Kosten / Frage",
-            "value": "≈ 25× weniger"
+            "value": "≈ 35× weniger"
           }
         ],
         "flows": [
@@ -1650,20 +1650,20 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Ein Dokument mit 120k Tokens passt in das 200k-Fenster, trotzdem übersieht das Modell einen wichtigen Fakt auf Seite 60. Was ist die wahrscheinliche Ursache?",
         "options": [
-          "Das Dokument war zu kurz",
-          "Lost in the Middle: Fakten in der Mitte des Kontexts bekommen weniger Attention",
-          "Die Temperature war 0",
-          "Das Embedding-Modell unterscheidet sich vom LLM"
+          "Das Fenster zählt auch die Antwort, also wurde Seite 60 abgeschnitten",
+          "Lost in the middle: Fakten mitten im Kontext bekommen weniger Aufmerksamkeit",
+          "Bei Temperature 0 überspringt das Modell unwahrscheinliche Passagen",
+          "Das Embedding-Modell liest einen anderen Text als das LLM"
         ],
         "why": "Long-Context-Modelle nutzen Anfang und Ende des Prompts zuverlässiger als die Mitte. Hol stattdessen den relevanten Teil per Retrieval und ordne ihn neu an."
       },
       {
         "q": "Warum kosten längere Prompts mehr Zeit und nicht nur mehr Geld?",
         "options": [
-          "Self-Attention vergleicht Tokens paarweise, daher wächst die Arbeit schnell mit der Länge",
-          "Das Modell liest den Prompt mit einem Wort pro Sekunde",
-          "Längere Prompts erzeugen immer längere Antworten",
-          "Der Tokenizer ist langsam"
+          "Self-Attention vergleicht jedes Token-Paar, also wächst die Arbeit schnell mit der Länge",
+          "Das Modell liest den Prompt Token für Token, wie seine Ausgabe",
+          "Lange Prompts lassen das Modell immer längere Antworten schreiben",
+          "Der Tokenizer muss jedes Wort zerlegen, bevor das Modell startet"
         ],
         "why": "Jedes Token beachtet jedes andere, daher wächst die Arbeit zur Prompt-Verarbeitung ungefähr mit dem Quadrat seiner Länge."
       }
