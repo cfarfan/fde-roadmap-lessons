@@ -176,9 +176,9 @@ Object.assign(FR_I18N.lessons, {
         "q": "Decode neden genelde compute yerine memory bandwidth ile sınırlıdır?",
         "options": [
           "Her adım az matematik yapar ama tüm ağırlıkları ve KV cache'i bellekten okumak zorundadır",
-          "Decode CPU'da çalışır",
+          "Decode düşük hassasiyetli hesap kullanır ve GPU bunu prefill'den yavaş çalıştırır",
           "Prompt her adımda yeniden okunur",
-          "Token'lar diskte saklanır"
+          "KV cache CPU belleğinde durur ve her adımda GPU'ya kopyalanır"
         ],
         "why": "Adım başına bir token, okunan bayt başına çok az matematik demek; bu yüzden hızı bellek belirler."
       }
@@ -244,7 +244,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "İşlemdeki her token bellek tüketir",
         "text": [
           "Bu model için her token yaklaşık 128 KB key ve value tutar (32 katman × 8 KV head × 128 boyut × 2 × 2 bayt). 4,000 token'lık bir sohbet çalışırken 0.5 GB tutar.",
-          "Yani aynı anda kullanıcı sayısı kabaca boş bellek bölü işlemdeki token'dır. Uzun prompt'lar sığan kullanıcı sayısını doğrudan azaltır."
+          "Yani aynı anda kullanıcı sayısı kabaca boş bellek bölü <b>işlemdeki token</b>'dır. Uzun prompt'lar sığan kullanıcı sayısını doğrudan azaltır."
         ],
         "subs": {
           "kv": "token başına 128 KB"
@@ -262,7 +262,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Naif ayırma çoğunu boşa harcar",
         "text": [
-          "Basit bir sunucu her istek için önceden maksimum uzunlukta (8,192 token = 1 GB) bir blok ayırır. Bu 60 slot verir.",
+          "Basit bir sunucu her istek için önceden <b>maksimum uzunlukta</b> (8,192 token = 1 GB) bir blok ayırır. Bu 60 slot verir.",
           "Ama ortalama istek sadece 1,500 token kullanır, bu yüzden ayrılan belleğin yaklaşık %80'i boş dururken yeni kullanıcılar kuyrukta bekler."
         ],
         "subs": {
@@ -304,7 +304,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Static batching: herkes en yavaşı bekler",
         "text": [
-          "GPU'lar birçok isteği tek bir batch'te decode ettiğinde verimlidir. 32'lik static bir batch birlikte başlar ve birlikte biter.",
+          "GPU'lar birçok isteği tek bir batch'te decode ettiğinde verimlidir. 32'lik <b>static bir batch</b> birlikte başlar ve birlikte biter.",
           "Bir istek 900 token, çoğu 40 token yazıyorsa, biten slotlar uzun olan bitene kadar boşta durur ve yeni istekler katılamaz."
         ],
         "subs": {
@@ -352,10 +352,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Kullanıcılar kendi barındırılan bir modelde uzun kuyruklar bildiriyor, ama GPU compute sadece %30 kullanılıyor. En olası sınır ne?",
         "options": [
-          "Model çok küçük",
+          "80 GB'ın çoğunu kaplayan model ağırlıkları",
           "İstek başına maksimum uzunluk ayırarak boşa harcanan KV cache belleği",
-          "Ağ kartı",
-          "Tokenizer"
+          "Kullanıcılarla GPU sunucusu arasındaki ağ bant genişliği",
+          "Her istekten önce CPU'da çalışan tokenizer"
         ],
         "why": "Bellek istek başına maksimum uzunlukta ayrıldığında GPU, compute'u bitmeden çok önce kullanıcılar için yer bulamaz hale gelir."
       },
@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kaldıraç 1: quantization faturayı küçültür",
         "text": [
-          "<b>Quantization</b>'ı 0. adımda gördün: 16-bit ağırlıklar 4-bit olur, böylece 140 GB yaklaşık 35 GB'a iner ve modeli tek GPU taşır. Fatura yarıya düşer.",
+          "<b>Quantization</b>'ı 0. adımda gördün: 16-bit ağırlıklar 4-bit olur, böylece 140 GB yaklaşık 40 GB'a iner ve modeli tek GPU taşır. Fatura yarıya düşer.",
           "Decode da hızlanır (token başına 30 → 20 ms), çünkü her token daha az byte okur. Eval'leri yeniden çalıştır: kalite biraz düşer."
         ],
         "subs": {
@@ -463,7 +463,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Ağırlıklar",
-            "value": "140 → ≈ 35 GB"
+            "value": "140 → ≈ 40 GB"
           },
           {
             "label": "Toplam",
@@ -589,7 +589,7 @@ Object.assign(FR_I18N.lessons, {
           "Prefix caching",
           "FlashAttention",
           "Speculative decoding",
-          "Daha uzun bir system prompt"
+          "GPU'da daha büyük batch'ler"
         ],
         "why": "Süre decode'da, geçiş başına bir token. Speculative decoding büyük modelin her geçişinde birkaç token alır, çıktı da aynı kalır."
       },
@@ -897,7 +897,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "En ucuz kaldıraç: daha az token gönder",
         "text": [
-          "Maliyetin üçte ikisi girdi. Tekrarlanan politika metnini kırpmak prompt'u 3,000'den 1,800 token'a indirir ve prompt caching sabit 1,200 token'lık prefix'i indirimli faturalar.",
+          "Maliyetin üçte ikisi girdi. <b>Tekrarlanan politika metnini kırpmak</b> prompt'u 3,000'den 1,800 token'a indirir ve prompt caching sabit 1,200 token'lık prefix'i indirimli faturalar.",
           "GPU'lardan bahsetmeden önce, eval set'te kalite değişmeden fatura kabaca %40 düşer."
         ],
         "labels": {
@@ -932,17 +932,17 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Quantization: ağırlık başına daha az bit",
         "text": [
-          "<b>Quantization</b> her ağırlığı 16 yerine 4 bit'te, küçük ağırlık grupları başına bir ölçek faktörüyle saklar. Model yaklaşık 38 GB'a küçülür ve KV cache'e yer kalacak şekilde tek bir GPU'ya sığar. Token başına daha az bayt okunduğu için decode da hızlanır.",
-          "Bedava değil: eval set'i yeniden çalıştır. Burada skor %86.0'dan %84.9'a düşüyor; müşteri bu iş yükü için bunu kabul ediyor."
+          "<b>Quantization</b> her ağırlığı 16 yerine 4 bit'te, küçük ağırlık grupları başına bir ölçek faktörüyle saklar. Model yaklaşık 40 GB'a küçülür, KV cache'e yer kalacak şekilde tek bir GPU'ya sığar ve decode hızlanır.",
+          "Eval set'i yeniden çalıştır: skor %86.0'dan %84.9'a düşüyor ve müşteri bunu kabul ediyor."
         ],
         "subs": {
-          "weights": "4-bit: ≈ 38 GB",
+          "weights": "4-bit: ≈ 40 GB",
           "evals": "%86.0 → %84.9"
         },
         "metrics": [
           {
             "label": "Boyut",
-            "value": "140 → 38 GB"
+            "value": "140 → 40 GB"
           },
           {
             "label": "Kalite",
@@ -957,7 +957,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Tam aylık maliyeti karşılaştır",
         "text": [
           "İki GPU (yedeklilik ve zirveler için her birinde bir model) saati yaklaşık $2.50'dan ayda kabaca $3,600 eder, artı onları çalıştıracak bir mühendisin zamanının bir kısmı.",
-          "Bu sabit hacimde kendi sunucunda barındırmak kazanır ve veriyi yerinde tutar. Ayda 50,000 istekte API yaklaşık $400 tutar ve GPU'lar çoğunlukla boşta durur. Kararı zevk değil, hacim ve veri kuralları verir."
+          "Bu sabit hacimde kendi sunucunda barındırmak kazanır ve veriyi yerinde tutar. Ayda 50,000 istekte API yaklaşık $400 tutar ve GPU'lar çoğunlukla boşta durur. Kararı zevk değil, <b>hacim ve veri kuralları</b> verir."
         ],
         "subs": {
           "vllm": "2 GPU, ≈ $3,600 / ay"
@@ -977,7 +977,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "İşe uygun engine'i seç",
         "text": [
           "Çok sayıda eşzamanlı kullanıcı için önceki dersteki throughput engine'lerinden birini, örneğin vLLM'i kullan.",
-          "İnternetin olmadığı bir müşteri toplantısında laptop demosu için Ollama, quantize edilmiş bir GGUF dosyasını llama.cpp üzerinden bir CPU'da ya da küçük bir GPU'da çalıştırır. Tek bir kişi için harika, 2 milyon istek için değil."
+          "İnternetin olmadığı bir müşteri toplantısında laptop demosu için <b>Ollama</b>, quantize edilmiş bir GGUF dosyasını llama.cpp üzerinden bir CPU'da ya da küçük bir GPU'da çalıştırır. Tek bir kişi için harika, 2 milyon istek için değil."
         ],
         "takeaway": "Önce token'ları kırp; hacim ya da veri kuralları gerektirdiğinde kendin barındır; kaliteyi her zaman yeniden kontrol et.",
         "flows": [
@@ -1000,10 +1000,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Bir modeli 16-bit'ten 4-bit'e quantize ediyorsun. Yayına almadan önce ne yapmalısın?",
         "options": [
-          "Hiçbir şey, kalite aynı",
+          "Hiçbir şey, çünkü 4-bit kaliteyi gürültü sınırında tutar",
           "Eval set'i yeniden çalıştır ve kalite düşüşünün kabul edilebilir olduğunu doğrula",
-          "Sıfırdan yeniden eğit",
-          "Context window'u ikiye katla"
+          "Kaybedilen kaliteyi geri kazanmak için 4-bit'te fine-tune et",
+          "Tek GPU'ya sığdığını kontrol et, çünkü tek risk boyut"
         ],
         "why": "Quantization genelde biraz kaliteye mal olur, bazen belirli görevlerde daha fazlasına. Kabul edilebilir olup olmadığını sadece eval set'in söyler."
       }

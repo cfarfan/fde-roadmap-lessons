@@ -103,7 +103,7 @@ window.LESSONS.push({
     },
     {
       q: 'Why is decode usually limited by memory bandwidth rather than compute?',
-      options: ['Each step does little math but must read all weights and the KV cache from memory', 'Decode runs on the CPU', 'The prompt is re-read on every step', 'Tokens are stored on disk'],
+      options: ['Each step does little math but must read all weights and the KV cache from memory', 'Decode uses low-precision math, which GPUs run more slowly than prefill', 'The prompt is re-read on every step', 'The KV cache lives in CPU memory and is copied to the GPU each step'],
       answer: 0,
       why: 'One token per step means tiny amounts of math per byte read, so memory speed sets the pace.',
     },
@@ -153,7 +153,7 @@ window.LESSONS.push({
       title: 'Every token in flight costs memory',
       text: [
         'For this model each token keeps about 128 KB of keys and values (32 layers × 8 KV heads × 128 dims × 2 × 2 bytes). A 4,000-token conversation holds 0.5 GB while it runs.',
-        'So the number of users at once is roughly free memory divided by tokens in flight. Long prompts directly reduce how many users fit.',
+        'So the number of users at once is roughly free memory divided by <b>tokens in flight</b>. Long prompts directly reduce how many users fit.',
       ],
       focus: ['kv', 'batch', 'b-kv'],
       flows: [{ edge: 'b-kv', label: 'K,V', tone: 'info', count: 3 }],
@@ -163,7 +163,7 @@ window.LESSONS.push({
     {
       title: 'Naive allocation wastes most of it',
       text: [
-        'A simple server reserves a block for the maximum length (8,192 tokens = 1 GB) for every request up front. That gives 60 slots.',
+        'A simple server reserves a block for the <b>maximum length</b> (8,192 tokens = 1 GB) for every request up front. That gives 60 slots.',
         'But the average request uses only 1,500 tokens, so about 80% of the reserved memory sits empty while new users wait in the queue.',
       ],
       focus: ['kv', 'queue'],
@@ -185,7 +185,7 @@ window.LESSONS.push({
     {
       title: 'Static batching: everyone waits for the slowest',
       text: [
-        'GPUs are efficient when they decode many requests in one batch. A static batch of 32 starts together and finishes together.',
+        'GPUs are efficient when they decode many requests in one batch. A <b>static batch</b> of 32 starts together and finishes together.',
         'If one request writes 900 tokens and most write 40, the finished slots sit idle until the long one ends, and new requests cannot join.',
       ],
       focus: ['sched', 'batch', 'out', 's-b', 'b-o'],
@@ -211,7 +211,7 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'Users report long queues on a self-hosted model, but GPU compute is only 30% used. What is the most likely limit?',
-      options: ['The model is too small', 'KV cache memory, wasted by reserving the maximum length per request', 'The network card', 'The tokenizer'],
+      options: ['The model weights, which take up most of the 80 GB', 'KV cache memory, wasted by reserving the maximum length per request', 'Network bandwidth between the users and the GPU server', 'The tokenizer, which runs on the CPU before every request'],
       answer: 1,
       why: 'When memory is reserved per request at maximum length, the GPU runs out of room for users long before it runs out of compute.',
     },
@@ -270,14 +270,14 @@ window.LESSONS.push({
     {
       title: 'Lever 1: quantization shrinks the bill',
       text: [
-        'You met <b>quantization</b> in step 0: 16-bit weights become 4-bit, so 140 GB shrinks to about 35 GB and one GPU holds the model. The bill halves.',
+        'You met <b>quantization</b> in step 0: 16-bit weights become 4-bit, so 140 GB shrinks to about 40 GB and one GPU holds the model. The bill halves.',
         'Decode speeds up too (30 → 20 ms per token), since each token reads fewer bytes. Rerun the evals: quality dips a little.',
       ],
       focus: ['quant', 'model', 'cost', 'lat', 'q-m', 'm-c'],
       flows: [{ edge: 'q-m', label: '4-bit', tone: 'info' }, { edge: 'm-c', label: '$', tone: 'good', delay: 0.8 }],
       states: { cost: 'good', quant: 'pulse' },
       subs: { model: '4-bit on 1 GPU', cost: '1 GPU ≈ $1,800/mo', lat: 'TTFT 1.5 s, total 7.5 s' },
-      metrics: [{ label: 'Weights', value: '140 → ≈ 35 GB', tone: 'good' }, { label: 'Total', value: '7.5 s', tone: 'warn' }, { label: 'Cost', value: '$1,800/mo', tone: 'good' }],
+      metrics: [{ label: 'Weights', value: '140 → ≈ 40 GB', tone: 'good' }, { label: 'Total', value: '7.5 s', tone: 'warn' }, { label: 'Cost', value: '$1,800/mo', tone: 'good' }],
     },
     {
       title: 'Lever 2: a small model guesses, the big one checks',
@@ -337,7 +337,7 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'A law firm\'s self-hosted model shows the first word in 0.3 s, but 600-token contract summaries take 15 s to finish. The GPU budget is fine. Which lever first?',
-      options: ['Prefix caching', 'FlashAttention', 'Speculative decoding', 'A longer system prompt'],
+      options: ['Prefix caching', 'FlashAttention', 'Speculative decoding', 'Larger batches on the GPU'],
       answer: 2,
       why: 'The time is in decode, one token per pass. Speculative decoding gets several tokens per pass of the big model, with the same output.',
     },
@@ -488,7 +488,7 @@ window.LESSONS.push({
     { id: 'api', label: 'Hosted API', sub: '$3 in / $15 out per 1M tokens', kind: 'external', x: 450, y: 90, w: 220 },
     { id: 'vllm', label: 'vLLM server', sub: 'open 70B model, your GPUs', kind: 'infra', x: 450, y: 300, w: 200, appear: 2 },
     { id: 'weights', label: 'Model weights', sub: '70B × 16-bit = 140 GB', kind: 'data', x: 790, y: 300, w: 190, appear: 2 },
-    { id: 'evals', label: 'Eval set', sub: 'baseline 86.0%', kind: 'metric', x: 790, y: 470, w: 190, appear: 3 },
+    { id: 'evals', label: 'Eval set', sub: 'baseline 86.0%', kind: 'data', x: 790, y: 470, w: 190, appear: 3 },
     { id: 'laptop', label: 'Ollama on a laptop', sub: 'GGUF via llama.cpp', kind: 'infra', x: 450, y: 470, w: 200, appear: 5 },
   ],
   edges: [
@@ -513,7 +513,7 @@ window.LESSONS.push({
     {
       title: 'Cheapest lever: send fewer tokens',
       text: [
-        'Two-thirds of the cost is input. Trimming duplicated policy text cuts the prompt from 3,000 to 1,800 tokens, and prompt caching bills the fixed 1,200-token prefix at a discount.',
+        'Two-thirds of the cost is input. <b>Trimming duplicated policy text</b> cuts the prompt from 3,000 to 1,800 tokens, and prompt caching bills the fixed 1,200-token prefix at a discount.',
         'Before talking about GPUs, the bill drops by roughly 40% with no change in quality on the eval set.',
       ],
       focus: ['app', 'api', 'a-api'],
@@ -536,20 +536,20 @@ window.LESSONS.push({
     {
       title: 'Quantization: fewer bits per weight',
       text: [
-        '<b>Quantization</b> stores each weight in 4 bits instead of 16, with a scale factor per small group of weights. The model shrinks to about 38 GB and fits on one GPU with room for KV cache. Decode also gets faster, because fewer bytes are read per token.',
-        'It is not free: rerun the eval set. Here the score drops from 86.0% to 84.9%, which the customer accepts for this workload.',
+        '<b>Quantization</b> stores each weight in 4 bits instead of 16, with a scale factor per small group of weights. The model shrinks to about 40 GB, fits on one GPU with room for KV cache, and decode gets faster.',
+        'Rerun the eval set: the score drops from 86.0% to 84.9%, which the customer accepts.',
       ],
       focus: ['weights', 'evals', 'w-e'],
       flows: [{ edge: 'w-e', label: 'run', tone: 'info' }],
       states: { weights: 'good', evals: 'good' },
-      subs: { weights: '4-bit: ≈ 38 GB', evals: '86.0% → 84.9%' },
-      metrics: [{ label: 'Size', value: '140 → 38 GB', tone: 'good' }, { label: 'Quality', value: '−1.1 pts', tone: 'warn' }],
+      subs: { weights: '4-bit: ≈ 40 GB', evals: '86.0% → 84.9%' },
+      metrics: [{ label: 'Size', value: '140 → 40 GB', tone: 'good' }, { label: 'Quality', value: '−1.1 pts', tone: 'warn' }],
     },
     {
       title: 'Compare the full monthly cost',
       text: [
         'Two GPUs (one model each, for redundancy and peaks) at about $2.50 an hour is roughly $3,600 a month, plus a share of an engineer to run them.',
-        'At this steady volume, self-hosting wins and keeps data on site. At 50,000 requests a month, the API would cost about $400 and the GPUs would mostly sit idle. Volume and data rules decide, not taste.',
+        'At this steady volume, self-hosting wins and keeps data on site. At 50,000 requests a month, the API would cost about $400 and the GPUs would mostly sit idle. <b>Volume and data rules decide</b>, not taste.',
       ],
       focus: ['api', 'vllm', 'app'],
       states: { vllm: 'good', api: 'warn' },
@@ -560,7 +560,7 @@ window.LESSONS.push({
       title: 'Pick the engine for the job',
       text: [
         'For many concurrent users, use one of the throughput engines from the previous lesson, such as vLLM.',
-        'For a laptop demo in a customer meeting with no internet, Ollama runs a quantized GGUF file through llama.cpp on a CPU or small GPU. Great for one person, not for 2 million requests.',
+        'For a laptop demo in a customer meeting with no internet, <b>Ollama</b> runs a quantized GGUF file through llama.cpp on a CPU or small GPU. Great for one person, not for 2 million requests.',
       ],
       focus: ['laptop', 'vllm', 'app', 'a-l', 'a-v'],
       flows: [{ edge: 'a-v', label: 'prod', tone: 'good', count: 2 }, { edge: 'a-l', label: 'demo', tone: 'info', delay: 0.6 }],
@@ -577,7 +577,7 @@ window.LESSONS.push({
     },
     {
       q: 'You quantize a model from 16-bit to 4-bit. What must you do before shipping it?',
-      options: ['Nothing, quality is identical', 'Rerun the eval set and confirm the quality drop is acceptable', 'Retrain it from scratch', 'Double the context window'],
+      options: ['Nothing, since 4-bit keeps quality within noise', 'Rerun the eval set and confirm the quality drop is acceptable', 'Fine-tune it at 4-bit to win back the lost quality', 'Check it fits on one GPU, since size is the only risk'],
       answer: 1,
       why: 'Quantization usually costs a little quality, sometimes more on specific tasks. Only your eval set tells you whether it is acceptable.',
     },

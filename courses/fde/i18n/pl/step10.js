@@ -176,9 +176,9 @@ Object.assign(FR_I18N.lessons, {
         "q": "Dlaczego decode zwykle ogranicza przepustowość pamięci, a nie moc obliczeniowa?",
         "options": [
           "Każdy krok wykonuje mało obliczeń, ale musi przeczytać z pamięci wszystkie wagi i KV cache",
-          "Decode działa na CPU",
+          "Decode używa obliczeń niskiej precyzji, które GPU wykonuje wolniej niż prefill",
           "Prompt jest czytany ponownie w każdym kroku",
-          "Tokeny są przechowywane na dysku"
+          "KV cache siedzi w pamięci CPU i jest kopiowany na GPU w każdym kroku"
         ],
         "why": "Jeden token na krok oznacza znikomą ilość obliczeń na każdy przeczytany bajt, więc tempo wyznacza szybkość pamięci."
       }
@@ -244,7 +244,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Każdy token w obiegu kosztuje pamięć",
         "text": [
           "W tym modelu każdy token trzyma około 128 KB kluczy i wartości (32 warstwy × 8 głów KV × 128 wymiarów × 2 × 2 bajty). Rozmowa na 4000 tokenów zajmuje 0,5 GB, dopóki trwa.",
-          "Liczba jednoczesnych użytkowników to więc mniej więcej wolna pamięć podzielona przez tokeny w obiegu. Długie prompty bezpośrednio zmniejszają liczbę użytkowników, którzy się zmieszczą."
+          "Liczba jednoczesnych użytkowników to więc mniej więcej wolna pamięć podzielona przez <b>tokeny w obiegu</b>. Długie prompty bezpośrednio zmniejszają liczbę użytkowników, którzy się zmieszczą."
         ],
         "subs": {
           "kv": "128 KB na token"
@@ -262,7 +262,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Naiwna alokacja marnuje większość",
         "text": [
-          "Prosty serwer z góry rezerwuje dla każdego zapytania blok na maksymalną długość (8192 tokeny = 1 GB). To daje 60 slotów.",
+          "Prosty serwer z góry rezerwuje dla każdego zapytania blok na <b>maksymalną długość</b> (8192 tokeny = 1 GB). To daje 60 slotów.",
           "Ale przeciętne zapytanie używa tylko 1500 tokenów, więc około 80% zarezerwowanej pamięci stoi puste, podczas gdy nowi użytkownicy czekają w kolejce."
         ],
         "subs": {
@@ -304,7 +304,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Static batching: wszyscy czekają na najwolniejszego",
         "text": [
-          "GPU są wydajne, gdy dekodują wiele zapytań w jednym batchu. Statyczny batch 32 zapytań startuje razem i kończy razem.",
+          "GPU są wydajne, gdy dekodują wiele zapytań w jednym batchu. <b>Statyczny batch</b> 32 zapytań startuje razem i kończy razem.",
           "Jeśli jedno zapytanie pisze 900 tokenów, a większość 40, zakończone sloty stoją bezczynnie, aż skończy się to długie, a nowe zapytania nie mogą dołączyć."
         ],
         "subs": {
@@ -352,10 +352,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Użytkownicy zgłaszają długie kolejki do samodzielnie hostowanego modelu, ale moc obliczeniowa GPU jest wykorzystana tylko w 30%. Jaki jest najbardziej prawdopodobny limit?",
         "options": [
-          "Model jest za mały",
+          "Wagi modelu, które zajmują większość z 80 GB",
           "Pamięć KV cache, marnowana przez rezerwowanie maksymalnej długości na zapytanie",
-          "Karta sieciowa",
-          "Tokenizer"
+          "Przepustowość sieci między użytkownikami a serwerem GPU",
+          "Tokenizer, który działa na CPU przed każdym zapytaniem"
         ],
         "why": "Gdy pamięć jest rezerwowana na zapytanie na maksymalną długość, GPU kończy się miejsce na użytkowników na długo przed tym, jak skończy się moc obliczeniowa."
       },
@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Dźwignia 1: kwantyzacja zmniejsza rachunek",
         "text": [
-          "<b>Kwantyzację</b> poznałeś w kroku 0: wagi 16-bitowe stają się 4-bitowe, więc 140 GB kurczy się do około 35 GB i model mieści się na jednym GPU. Rachunek spada o połowę.",
+          "<b>Kwantyzację</b> poznałeś w kroku 0: wagi 16-bitowe stają się 4-bitowe, więc 140 GB kurczy się do około 40 GB i model mieści się na jednym GPU. Rachunek spada o połowę.",
           "Decode też przyspiesza (30 → 20 ms na token), bo każdy token czyta mniej bajtów. Puść ewaluacje ponownie: jakość nieco spada."
         ],
         "subs": {
@@ -463,7 +463,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Wagi",
-            "value": "140 → ≈ 35 GB"
+            "value": "140 → ≈ 40 GB"
           },
           {
             "label": "Razem",
@@ -589,7 +589,7 @@ Object.assign(FR_I18N.lessons, {
           "Prefix caching",
           "FlashAttention",
           "Speculative decoding",
-          "Dłuższy system prompt"
+          "Większe batche na GPU"
         ],
         "why": "Czas idzie na decode, jeden token na przejście. Speculative decoding daje kilka tokenów na przejście dużego modelu, z tym samym wynikiem."
       },
@@ -897,7 +897,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Najtańsza dźwignia: wysyłaj mniej tokenów",
         "text": [
-          "Dwie trzecie kosztu to wejście. Usunięcie zduplikowanego tekstu polis skraca prompt z 3000 do 1800 tokenów, a prompt caching rozlicza stały prefiks 1200 tokenów ze zniżką.",
+          "Dwie trzecie kosztu to wejście. <b>Usunięcie zduplikowanego tekstu polis</b> skraca prompt z 3000 do 1800 tokenów, a prompt caching rozlicza stały prefiks 1200 tokenów ze zniżką.",
           "Zanim w ogóle zaczniesz mówić o GPU, rachunek spada o około 40% bez zmiany jakości na zbiorze eval."
         ],
         "labels": {
@@ -932,17 +932,17 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kwantyzacja: mniej bitów na wagę",
         "text": [
-          "<b>Kwantyzacja</b> zapisuje każdą wagę na 4 bitach zamiast 16, ze współczynnikiem skali na małą grupę wag. Model kurczy się do około 38 GB i mieści na jednym GPU z miejscem na KV cache. Decode też przyspiesza, bo na token czyta się mniej bajtów.",
-          "Nie jest za darmo: uruchom ponownie zbiór eval. Tutaj wynik spada z 86,0% do 84,9%, co klient akceptuje dla tego obciążenia."
+          "<b>Kwantyzacja</b> zapisuje każdą wagę na 4 bitach zamiast 16, ze współczynnikiem skali na małą grupę wag. Model kurczy się do około 40 GB, mieści na jednym GPU z miejscem na KV cache, a decode przyspiesza.",
+          "Uruchom ponownie zbiór eval: wynik spada z 86,0% do 84,9%, a klient to akceptuje."
         ],
         "subs": {
-          "weights": "4-bit: ≈ 38 GB",
+          "weights": "4-bit: ≈ 40 GB",
           "evals": "86,0% → 84,9%"
         },
         "metrics": [
           {
             "label": "Rozmiar",
-            "value": "140 → 38 GB"
+            "value": "140 → 40 GB"
           },
           {
             "label": "Jakość",
@@ -957,7 +957,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Porównaj pełny koszt miesięczny",
         "text": [
           "Dwa GPU (po jednym modelu, dla redundancji i szczytów) za około 2,50 $ za godzinę to mniej więcej 3600 $ miesięcznie, plus część etatu inżyniera do ich utrzymania.",
-          "Przy tym stałym wolumenie własny hosting wygrywa i trzyma dane na miejscu. Przy 50 000 zapytań miesięcznie API kosztowałoby około 400 $, a GPU głównie stałyby bezczynnie. Decydują wolumen i zasady dotyczące danych, nie gust."
+          "Przy tym stałym wolumenie własny hosting wygrywa i trzyma dane na miejscu. Przy 50 000 zapytań miesięcznie API kosztowałoby około 400 $, a GPU głównie stałyby bezczynnie. <b>Decydują wolumen i zasady dotyczące danych</b>, nie gust."
         ],
         "subs": {
           "vllm": "2 GPU, ≈ 3600 $ / mies."
@@ -977,7 +977,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dobierz silnik do zadania",
         "text": [
           "Dla wielu jednoczesnych użytkowników użyj jednego z silników nastawionych na przepustowość z poprzedniej lekcji, np. vLLM.",
-          "Na demo z laptopa na spotkaniu u klienta bez internetu Ollama uruchamia skwantyzowany plik GGUF przez llama.cpp na CPU lub małym GPU. Świetne dla jednej osoby, nie dla 2 milionów zapytań."
+          "Na demo z laptopa na spotkaniu u klienta bez internetu <b>Ollama</b> uruchamia skwantyzowany plik GGUF przez llama.cpp na CPU lub małym GPU. Świetne dla jednej osoby, nie dla 2 milionów zapytań."
         ],
         "takeaway": "Najpierw przytnij tokeny; hostuj sam, gdy uzasadnia to wolumen lub zasady dotyczące danych; zawsze sprawdzaj ponownie jakość.",
         "flows": [
@@ -1000,10 +1000,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Kwantyzujesz model z 16 bitów do 4 bitów. Co musisz zrobić przed wdrożeniem?",
         "options": [
-          "Nic, jakość jest identyczna",
+          "Nic, bo 4 bity utrzymują jakość w granicach szumu",
           "Uruchomić ponownie zbiór eval i potwierdzić, że spadek jakości jest akceptowalny",
-          "Wytrenować go od zera",
-          "Podwoić okno kontekstu"
+          "Dostroić go w 4 bitach, żeby odzyskać utraconą jakość",
+          "Sprawdzić, czy mieści się na jednym GPU, bo rozmiar to jedyne ryzyko"
         ],
         "why": "Kwantyzacja zwykle kosztuje trochę jakości, czasem więcej przy konkretnych zadaniach. Tylko twój zbiór eval powie, czy to akceptowalne."
       }

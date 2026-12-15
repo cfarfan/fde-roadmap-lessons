@@ -176,9 +176,9 @@ Object.assign(FR_I18N.lessons, {
         "q": "Kenapa decode biasanya dibatasi oleh memory bandwidth, bukan compute?",
         "options": [
           "Setiap langkah hanya sedikit berhitung tetapi harus membaca semua bobot dan KV cache dari memori",
-          "Decode berjalan di CPU",
+          "Decode memakai hitungan presisi rendah, yang dijalankan GPU lebih lambat dari prefill",
           "Prompt dibaca ulang di setiap langkah",
-          "Token disimpan di disk"
+          "KV cache ada di memori CPU dan disalin ke GPU di setiap langkah"
         ],
         "why": "Satu token per langkah berarti sangat sedikit perhitungan per byte yang dibaca, sehingga kecepatan memori yang menentukan tempo."
       }
@@ -244,7 +244,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Setiap token yang sedang diproses memakan memori",
         "text": [
           "Untuk model ini setiap token menyimpan sekitar 128 KB key dan value (32 layer × 8 KV head × 128 dim × 2 × 2 byte). Percakapan 4,000 token memegang 0.5 GB selama berjalan.",
-          "Jadi jumlah user bersamaan kira-kira sama dengan memori kosong dibagi token yang sedang diproses. Prompt panjang langsung mengurangi jumlah user yang muat."
+          "Jadi jumlah user bersamaan kira-kira sama dengan memori kosong dibagi <b>token yang sedang diproses</b>. Prompt panjang langsung mengurangi jumlah user yang muat."
         ],
         "subs": {
           "kv": "128 KB per token"
@@ -262,7 +262,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Alokasi naif memboroskan sebagian besarnya",
         "text": [
-          "Server sederhana memesan satu blok untuk panjang maksimum (8,192 token = 1 GB) untuk setiap request sejak awal. Hasilnya 60 slot.",
+          "Server sederhana memesan satu blok untuk <b>panjang maksimum</b> (8,192 token = 1 GB) untuk setiap request sejak awal. Hasilnya 60 slot.",
           "Tapi rata-rata request hanya memakai 1,500 token, jadi sekitar 80% memori yang dipesan menganggur sementara user baru menunggu di antrean."
         ],
         "subs": {
@@ -304,7 +304,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Static batching: semua menunggu yang paling lambat",
         "text": [
-          "GPU efisien ketika men-decode banyak request dalam satu batch. Static batch berisi 32 request mulai bersamaan dan selesai bersamaan.",
+          "GPU efisien ketika men-decode banyak request dalam satu batch. <b>Static batch</b> berisi 32 request mulai bersamaan dan selesai bersamaan.",
           "Jika satu request menulis 900 token dan kebanyakan hanya 40, slot yang sudah selesai menganggur sampai yang panjang berakhir, dan request baru tidak bisa bergabung."
         ],
         "subs": {
@@ -352,10 +352,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "User melaporkan antrean panjang pada model self-hosted, tetapi compute GPU hanya terpakai 30%. Apa batas yang paling mungkin?",
         "options": [
-          "Model terlalu kecil",
+          "Bobot model, yang memakan sebagian besar 80 GB",
           "Memori KV cache, terbuang karena memesan panjang maksimum per request",
-          "Kartu jaringan",
-          "Tokenizer"
+          "Bandwidth jaringan antara user dan server GPU",
+          "Tokenizer, yang berjalan di CPU sebelum setiap request"
         ],
         "why": "Ketika memori dipesan per request dengan panjang maksimum, GPU kehabisan ruang untuk user jauh sebelum kehabisan compute."
       },
@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tuas 1: kuantisasi memangkas tagihan",
         "text": [
-          "Kamu sudah bertemu <b>kuantisasi</b> di langkah 0: bobot 16-bit menjadi 4-bit, jadi 140 GB menyusut ke sekitar 35 GB dan satu GPU cukup memuat modelnya. Tagihan turun separuh.",
+          "Kamu sudah bertemu <b>kuantisasi</b> di langkah 0: bobot 16-bit menjadi 4-bit, jadi 140 GB menyusut ke sekitar 40 GB dan satu GPU cukup memuat modelnya. Tagihan turun separuh.",
           "Decode juga lebih cepat (30 → 20 ms per token), karena setiap token membaca lebih sedikit byte. Jalankan ulang eval: kualitasnya turun sedikit."
         ],
         "subs": {
@@ -463,7 +463,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Bobot",
-            "value": "140 → ≈ 35 GB"
+            "value": "140 → ≈ 40 GB"
           },
           {
             "label": "Total",
@@ -589,7 +589,7 @@ Object.assign(FR_I18N.lessons, {
           "Prefix caching",
           "FlashAttention",
           "Speculative decoding",
-          "System prompt yang lebih panjang"
+          "Batch lebih besar di GPU"
         ],
         "why": "Waktunya habis di decode, satu token per pass. Speculative decoding mendapat beberapa token per pass model besar, dengan output yang sama."
       },
@@ -897,7 +897,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tuas termurah: kirim lebih sedikit token",
         "text": [
-          "Dua pertiga biayanya berasal dari input. Memangkas teks kebijakan yang duplikat memotong prompt dari 3,000 menjadi 1,800 token, dan prompt caching menagih prefix tetap 1,200 token dengan diskon.",
+          "Dua pertiga biayanya berasal dari input. <b>Memangkas teks kebijakan yang duplikat</b> memotong prompt dari 3,000 menjadi 1,800 token, dan prompt caching menagih prefix tetap 1,200 token dengan diskon.",
           "Sebelum membahas GPU, tagihannya turun sekitar 40% tanpa perubahan kualitas di eval set."
         ],
         "labels": {
@@ -932,17 +932,17 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kuantisasi: lebih sedikit bit per bobot",
         "text": [
-          "<b>Kuantisasi</b> menyimpan setiap bobot dalam 4 bit, bukan 16, dengan satu scale factor per kelompok kecil bobot. Model menyusut menjadi sekitar 38 GB dan muat di satu GPU dengan ruang sisa untuk KV cache. Decode juga jadi lebih cepat, karena byte yang dibaca per token lebih sedikit.",
-          "Ini tidak gratis: jalankan ulang eval set. Di sini skornya turun dari 86.0% menjadi 84.9%, yang diterima pelanggan untuk workload ini."
+          "<b>Kuantisasi</b> menyimpan setiap bobot dalam 4 bit, bukan 16, dengan satu scale factor per kelompok kecil bobot. Model menyusut menjadi sekitar 40 GB, muat di satu GPU dengan ruang sisa untuk KV cache, dan decode jadi lebih cepat.",
+          "Jalankan ulang eval set: skornya turun dari 86.0% menjadi 84.9%, dan pelanggan menerimanya."
         ],
         "subs": {
-          "weights": "4-bit: ≈ 38 GB",
+          "weights": "4-bit: ≈ 40 GB",
           "evals": "86.0% → 84.9%"
         },
         "metrics": [
           {
             "label": "Ukuran",
-            "value": "140 → 38 GB"
+            "value": "140 → 40 GB"
           },
           {
             "label": "Kualitas",
@@ -957,7 +957,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Bandingkan biaya bulanan secara penuh",
         "text": [
           "Dua GPU (masing-masing satu model, untuk redundansi dan beban puncak) sekitar $2.50 per jam berarti kira-kira $3,600 per bulan, ditambah sebagian waktu seorang engineer untuk mengoperasikannya.",
-          "Dengan volume stabil seperti ini, self-hosting menang dan data tetap di lokasi. Pada 50,000 request per bulan, API hanya sekitar $400 dan GPU-nya sebagian besar akan menganggur. Volume dan aturan data yang menentukan, bukan selera."
+          "Dengan volume stabil seperti ini, self-hosting menang dan data tetap di lokasi. Pada 50,000 request per bulan, API hanya sekitar $400 dan GPU-nya sebagian besar akan menganggur. <b>Volume dan aturan data yang menentukan</b>, bukan selera."
         ],
         "subs": {
           "vllm": "2 GPU, ≈ $3,600 / bulan"
@@ -977,7 +977,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Pilih engine sesuai tugasnya",
         "text": [
           "Untuk banyak user bersamaan, pakai salah satu engine throughput dari pelajaran sebelumnya, misalnya vLLM.",
-          "Untuk demo di laptop saat rapat dengan pelanggan tanpa internet, Ollama menjalankan file GGUF terkuantisasi lewat llama.cpp di CPU atau GPU kecil. Bagus untuk satu orang, bukan untuk 2 juta request."
+          "Untuk demo di laptop saat rapat dengan pelanggan tanpa internet, <b>Ollama</b> menjalankan file GGUF terkuantisasi lewat llama.cpp di CPU atau GPU kecil. Bagus untuk satu orang, bukan untuk 2 juta request."
         ],
         "takeaway": "Pangkas token dulu; self-host ketika volume atau aturan data membenarkannya; selalu cek ulang kualitas.",
         "flows": [
@@ -1000,10 +1000,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Kamu mengkuantisasi model dari 16-bit ke 4-bit. Apa yang harus kamu lakukan sebelum merilisnya?",
         "options": [
-          "Tidak ada, kualitasnya identik",
+          "Tidak ada, karena 4-bit menjaga kualitas dalam batas noise",
           "Jalankan ulang eval set dan pastikan penurunan kualitasnya bisa diterima",
-          "Latih ulang dari nol",
-          "Gandakan context window"
+          "Fine-tune di 4-bit untuk memulihkan kualitas yang hilang",
+          "Pastikan muat di satu GPU, karena ukuran satu-satunya risiko"
         ],
         "why": "Kuantisasi biasanya mengorbankan sedikit kualitas, kadang lebih banyak pada tugas tertentu. Hanya eval set-mu yang bisa memberi tahu apakah itu bisa diterima."
       }

@@ -176,9 +176,9 @@ Object.assign(FR_I18N.lessons, {
         "q": "Vì sao decode thường bị giới hạn bởi băng thông bộ nhớ hơn là tính toán?",
         "options": [
           "Mỗi bước làm ít phép tính nhưng phải đọc toàn bộ trọng số và KV cache từ bộ nhớ",
-          "Decode chạy trên CPU",
+          "Decode dùng phép tính độ chính xác thấp, mà GPU chạy chậm hơn prefill",
           "Prompt được đọc lại ở mỗi bước",
-          "Token được lưu trên đĩa"
+          "KV cache nằm trong bộ nhớ CPU và được chép sang GPU ở mỗi bước"
         ],
         "why": "Mỗi bước một token nghĩa là rất ít phép tính cho mỗi byte đọc vào, nên tốc độ bộ nhớ quyết định nhịp độ."
       }
@@ -244,7 +244,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Mỗi token đang xử lý đều tốn bộ nhớ",
         "text": [
           "Với model này, mỗi token giữ khoảng 128 KB key và value (32 lớp × 8 KV head × 128 chiều × 2 × 2 byte). Một cuộc hội thoại 4,000 token chiếm 0.5 GB khi đang chạy.",
-          "Vì vậy số người dùng cùng lúc xấp xỉ bằng bộ nhớ trống chia cho số token đang xử lý. Prompt dài trực tiếp làm giảm số người dùng vừa."
+          "Vì vậy số người dùng cùng lúc xấp xỉ bằng bộ nhớ trống chia cho <b>số token đang xử lý</b>. Prompt dài trực tiếp làm giảm số người dùng vừa."
         ],
         "subs": {
           "kv": "128 KB mỗi token"
@@ -262,7 +262,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cấp phát ngây thơ lãng phí phần lớn",
         "text": [
-          "Một server đơn giản đặt trước một khối cho độ dài tối đa (8,192 token = 1 GB) cho mọi request ngay từ đầu. Như vậy được 60 slot.",
+          "Một server đơn giản đặt trước một khối cho <b>độ dài tối đa</b> (8,192 token = 1 GB) cho mọi request ngay từ đầu. Như vậy được 60 slot.",
           "Nhưng request trung bình chỉ dùng 1,500 token, nên khoảng 80% bộ nhớ đã đặt trước nằm trống trong khi người dùng mới chờ trong hàng đợi."
         ],
         "subs": {
@@ -304,7 +304,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Static batching: mọi người chờ kẻ chậm nhất",
         "text": [
-          "GPU hiệu quả khi decode nhiều request trong một batch. Một static batch 32 request bắt đầu cùng nhau và kết thúc cùng nhau.",
+          "GPU hiệu quả khi decode nhiều request trong một batch. Một <b>static batch</b> 32 request bắt đầu cùng nhau và kết thúc cùng nhau.",
           "Nếu một request viết 900 token còn đa số viết 40, các slot đã xong ngồi không cho đến khi request dài kết thúc, và request mới không thể tham gia."
         ],
         "subs": {
@@ -352,10 +352,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Người dùng báo hàng đợi dài trên một model tự host, nhưng GPU chỉ dùng 30% năng lực tính toán. Giới hạn khả dĩ nhất là gì?",
         "options": [
-          "Model quá nhỏ",
+          "Trọng số model, chiếm phần lớn 80 GB",
           "Bộ nhớ KV cache, bị lãng phí do đặt trước độ dài tối đa cho mỗi request",
-          "Card mạng",
-          "Tokenizer"
+          "Băng thông mạng giữa người dùng và server GPU",
+          "Tokenizer, chạy trên CPU trước mỗi request"
         ],
         "why": "Khi bộ nhớ được đặt trước theo độ dài tối đa cho mỗi request, GPU hết chỗ cho người dùng từ lâu trước khi hết năng lực tính toán."
       },
@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Đòn bẩy 1: quantization thu nhỏ hóa đơn",
         "text": [
-          "Bạn đã gặp <b>quantization</b> ở bước 0: trọng số 16-bit thành 4-bit, nên 140 GB co lại còn khoảng 35 GB và một GPU chứa được model. Hóa đơn giảm một nửa.",
+          "Bạn đã gặp <b>quantization</b> ở bước 0: trọng số 16-bit thành 4-bit, nên 140 GB co lại còn khoảng 40 GB và một GPU chứa được model. Hóa đơn giảm một nửa.",
           "Decode cũng nhanh hơn (30 → 20 ms mỗi token), vì mỗi token đọc ít byte hơn. Chạy lại eval: chất lượng giảm nhẹ."
         ],
         "subs": {
@@ -463,7 +463,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Trọng số",
-            "value": "140 → ≈ 35 GB"
+            "value": "140 → ≈ 40 GB"
           },
           {
             "label": "Tổng",
@@ -589,7 +589,7 @@ Object.assign(FR_I18N.lessons, {
           "Prefix caching",
           "FlashAttention",
           "Speculative decoding",
-          "Một system prompt dài hơn"
+          "Batch lớn hơn trên GPU"
         ],
         "why": "Thời gian nằm ở decode, mỗi lượt một token. Speculative decoding lấy được nhiều token cho mỗi lượt của model lớn, với cùng output."
       },
@@ -897,7 +897,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Đòn bẩy rẻ nhất: gửi ít token hơn",
         "text": [
-          "Hai phần ba chi phí là đầu vào. Cắt bỏ phần văn bản chính sách trùng lặp giảm prompt từ 3,000 xuống 1,800 token, và prompt caching tính giá chiết khấu cho prefix cố định 1,200 token.",
+          "Hai phần ba chi phí là đầu vào. <b>Cắt bỏ phần văn bản chính sách trùng lặp</b> giảm prompt từ 3,000 xuống 1,800 token, và prompt caching tính giá chiết khấu cho prefix cố định 1,200 token.",
           "Trước cả khi bàn về GPU, hóa đơn đã giảm khoảng 40% mà chất lượng trên tập eval không đổi."
         ],
         "labels": {
@@ -932,17 +932,17 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Quantization: ít bit hơn mỗi trọng số",
         "text": [
-          "<b>Quantization</b> lưu mỗi trọng số bằng 4 bit thay vì 16, với một hệ số tỷ lệ cho mỗi nhóm trọng số nhỏ. Model co lại còn khoảng 38 GB và vừa trên một GPU, còn dư chỗ cho KV cache. Decode cũng nhanh hơn, vì mỗi token phải đọc ít byte hơn.",
-          "Nó không miễn phí: hãy chạy lại tập eval. Ở đây điểm giảm từ 86.0% xuống 84.9%, mức khách hàng chấp nhận cho khối việc này."
+          "<b>Quantization</b> lưu mỗi trọng số bằng 4 bit thay vì 16, với một hệ số tỷ lệ cho mỗi nhóm trọng số nhỏ. Model co lại còn khoảng 40 GB, vừa trên một GPU với chỗ dư cho KV cache, và decode nhanh hơn.",
+          "Hãy chạy lại tập eval: điểm giảm từ 86.0% xuống 84.9%, và khách hàng chấp nhận."
         ],
         "subs": {
-          "weights": "4-bit: ≈ 38 GB",
+          "weights": "4-bit: ≈ 40 GB",
           "evals": "86.0% → 84.9%"
         },
         "metrics": [
           {
             "label": "Kích thước",
-            "value": "140 → 38 GB"
+            "value": "140 → 40 GB"
           },
           {
             "label": "Chất lượng",
@@ -957,7 +957,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "So sánh tổng chi phí hằng tháng",
         "text": [
           "Hai GPU (mỗi cái một model, để dự phòng và chịu tải đỉnh) với giá khoảng $2.50 một giờ là khoảng $3,600 mỗi tháng, cộng thêm một phần thời gian của kỹ sư vận hành chúng.",
-          "Với khối lượng ổn định này, tự host thắng và giữ dữ liệu tại chỗ. Ở mức 50,000 request mỗi tháng, API chỉ tốn khoảng $400 và GPU phần lớn sẽ ngồi không. Khối lượng và quy định dữ liệu quyết định, không phải sở thích."
+          "Với khối lượng ổn định này, tự host thắng và giữ dữ liệu tại chỗ. Ở mức 50,000 request mỗi tháng, API chỉ tốn khoảng $400 và GPU phần lớn sẽ ngồi không. <b>Khối lượng và quy định dữ liệu quyết định</b>, không phải sở thích."
         ],
         "subs": {
           "vllm": "2 GPU, ≈ $3,600 / tháng"
@@ -977,7 +977,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chọn engine phù hợp với việc",
         "text": [
           "Với nhiều người dùng đồng thời, hãy dùng một trong các engine thông lượng cao ở bài trước, như vLLM.",
-          "Với một bản demo trên laptop trong buổi gặp khách hàng không có internet, Ollama chạy một file GGUF đã lượng tử hóa qua llama.cpp trên CPU hoặc GPU nhỏ. Tuyệt vời cho một người, không phải cho 2 triệu request."
+          "Với một bản demo trên laptop trong buổi gặp khách hàng không có internet, <b>Ollama</b> chạy một file GGUF đã lượng tử hóa qua llama.cpp trên CPU hoặc GPU nhỏ. Tuyệt vời cho một người, không phải cho 2 triệu request."
         ],
         "takeaway": "Cắt token trước; tự host khi khối lượng hoặc quy định dữ liệu biện minh cho nó; luôn kiểm tra lại chất lượng.",
         "flows": [
@@ -1000,10 +1000,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Bạn lượng tử hóa một model từ 16-bit xuống 4-bit. Bạn phải làm gì trước khi đưa nó lên?",
         "options": [
-          "Không gì cả, chất lượng y hệt",
+          "Không gì cả, vì 4-bit giữ chất lượng trong mức nhiễu",
           "Chạy lại tập eval và xác nhận mức giảm chất lượng là chấp nhận được",
-          "Huấn luyện lại từ đầu",
-          "Tăng gấp đôi context window"
+          "Fine-tune ở 4-bit để lấy lại chất lượng đã mất",
+          "Kiểm tra nó vừa một GPU, vì kích thước là rủi ro duy nhất"
         ],
         "why": "Quantization thường làm giảm chất lượng một chút, đôi khi nhiều hơn ở một số tác vụ cụ thể. Chỉ tập eval của bạn mới cho biết điều đó có chấp nhận được hay không."
       }

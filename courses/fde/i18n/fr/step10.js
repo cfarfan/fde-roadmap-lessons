@@ -176,9 +176,9 @@ Object.assign(FR_I18N.lessons, {
         "q": "Pourquoi le decode est-il généralement limité par la bande passante mémoire plutôt que par le calcul ?",
         "options": [
           "Chaque étape fait peu de calcul mais doit lire tous les poids et le KV cache en mémoire",
-          "Le decode tourne sur le CPU",
+          "Le decode utilise des calculs basse précision, que le GPU exécute plus lentement que le prefill",
           "Le prompt est relu à chaque étape",
-          "Les tokens sont stockés sur disque"
+          "Le KV cache vit en mémoire CPU et est copié vers le GPU à chaque étape"
         ],
         "why": "Un token par étape signifie très peu de calcul par octet lu, donc c'est la vitesse de la mémoire qui donne le rythme."
       }
@@ -244,7 +244,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chaque token en cours coûte de la mémoire",
         "text": [
           "Pour ce modèle, chaque token garde environ 128 Ko de clés et de valeurs (32 couches × 8 têtes KV × 128 dims × 2 × 2 octets). Une conversation de 4 000 tokens occupe 0,5 Go pendant qu'elle tourne.",
-          "Le nombre d'utilisateurs simultanés est donc à peu près la mémoire libre divisée par les tokens en cours. Les longs prompts réduisent directement le nombre d'utilisateurs possibles."
+          "Le nombre d'utilisateurs simultanés est donc à peu près la mémoire libre divisée par les <b>tokens en cours</b>. Les longs prompts réduisent directement le nombre d'utilisateurs possibles."
         ],
         "subs": {
           "kv": "128 Ko par token"
@@ -262,7 +262,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "L'allocation naïve en gaspille l'essentiel",
         "text": [
-          "Un serveur simple réserve d'emblée un bloc de la longueur maximale (8 192 tokens = 1 Go) pour chaque requête. Cela donne 60 emplacements.",
+          "Un serveur simple réserve d'emblée un bloc de la <b>longueur maximale</b> (8 192 tokens = 1 Go) pour chaque requête. Cela donne 60 emplacements.",
           "Mais la requête moyenne n'utilise que 1 500 tokens, donc environ 80% de la mémoire réservée reste vide pendant que de nouveaux utilisateurs attendent dans la file."
         ],
         "subs": {
@@ -304,7 +304,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Static batching : tout le monde attend le plus lent",
         "text": [
-          "Les GPU sont efficaces quand ils décodent de nombreuses requêtes dans un même batch. Un batch statique de 32 démarre ensemble et finit ensemble.",
+          "Les GPU sont efficaces quand ils décodent de nombreuses requêtes dans un même batch. Un <b>batch statique</b> de 32 démarre ensemble et finit ensemble.",
           "Si une requête écrit 900 tokens et la plupart 40, les emplacements terminés restent inactifs jusqu'à la fin de la longue, et les nouvelles requêtes ne peuvent pas entrer."
         ],
         "subs": {
@@ -352,10 +352,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Les utilisateurs signalent de longues files d'attente sur un modèle auto-hébergé, mais le calcul GPU n'est utilisé qu'à 30%. Quelle est la limite la plus probable ?",
         "options": [
-          "Le modèle est trop petit",
+          "Les poids du modèle, qui occupent l'essentiel des 80 Go",
           "La mémoire du KV cache, gaspillée en réservant la longueur maximale par requête",
-          "La carte réseau",
-          "Le tokenizer"
+          "La bande passante réseau entre les utilisateurs et le serveur GPU",
+          "Le tokenizer, qui tourne sur le CPU avant chaque requête"
         ],
         "why": "Quand la mémoire est réservée par requête à la longueur maximale, le GPU manque de place pour les utilisateurs bien avant de manquer de calcul."
       },
@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Levier 1 : la quantification réduit la facture",
         "text": [
-          "Vous avez vu la <b>quantification</b> à l'étape 0 : les poids 16 bits passent à 4 bits, 140 Go deviennent environ 35 Go et un seul GPU suffit pour le modèle. La facture est divisée par deux.",
+          "Vous avez vu la <b>quantification</b> à l'étape 0 : les poids 16 bits passent à 4 bits, 140 Go deviennent environ 40 Go et un seul GPU suffit pour le modèle. La facture est divisée par deux.",
           "Le décodage accélère aussi (30 → 20 ms par token), puisque chaque token lit moins d'octets. Relancez les evals : la qualité baisse un peu."
         ],
         "subs": {
@@ -463,7 +463,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Poids",
-            "value": "140 → ≈ 35 Go"
+            "value": "140 → ≈ 40 Go"
           },
           {
             "label": "Total",
@@ -589,7 +589,7 @@ Object.assign(FR_I18N.lessons, {
           "Prefix caching",
           "FlashAttention",
           "Speculative decoding",
-          "Un system prompt plus long"
+          "Des batchs plus gros sur le GPU"
         ],
         "why": "Le temps se passe au décodage, un token par passe. Le speculative decoding obtient plusieurs tokens par passe du gros modèle, avec la même sortie."
       },
@@ -897,7 +897,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Le levier le moins cher : envoyer moins de tokens",
         "text": [
-          "Les deux tiers du coût viennent de l'entrée. Supprimer le texte de police dupliqué fait passer le prompt de 3 000 à 1 800 tokens, et le prompt caching facture le préfixe fixe de 1 200 tokens au tarif réduit.",
+          "Les deux tiers du coût viennent de l'entrée. <b>Supprimer le texte de police dupliqué</b> fait passer le prompt de 3 000 à 1 800 tokens, et le prompt caching facture le préfixe fixe de 1 200 tokens au tarif réduit.",
           "Avant même de parler de GPU, la facture baisse d'environ 40% sans changement de qualité sur le jeu d'eval."
         ],
         "labels": {
@@ -932,17 +932,17 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Quantification : moins de bits par poids",
         "text": [
-          "La <b>quantification</b> stocke chaque poids sur 4 bits au lieu de 16, avec un facteur d'échelle par petit groupe de poids. Le modèle se réduit à environ 38 Go et tient sur un GPU avec de la place pour le KV cache. Le decode s'accélère aussi, car moins d'octets sont lus par token.",
-          "Ce n'est pas gratuit : relancez le jeu d'eval. Ici, le score passe de 86,0% à 84,9%, ce que le client accepte pour ce workload."
+          "La <b>quantification</b> stocke chaque poids sur 4 bits au lieu de 16, avec un facteur d'échelle par petit groupe de poids. Le modèle se réduit à environ 40 Go, tient sur un GPU avec de la place pour le KV cache, et le decode s'accélère.",
+          "Relancez le jeu d'eval : le score passe de 86,0% à 84,9%, et le client l'accepte."
         ],
         "subs": {
-          "weights": "4 bits : ≈ 38 Go",
+          "weights": "4 bits : ≈ 40 Go",
           "evals": "86,0% → 84,9%"
         },
         "metrics": [
           {
             "label": "Taille",
-            "value": "140 → 38 Go"
+            "value": "140 → 40 Go"
           },
           {
             "label": "Qualité",
@@ -957,7 +957,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Comparer le coût mensuel complet",
         "text": [
           "Deux GPU (un modèle chacun, pour la redondance et les pics) à environ 2,50 $ de l'heure, cela fait à peu près 3 600 $ par mois, plus une part d'ingénieur pour les exploiter.",
-          "À ce volume régulier, l'auto-hébergement gagne et garde les données sur site. À 50 000 requêtes par mois, l'API coûterait environ 400 $ et les GPU resteraient surtout inactifs. Ce sont le volume et les règles sur les données qui décident, pas les goûts."
+          "À ce volume régulier, l'auto-hébergement gagne et garde les données sur site. À 50 000 requêtes par mois, l'API coûterait environ 400 $ et les GPU resteraient surtout inactifs. <b>Ce sont le volume et les règles sur les données qui décident</b>, pas les goûts."
         ],
         "subs": {
           "vllm": "2 GPU, ≈ 3 600 $ / mois"
@@ -977,7 +977,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Choisir le moteur adapté",
         "text": [
           "Pour de nombreux utilisateurs simultanés, utilisez l'un des moteurs à haut débit de la leçon précédente, comme vLLM.",
-          "Pour une démo sur portable en réunion client sans internet, Ollama fait tourner un fichier GGUF quantifié via llama.cpp sur un CPU ou un petit GPU. Parfait pour une personne, pas pour 2 millions de requêtes."
+          "Pour une démo sur portable en réunion client sans internet, <b>Ollama</b> fait tourner un fichier GGUF quantifié via llama.cpp sur un CPU ou un petit GPU. Parfait pour une personne, pas pour 2 millions de requêtes."
         ],
         "takeaway": "Réduisez d'abord les tokens ; auto-hébergez quand le volume ou les règles sur les données le justifient ; revérifiez toujours la qualité.",
         "flows": [
@@ -1000,10 +1000,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Vous quantifiez un modèle de 16 bits à 4 bits. Que devez-vous faire avant de le livrer ?",
         "options": [
-          "Rien, la qualité est identique",
+          "Rien, car le 4 bits garde la qualité dans le bruit",
           "Relancer le jeu d'eval et confirmer que la baisse de qualité est acceptable",
-          "Le réentraîner depuis zéro",
-          "Doubler la fenêtre de contexte"
+          "Le fine-tuner en 4 bits pour regagner la qualité perdue",
+          "Vérifier qu'il tient sur un GPU, la taille étant le seul risque"
         ],
         "why": "La quantification coûte généralement un peu de qualité, parfois davantage sur des tâches précises. Seul votre jeu d'eval vous dit si c'est acceptable."
       }

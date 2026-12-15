@@ -176,9 +176,9 @@ Object.assign(FR_I18N.lessons, {
         "q": "Por que o decode costuma ser limitado pela largura de banda da memória e não pela computação?",
         "options": [
           "Cada passo faz pouca conta, mas precisa ler todos os pesos e o KV cache da memória",
-          "O decode roda na CPU",
+          "O decode usa contas de baixa precisão, que a GPU roda mais devagar que o prefill",
           "O prompt é relido a cada passo",
-          "Os tokens ficam guardados em disco"
+          "O KV cache fica na memória da CPU e é copiado para a GPU a cada passo"
         ],
         "why": "Um token por passo significa pouquíssima conta por byte lido, então a velocidade da memória dita o ritmo."
       }
@@ -244,7 +244,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Cada token em andamento custa memória",
         "text": [
           "Neste modelo, cada token guarda cerca de 128 KB de keys e values (32 camadas × 8 KV heads × 128 dims × 2 × 2 bytes). Uma conversa de 4.000 tokens ocupa 0,5 GB enquanto roda.",
-          "Então o número de usuários simultâneos é, grosso modo, a memória livre dividida pelos tokens em andamento. Prompts longos reduzem diretamente quantos usuários cabem."
+          "Então o número de usuários simultâneos é, grosso modo, a memória livre dividida pelos <b>tokens em andamento</b>. Prompts longos reduzem diretamente quantos usuários cabem."
         ],
         "subs": {
           "kv": "128 KB por token"
@@ -262,7 +262,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Alocação ingênua desperdiça quase tudo",
         "text": [
-          "Um servidor simples reserva de antemão um bloco do tamanho máximo (8.192 tokens = 1 GB) para cada requisição. Isso dá 60 vagas.",
+          "Um servidor simples reserva de antemão um bloco do <b>tamanho máximo</b> (8.192 tokens = 1 GB) para cada requisição. Isso dá 60 vagas.",
           "Mas a requisição média usa só 1.500 tokens, então cerca de 80% da memória reservada fica vazia enquanto novos usuários esperam na fila."
         ],
         "subs": {
@@ -304,7 +304,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Static batching: todos esperam o mais lento",
         "text": [
-          "GPUs são eficientes quando fazem o decode de muitas requisições em um batch. Um batch estático de 32 começa junto e termina junto.",
+          "GPUs são eficientes quando fazem o decode de muitas requisições em um batch. Um <b>batch estático</b> de 32 começa junto e termina junto.",
           "Se uma requisição escreve 900 tokens e a maioria escreve 40, as vagas que terminaram ficam ociosas até a longa acabar, e novas requisições não conseguem entrar."
         ],
         "subs": {
@@ -352,10 +352,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Usuários relatam filas longas em um modelo self-hosted, mas a computação da GPU está só 30% usada. Qual é o limite mais provável?",
         "options": [
-          "O modelo é pequeno demais",
+          "Os pesos do modelo, que ocupam quase todos os 80 GB",
           "A memória do KV cache, desperdiçada ao reservar o tamanho máximo por requisição",
-          "A placa de rede",
-          "O tokenizador"
+          "A banda de rede entre os usuários e o servidor de GPU",
+          "O tokenizador, que roda na CPU antes de cada requisição"
         ],
         "why": "Quando a memória é reservada por requisição no tamanho máximo, a GPU fica sem espaço para usuários muito antes de ficar sem computação."
       },
@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Alavanca 1: a quantização encolhe a conta",
         "text": [
-          "Você viu <b>quantização</b> na etapa 0: pesos de 16 bits viram 4 bits, então 140 GB caem para uns 35 GB e uma GPU comporta o modelo. A conta cai pela metade.",
+          "Você viu <b>quantização</b> na etapa 0: pesos de 16 bits viram 4 bits, então 140 GB caem para uns 40 GB e uma GPU comporta o modelo. A conta cai pela metade.",
           "O decode também acelera (30 → 20 ms por token), já que cada token lê menos bytes. Rode as evals de novo: a qualidade cai um pouco."
         ],
         "subs": {
@@ -463,7 +463,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Pesos",
-            "value": "140 → ≈ 35 GB"
+            "value": "140 → ≈ 40 GB"
           },
           {
             "label": "Total",
@@ -589,7 +589,7 @@ Object.assign(FR_I18N.lessons, {
           "Prefix caching",
           "FlashAttention",
           "Speculative decoding",
-          "Um system prompt mais longo"
+          "Batches maiores na GPU"
         ],
         "why": "O tempo está no decode, um token por passada. O speculative decoding obtém vários tokens por passada do modelo grande, com a mesma saída."
       },
@@ -897,7 +897,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Alavanca mais barata: enviar menos tokens",
         "text": [
-          "Dois terços do custo são entrada. Cortar texto de apólice duplicado reduz o prompt de 3.000 para 1.800 tokens, e o prompt caching cobra o prefixo fixo de 1.200 tokens com desconto.",
+          "Dois terços do custo são entrada. <b>Cortar texto de apólice duplicado</b> reduz o prompt de 3.000 para 1.800 tokens, e o prompt caching cobra o prefixo fixo de 1.200 tokens com desconto.",
           "Antes de falar de GPUs, a conta cai cerca de 40% sem nenhuma mudança de qualidade no eval set."
         ],
         "labels": {
@@ -932,17 +932,17 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Quantização: menos bits por peso",
         "text": [
-          "A <b>quantização</b> guarda cada peso em 4 bits em vez de 16, com um fator de escala para cada pequeno grupo de pesos. O modelo encolhe para cerca de 38 GB e cabe em uma GPU, com espaço para o KV cache. O decode também fica mais rápido, porque menos bytes são lidos por token.",
-          "Não sai de graça: rode o eval set de novo. Aqui a nota cai de 86,0% para 84,9%, o que o cliente aceita para essa carga de trabalho."
+          "A <b>quantização</b> guarda cada peso em 4 bits em vez de 16, com um fator de escala para cada pequeno grupo de pesos. O modelo encolhe para cerca de 40 GB, cabe em uma GPU com espaço para o KV cache, e o decode fica mais rápido.",
+          "Rode o eval set de novo: a nota cai de 86,0% para 84,9%, e o cliente aceita."
         ],
         "subs": {
-          "weights": "4 bits: ≈ 38 GB",
+          "weights": "4 bits: ≈ 40 GB",
           "evals": "86,0% → 84,9%"
         },
         "metrics": [
           {
             "label": "Tamanho",
-            "value": "140 → 38 GB"
+            "value": "140 → 40 GB"
           },
           {
             "label": "Qualidade",
@@ -957,7 +957,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Compare o custo mensal completo",
         "text": [
           "Duas GPUs (um modelo em cada, para redundância e picos) a cerca de US$ 2,50 por hora dão uns US$ 3.600 por mês, mais uma parte do tempo de um engenheiro para operá-las.",
-          "Com esse volume estável, o self-hosting ganha e mantém os dados no local. Com 50.000 requisições por mês, a API custaria uns US$ 400 e as GPUs ficariam quase sempre ociosas. Quem decide são o volume e as regras sobre dados, não o gosto."
+          "Com esse volume estável, o self-hosting ganha e mantém os dados no local. Com 50.000 requisições por mês, a API custaria uns US$ 400 e as GPUs ficariam quase sempre ociosas. <b>Quem decide são o volume e as regras sobre dados</b>, não o gosto."
         ],
         "subs": {
           "vllm": "2 GPUs, ≈ US$ 3.600 / mês"
@@ -977,7 +977,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Escolha o motor certo para o trabalho",
         "text": [
           "Para muitos usuários simultâneos, use um dos motores de throughput da lição anterior, como o vLLM.",
-          "Para uma demo no notebook em uma reunião com o cliente sem internet, o Ollama roda um arquivo GGUF quantizado via llama.cpp em CPU ou GPU pequena. Ótimo para uma pessoa, não para 2 milhões de requisições."
+          "Para uma demo no notebook em uma reunião com o cliente sem internet, o <b>Ollama</b> roda um arquivo GGUF quantizado via llama.cpp em CPU ou GPU pequena. Ótimo para uma pessoa, não para 2 milhões de requisições."
         ],
         "takeaway": "Corte tokens primeiro; faça self-hosting quando o volume ou as regras sobre dados justificarem; sempre confira a qualidade de novo.",
         "flows": [
@@ -1000,10 +1000,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Você quantiza um modelo de 16 bits para 4 bits. O que precisa fazer antes de colocá-lo em produção?",
         "options": [
-          "Nada, a qualidade é idêntica",
+          "Nada, porque 4 bits mantém a qualidade dentro do ruído",
           "Rodar o eval set de novo e confirmar que a queda de qualidade é aceitável",
-          "Retreinar do zero",
-          "Dobrar a janela de contexto"
+          "Fazer fine-tuning em 4 bits para recuperar a qualidade perdida",
+          "Verificar se cabe em uma GPU, pois o tamanho é o único risco"
         ],
         "why": "A quantização costuma custar um pouco de qualidade, às vezes mais em tarefas específicas. Só o seu eval set diz se é aceitável."
       }
