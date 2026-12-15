@@ -371,7 +371,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "llm-routing": {
     "title": "LLM-Routing: jede Frage zum richtigen Modell schicken",
-    "summary": "Ein Telekomanbieter halbiert seine täglichen Modellkosten ungefähr, indem er einfache Fragen an ein kleines Modell leitet.",
+    "summary": "Ein Telekomanbieter senkt seine täglichen Modellkosten um etwa ein Drittel, indem er einfache Fragen an ein kleines Modell leitet.",
     "nodes": {
       "users": {
         "label": "Kunden",
@@ -387,7 +387,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "front": {
         "label": "Frontier-Modell",
-        "sub": "5 $ / M Tokens · 2,5 s"
+        "sub": "3 $ / M Tokens · 2,5 s"
       },
       "reason": {
         "label": "Reasoning-Modell",
@@ -411,13 +411,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Jede Frage geht an das große Modell",
         "text": [
-          "Der Support-Assistent eines Telekomanbieters schickt alle 100.000 täglichen Fragen an ein Frontier-Modell. Die Antworten sind gut, aber die Rechnung liegt bei 750 $ am Tag und eine typische Antwort dauert 2,5 Sekunden.",
+          "Der Support-Assistent eines Telekomanbieters schickt alle 100.000 täglichen Fragen an ein Frontier-Modell. Die Antworten sind gut, aber die Rechnung liegt bei 450 $ am Tag und eine typische Antwort dauert 2,5 Sekunden.",
           "„Was kostet der Unlimited-Tarif?“ wird genauso teuer behandelt wie ein Rechnungsstreit über drei Monate."
         ],
         "metrics": [
           {
             "label": "Kosten",
-            "value": "750 $ / Tag"
+            "value": "450 $ / Tag"
           },
           {
             "label": "Typische Latenz",
@@ -431,13 +431,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Schau dir zuerst den Traffic an",
         "text": [
-          "Du labelst eine Stichprobe von 1.000 echten Fragen. 70% sind einfach (Tarifpreise, PIN zurücksetzen), 25% mittel (Tarife vergleichen, Router-Probleme beheben), 5% komplex (Streitfälle über mehrere Rechnungen).",
+          "Du labelst <b>eine Stichprobe von 1.000 echten Fragen</b>. 70% sind einfach (Tarifpreise, PIN zurücksetzen), 25% mittel (Tarife vergleichen, Router-Probleme beheben), 5% komplex (Streitfälle über mehrere Rechnungen).",
           "Ein Modell kann nicht gleichzeitig das günstigste und das klügste sein. Unterschiedliche Fragen verdienen unterschiedliche Modelle."
         ],
         "takeaway": "Routing beginnt mit einer gelabelten Stichprobe echten Traffics.",
         "subs": {
           "small": "passt für 70% · 0,20 $ / M · 0,4 s",
-          "front": "passt für 25% · 5 $ / M · 2,5 s",
+          "front": "passt für 25% · 3 $ / M · 2,5 s",
           "reason": "passt für 5% · 8 $ / M · 20 s"
         },
         "metrics": [
@@ -475,7 +475,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Einfache Fragen gehen ans kleine Modell",
         "text": [
           "„Was kostet Unlimited?“ geht an das kleine Modell, das in 0,4 s antwortet, zu einem winzigen Bruchteil des Preises.",
-          "Auf deinem Eval-Set mit einfachen Fragen erreicht es 96% gegenüber 97% beim Frontier-Modell. Dieser eine Punkt Unterschied ist hier 25× geringere Kosten wert; bei Rechnungsstreitigkeiten würdest du ihn nicht akzeptieren."
+          "Auf deinem Eval-Set mit einfachen Fragen erreicht es 96% gegenüber 97% beim Frontier-Modell. Dieser eine Punkt Unterschied ist hier 15× geringere Kosten wert; bei Rechnungsstreitigkeiten würdest du ihn nicht akzeptieren."
         ],
         "metrics": [
           {
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ein Sicherheitsnetz: bei Zweifel eskalieren",
         "text": [
-          "Router machen Fehler. Nachdem das kleine Modell geantwortet hat, sucht ein schneller Check nach Warnzeichen: niedrige Konfidenz, ein ungültiges Format oder ein Thema, das das kleine Modell nicht behandeln sollte. Schlägt er fehl, geht die Frage an das Frontier-Modell.",
+          "Router machen Fehler. Nachdem das kleine Modell geantwortet hat, sucht <b>ein schneller Check</b> nach Warnzeichen: niedrige Konfidenz, ein ungültiges Format oder ein Thema, das das kleine Modell nicht behandeln sollte. Schlägt er fehl, geht die Frage an das Frontier-Modell.",
           "Etwa 4% der einfachen Fragen werden eskaliert. Der Nutzer wartet etwas länger, bekommt aber nie die schwache Antwort."
         ],
         "takeaway": "Erst günstig routen, bei Zweifel eskalieren.",
@@ -523,14 +523,14 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Das Ergebnis, gemessen",
         "text": [
-          "Gleicher Assistent, gleiches Eval-Set. Die Tagesrechnung sinkt von 750 $ auf etwa 390 $, die typische Latenz von 2,5 s auf 0,6 s, und die Gesamtqualität steigt von 92% auf 93%.",
+          "Gleicher Assistent, gleiches Eval-Set. Die Tagesrechnung sinkt von 450 $ auf etwa 310 $, die typische Latenz von 2,5 s auf 0,6 s, und die Gesamtqualität steigt von 92% auf 93%.",
           "Traffic ändert sich mit der Zeit (ein neues Smartphone, eine Preisänderung), also prüf die Entscheidungen des Routers jeden Monat erneut gegen das Eval."
         ],
         "takeaway": "Routing bringt Kosten- und Tempovorteile; das Eval beweist, dass du nicht mit Qualität bezahlt hast.",
         "metrics": [
           {
             "label": "Kosten",
-            "value": "750 $ → 390 $ / Tag"
+            "value": "450 $ → 310 $ / Tag"
           },
           {
             "label": "Typische Latenz",

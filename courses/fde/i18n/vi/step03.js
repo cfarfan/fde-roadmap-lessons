@@ -371,7 +371,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "llm-routing": {
     "title": "LLM routing: gửi mỗi câu hỏi đến đúng model",
-    "summary": "Một công ty viễn thông cắt khoảng một nửa hóa đơn model hằng ngày bằng cách chuyển câu hỏi dễ sang model nhỏ.",
+    "summary": "Một công ty viễn thông cắt khoảng một phần ba hóa đơn model hằng ngày bằng cách chuyển câu hỏi dễ sang một model nhỏ.",
     "nodes": {
       "users": {
         "label": "Khách hàng",
@@ -387,7 +387,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "front": {
         "label": "Frontier model",
-        "sub": "$5 / M token · 2.5 s"
+        "sub": "$3 / M token · 2.5 s"
       },
       "reason": {
         "label": "Reasoning model",
@@ -411,13 +411,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Mọi câu hỏi đều đi tới model lớn",
         "text": [
-          "Trợ lý hỗ trợ của một công ty viễn thông gửi cả 100,000 câu hỏi mỗi ngày tới một frontier model. Câu trả lời tốt, nhưng hóa đơn là $750 mỗi ngày và một câu trả lời thường mất 2.5 giây.",
+          "Trợ lý hỗ trợ của một công ty viễn thông gửi cả 100,000 câu hỏi mỗi ngày tới một frontier model. Câu trả lời tốt, nhưng hóa đơn là $450 mỗi ngày và một câu trả lời thường mất 2.5 giây.",
           "\"Gói Unlimited giá bao nhiêu?\" nhận cùng sự đối xử đắt đỏ như một tranh chấp hóa đơn ba tháng."
         ],
         "metrics": [
           {
             "label": "Chi phí",
-            "value": "$750 / ngày"
+            "value": "$450 / ngày"
           },
           {
             "label": "Độ trễ thường gặp",
@@ -431,13 +431,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Nhìn vào lưu lượng trước",
         "text": [
-          "Bạn gán nhãn một mẫu gồm 1,000 câu hỏi thật. 70% là đơn giản (giá gói cước, đặt lại PIN), 25% là vừa (so sánh gói, xử lý sự cố router), 5% là phức tạp (tranh chấp qua nhiều hóa đơn).",
+          "Bạn gán nhãn <b>một mẫu gồm 1,000 câu hỏi thật</b>. 70% là đơn giản (giá gói cước, đặt lại PIN), 25% là vừa (so sánh gói, xử lý sự cố router), 5% là phức tạp (tranh chấp qua nhiều hóa đơn).",
           "Một model không thể vừa rẻ nhất vừa thông minh nhất. Các câu hỏi khác nhau xứng đáng với các model khác nhau."
         ],
         "takeaway": "Routing bắt đầu bằng một mẫu lưu lượng thật đã gán nhãn.",
         "subs": {
           "small": "hợp 70% · $0.20 / M · 0.4 s",
-          "front": "hợp 25% · $5 / M · 2.5 s",
+          "front": "hợp 25% · $3 / M · 2.5 s",
           "reason": "hợp 5% · $8 / M · 20 s"
         },
         "metrics": [
@@ -475,7 +475,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Câu hỏi đơn giản đi tới model nhỏ",
         "text": [
           "\"Gói Unlimited giá bao nhiêu?\" đi tới model nhỏ, trả lời trong 0.4 s với một phần rất nhỏ của chi phí.",
-          "Trên tập eval gồm các câu hỏi đơn giản, nó đạt 96% so với 97% của frontier model. Khoảng cách một điểm đó đáng để đổi lấy chi phí thấp hơn 25 lần ở đây; bạn sẽ không chấp nhận nó với tranh chấp hóa đơn."
+          "Trên tập eval gồm các câu hỏi đơn giản, nó đạt 96% so với 97% của frontier model. Khoảng cách một điểm đó đáng để đổi lấy chi phí thấp hơn 15 lần ở đây; bạn sẽ không chấp nhận nó với tranh chấp hóa đơn."
         ],
         "metrics": [
           {
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Lưới an toàn: chuyển lên khi không chắc",
         "text": [
-          "Router cũng có lúc sai. Sau khi model nhỏ trả lời, một bước kiểm tra nhanh tìm dấu hiệu cảnh báo: độ tin cậy thấp, định dạng không hợp lệ, hoặc một chủ đề model nhỏ không nên xử lý. Nếu không đạt, câu hỏi được chuyển tới frontier model.",
+          "Router cũng có lúc sai. Sau khi model nhỏ trả lời, <b>một bước kiểm tra nhanh</b> tìm dấu hiệu cảnh báo: độ tin cậy thấp, định dạng không hợp lệ, hoặc một chủ đề model nhỏ không nên xử lý. Nếu không đạt, câu hỏi được chuyển tới frontier model.",
           "Khoảng 4% câu hỏi đơn giản bị chuyển lên. Người dùng đợi lâu hơn một chút, nhưng không bao giờ nhận câu trả lời kém."
         ],
         "takeaway": "Route rẻ trước, chuyển lên khi nghi ngờ.",
@@ -523,14 +523,14 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kết quả, đã đo lường",
         "text": [
-          "Cùng trợ lý, cùng tập eval. Hóa đơn hằng ngày giảm từ $750 xuống khoảng $390, độ trễ thường gặp từ 2.5 s xuống 0.6 s, và chất lượng tổng thể từ 92% lên 93%.",
+          "Cùng trợ lý, cùng tập eval. Hóa đơn hằng ngày giảm từ $450 xuống khoảng $310, độ trễ thường gặp từ 2.5 s xuống 0.6 s, và chất lượng tổng thể từ 92% lên 93%.",
           "Lưu lượng thay đổi theo thời gian (ra mắt điện thoại mới, thay đổi giá), nên hãy kiểm tra lại quyết định của router với eval mỗi tháng."
         ],
         "takeaway": "Routing mua được chi phí và tốc độ; eval chứng minh bạn không trả giá bằng chất lượng.",
         "metrics": [
           {
             "label": "Chi phí",
-            "value": "$750 → $390 / ngày"
+            "value": "$450 → $310 / ngày"
           },
           {
             "label": "Độ trễ thường gặp",

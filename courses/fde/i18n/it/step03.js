@@ -371,7 +371,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "llm-routing": {
     "title": "LLM routing: manda ogni domanda al modello giusto",
-    "summary": "Una telco dimezza circa il conto giornaliero dei modelli instradando le domande facili a un modello piccolo.",
+    "summary": "Una telco taglia di circa un terzo il conto giornaliero dei modelli instradando le domande facili a un modello piccolo.",
     "nodes": {
       "users": {
         "label": "Clienti",
@@ -387,7 +387,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "front": {
         "label": "Modello frontier",
-        "sub": "$5 / M token · 2.5 s"
+        "sub": "$3 / M token · 2.5 s"
       },
       "reason": {
         "label": "Modello reasoning",
@@ -411,13 +411,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ogni domanda va al modello grande",
         "text": [
-          "L'assistente di supporto di una telco manda tutte le 100,000 domande giornaliere a un modello frontier. Le risposte sono buone, ma il conto è $750 al giorno e una risposta tipica richiede 2.5 secondi.",
+          "L'assistente di supporto di una telco manda tutte le 100,000 domande giornaliere a un modello frontier. Le risposte sono buone, ma il conto è $450 al giorno e una risposta tipica richiede 2.5 secondi.",
           "\"Quanto costa il piano Unlimited?\" riceve lo stesso trattamento costoso di una contestazione di fatturazione di tre mesi."
         ],
         "metrics": [
           {
             "label": "Costo",
-            "value": "$750 / giorno"
+            "value": "$450 / giorno"
           },
           {
             "label": "Latenza tipica",
@@ -431,13 +431,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Prima guarda il traffico",
         "text": [
-          "Etichetti un campione di 1,000 domande reali. Il 70% sono semplici (prezzi dei piani, reset del PIN), il 25% medie (confrontare piani, risolvere problemi del router), il 5% complesse (contestazioni su più bollette).",
+          "Etichetti <b>un campione di 1,000 domande reali</b>. Il 70% sono semplici (prezzi dei piani, reset del PIN), il 25% medie (confrontare piani, risolvere problemi del router), il 5% complesse (contestazioni su più bollette).",
           "Un solo modello non può essere il più economico e il più intelligente insieme. Domande diverse meritano modelli diversi."
         ],
         "takeaway": "Il routing parte da un campione etichettato di traffico reale.",
         "subs": {
           "small": "copre 70% · $0.20 / M · 0.4 s",
-          "front": "copre 25% · $5 / M · 2.5 s",
+          "front": "copre 25% · $3 / M · 2.5 s",
           "reason": "copre 5% · $8 / M · 20 s"
         },
         "metrics": [
@@ -475,7 +475,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Le domande semplici vanno al piccolo",
         "text": [
           "\"Quanto costa Unlimited?\" va al modello piccolo, che risponde in 0.4 s per una minuscola frazione del prezzo.",
-          "Sul tuo eval set di domande semplici fa 96% contro il 97% del modello frontier. Quel punto di differenza vale un costo 25× più basso qui; non lo accetteresti per le contestazioni di fatturazione."
+          "Sul tuo eval set di domande semplici fa 96% contro il 97% del modello frontier. Quel punto di differenza vale un costo 15× più basso qui; non lo accetteresti per le contestazioni di fatturazione."
         ],
         "metrics": [
           {
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Una rete di sicurezza: escala nel dubbio",
         "text": [
-          "I router sbagliano. Dopo la risposta del modello piccolo, un controllo rapido cerca segnali d'allarme: bassa confidenza, formato non valido, o un argomento che il modello piccolo non dovrebbe gestire. Se fallisce, la domanda va al modello frontier.",
+          "I router sbagliano. Dopo la risposta del modello piccolo, <b>un controllo rapido</b> cerca segnali d'allarme: bassa confidenza, formato non valido, o un argomento che il modello piccolo non dovrebbe gestire. Se fallisce, la domanda va al modello frontier.",
           "Circa il 4% delle domande semplici viene escalato. L'utente aspetta un po' di più, ma non riceve mai la risposta debole."
         ],
         "takeaway": "Instrada prima sull'economico, escala nel dubbio.",
@@ -523,14 +523,14 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Il risultato, misurato",
         "text": [
-          "Stesso assistente, stesso eval set. Il conto giornaliero scende da $750 a circa $390, la latenza tipica da 2.5 s a 0.6 s, e la qualità complessiva passa dal 92% al 93%.",
+          "Stesso assistente, stesso eval set. Il conto giornaliero scende da $450 a circa $310, la latenza tipica da 2.5 s a 0.6 s, e la qualità complessiva passa dal 92% al 93%.",
           "Il traffico cambia nel tempo (il lancio di un nuovo telefono, un cambio di prezzo), quindi ricontrolla ogni mese le decisioni del router contro l'eval."
         ],
         "takeaway": "Il routing ti fa risparmiare costi e tempo; l'eval dimostra che non l'hai pagato in qualità.",
         "metrics": [
           {
             "label": "Costo",
-            "value": "$750 → $390 / giorno"
+            "value": "$450 → $310 / giorno"
           },
           {
             "label": "Latenza tipica",

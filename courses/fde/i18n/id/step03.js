@@ -371,7 +371,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "llm-routing": {
     "title": "LLM routing: kirim setiap pertanyaan ke model yang tepat",
-    "summary": "Sebuah perusahaan telekomunikasi memangkas tagihan model hariannya kira-kira separuh dengan mengarahkan pertanyaan mudah ke model kecil.",
+    "summary": "Sebuah perusahaan telekomunikasi memangkas tagihan model hariannya sekitar sepertiga dengan mengarahkan pertanyaan mudah ke model kecil.",
     "nodes": {
       "users": {
         "label": "Pelanggan",
@@ -387,7 +387,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "front": {
         "label": "Model frontier",
-        "sub": "$5 / M token · 2.5 dtk"
+        "sub": "$3 / M token · 2.5 dtk"
       },
       "reason": {
         "label": "Model reasoning",
@@ -411,13 +411,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Setiap pertanyaan dikirim ke model besar",
         "text": [
-          "Asisten support sebuah perusahaan telekomunikasi mengirim semua 100,000 pertanyaan harian ke model frontier. Jawabannya bagus, tapi tagihannya $750 per hari dan balasan biasanya butuh 2.5 detik.",
+          "Asisten support sebuah perusahaan telekomunikasi mengirim semua 100,000 pertanyaan harian ke model frontier. Jawabannya bagus, tapi tagihannya $450 per hari dan balasan biasanya butuh 2.5 detik.",
           "\"Berapa harga paket Unlimited?\" mendapat perlakuan mahal yang sama dengan sengketa tagihan tiga bulan."
         ],
         "metrics": [
           {
             "label": "Biaya",
-            "value": "$750 / hari"
+            "value": "$450 / hari"
           },
           {
             "label": "Latensi umum",
@@ -431,13 +431,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Lihat dulu trafiknya",
         "text": [
-          "Kamu melabeli sampel 1,000 pertanyaan nyata. 70% sederhana (harga paket, reset PIN), 25% sedang (membandingkan paket, troubleshooting router), 5% kompleks (sengketa atas beberapa tagihan).",
+          "Kamu melabeli <b>sampel 1,000 pertanyaan nyata</b>. 70% sederhana (harga paket, reset PIN), 25% sedang (membandingkan paket, troubleshooting router), 5% kompleks (sengketa atas beberapa tagihan).",
           "Satu model tidak bisa sekaligus yang termurah dan terpintar. Pertanyaan yang berbeda layak mendapat model yang berbeda."
         ],
         "takeaway": "Routing dimulai dengan sampel trafik nyata yang berlabel.",
         "subs": {
           "small": "cocok 70% · $0.20 / M · 0.4 dtk",
-          "front": "cocok 25% · $5 / M · 2.5 dtk",
+          "front": "cocok 25% · $3 / M · 2.5 dtk",
           "reason": "cocok 5% · $8 / M · 20 dtk"
         },
         "metrics": [
@@ -475,7 +475,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Pertanyaan sederhana ke model kecil",
         "text": [
           "\"Berapa harga Unlimited?\" dikirim ke model kecil, yang menjawab dalam 0.4 detik dengan harga yang sangat kecil.",
-          "Di eval set pertanyaan sederhana, skornya 96% dibanding 97% untuk model frontier. Selisih satu poin itu sepadan dengan biaya 25× lebih rendah di sini; kamu tidak akan menerimanya untuk sengketa tagihan."
+          "Di eval set pertanyaan sederhana, skornya 96% dibanding 97% untuk model frontier. Selisih satu poin itu sepadan dengan biaya 15× lebih rendah di sini; kamu tidak akan menerimanya untuk sengketa tagihan."
         ],
         "metrics": [
           {
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Jaring pengaman: eskalasi saat ragu",
         "text": [
-          "Router bisa salah. Setelah model kecil menjawab, pengecekan cepat mencari tanda bahaya: keyakinan rendah, format tidak valid, atau topik yang tidak boleh ditangani model kecil. Jika gagal, pertanyaan diteruskan ke model frontier.",
+          "Router bisa salah. Setelah model kecil menjawab, <b>pengecekan cepat</b> mencari tanda bahaya: keyakinan rendah, format tidak valid, atau topik yang tidak boleh ditangani model kecil. Jika gagal, pertanyaan diteruskan ke model frontier.",
           "Sekitar 4% pertanyaan sederhana dieskalasi. Pengguna menunggu sedikit lebih lama, tapi tidak pernah mendapat jawaban yang lemah."
         ],
         "takeaway": "Arahkan ke yang murah dulu, eskalasi saat ragu.",
@@ -523,14 +523,14 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Hasilnya, terukur",
         "text": [
-          "Asisten yang sama, eval set yang sama. Tagihan harian turun dari $750 ke sekitar $390, latensi umum dari 2.5 detik ke 0.6 detik, dan kualitas keseluruhan naik dari 92% ke 93%.",
+          "Asisten yang sama, eval set yang sama. Tagihan harian turun dari $450 ke sekitar $310, latensi umum dari 2.5 detik ke 0.6 detik, dan kualitas keseluruhan naik dari 92% ke 93%.",
           "Trafik berubah seiring waktu (peluncuran ponsel baru, perubahan harga), jadi cek ulang keputusan router terhadap eval setiap bulan."
         ],
         "takeaway": "Routing memberi penghematan biaya dan kecepatan; eval membuktikan kamu tidak membayarnya dengan kualitas.",
         "metrics": [
           {
             "label": "Biaya",
-            "value": "$750 → $390 / hari"
+            "value": "$450 → $310 / hari"
           },
           {
             "label": "Latensi umum",

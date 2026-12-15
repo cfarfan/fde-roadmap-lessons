@@ -371,7 +371,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "llm-routing": {
     "title": "Roteamento de LLMs: cada pergunta para o modelo certo",
-    "summary": "Uma operadora de telecom corta a conta diária de modelos mais ou menos pela metade mandando perguntas fáceis para um modelo pequeno.",
+    "summary": "Uma operadora de telecom corta a conta diária de modelos em cerca de um terço mandando perguntas fáceis para um modelo pequeno.",
     "nodes": {
       "users": {
         "label": "Clientes",
@@ -387,7 +387,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "front": {
         "label": "Modelo de fronteira",
-        "sub": "$5 / M tokens · 2,5 s"
+        "sub": "$3 / M tokens · 2,5 s"
       },
       "reason": {
         "label": "Modelo de raciocínio",
@@ -411,13 +411,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Toda pergunta vai para o modelo grande",
         "text": [
-          "O assistente de suporte de uma operadora de telecom manda todas as 100.000 perguntas diárias para um modelo de fronteira. As respostas são boas, mas a conta é de $750 por dia e uma resposta típica leva 2,5 segundos.",
+          "O assistente de suporte de uma operadora de telecom manda todas as 100.000 perguntas diárias para um modelo de fronteira. As respostas são boas, mas a conta é de $450 por dia e uma resposta típica leva 2,5 segundos.",
           "\"Quanto custa o plano Ilimitado?\" recebe o mesmo tratamento caro que uma disputa de cobrança de três meses."
         ],
         "metrics": [
           {
             "label": "Custo",
-            "value": "$750 / dia"
+            "value": "$450 / dia"
           },
           {
             "label": "Latência típica",
@@ -431,13 +431,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Olhe o tráfego primeiro",
         "text": [
-          "Você rotula uma amostra de 1.000 perguntas reais. 70% são simples (preço de planos, resetar um PIN), 25% são médias (comparar planos, resolver problema no roteador), 5% são complexas (disputas envolvendo várias faturas).",
+          "Você rotula <b>uma amostra de 1.000 perguntas reais</b>. 70% são simples (preço de planos, resetar um PIN), 25% são médias (comparar planos, resolver problema no roteador), 5% são complexas (disputas envolvendo várias faturas).",
           "Um só modelo não consegue ser o mais barato e o mais inteligente ao mesmo tempo. Perguntas diferentes merecem modelos diferentes."
         ],
         "takeaway": "O roteamento começa com uma amostra rotulada de tráfego real.",
         "subs": {
           "small": "serve p/ 70% · $0,20 / M · 0,4 s",
-          "front": "serve p/ 25% · $5 / M · 2,5 s",
+          "front": "serve p/ 25% · $3 / M · 2,5 s",
           "reason": "serve p/ 5% · $8 / M · 20 s"
         },
         "metrics": [
@@ -475,7 +475,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Perguntas simples vão para o pequeno",
         "text": [
           "\"Quanto custa o Ilimitado?\" vai para o modelo pequeno, que responde em 0,4 s por uma fração mínima do preço.",
-          "No seu conjunto de eval de perguntas simples, ele atinge 96% contra 97% do modelo de fronteira. Essa diferença de um ponto vale um custo 25× menor aqui; você não a aceitaria para disputas de cobrança."
+          "No seu conjunto de eval de perguntas simples, ele atinge 96% contra 97% do modelo de fronteira. Essa diferença de um ponto vale um custo 15× menor aqui; você não a aceitaria para disputas de cobrança."
         ],
         "metrics": [
           {
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Uma rede de segurança: escale na dúvida",
         "text": [
-          "Routers erram. Depois que o modelo pequeno responde, uma checagem rápida procura sinais de alerta: baixa confiança, formato inválido ou um tema que o modelo pequeno não deveria tratar. Se falhar, a pergunta vai para o modelo de fronteira.",
+          "Routers erram. Depois que o modelo pequeno responde, <b>uma checagem rápida</b> procura sinais de alerta: baixa confiança, formato inválido ou um tema que o modelo pequeno não deveria tratar. Se falhar, a pergunta vai para o modelo de fronteira.",
           "Cerca de 4% das perguntas simples são escaladas. O usuário espera um pouco mais, mas nunca recebe a resposta fraca."
         ],
         "takeaway": "Roteie primeiro para o barato, escale na dúvida.",
@@ -523,14 +523,14 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "O resultado, medido",
         "text": [
-          "Mesmo assistente, mesmo conjunto de eval. A conta diária cai de $750 para cerca de $390, a latência típica de 2,5 s para 0,6 s, e a qualidade geral vai de 92% para 93%.",
+          "Mesmo assistente, mesmo conjunto de eval. A conta diária cai de $450 para cerca de $310, a latência típica de 2,5 s para 0,6 s, e a qualidade geral vai de 92% para 93%.",
           "O tráfego muda com o tempo (lançamento de um celular novo, mudança de preço), então revalide as decisões do router contra a eval todo mês."
         ],
         "takeaway": "O roteamento compra custo e velocidade; a eval prova que você não pagou com qualidade.",
         "metrics": [
           {
             "label": "Custo",
-            "value": "$750 → $390 / dia"
+            "value": "$450 → $310 / dia"
           },
           {
             "label": "Latência típica",

@@ -228,12 +228,12 @@ window.LESSONS.push({
   id: 'llm-routing',
   step: 3,
   title: 'LLM routing: send each question to the right model',
-  summary: 'A telecom cuts its daily model bill roughly in half by routing easy questions to a small model.',
+  summary: 'A telecom cuts its daily model bill by about a third by routing easy questions to a small model.',
   nodes: [
     { id: 'users', label: 'Customers', sub: '100k questions/day', kind: 'customer', x: 110, y: 270, w: 150 },
     { id: 'router', label: 'Router', sub: 'classifier · 20 ms', kind: 'service', x: 335, y: 270, w: 160, appear: 2 },
     { id: 'small', label: 'Small model', sub: '$0.20 / M tokens · 0.4 s', kind: 'model', x: 600, y: 100, w: 190, appear: 1 },
-    { id: 'front', label: 'Frontier model', sub: '$5 / M tokens · 2.5 s', kind: 'model', x: 600, y: 270, w: 190 },
+    { id: 'front', label: 'Frontier model', sub: '$3 / M tokens · 2.5 s', kind: 'model', x: 600, y: 270, w: 190 },
     { id: 'reason', label: 'Reasoning model', sub: '$8 / M tokens · 20 s', kind: 'model', x: 600, y: 440, w: 190, appear: 1 },
     { id: 'check', label: 'Confidence check', sub: 'valid format? sure enough?', kind: 'service', tag: 'fallback', x: 850, y: 100, w: 160, appear: 5 },
   ],
@@ -250,22 +250,22 @@ window.LESSONS.push({
     {
       title: 'Every question goes to the big model',
       text: [
-        'A telecom\'s support assistant sends all 100,000 daily questions to a frontier model. Answers are good, but the bill is $750 a day and a typical reply takes 2.5 seconds.',
+        'A telecom\'s support assistant sends all 100,000 daily questions to a frontier model. Answers are good, but the bill is $450 a day and a typical reply takes 2.5 seconds.',
         '"What does the Unlimited plan cost?" gets the same expensive treatment as a three-month billing dispute.',
       ],
       focus: ['users', 'front', 'u-f'],
       flows: [{ edge: 'u-f', label: 'Q', count: 3 }],
       states: { front: 'warn' },
-      metrics: [{ label: 'Cost', value: '$750 / day', tone: 'bad' }, { label: 'Typical latency', value: '2.5 s', tone: 'warn' }],
+      metrics: [{ label: 'Cost', value: '$450 / day', tone: 'bad' }, { label: 'Typical latency', value: '2.5 s', tone: 'warn' }],
     },
     {
       title: 'Look at the traffic first',
       text: [
-        'You label a sample of 1,000 real questions. 70% are simple (plan prices, reset a PIN), 25% are medium (compare plans, troubleshoot a router), 5% are complex (disputes across several bills).',
+        'You label <b>a sample of 1,000 real questions</b>. 70% are simple (plan prices, reset a PIN), 25% are medium (compare plans, troubleshoot a router), 5% are complex (disputes across several bills).',
         'One model cannot be the cheapest and the smartest at once. Different questions deserve different models.',
       ],
       focus: ['small', 'front', 'reason'],
-      subs: { small: 'fits 70% · $0.20 / M · 0.4 s', front: 'fits 25% · $5 / M · 2.5 s', reason: 'fits 5% · $8 / M · 20 s' },
+      subs: { small: 'fits 70% · $0.20 / M · 0.4 s', front: 'fits 25% · $3 / M · 2.5 s', reason: 'fits 5% · $8 / M · 20 s' },
       metrics: [{ label: 'Simple', value: '70%', tone: 'good' }, { label: 'Medium', value: '25%' }, { label: 'Complex', value: '5%', tone: 'warn' }],
       takeaway: 'Routing starts with a labeled sample of real traffic.',
     },
@@ -284,7 +284,7 @@ window.LESSONS.push({
       title: 'Simple questions go small',
       text: [
         '"What does Unlimited cost?" goes to the small model, which answers in 0.4 s for a tiny fraction of the price.',
-        'On your eval set of simple questions it scores 96% against the frontier model\'s 97%. That one-point gap is worth 25× lower cost here; you would not accept it for billing disputes.',
+        'On your eval set of simple questions it scores 96% against the frontier model\'s 97%. That one-point gap is worth 15× lower cost here; you would not accept it for billing disputes.',
       ],
       focus: ['router', 'small', 'r-s'],
       flows: [{ edge: 'r-s', label: 'simple', tone: 'good', count: 3 }],
@@ -304,7 +304,7 @@ window.LESSONS.push({
     {
       title: 'A safety net: escalate when unsure',
       text: [
-        'Routers make mistakes. After the small model answers, a quick check looks for warning signs: low confidence, an invalid format, or a topic the small model should not handle. If it fails, the question goes to the frontier model.',
+        'Routers make mistakes. After the small model answers, <b>a quick check</b> looks for warning signs: low confidence, an invalid format, or a topic the small model should not handle. If it fails, the question goes to the frontier model.',
         'About 4% of simple questions escalate. The user waits a little longer, but never gets the weak answer.',
       ],
       focus: ['small', 'check', 'front', 's-c', 'c-f'],
@@ -316,7 +316,7 @@ window.LESSONS.push({
     {
       title: 'The result, measured',
       text: [
-        'Same assistant, same eval set. The daily bill falls from $750 to about $390, typical latency from 2.5 s to 0.6 s, and overall quality goes from 92% to 93%.',
+        'Same assistant, same eval set. The daily bill falls from $450 to about $310, typical latency from 2.5 s to 0.6 s, and overall quality goes from 92% to 93%.',
         'Traffic changes over time (a new phone launch, a price change), so re-check the router\'s decisions against the eval every month.',
       ],
       focus: ['users', 'router', 'small', 'front', 'reason', 'u-r', 'r-s', 'r-f', 'r-x'],
@@ -325,7 +325,7 @@ window.LESSONS.push({
         { edge: 'r-f', delay: 0.8 }, { edge: 'r-x', tone: 'info', delay: 1.1 },
       ],
       states: { small: 'good', front: 'good', reason: 'good' },
-      metrics: [{ label: 'Cost', value: '$750 → $390 / day', tone: 'good' }, { label: 'Typical latency', value: '2.5 → 0.6 s', tone: 'good' }, { label: 'Quality', value: '92% → 93%', tone: 'good' }],
+      metrics: [{ label: 'Cost', value: '$450 → $310 / day', tone: 'good' }, { label: 'Typical latency', value: '2.5 → 0.6 s', tone: 'good' }, { label: 'Quality', value: '92% → 93%', tone: 'good' }],
       takeaway: 'Routing buys cost and speed; the eval proves you did not pay with quality.',
     },
   ],

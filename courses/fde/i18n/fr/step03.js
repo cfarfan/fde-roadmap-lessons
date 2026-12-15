@@ -371,7 +371,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "llm-routing": {
     "title": "Routage de LLM : envoyer chaque question au bon modèle",
-    "summary": "Un opérateur télécom divise environ par deux sa facture quotidienne en routant les questions faciles vers un petit modèle.",
+    "summary": "Un opérateur télécom réduit d'environ un tiers sa facture quotidienne en routant les questions faciles vers un petit modèle.",
     "nodes": {
       "users": {
         "label": "Clients",
@@ -387,7 +387,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "front": {
         "label": "Modèle frontier",
-        "sub": "5 $ / M tokens · 2,5 s"
+        "sub": "3 $ / M tokens · 2,5 s"
       },
       "reason": {
         "label": "Modèle de raisonnement",
@@ -411,13 +411,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chaque question part au gros modèle",
         "text": [
-          "L'assistant support d'un opérateur télécom envoie ses 100 000 questions quotidiennes à un modèle frontier. Les réponses sont bonnes, mais la facture atteint 750 $ par jour et une réponse type prend 2,5 secondes.",
+          "L'assistant support d'un opérateur télécom envoie ses 100 000 questions quotidiennes à un modèle frontier. Les réponses sont bonnes, mais la facture atteint 450 $ par jour et une réponse type prend 2,5 secondes.",
           "« Combien coûte le forfait Illimité ? » reçoit le même traitement coûteux qu'un litige de facturation sur trois mois."
         ],
         "metrics": [
           {
             "label": "Coût",
-            "value": "750 $ / jour"
+            "value": "450 $ / jour"
           },
           {
             "label": "Latence type",
@@ -431,13 +431,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Regardez d'abord le trafic",
         "text": [
-          "Vous étiquetez un échantillon de 1 000 vraies questions. 70% sont simples (prix des forfaits, réinitialiser un code PIN), 25% moyennes (comparer des forfaits, dépanner une box), 5% complexes (litiges sur plusieurs factures).",
+          "Vous étiquetez <b>un échantillon de 1 000 vraies questions</b>. 70% sont simples (prix des forfaits, réinitialiser un code PIN), 25% moyennes (comparer des forfaits, dépanner une box), 5% complexes (litiges sur plusieurs factures).",
           "Un seul modèle ne peut pas être à la fois le moins cher et le plus intelligent. Des questions différentes méritent des modèles différents."
         ],
         "takeaway": "Le routage commence par un échantillon étiqueté de trafic réel.",
         "subs": {
           "small": "70% · 0,20 $ / M · 0,4 s",
-          "front": "25% · 5 $ / M · 2,5 s",
+          "front": "25% · 3 $ / M · 2,5 s",
           "reason": "5% · 8 $ / M · 20 s"
         },
         "metrics": [
@@ -475,7 +475,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Les questions simples vont au petit modèle",
         "text": [
           "« Combien coûte Illimité ? » va au petit modèle, qui répond en 0,4 s pour une infime fraction du prix.",
-          "Sur votre jeu d'eval de questions simples, il obtient 96% contre 97% pour le modèle frontier. Ce point d'écart vaut ici un coût 25× plus bas ; vous ne l'accepteriez pas pour des litiges de facturation."
+          "Sur votre jeu d'eval de questions simples, il obtient 96% contre 97% pour le modèle frontier. Ce point d'écart vaut ici un coût 15× plus bas ; vous ne l'accepteriez pas pour des litiges de facturation."
         ],
         "metrics": [
           {
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Un filet de sécurité : escalader en cas de doute",
         "text": [
-          "Les routeurs se trompent. Après la réponse du petit modèle, un contrôle rapide cherche des signaux d'alerte : faible confiance, format invalide ou sujet que le petit modèle ne devrait pas traiter. En cas d'échec, la question part au modèle frontier.",
+          "Les routeurs se trompent. Après la réponse du petit modèle, <b>un contrôle rapide</b> cherche des signaux d'alerte : faible confiance, format invalide ou sujet que le petit modèle ne devrait pas traiter. En cas d'échec, la question part au modèle frontier.",
           "Environ 4% des questions simples sont escaladées. L'utilisateur attend un peu plus, mais ne reçoit jamais la réponse faible."
         ],
         "takeaway": "Routez d'abord vers le moins cher, escaladez en cas de doute.",
@@ -523,14 +523,14 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Le résultat, mesuré",
         "text": [
-          "Même assistant, même jeu d'eval. La facture quotidienne passe de 750 $ à environ 390 $, la latence type de 2,5 s à 0,6 s, et la qualité globale de 92% à 93%.",
+          "Même assistant, même jeu d'eval. La facture quotidienne passe de 450 $ à environ 310 $, la latence type de 2,5 s à 0,6 s, et la qualité globale de 92% à 93%.",
           "Le trafic évolue (lancement d'un nouveau téléphone, changement de prix) : revérifiez chaque mois les décisions du routeur face à l'eval."
         ],
         "takeaway": "Le routage achète coût et vitesse ; l'eval prouve que vous ne l'avez pas payé en qualité.",
         "metrics": [
           {
             "label": "Coût",
-            "value": "750 → 390 $ / jour"
+            "value": "450 → 310 $ / jour"
           },
           {
             "label": "Latence type",

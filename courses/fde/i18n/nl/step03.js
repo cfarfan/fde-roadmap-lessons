@@ -371,7 +371,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "llm-routing": {
     "title": "LLM-routing: stuur elke vraag naar het juiste model",
-    "summary": "Een telecombedrijf halveert ruwweg zijn dagelijkse modelrekening door makkelijke vragen naar een klein model te routeren.",
+    "summary": "Een telecombedrijf verlaagt zijn dagelijkse modelrekening met zo'n derde door makkelijke vragen naar een klein model te routeren.",
     "nodes": {
       "users": {
         "label": "Klanten",
@@ -387,7 +387,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "front": {
         "label": "Frontier model",
-        "sub": "$5 / M tokens · 2,5 s"
+        "sub": "$3 / M tokens · 2,5 s"
       },
       "reason": {
         "label": "Reasoning model",
@@ -411,13 +411,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Elke vraag gaat naar het grote model",
         "text": [
-          "De supportassistent van een telecombedrijf stuurt alle 100.000 dagelijkse vragen naar een frontier model. De antwoorden zijn goed, maar de rekening is $750 per dag en een gemiddeld antwoord duurt 2,5 seconden.",
+          "De supportassistent van een telecombedrijf stuurt alle 100.000 dagelijkse vragen naar een frontier model. De antwoorden zijn goed, maar de rekening is $450 per dag en een gemiddeld antwoord duurt 2,5 seconden.",
           "\"Wat kost het Unlimited-abonnement?\" krijgt dezelfde dure behandeling als een factuurgeschil van drie maanden."
         ],
         "metrics": [
           {
             "label": "Kosten",
-            "value": "$750 / dag"
+            "value": "$450 / dag"
           },
           {
             "label": "Typische latency",
@@ -431,13 +431,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kijk eerst naar het verkeer",
         "text": [
-          "Je labelt een steekproef van 1.000 echte vragen. 70% is simpel (abonnementsprijzen, pincode resetten), 25% is middel (abonnementen vergelijken, router troubleshooten), 5% is complex (geschillen over meerdere facturen).",
+          "Je labelt <b>een steekproef van 1.000 echte vragen</b>. 70% is simpel (abonnementsprijzen, pincode resetten), 25% is middel (abonnementen vergelijken, router troubleshooten), 5% is complex (geschillen over meerdere facturen).",
           "Eén model kan niet tegelijk het goedkoopst en het slimst zijn. Verschillende vragen verdienen verschillende modellen."
         ],
         "takeaway": "Routing begint met een gelabelde steekproef van echt verkeer.",
         "subs": {
           "small": "past bij 70% · $0,20 / M · 0,4 s",
-          "front": "past bij 25% · $5 / M · 2,5 s",
+          "front": "past bij 25% · $3 / M · 2,5 s",
           "reason": "past bij 5% · $8 / M · 20 s"
         },
         "metrics": [
@@ -475,7 +475,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Simpele vragen gaan naar klein",
         "text": [
           "\"Wat kost Unlimited?\" gaat naar het kleine model, dat in 0,4 s antwoordt voor een piepkleine fractie van de prijs.",
-          "Op je evalset met simpele vragen scoort het 96% tegenover 97% voor het frontier model. Dat ene punt verschil is hier 25× lagere kosten waard; bij factuurgeschillen zou je het niet accepteren."
+          "Op je evalset met simpele vragen scoort het 96% tegenover 97% voor het frontier model. Dat ene punt verschil is hier 15× lagere kosten waard; bij factuurgeschillen zou je het niet accepteren."
         ],
         "metrics": [
           {
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Een vangnet: escaleren bij twijfel",
         "text": [
-          "Routers maken fouten. Nadat het kleine model antwoordt, zoekt een snelle check naar waarschuwingssignalen: lage zekerheid, een ongeldig formaat of een onderwerp dat het kleine model niet hoort te behandelen. Faalt de check, dan gaat de vraag naar het frontier model.",
+          "Routers maken fouten. Nadat het kleine model antwoordt, zoekt <b>een snelle check</b> naar waarschuwingssignalen: lage zekerheid, een ongeldig formaat of een onderwerp dat het kleine model niet hoort te behandelen. Faalt de check, dan gaat de vraag naar het frontier model.",
           "Zo'n 4% van de simpele vragen escaleert. De gebruiker wacht iets langer, maar krijgt nooit het zwakke antwoord."
         ],
         "takeaway": "Routeer eerst goedkoop, escaleer bij twijfel.",
@@ -523,14 +523,14 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Het resultaat, gemeten",
         "text": [
-          "Dezelfde assistent, dezelfde evalset. De dagrekening daalt van $750 naar zo'n $390, de typische latency van 2,5 s naar 0,6 s, en de totale kwaliteit gaat van 92% naar 93%.",
+          "Dezelfde assistent, dezelfde evalset. De dagrekening daalt van $450 naar zo'n $310, de typische latency van 2,5 s naar 0,6 s, en de totale kwaliteit gaat van 92% naar 93%.",
           "Verkeer verandert in de loop van de tijd (een nieuwe telefoon, een prijswijziging), dus controleer de beslissingen van de router elke maand tegen de eval."
         ],
         "takeaway": "Routing levert kosten en snelheid op; de eval bewijst dat je niet met kwaliteit hebt betaald.",
         "metrics": [
           {
             "label": "Kosten",
-            "value": "$750 → $390 / dag"
+            "value": "$450 → $310 / dag"
           },
           {
             "label": "Typische latency",

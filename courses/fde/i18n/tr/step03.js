@@ -371,7 +371,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "llm-routing": {
     "title": "LLM routing: her soruyu doğru modele gönder",
-    "summary": "Bir telekom şirketi kolay soruları küçük bir modele yönlendirerek günlük model faturasını kabaca yarıya indiriyor.",
+    "summary": "Bir telekom şirketi, kolay soruları küçük bir modele yönlendirerek günlük model faturasını yaklaşık üçte bir azaltıyor.",
     "nodes": {
       "users": {
         "label": "Müşteriler",
@@ -387,7 +387,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "front": {
         "label": "Frontier model",
-        "sub": "$5 / M token · 2.5 sn"
+        "sub": "$3 / M token · 2.5 sn"
       },
       "reason": {
         "label": "Reasoning modeli",
@@ -411,13 +411,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Her soru büyük modele gidiyor",
         "text": [
-          "Bir telekom şirketinin destek asistanı günlük 100,000 sorunun hepsini bir frontier modele gönderiyor. Cevaplar iyi, ama fatura günde $750 ve tipik bir cevap 2.5 saniye sürüyor.",
+          "Bir telekom şirketinin destek asistanı günlük 100,000 sorunun hepsini bir frontier modele gönderiyor. Cevaplar iyi, ama fatura günde $450 ve tipik bir cevap 2.5 saniye sürüyor.",
           "\"Sınırsız paket ne kadar?\" sorusu, üç aylık bir fatura anlaşmazlığıyla aynı pahalı muameleyi görüyor."
         ],
         "metrics": [
           {
             "label": "Maliyet",
-            "value": "$750 / gün"
+            "value": "$450 / gün"
           },
           {
             "label": "Tipik latency",
@@ -431,13 +431,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Önce trafiğe bak",
         "text": [
-          "1,000 gerçek sorudan bir örneklem etiketliyorsun. %70'i basit (paket fiyatları, PIN sıfırlama), %25'i orta (paket karşılaştırma, modem sorun giderme), %5'i karmaşık (birkaç faturaya yayılan anlaşmazlıklar).",
+          "<b>1,000 gerçek sorudan bir örneklem</b> etiketliyorsun. %70'i basit (paket fiyatları, PIN sıfırlama), %25'i orta (paket karşılaştırma, modem sorun giderme), %5'i karmaşık (birkaç faturaya yayılan anlaşmazlıklar).",
           "Tek bir model aynı anda hem en ucuz hem en akıllı olamaz. Farklı sorular farklı modelleri hak eder."
         ],
         "takeaway": "Routing, gerçek trafikten etiketlenmiş bir örneklemle başlar.",
         "subs": {
           "small": "%70'e uyar · $0.20 / M · 0.4 sn",
-          "front": "%25'e uyar · $5 / M · 2.5 sn",
+          "front": "%25'e uyar · $3 / M · 2.5 sn",
           "reason": "%5'e uyar · $8 / M · 20 sn"
         },
         "metrics": [
@@ -475,7 +475,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Basit sorular küçüğe gider",
         "text": [
           "\"Sınırsız ne kadar?\" küçük modele gider; 0.4 sn'de, fiyatın çok küçük bir kısmına cevap verir.",
-          "Basit sorulardan oluşan eval set'inde frontier modelin %97'sine karşı %96 alıyor. Bu bir puanlık fark burada 25× daha düşük maliyete değer; fatura anlaşmazlıkları için kabul etmezdin."
+          "Basit sorulardan oluşan eval set'inde frontier modelin %97'sine karşı %96 alıyor. Bu bir puanlık fark burada 15× daha düşük maliyete değer; fatura anlaşmazlıkları için kabul etmezdin."
         ],
         "metrics": [
           {
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bir güvenlik ağı: emin değilsen yükselt",
         "text": [
-          "Router'lar hata yapar. Küçük model cevap verdikten sonra hızlı bir kontrol uyarı işaretlerine bakar: düşük güven, geçersiz format ya da küçük modelin ele almaması gereken bir konu. Başarısız olursa soru frontier modele gider.",
+          "Router'lar hata yapar. Küçük model cevap verdikten sonra <b>hızlı bir kontrol</b> uyarı işaretlerine bakar: düşük güven, geçersiz format ya da küçük modelin ele almaması gereken bir konu. Başarısız olursa soru frontier modele gider.",
           "Basit soruların yaklaşık %4'ü yükseltilir. Kullanıcı biraz daha uzun bekler ama zayıf cevabı asla almaz."
         ],
         "takeaway": "Önce ucuza yönlendir, şüphede yükselt.",
@@ -523,14 +523,14 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sonuç, ölçülmüş",
         "text": [
-          "Aynı asistan, aynı eval set. Günlük fatura $750'dan yaklaşık $390'a, tipik latency 2.5 sn'den 0.6 sn'ye düşüyor ve genel kalite %92'den %93'e çıkıyor.",
+          "Aynı asistan, aynı eval set. Günlük fatura $450'dan yaklaşık $310'a, tipik latency 2.5 sn'den 0.6 sn'ye düşüyor ve genel kalite %92'den %93'e çıkıyor.",
           "Trafik zamanla değişir (yeni bir telefon lansmanı, bir fiyat değişikliği), bu yüzden router'ın kararlarını her ay eval'e karşı yeniden kontrol et."
         ],
         "takeaway": "Routing maliyet ve hız kazandırır; eval bunu kaliteyle ödemediğini kanıtlar.",
         "metrics": [
           {
             "label": "Maliyet",
-            "value": "$750 → $390 / gün"
+            "value": "$450 → $310 / gün"
           },
           {
             "label": "Tipik latency",

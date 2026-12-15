@@ -371,7 +371,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "llm-routing": {
     "title": "Routing LLM: każde pytanie do właściwego modelu",
-    "summary": "Operator telekomunikacyjny tnie dzienny rachunek za modele mniej więcej o połowę, kierując łatwe pytania do małego modelu.",
+    "summary": "Operator telekomunikacyjny obcina dzienny rachunek za modele o mniej więcej jedną trzecią, kierując łatwe pytania do małego modelu.",
     "nodes": {
       "users": {
         "label": "Klienci",
@@ -387,7 +387,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "front": {
         "label": "Model frontier",
-        "sub": "5 $ / M tokenów · 2,5 s"
+        "sub": "3 $ / M tokenów · 2,5 s"
       },
       "reason": {
         "label": "Model reasoning",
@@ -411,13 +411,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Każde pytanie idzie do dużego modelu",
         "text": [
-          "Asystent obsługi klienta operatora telekomunikacyjnego wysyła wszystkie 100 000 dziennych pytań do modelu frontier. Odpowiedzi są dobre, ale rachunek to 750 $ dziennie, a typowa odpowiedź trwa 2,5 sekundy.",
+          "Asystent obsługi klienta operatora telekomunikacyjnego wysyła wszystkie 100 000 dziennych pytań do modelu frontier. Odpowiedzi są dobre, ale rachunek to 450 $ dziennie, a typowa odpowiedź trwa 2,5 sekundy.",
           "„Ile kosztuje plan Unlimited?” dostaje to samo drogie traktowanie co trzymiesięczny spór o rozliczenia."
         ],
         "metrics": [
           {
             "label": "Koszt",
-            "value": "750 $ / dzień"
+            "value": "450 $ / dzień"
           },
           {
             "label": "Typowe opóźnienie",
@@ -431,13 +431,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Najpierw przyjrzyj się ruchowi",
         "text": [
-          "Oznaczasz próbkę 1000 prawdziwych pytań. 70% to proste (ceny planów, reset PIN-u), 25% średnie (porównanie planów, problemy z routerem), 5% złożone (spory obejmujące kilka rachunków).",
+          "Oznaczasz <b>próbkę 1000 prawdziwych pytań</b>. 70% to proste (ceny planów, reset PIN-u), 25% średnie (porównanie planów, problemy z routerem), 5% złożone (spory obejmujące kilka rachunków).",
           "Jeden model nie może być jednocześnie najtańszy i najmądrzejszy. Różne pytania zasługują na różne modele."
         ],
         "takeaway": "Routing zaczyna się od oznaczonej próbki prawdziwego ruchu.",
         "subs": {
           "small": "pasuje do 70% · 0,20 $ / M · 0,4 s",
-          "front": "pasuje do 25% · 5 $ / M · 2,5 s",
+          "front": "pasuje do 25% · 3 $ / M · 2,5 s",
           "reason": "pasuje do 5% · 8 $ / M · 20 s"
         },
         "metrics": [
@@ -475,7 +475,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Proste pytania idą do małego",
         "text": [
           "„Ile kosztuje Unlimited?” trafia do małego modelu, który odpowiada w 0,4 s za maleńki ułamek ceny.",
-          "Na twoim zbiorze eval prostych pytań osiąga 96% wobec 97% modelu frontier. Ta jednopunktowa różnica jest tu warta 25× niższego kosztu; przy sporach o rozliczenia byś jej nie zaakceptował."
+          "Na twoim zbiorze eval prostych pytań osiąga 96% wobec 97% modelu frontier. Ta jednopunktowa różnica jest tu warta 15× niższego kosztu; przy sporach o rozliczenia byś jej nie zaakceptował."
         ],
         "metrics": [
           {
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Siatka bezpieczeństwa: eskaluj w razie wątpliwości",
         "text": [
-          "Routery się mylą. Gdy mały model odpowie, szybka kontrola szuka sygnałów ostrzegawczych: niskiej pewności, niepoprawnego formatu lub tematu, którym mały model nie powinien się zajmować. Jeśli kontrola nie przejdzie, pytanie trafia do modelu frontier.",
+          "Routery się mylą. Gdy mały model odpowie, <b>szybka kontrola</b> szuka sygnałów ostrzegawczych: niskiej pewności, niepoprawnego formatu lub tematu, którym mały model nie powinien się zajmować. Jeśli kontrola nie przejdzie, pytanie trafia do modelu frontier.",
           "Około 4% prostych pytań jest eskalowanych. Użytkownik czeka chwilę dłużej, ale nigdy nie dostaje słabej odpowiedzi."
         ],
         "takeaway": "Najpierw tanio, eskaluj przy wątpliwościach.",
@@ -523,14 +523,14 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Wynik, zmierzony",
         "text": [
-          "Ten sam asystent, ten sam zbiór eval. Dzienny rachunek spada z 750 $ do około 390 $, typowe opóźnienie z 2,5 s do 0,6 s, a ogólna jakość rośnie z 92% do 93%.",
+          "Ten sam asystent, ten sam zbiór eval. Dzienny rachunek spada z 450 $ do około 310 $, typowe opóźnienie z 2,5 s do 0,6 s, a ogólna jakość rośnie z 92% do 93%.",
           "Ruch zmienia się w czasie (premiera nowego telefonu, zmiana cen), więc co miesiąc sprawdzaj decyzje routera na evalu."
         ],
         "takeaway": "Routing kupuje koszt i szybkość; eval dowodzi, że nie zapłaciłeś jakością.",
         "metrics": [
           {
             "label": "Koszt",
-            "value": "750 $ → 390 $ / dzień"
+            "value": "450 $ → 310 $ / dzień"
           },
           {
             "label": "Typowe opóźnienie",

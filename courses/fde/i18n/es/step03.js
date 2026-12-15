@@ -371,7 +371,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "llm-routing": {
     "title": "Ruteo de LLMs: manda cada pregunta al modelo correcto",
-    "summary": "Una telco reduce su factura diaria de modelos casi a la mitad enviando las preguntas fáciles a un modelo pequeño.",
+    "summary": "Una telco reduce su factura diaria de modelos en casi un tercio enviando las preguntas fáciles a un modelo pequeño.",
     "nodes": {
       "users": {
         "label": "Clientes",
@@ -387,7 +387,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "front": {
         "label": "Modelo frontier",
-        "sub": "$5 / M tokens · 2.5 s"
+        "sub": "$3 / M tokens · 2.5 s"
       },
       "reason": {
         "label": "Modelo de razonamiento",
@@ -411,13 +411,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Toda pregunta va al modelo grande",
         "text": [
-          "El asistente de soporte de una telco envía las 100,000 preguntas diarias a un modelo frontier. Las respuestas son buenas, pero la factura es de $750 al día y una respuesta típica tarda 2.5 segundos.",
+          "El asistente de soporte de una telco envía las 100,000 preguntas diarias a un modelo frontier. Las respuestas son buenas, pero la factura es de $450 al día y una respuesta típica tarda 2.5 segundos.",
           "\"¿Cuánto cuesta el plan Ilimitado?\" recibe el mismo trato caro que una disputa de facturación de tres meses."
         ],
         "metrics": [
           {
             "label": "Costo",
-            "value": "$750 / día"
+            "value": "$450 / día"
           },
           {
             "label": "Latencia típica",
@@ -431,13 +431,13 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Primero mira el tráfico",
         "text": [
-          "Etiquetas una muestra de 1,000 preguntas reales. 70% son simples (precios de planes, restablecer un PIN), 25% son medias (comparar planes, resolver problemas de un router) y 5% son complejas (disputas sobre varias facturas).",
+          "Etiquetas <b>una muestra de 1,000 preguntas reales</b>. 70% son simples (precios de planes, restablecer un PIN), 25% son medias (comparar planes, resolver problemas de un router) y 5% son complejas (disputas sobre varias facturas).",
           "Un solo modelo no puede ser el más barato y el más inteligente a la vez. Preguntas distintas merecen modelos distintos."
         ],
         "takeaway": "El ruteo empieza con una muestra etiquetada de tráfico real.",
         "subs": {
           "small": "sirve 70% · $0.20 / M · 0.4 s",
-          "front": "sirve 25% · $5 / M · 2.5 s",
+          "front": "sirve 25% · $3 / M · 2.5 s",
           "reason": "sirve 5% · $8 / M · 20 s"
         },
         "metrics": [
@@ -475,7 +475,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Las preguntas simples van al pequeño",
         "text": [
           "\"¿Cuánto cuesta Ilimitado?\" va al modelo pequeño, que responde en 0.4 s por una fracción mínima del precio.",
-          "En tu set de evaluación de preguntas simples saca 96% contra 97% del modelo frontier. Esa brecha de un punto vale un costo 25× menor aquí; no la aceptarías para disputas de facturación."
+          "En tu set de evaluación de preguntas simples saca 96% contra 97% del modelo frontier. Esa brecha de un punto vale un costo 15× menor aquí; no la aceptarías para disputas de facturación."
         ],
         "metrics": [
           {
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Una red de seguridad: escalar ante la duda",
         "text": [
-          "Los routers se equivocan. Después de que el modelo pequeño responde, una revisión rápida busca señales de alerta: baja confianza, un formato inválido o un tema que el modelo pequeño no debería tratar. Si falla, la pregunta va al modelo frontier.",
+          "Los routers se equivocan. Después de que el modelo pequeño responde, <b>una revisión rápida</b> busca señales de alerta: baja confianza, un formato inválido o un tema que el modelo pequeño no debería tratar. Si falla, la pregunta va al modelo frontier.",
           "Cerca de 4% de las preguntas simples se escalan. El usuario espera un poco más, pero nunca recibe la respuesta débil."
         ],
         "takeaway": "Rutea primero a lo barato, escala ante la duda.",
@@ -523,14 +523,14 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "El resultado, medido",
         "text": [
-          "Mismo asistente, mismo set de evaluación. La factura diaria baja de $750 a unos $390, la latencia típica de 2.5 s a 0.6 s, y la calidad general pasa de 92% a 93%.",
+          "Mismo asistente, mismo set de evaluación. La factura diaria baja de $450 a unos $310, la latencia típica de 2.5 s a 0.6 s, y la calidad general pasa de 92% a 93%.",
           "El tráfico cambia con el tiempo (un lanzamiento de teléfono, un cambio de precios), así que revisa las decisiones del router contra el eval cada mes."
         ],
         "takeaway": "El ruteo compra costo y velocidad; el eval demuestra que no lo pagaste con calidad.",
         "metrics": [
           {
             "label": "Costo",
-            "value": "$750 → $390 / día"
+            "value": "$450 → $310 / día"
           },
           {
             "label": "Latencia típica",
