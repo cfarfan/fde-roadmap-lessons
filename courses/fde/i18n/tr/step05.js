@@ -1168,7 +1168,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kanıtı kontrol et, tekrar ara",
         "text": [
-          "Agent gelen sonucu okuyor. Ulaşım yardımı satırı \"sadece ABD ofisleri\" diyor; bu yüzden orada durmuyor, sorguyu \"Almanya mobilite ödeneği\" olarak yeniden yazıyor ve Berlin karşılığını buluyor: aylık €49'luk toplu taşıma bileti.",
+          "Agent gelen sonucu okuyor. Ulaşım yardımı satırı \"sadece ABD ofisleri\" diyor; bu yüzden orada durmuyor, sorguyu \"Almanya mobilite ödeneği\" olarak yeniden yazıyor ve Berlin karşılığını buluyor: aylık €63'lük toplu taşıma bileti.",
           "Her alt sorunun bir kaynağı olduğunda ya da 6 aramalık sabit bir bütçe dolduğunda, hangisi önce gelirse, durur."
         ],
         "takeaway": "Agentic RAG bir döngüdür: ara, oku, tekrar arayıp aramayacağına karar ver.",

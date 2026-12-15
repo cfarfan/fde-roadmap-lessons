@@ -1168,7 +1168,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sprawdź dowody, szukaj ponownie",
         "text": [
-          "Agent czyta, co wróciło. Wiersz z dopłatą do dojazdów mówi „tylko biura w USA”, więc się nie zatrzymuje; przepisuje zapytanie na „dodatek mobilnościowy Niemcy” i znajduje berliński odpowiednik: miesięczny bilet komunikacyjny za 49 €.",
+          "Agent czyta, co wróciło. Wiersz z dopłatą do dojazdów mówi „tylko biura w USA”, więc się nie zatrzymuje; przepisuje zapytanie na „dodatek mobilnościowy Niemcy” i znajduje berliński odpowiednik: miesięczny bilet komunikacyjny za 63 €.",
           "Zatrzymuje się, gdy każde podpytanie ma źródło, albo po wyczerpaniu stałego budżetu 6 wyszukiwań, zależnie od tego, co nastąpi pierwsze."
         ],
         "takeaway": "Agentic RAG to pętla: szukaj, czytaj, zdecyduj, czy szukać dalej.",

@@ -1168,7 +1168,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Vérifier les preuves, chercher à nouveau",
         "text": [
-          "L'agent lit ce qui est revenu. La ligne de la prime transport dit « bureaux US uniquement », donc il ne s'arrête pas là ; il réécrit la requête en « indemnité mobilité Allemagne » et trouve l'équivalent berlinois : un abonnement de transport à 49 € par mois.",
+          "L'agent lit ce qui est revenu. La ligne de la prime transport dit « bureaux US uniquement », donc il ne s'arrête pas là ; il réécrit la requête en « indemnité mobilité Allemagne » et trouve l'équivalent berlinois : un abonnement de transport à 63 € par mois.",
           "Il s'arrête quand chaque sous-question a une source, ou après un budget fixe de 6 recherches, selon ce qui arrive en premier."
         ],
         "takeaway": "L'agentic RAG est une boucle : chercher, lire, décider s'il faut chercher encore.",

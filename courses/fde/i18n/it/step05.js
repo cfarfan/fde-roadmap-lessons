@@ -1168,7 +1168,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Verifica le prove, cerca di nuovo",
         "text": [
-          "L'agente legge ciò che è tornato. La riga del rimborso trasporti dice \"solo uffici USA\", quindi non si ferma lì; riscrive la query in \"indennità mobilità Germania\" e trova l'equivalente di Berlino: un abbonamento ai trasporti da €49 al mese.",
+          "L'agente legge ciò che è tornato. La riga del rimborso trasporti dice \"solo uffici USA\", quindi non si ferma lì; riscrive la query in \"indennità mobilità Germania\" e trova l'equivalente di Berlino: un abbonamento ai trasporti da €63 al mese.",
           "Si ferma quando ogni sotto-domanda ha una fonte, o dopo un budget fisso di 6 ricerche, quale delle due arriva prima."
         ],
         "takeaway": "L'agentic RAG è un ciclo: cerca, leggi, decidi se cercare di nuovo.",

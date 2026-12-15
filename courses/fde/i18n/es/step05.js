@@ -1168,7 +1168,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Revisa la evidencia, busca otra vez",
         "text": [
-          "El agente lee lo que volvió. La fila del beneficio de transporte dice \"solo oficinas de EE. UU.\", así que no se detiene ahí; reescribe la consulta como \"subsidio de movilidad Alemania\" y encuentra el equivalente en Berlín: un pase mensual de transporte de €49.",
+          "El agente lee lo que volvió. La fila del beneficio de transporte dice \"solo oficinas de EE. UU.\", así que no se detiene ahí; reescribe la consulta como \"subsidio de movilidad Alemania\" y encuentra el equivalente en Berlín: un pase mensual de transporte de €63.",
           "Se detiene cuando cada subpregunta tiene una fuente, o tras un presupuesto fijo de 6 búsquedas, lo que ocurra primero."
         ],
         "takeaway": "El agentic RAG es un loop: buscar, leer, decidir si buscar de nuevo.",

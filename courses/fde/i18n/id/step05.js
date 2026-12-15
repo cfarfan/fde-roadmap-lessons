@@ -1168,7 +1168,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cek buktinya, cari lagi",
         "text": [
-          "Agent membaca apa yang kembali. Baris tunjangan transport menyebut \"hanya kantor AS\", jadi ia tidak berhenti di situ; ia menulis ulang query menjadi \"tunjangan mobilitas Jerman\" dan menemukan padanannya di Berlin: tiket transportasi bulanan €49.",
+          "Agent membaca apa yang kembali. Baris tunjangan transport menyebut \"hanya kantor AS\", jadi ia tidak berhenti di situ; ia menulis ulang query menjadi \"tunjangan mobilitas Jerman\" dan menemukan padanannya di Berlin: tiket transportasi bulanan €63.",
           "Ia berhenti saat setiap sub-pertanyaan punya sumber, atau setelah anggaran tetap 6 pencarian, mana yang lebih dulu."
         ],
         "takeaway": "Agentic RAG adalah loop: cari, baca, putuskan apakah perlu mencari lagi.",

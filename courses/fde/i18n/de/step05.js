@@ -1168,7 +1168,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Belege prüfen, erneut suchen",
         "text": [
-          "Der Agent liest, was zurückkam. Die Zeile zum Pendlerzuschuss sagt „nur US-Büros“, also hört er dort nicht auf; er schreibt die Query zu „Mobilitätszuschuss Deutschland“ um und findet das Berliner Gegenstück: ein Nahverkehrsticket für 49 € im Monat.",
+          "Der Agent liest, was zurückkam. Die Zeile zum Pendlerzuschuss sagt „nur US-Büros“, also hört er dort nicht auf; er schreibt die Query zu „Mobilitätszuschuss Deutschland“ um und findet das Berliner Gegenstück: ein Nahverkehrsticket für 63 € im Monat.",
           "Er hört auf, wenn jede Teilfrage eine Quelle hat oder nach einem festen Budget von 6 Suchen, je nachdem, was zuerst eintritt."
         ],
         "takeaway": "Agentic RAG ist eine Schleife: suchen, lesen, entscheiden, ob erneut gesucht wird.",

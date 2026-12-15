@@ -731,7 +731,7 @@ window.LESSONS.push({
     {
       title: 'Check the evidence, search again',
       text: [
-        'The agent reads what came back. The commuter benefit row says "US offices only", so it does not stop there; it rewrites the query to "Germany mobility allowance" and finds the Berlin equivalent: a €49 monthly transit ticket.',
+        'The agent reads what came back. The commuter benefit row says "US offices only", so it does not stop there; it rewrites the query to "Germany mobility allowance" and finds the Berlin equivalent: a €63 monthly transit ticket.',
         'It stops when every sub-question has a source, or after a fixed budget of 6 searches, whichever comes first.',
       ],
       focus: ['ben', 'q3', 'wiki', 'b-3', '3-w2'],

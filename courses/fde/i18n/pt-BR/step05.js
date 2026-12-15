@@ -1168,7 +1168,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cheque as evidências, busque de novo",
         "text": [
-          "O agente lê o que voltou. A linha do vale-transporte diz \"só escritórios dos EUA\", então ele não para aí; reescreve a query para \"auxílio mobilidade Alemanha\" e encontra o equivalente em Berlim: um bilhete mensal de transporte de €49.",
+          "O agente lê o que voltou. A linha do vale-transporte diz \"só escritórios dos EUA\", então ele não para aí; reescreve a query para \"auxílio mobilidade Alemanha\" e encontra o equivalente em Berlim: um bilhete mensal de transporte de €63.",
           "Ele para quando toda subpergunta tem uma fonte, ou depois de um orçamento fixo de 6 buscas, o que vier primeiro."
         ],
         "takeaway": "RAG agêntico é um loop: buscar, ler, decidir se busca de novo.",
