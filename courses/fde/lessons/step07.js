@@ -164,7 +164,7 @@ window.LESSONS.push({
       title: 'The model is one box, not the product',
       text: [
         'A logistics customer wants an agent that explains stuck orders. An LLM on its own only turns text into text: it cannot query the warehouse database or check its own work.',
-        'The code around the model is called the <b>harness</b>. At its core is a loop: send context to the model, get back an action, carry it out, repeat. Most agent quality problems are harness problems.',
+        'The code around the model is called the <b>harness</b>. At its core is a loop: send context to the model, get back an action, carry it out, repeat.',
       ],
       focus: ['user', 'loop', 'llm', 'u-l', 'l-m', 'm-l'],
       flows: [{ edge: 'u-l', label: 'Q' }, { edge: 'l-m', label: 'ctx', delay: 0.7 }, { edge: 'm-l', label: 'act', tone: 'info', delay: 1.4 }],
@@ -174,7 +174,7 @@ window.LESSONS.push({
       title: 'Context: decide what the model sees each turn',
       text: [
         'Every turn, the harness rebuilds the prompt: system instructions, tool descriptions, the conversation so far and earlier tool results.',
-        'Long investigations overflow the window, so the context builder trims old tool output and keeps a short running summary. What you leave out matters as much as what you put in.',
+        'Long investigations overflow the window, so the <b>context builder</b> trims old tool output and keeps a short running summary. What you leave out matters as much as what you put in.',
       ],
       focus: ['ctx', 'llm', 'c-m'],
       flows: [{ edge: 'c-m', label: 'prompt', count: 2 }],
@@ -183,7 +183,7 @@ window.LESSONS.push({
     {
       title: 'Tools: let the model act, then feed back results',
       text: [
-        'The model does not run SQL. It replies with a structured tool call like <code>sql_query(...)</code>; the harness executes it and appends the result to the next prompt.',
+        'The model does not run SQL. It replies with a structured <b>tool call</b> like <code>sql_query(...)</code>; the harness executes it and appends the result to the next prompt.',
         'This is the loop that makes it an agent. The analyst\'s question took 6 turns: find the orders, look up their shipments, spot a carrier hold, confirm the date.',
       ],
       focus: ['loop', 'tools', 'llm', 'l-t', 't-l', 'm-l'],
@@ -197,7 +197,7 @@ window.LESSONS.push({
     {
       title: 'Permissions: the harness decides what is allowed',
       text: [
-        'Every tool call now passes through a permission gate. Reads run freely; <code>send_email</code> needs a human click; anything that writes to the order system is simply not offered.',
+        'Every tool call now passes through a <b>permission gate</b>. Reads run freely; <code>send_email</code> needs a human click; anything that writes to the order system is simply not offered.',
         'When the model once proposed an <code>UPDATE</code> to "unstick" the orders, the gate refused it. Safety lives in code you control, not in a polite line in the prompt.',
       ],
       focus: ['loop', 'perm', 'tools', 'l-p', 'p-t'],
@@ -208,7 +208,7 @@ window.LESSONS.push({
     {
       title: 'Verification: check before you answer',
       text: [
-        'Before replying, the draft goes to a verifier: do the numbers in the answer match the rows the queries returned? Are all 40 orders accounted for?',
+        'Before replying, the draft goes to a <b>verifier</b>: do the numbers in the answer match the rows the queries returned? Are all 40 orders accounted for?',
         'The first draft said 38 orders. The verifier sent it back, the agent re-ran one query, and the second draft passed. A cheap check catches errors the model will not notice on its own.',
       ],
       focus: ['loop', 'verify', 'l-v', 'v-l'],
@@ -219,7 +219,7 @@ window.LESSONS.push({
       title: 'Stop conditions, then answer',
       text: [
         'A loop also needs a way out: a final answer that passes the verifier, or a hard limit (here 12 turns or $0.50 per question), after which it hands back to a person.',
-        'When the steps are known in advance (classify, then look up, then draft), frameworks like LangGraph let you write the loop as an explicit graph instead of letting the model choose every move.',
+        'When the steps are known in advance, frameworks like LangGraph let you write the loop as an <b>explicit graph</b> instead of letting the model choose every move.',
       ],
       focus: ['loop', 'user', 'l-u'],
       flows: [{ edge: 'l-u', label: '✓', tone: 'good' }],

@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Model tek bir kutu, ürünün kendisi değil",
         "text": [
           "Bir lojistik müşterisi takılı kalan siparişleri açıklayan bir agent istiyor. Bir LLM tek başına sadece metni metne çevirir: depo veritabanını sorgulayamaz ya da kendi işini kontrol edemez.",
-          "Modelin etrafındaki koda <b>harness</b> denir. Merkezinde bir döngü vardır: context'i modele gönder, bir eylem al, uygula, tekrarla. Agent kalite sorunlarının çoğu harness sorunudur."
+          "Modelin etrafındaki koda <b>harness</b> denir. Merkezinde bir döngü vardır: context'i modele gönder, bir eylem al, uygula, tekrarla."
         ],
         "takeaway": "Agent = model + harness. Mühendisliğini çoğunlukla harness'a yaparsın.",
         "flows": [
@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Context: model her turda ne görecek, karar ver",
         "text": [
           "Her turda harness prompt'u yeniden kurar: system talimatları, tool açıklamaları, şimdiye kadarki sohbet ve önceki tool sonuçları.",
-          "Uzun incelemeler pencereyi taşırır, bu yüzden context builder eski tool çıktılarını kırpar ve kısa, güncel bir özet tutar. Dışarıda bıraktığın şey, içeri koyduğun kadar önemlidir."
+          "Uzun incelemeler pencereyi taşırır, bu yüzden <b>context builder</b> eski tool çıktılarını kırpar ve kısa, güncel bir özet tutar. Dışarıda bıraktığın şey, içeri koyduğun kadar önemlidir."
         ],
         "metrics": [
           {
@@ -292,7 +292,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tool'lar: modelin harekete geçmesine izin ver, sonuçları geri besle",
         "text": [
-          "Model SQL çalıştırmaz. <code>sql_query(...)</code> gibi yapılandırılmış bir tool call ile cevap verir; harness onu çalıştırır ve sonucu bir sonraki prompt'a ekler.",
+          "Model SQL çalıştırmaz. <code>sql_query(...)</code> gibi yapılandırılmış bir <b>tool call</b> ile cevap verir; harness onu çalıştırır ve sonucu bir sonraki prompt'a ekler.",
           "Onu agent yapan bu döngüdür. Analistin sorusu 6 tur sürdü: siparişleri bul, sevkiyatlarına bak, bir taşıyıcı blokajını fark et, tarihi doğrula."
         ],
         "metrics": [
@@ -310,7 +310,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "İzinler: neye izin verildiğine harness karar verir",
         "text": [
-          "Her tool call artık bir izin kapısından geçiyor. Okumalar serbestçe çalışır; <code>send_email</code> bir insan tıklaması ister; sipariş sistemine yazan hiçbir şey zaten sunulmaz.",
+          "Her tool call artık bir <b>izin kapısından</b> geçiyor. Okumalar serbestçe çalışır; <code>send_email</code> bir insan tıklaması ister; sipariş sistemine yazan hiçbir şey zaten sunulmaz.",
           "Model bir keresinde siparişleri \"çözmek\" için bir <code>UPDATE</code> önerdiğinde kapı bunu reddetti. Güvenlik prompt'taki kibar bir satırda değil, senin kontrol ettiğin kodda yaşar."
         ],
         "flows": [
@@ -323,7 +323,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Doğrulama: cevaplamadan önce kontrol et",
         "text": [
-          "Cevap vermeden önce taslak bir doğrulayıcıya gider: cevaptaki sayılar sorguların döndürdüğü satırlarla uyuyor mu? 40 siparişin hepsi hesaba katıldı mı?",
+          "Cevap vermeden önce taslak bir <b>doğrulayıcıya</b> gider: cevaptaki sayılar sorguların döndürdüğü satırlarla uyuyor mu? 40 siparişin hepsi hesaba katıldı mı?",
           "İlk taslak 38 sipariş diyordu. Doğrulayıcı geri gönderdi, agent bir sorguyu yeniden çalıştırdı ve ikinci taslak geçti. Ucuz bir kontrol, modelin kendi başına fark etmeyeceği hataları yakalar."
         ],
         "flows": [
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Durma koşulları, sonra cevap",
         "text": [
           "Bir döngünün bir çıkışa da ihtiyacı var: doğrulayıcıdan geçen bir son cevap ya da sonrasında işi bir insana devrettiği kesin bir limit (burada soru başına 12 tur ya da $0.50).",
-          "Adımlar önceden belliyse (sınıflandır, sonra bak, sonra taslak yaz), LangGraph gibi framework'ler her hamleyi modele seçtirmek yerine döngüyü açık bir graph olarak yazmanı sağlar."
+          "Adımlar önceden belliyse, LangGraph gibi framework'ler her hamleyi modele seçtirmek yerine döngüyü <b>açık bir graph</b> olarak yazmanı sağlar."
         ],
         "takeaway": "İyi bir harness context'i, tool'ları, izinleri, kontrolleri ve ne zaman durulacağını kontrol eder.",
         "metrics": [

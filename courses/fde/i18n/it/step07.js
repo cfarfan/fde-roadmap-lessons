@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Il modello è un riquadro, non il prodotto",
         "text": [
           "Un cliente della logistica vuole un agente che spieghi gli ordini bloccati. Un LLM da solo trasforma solo testo in testo: non può interrogare il database del magazzino né verificare il proprio lavoro.",
-          "Il codice attorno al modello si chiama <b>harness</b>. Al suo centro c'è un ciclo: manda il contesto al modello, ricevi un'azione, eseguila, ripeti. La maggior parte dei problemi di qualità degli agenti sono problemi di harness."
+          "Il codice attorno al modello si chiama <b>harness</b>. Al suo centro c'è un ciclo: manda il contesto al modello, ricevi un'azione, eseguila, ripeti."
         ],
         "takeaway": "Agente = modello + harness. Quello che progetti davvero è soprattutto l'harness.",
         "flows": [
@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Contesto: decidi cosa vede il modello a ogni turno",
         "text": [
           "A ogni turno, l'harness ricostruisce il prompt: istruzioni di sistema, descrizioni dei tool, la conversazione finora e i risultati precedenti dei tool.",
-          "Le indagini lunghe sforano la finestra, quindi il context builder taglia i vecchi output dei tool e tiene un breve riassunto progressivo. Ciò che lasci fuori conta quanto ciò che metti dentro."
+          "Le indagini lunghe sforano la finestra, quindi il <b>context builder</b> taglia i vecchi output dei tool e tiene un breve riassunto progressivo. Ciò che lasci fuori conta quanto ciò che metti dentro."
         ],
         "metrics": [
           {
@@ -292,7 +292,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tool: lascia agire il modello, poi restituisci i risultati",
         "text": [
-          "Il modello non esegue SQL. Risponde con una tool call strutturata come <code>sql_query(...)</code>; l'harness la esegue e aggiunge il risultato al prompt successivo.",
+          "Il modello non esegue SQL. Risponde con una <b>tool call</b> strutturata come <code>sql_query(...)</code>; l'harness la esegue e aggiunge il risultato al prompt successivo.",
           "È questo ciclo a renderlo un agente. La domanda dell'analista ha richiesto 6 turni: trovare gli ordini, cercare le spedizioni, individuare un blocco del corriere, confermare la data."
         ],
         "metrics": [
@@ -310,7 +310,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Permessi: è l'harness a decidere cosa è consentito",
         "text": [
-          "Ora ogni tool call passa da un gate dei permessi. Le letture girano liberamente; <code>send_email</code> richiede il clic di un umano; tutto ciò che scrive nel sistema ordini semplicemente non viene offerto.",
+          "Ora ogni tool call passa da un <b>gate dei permessi</b>. Le letture girano liberamente; <code>send_email</code> richiede il clic di un umano; tutto ciò che scrive nel sistema ordini semplicemente non viene offerto.",
           "Quando una volta il modello ha proposto un <code>UPDATE</code> per \"sbloccare\" gli ordini, il gate l'ha rifiutato. La sicurezza vive nel codice che controlli tu, non in una riga educata nel prompt."
         ],
         "flows": [
@@ -323,7 +323,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Verifica: controlla prima di rispondere",
         "text": [
-          "Prima di rispondere, la bozza va a un verificatore: i numeri nella risposta corrispondono alle righe restituite dalle query? Tutti i 40 ordini sono stati considerati?",
+          "Prima di rispondere, la bozza va a un <b>verificatore</b>: i numeri nella risposta corrispondono alle righe restituite dalle query? Tutti i 40 ordini sono stati considerati?",
           "La prima bozza diceva 38 ordini. Il verificatore l'ha rimandata indietro, l'agente ha rieseguito una query, e la seconda bozza è passata. Un controllo economico intercetta errori che il modello da solo non noterà."
         ],
         "flows": [
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Condizioni di stop, poi la risposta",
         "text": [
           "Un ciclo ha anche bisogno di una via d'uscita: una risposta finale che supera il verificatore, o un limite rigido (qui 12 turni o $0.50 a domanda), dopo il quale si passa la palla a una persona.",
-          "Quando i passi sono noti in anticipo (classifica, poi cerca, poi scrivi), framework come LangGraph ti permettono di scrivere il ciclo come un grafo esplicito invece di lasciare che il modello scelga ogni mossa."
+          "Quando i passi sono noti in anticipo, framework come LangGraph ti permettono di scrivere il ciclo come un <b>grafo esplicito</b> invece di lasciare che il modello scelga ogni mossa."
         ],
         "takeaway": "Un buon harness controlla contesto, tool, permessi, verifiche e quando fermarsi.",
         "metrics": [

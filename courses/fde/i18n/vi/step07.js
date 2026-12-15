@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Model là một ô, không phải sản phẩm",
         "text": [
           "Một khách hàng logistics muốn một agent giải thích các đơn hàng bị kẹt. Bản thân LLM chỉ biến văn bản thành văn bản: nó không truy vấn được cơ sở dữ liệu kho và không tự kiểm tra được việc của mình.",
-          "Phần code bao quanh model được gọi là <b>harness</b>. Cốt lõi của nó là một vòng lặp: gửi context cho model, nhận về một hành động, thực hiện nó, lặp lại. Phần lớn vấn đề chất lượng agent là vấn đề của harness."
+          "Phần code bao quanh model được gọi là <b>harness</b>. Cốt lõi của nó là một vòng lặp: gửi context cho model, nhận về một hành động, thực hiện nó, lặp lại."
         ],
         "takeaway": "Agent = model + harness. Phần lớn bạn sẽ thiết kế harness.",
         "flows": [
@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Context: quyết định model thấy gì ở mỗi lượt",
         "text": [
           "Mỗi lượt, harness dựng lại prompt: chỉ dẫn hệ thống, mô tả tool, cuộc hội thoại đến giờ và các kết quả tool trước đó.",
-          "Các cuộc điều tra dài làm tràn cửa sổ, nên context builder cắt bớt đầu ra tool cũ và giữ một bản tóm tắt ngắn được cập nhật liên tục. Thứ bạn bỏ ra quan trọng ngang thứ bạn đưa vào."
+          "Các cuộc điều tra dài làm tràn cửa sổ, nên <b>context builder</b> cắt bớt đầu ra tool cũ và giữ một bản tóm tắt ngắn được cập nhật liên tục. Thứ bạn bỏ ra quan trọng ngang thứ bạn đưa vào."
         ],
         "metrics": [
           {
@@ -292,7 +292,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tool: để model hành động, rồi đưa kết quả trở lại",
         "text": [
-          "Model không chạy SQL. Nó trả lời bằng một lời gọi tool có cấu trúc như <code>sql_query(...)</code>; harness thực thi và nối kết quả vào prompt tiếp theo.",
+          "Model không chạy SQL. Nó trả lời bằng một <b>lời gọi tool</b> có cấu trúc như <code>sql_query(...)</code>; harness thực thi và nối kết quả vào prompt tiếp theo.",
           "Đây chính là vòng lặp biến nó thành agent. Câu hỏi của analyst mất 6 lượt: tìm đơn hàng, tra cứu lô vận chuyển, phát hiện hãng vận chuyển giữ hàng, xác nhận ngày."
         ],
         "metrics": [
@@ -310,7 +310,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Phân quyền: harness quyết định điều gì được phép",
         "text": [
-          "Giờ mọi lời gọi tool đều đi qua một cổng phân quyền. Thao tác đọc chạy tự do; <code>send_email</code> cần một cú click của con người; bất cứ thứ gì ghi vào hệ thống đơn hàng đơn giản là không được cung cấp.",
+          "Giờ mọi lời gọi tool đều đi qua một <b>cổng phân quyền</b>. Thao tác đọc chạy tự do; <code>send_email</code> cần một cú click của con người; bất cứ thứ gì ghi vào hệ thống đơn hàng đơn giản là không được cung cấp.",
           "Có lần model đề xuất một lệnh <code>UPDATE</code> để \"gỡ kẹt\" các đơn hàng, và cổng đã từ chối. An toàn nằm trong code bạn kiểm soát, không nằm trong một dòng lịch sự ở prompt."
         ],
         "flows": [
@@ -323,7 +323,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Xác minh: kiểm tra trước khi trả lời",
         "text": [
-          "Trước khi trả lời, bản nháp đi qua một verifier: các con số trong câu trả lời có khớp với các dòng mà truy vấn trả về không? Đã tính đủ cả 40 đơn chưa?",
+          "Trước khi trả lời, bản nháp đi qua một <b>verifier</b>: các con số trong câu trả lời có khớp với các dòng mà truy vấn trả về không? Đã tính đủ cả 40 đơn chưa?",
           "Bản nháp đầu nói 38 đơn. Verifier gửi trả lại, agent chạy lại một truy vấn, và bản nháp thứ hai vượt qua. Một bước kiểm tra rẻ bắt được những lỗi mà model tự nó sẽ không nhận ra."
         ],
         "flows": [
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Điều kiện dừng, rồi trả lời",
         "text": [
           "Vòng lặp cũng cần lối ra: một câu trả lời cuối vượt qua verifier, hoặc một giới hạn cứng (ở đây là 12 lượt hoặc $0.50 mỗi câu hỏi), sau đó nó chuyển lại cho con người.",
-          "Khi các bước đã biết trước (phân loại, rồi tra cứu, rồi soạn thảo), các framework như LangGraph cho phép bạn viết vòng lặp thành một graph tường minh thay vì để model chọn mọi nước đi."
+          "Khi các bước đã biết trước, các framework như LangGraph cho phép bạn viết vòng lặp thành một <b>graph tường minh</b> thay vì để model chọn mọi nước đi."
         ],
         "takeaway": "Một harness tốt kiểm soát context, tool, phân quyền, kiểm tra, và khi nào dừng.",
         "metrics": [

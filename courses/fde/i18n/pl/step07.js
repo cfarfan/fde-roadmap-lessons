@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Model to jedno pudełko, nie produkt",
         "text": [
           "Klient z branży logistycznej chce agenta, który wyjaśnia utknięte zamówienia. Sam LLM tylko zamienia tekst w tekst: nie odpyta bazy magazynowej ani nie sprawdzi własnej pracy.",
-          "Kod wokół modelu nazywa się <b>harness</b>. Jego rdzeniem jest pętla: wyślij kontekst do modelu, odbierz akcję, wykonaj ją, powtórz. Większość problemów z jakością agentów to problemy harnessu."
+          "Kod wokół modelu nazywa się <b>harness</b>. Jego rdzeniem jest pętla: wyślij kontekst do modelu, odbierz akcję, wykonaj ją, powtórz."
         ],
         "takeaway": "Agent = model + harness. Inżynierujesz głównie harness.",
         "flows": [
@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Kontekst: zdecyduj, co model widzi w każdej turze",
         "text": [
           "W każdej turze harness odbudowuje prompt: instrukcje systemowe, opisy narzędzi, dotychczasową rozmowę i wcześniejsze wyniki narzędzi.",
-          "Długie dochodzenia przepełniają okno, więc budowniczy kontekstu przycina stare wyjścia narzędzi i trzyma krótkie bieżące podsumowanie. To, co pomijasz, liczy się tak samo jak to, co dodajesz."
+          "Długie dochodzenia przepełniają okno, więc <b>budowniczy kontekstu</b> przycina stare wyjścia narzędzi i trzyma krótkie bieżące podsumowanie. To, co pomijasz, liczy się tak samo jak to, co dodajesz."
         ],
         "metrics": [
           {
@@ -292,7 +292,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Narzędzia: pozwól modelowi działać, potem oddaj wyniki",
         "text": [
-          "Model nie uruchamia SQL-a. Odpowiada ustrukturyzowanym wywołaniem narzędzia, np. <code>sql_query(...)</code>; harness je wykonuje i dopisuje wynik do następnego promptu.",
+          "Model nie uruchamia SQL-a. Odpowiada ustrukturyzowanym <b>wywołaniem narzędzia</b>, np. <code>sql_query(...)</code>; harness je wykonuje i dopisuje wynik do następnego promptu.",
           "To ta pętla czyni z niego agenta. Pytanie analityka zajęło 6 tur: znajdź zamówienia, sprawdź ich przesyłki, wyłap blokadę u przewoźnika, potwierdź datę."
         ],
         "metrics": [
@@ -310,7 +310,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Uprawnienia: harness decyduje, co wolno",
         "text": [
-          "Każde wywołanie narzędzia przechodzi teraz przez bramkę uprawnień. Odczyty działają swobodnie; <code>send_email</code> wymaga kliknięcia człowieka; niczego, co zapisuje do systemu zamówień, po prostu nie ma w ofercie.",
+          "Każde wywołanie narzędzia przechodzi teraz przez <b>bramkę uprawnień</b>. Odczyty działają swobodnie; <code>send_email</code> wymaga kliknięcia człowieka; niczego, co zapisuje do systemu zamówień, po prostu nie ma w ofercie.",
           "Gdy model raz zaproponował <code>UPDATE</code>, żeby „odblokować” zamówienia, bramka odmówiła. Bezpieczeństwo żyje w kodzie, który kontrolujesz, a nie w uprzejmej linijce w prompcie."
         ],
         "flows": [
@@ -323,7 +323,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Weryfikacja: sprawdź, zanim odpowiesz",
         "text": [
-          "Przed odpowiedzią projekt trafia do weryfikatora: czy liczby w odpowiedzi zgadzają się z wierszami zwróconymi przez zapytania? Czy uwzględniono wszystkie 40 zamówień?",
+          "Przed odpowiedzią projekt trafia do <b>weryfikatora</b>: czy liczby w odpowiedzi zgadzają się z wierszami zwróconymi przez zapytania? Czy uwzględniono wszystkie 40 zamówień?",
           "Pierwszy projekt mówił o 38 zamówieniach. Weryfikator go odesłał, agent ponownie uruchomił jedno zapytanie i drugi projekt przeszedł. Tania kontrola łapie błędy, których model sam nie zauważy."
         ],
         "flows": [
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Warunki stopu, potem odpowiedź",
         "text": [
           "Pętla potrzebuje też wyjścia: końcowej odpowiedzi, która przechodzi weryfikator, albo twardego limitu (tu 12 tur lub 0,50 $ na pytanie), po którym oddaje sprawę człowiekowi.",
-          "Gdy kroki są znane z góry (klasyfikuj, potem sprawdź, potem napisz projekt), frameworki takie jak LangGraph pozwalają zapisać pętlę jako jawny graf, zamiast pozwalać modelowi wybierać każdy ruch."
+          "Gdy kroki są znane z góry, frameworki takie jak LangGraph pozwalają zapisać pętlę jako <b>jawny graf</b>, zamiast pozwalać modelowi wybierać każdy ruch."
         ],
         "takeaway": "Dobry harness kontroluje kontekst, narzędzia, uprawnienia, kontrole i moment zatrzymania.",
         "metrics": [

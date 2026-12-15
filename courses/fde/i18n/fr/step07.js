@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Le modèle est une boîte, pas le produit",
         "text": [
           "Un client logistique veut un agent qui explique les commandes bloquées. Un LLM seul ne fait que transformer du texte en texte : il ne peut ni interroger la base de l'entrepôt ni vérifier son propre travail.",
-          "Le code autour du modèle s'appelle le <b>harness</b>. En son cœur se trouve une boucle : envoyer le contexte au modèle, récupérer une action, l'exécuter, recommencer. La plupart des problèmes de qualité d'un agent sont des problèmes de harness."
+          "Le code autour du modèle s'appelle le <b>harness</b>. En son cœur se trouve une boucle : envoyer le contexte au modèle, récupérer une action, l'exécuter, recommencer."
         ],
         "takeaway": "Agent = modèle + harness. C'est surtout le harness que vous concevez.",
         "flows": [
@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Contexte : décider de ce que voit le modèle à chaque tour",
         "text": [
           "À chaque tour, le harness reconstruit le prompt : instructions système, descriptions d'outils, conversation jusqu'ici et résultats d'outils précédents.",
-          "Les longues enquêtes débordent de la fenêtre, alors le context builder élague les anciennes sorties d'outils et tient un court résumé à jour. Ce que vous laissez de côté compte autant que ce que vous mettez."
+          "Les longues enquêtes débordent de la fenêtre, alors le <b>context builder</b> élague les anciennes sorties d'outils et tient un court résumé à jour. Ce que vous laissez de côté compte autant que ce que vous mettez."
         ],
         "metrics": [
           {
@@ -292,7 +292,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Outils : laisser le modèle agir, puis lui renvoyer les résultats",
         "text": [
-          "Le modèle n'exécute pas de SQL. Il répond par un tool call structuré comme <code>sql_query(...)</code> ; le harness l'exécute et ajoute le résultat au prompt suivant.",
+          "Le modèle n'exécute pas de SQL. Il répond par un <b>tool call</b> structuré comme <code>sql_query(...)</code> ; le harness l'exécute et ajoute le résultat au prompt suivant.",
           "C'est cette boucle qui en fait un agent. La question de l'analyste a pris 6 tours : trouver les commandes, consulter leurs expéditions, repérer un blocage transporteur, confirmer la date."
         ],
         "metrics": [
@@ -310,7 +310,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Permissions : le harness décide de ce qui est autorisé",
         "text": [
-          "Chaque tool call passe désormais par un contrôle d'accès. Les lectures passent librement ; <code>send_email</code> exige un clic humain ; tout ce qui écrit dans le système de commandes n'est tout simplement pas proposé.",
+          "Chaque tool call passe désormais par un <b>contrôle d'accès</b>. Les lectures passent librement ; <code>send_email</code> exige un clic humain ; tout ce qui écrit dans le système de commandes n'est tout simplement pas proposé.",
           "Le jour où le modèle a proposé un <code>UPDATE</code> pour « débloquer » les commandes, le contrôle l'a refusé. La sécurité vit dans du code que vous contrôlez, pas dans une ligne polie du prompt."
         ],
         "flows": [
@@ -323,7 +323,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Vérification : contrôler avant de répondre",
         "text": [
-          "Avant de répondre, le brouillon passe par un vérificateur : les chiffres de la réponse correspondent-ils aux lignes renvoyées par les requêtes ? Les 40 commandes sont-elles toutes prises en compte ?",
+          "Avant de répondre, le brouillon passe par un <b>vérificateur</b> : les chiffres de la réponse correspondent-ils aux lignes renvoyées par les requêtes ? Les 40 commandes sont-elles toutes prises en compte ?",
           "Le premier brouillon parlait de 38 commandes. Le vérificateur l'a renvoyé, l'agent a relancé une requête, et le second brouillon est passé. Un contrôle bon marché attrape des erreurs que le modèle ne remarquera pas seul."
         ],
         "flows": [
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Conditions d'arrêt, puis réponse",
         "text": [
           "Une boucle a aussi besoin d'une sortie : une réponse finale qui passe le vérificateur, ou une limite stricte (ici 12 tours ou 0,50 $ par question), après laquelle elle rend la main à une personne.",
-          "Quand les étapes sont connues à l'avance (classer, puis consulter, puis rédiger), des frameworks comme LangGraph permettent d'écrire la boucle comme un graphe explicite au lieu de laisser le modèle choisir chaque coup."
+          "Quand les étapes sont connues à l'avance, des frameworks comme LangGraph permettent d'écrire la boucle comme un <b>graphe explicite</b> au lieu de laisser le modèle choisir chaque coup."
         ],
         "takeaway": "Un bon harness contrôle le contexte, les outils, les permissions, les vérifications et le moment de s'arrêter.",
         "metrics": [

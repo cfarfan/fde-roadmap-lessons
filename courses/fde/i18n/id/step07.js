@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Model hanya satu kotak, bukan produknya",
         "text": [
           "Seorang pelanggan logistik ingin agent yang menjelaskan order yang macet. LLM sendirian hanya mengubah teks menjadi teks: ia tidak bisa meng-query database gudang atau mengecek hasil kerjanya sendiri.",
-          "Kode di sekitar model disebut <b>harness</b>. Intinya adalah sebuah loop: kirim konteks ke model, terima aksi, jalankan, ulangi. Sebagian besar masalah kualitas agent adalah masalah harness."
+          "Kode di sekitar model disebut <b>harness</b>. Intinya adalah sebuah loop: kirim konteks ke model, terima aksi, jalankan, ulangi."
         ],
         "takeaway": "Agent = model + harness. Yang paling banyak kamu rekayasa adalah harness-nya.",
         "flows": [
@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Konteks: tentukan apa yang dilihat model tiap giliran",
         "text": [
           "Setiap giliran, harness menyusun ulang prompt: instruksi sistem, deskripsi tool, percakapan sejauh ini, dan hasil tool sebelumnya.",
-          "Investigasi yang panjang membuat window meluap, jadi context builder memangkas output tool lama dan menyimpan ringkasan berjalan yang singkat. Apa yang kamu tinggalkan sama pentingnya dengan apa yang kamu masukkan."
+          "Investigasi yang panjang membuat window meluap, jadi <b>context builder</b> memangkas output tool lama dan menyimpan ringkasan berjalan yang singkat. Apa yang kamu tinggalkan sama pentingnya dengan apa yang kamu masukkan."
         ],
         "metrics": [
           {
@@ -292,7 +292,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tool: biarkan model bertindak, lalu kembalikan hasilnya",
         "text": [
-          "Model tidak menjalankan SQL. Ia membalas dengan tool call terstruktur seperti <code>sql_query(...)</code>; harness mengeksekusinya dan menambahkan hasilnya ke prompt berikutnya.",
+          "Model tidak menjalankan SQL. Ia membalas dengan <b>tool call</b> terstruktur seperti <code>sql_query(...)</code>; harness mengeksekusinya dan menambahkan hasilnya ke prompt berikutnya.",
           "Loop inilah yang membuatnya menjadi agent. Pertanyaan analis tadi butuh 6 giliran: temukan order-nya, cari shipment-nya, temukan hold dari kurir, konfirmasi tanggalnya."
         ],
         "metrics": [
@@ -310,7 +310,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Izin akses: harness yang menentukan apa yang boleh",
         "text": [
-          "Kini setiap tool call melewati gerbang izin. Operasi baca jalan bebas; <code>send_email</code> butuh klik dari manusia; apa pun yang menulis ke sistem order sama sekali tidak ditawarkan.",
+          "Kini setiap tool call melewati <b>gerbang izin</b>. Operasi baca jalan bebas; <code>send_email</code> butuh klik dari manusia; apa pun yang menulis ke sistem order sama sekali tidak ditawarkan.",
           "Saat model pernah mengusulkan <code>UPDATE</code> untuk \"melepaskan\" order yang macet, gerbang itu menolaknya. Keamanan ada di kode yang kamu kendalikan, bukan di kalimat sopan dalam prompt."
         ],
         "flows": [
@@ -323,7 +323,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Verifikasi: cek sebelum menjawab",
         "text": [
-          "Sebelum membalas, draf dikirim ke verifier: apakah angka di jawaban cocok dengan baris yang dikembalikan query? Apakah ke-40 order sudah tercakup?",
+          "Sebelum membalas, draf dikirim ke <b>verifier</b>: apakah angka di jawaban cocok dengan baris yang dikembalikan query? Apakah ke-40 order sudah tercakup?",
           "Draf pertama menyebut 38 order. Verifier mengembalikannya, agent menjalankan ulang satu query, dan draf kedua lolos. Pengecekan murah menangkap kesalahan yang tidak akan disadari model sendiri."
         ],
         "flows": [
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Kondisi berhenti, lalu jawab",
         "text": [
           "Loop juga butuh jalan keluar: jawaban akhir yang lolos verifier, atau batas keras (di sini 12 giliran atau $0.50 per pertanyaan), setelah itu ia menyerahkan kembali ke manusia.",
-          "Ketika langkah-langkahnya sudah diketahui sebelumnya (klasifikasi, lalu cari, lalu buat draf), framework seperti LangGraph memungkinkanmu menulis loop sebagai graph eksplisit alih-alih membiarkan model memilih setiap langkah."
+          "Ketika langkah-langkahnya sudah diketahui sebelumnya, framework seperti LangGraph memungkinkanmu menulis loop sebagai <b>graph eksplisit</b> alih-alih membiarkan model memilih setiap langkah."
         ],
         "takeaway": "Harness yang baik mengendalikan konteks, tool, izin akses, pengecekan, dan kapan berhenti.",
         "metrics": [

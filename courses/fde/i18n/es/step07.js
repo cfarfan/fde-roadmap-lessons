@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "El modelo es una caja, no el producto",
         "text": [
           "Un cliente de logística quiere un agente que explique pedidos detenidos. Un LLM por sí solo solo convierte texto en texto: no puede consultar la base de datos del almacén ni revisar su propio trabajo.",
-          "El código que rodea al modelo se llama <b>harness</b>. En su núcleo hay un loop: enviar contexto al modelo, recibir una acción, ejecutarla, repetir. La mayoría de los problemas de calidad de un agente son problemas del harness."
+          "El código que rodea al modelo se llama <b>harness</b>. En su núcleo hay un loop: enviar contexto al modelo, recibir una acción, ejecutarla, repetir."
         ],
         "takeaway": "Agente = modelo + harness. Lo que más diseñas es el harness.",
         "flows": [
@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Contexto: decide qué ve el modelo en cada turno",
         "text": [
           "En cada turno, el harness reconstruye el prompt: instrucciones de sistema, descripciones de tools, la conversación hasta ahora y los resultados anteriores de las tools.",
-          "Las investigaciones largas desbordan la ventana, así que el armado de contexto recorta la salida vieja de las tools y mantiene un resumen corto y actualizado. Lo que dejas fuera importa tanto como lo que pones."
+          "Las investigaciones largas desbordan la ventana, así que el <b>armado de contexto</b> recorta la salida vieja de las tools y mantiene un resumen corto y actualizado. Lo que dejas fuera importa tanto como lo que pones."
         ],
         "metrics": [
           {
@@ -292,7 +292,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tools: deja que el modelo actúe y devuélvele los resultados",
         "text": [
-          "El modelo no ejecuta SQL. Responde con un tool call estructurado como <code>sql_query(...)</code>; el harness lo ejecuta y agrega el resultado al siguiente prompt.",
+          "El modelo no ejecuta SQL. Responde con un <b>tool call</b> estructurado como <code>sql_query(...)</code>; el harness lo ejecuta y agrega el resultado al siguiente prompt.",
           "Este loop es lo que lo convierte en agente. La pregunta del analista tomó 6 turnos: encontrar los pedidos, buscar sus envíos, detectar una retención del transportista, confirmar la fecha."
         ],
         "metrics": [
@@ -310,7 +310,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Permisos: el harness decide qué está permitido",
         "text": [
-          "Ahora cada tool call pasa por un control de permisos. Las lecturas corren libres; <code>send_email</code> necesita un clic humano; todo lo que escriba en el sistema de pedidos simplemente no se ofrece.",
+          "Ahora cada tool call pasa por un <b>control de permisos</b>. Las lecturas corren libres; <code>send_email</code> necesita un clic humano; todo lo que escriba en el sistema de pedidos simplemente no se ofrece.",
           "Cuando el modelo una vez propuso un <code>UPDATE</code> para \"destrabar\" los pedidos, el control lo rechazó. La seguridad vive en código que tú controlas, no en una línea amable en el prompt."
         ],
         "flows": [
@@ -323,7 +323,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Verificación: revisa antes de responder",
         "text": [
-          "Antes de responder, el borrador va a un verificador: ¿los números de la respuesta coinciden con las filas que devolvieron las consultas? ¿Están contados los 40 pedidos?",
+          "Antes de responder, el borrador va a un <b>verificador</b>: ¿los números de la respuesta coinciden con las filas que devolvieron las consultas? ¿Están contados los 40 pedidos?",
           "El primer borrador decía 38 pedidos. El verificador lo devolvió, el agente volvió a correr una consulta y el segundo borrador pasó. Una verificación barata atrapa errores que el modelo no notará por sí solo."
         ],
         "flows": [
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Condiciones de parada, y luego responder",
         "text": [
           "Un loop también necesita una salida: una respuesta final que pase el verificador, o un límite duro (aquí 12 turnos o $0.50 por pregunta), tras el cual se devuelve a una persona.",
-          "Cuando los pasos se conocen de antemano (clasificar, luego buscar, luego redactar), frameworks como LangGraph te permiten escribir el loop como un grafo explícito en vez de dejar que el modelo elija cada movimiento."
+          "Cuando los pasos se conocen de antemano, frameworks como LangGraph te permiten escribir el loop como un <b>grafo explícito</b> en vez de dejar que el modelo elija cada movimiento."
         ],
         "takeaway": "Un buen harness controla contexto, tools, permisos, verificaciones y cuándo parar.",
         "metrics": [

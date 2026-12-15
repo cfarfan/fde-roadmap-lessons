@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Het model is één blok, niet het product",
         "text": [
           "Een logistieke klant wil een agent die vastgelopen orders verklaart. Een LLM alleen maakt alleen tekst van tekst: het kan de magazijndatabase niet bevragen en zijn eigen werk niet controleren.",
-          "De code rond het model heet de <b>harness</b>. In de kern is dat een lus: stuur context naar het model, krijg een actie terug, voer die uit, herhaal. De meeste kwaliteitsproblemen bij agents zijn harnessproblemen."
+          "De code rond het model heet de <b>harness</b>. In de kern is dat een lus: stuur context naar het model, krijg een actie terug, voer die uit, herhaal."
         ],
         "takeaway": "Agent = model + harness. Je engineert vooral de harness.",
         "flows": [
@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Context: bepaal wat het model elke beurt ziet",
         "text": [
           "Elke beurt bouwt de harness de prompt opnieuw op: systeeminstructies, toolbeschrijvingen, het gesprek tot nu toe en eerdere toolresultaten.",
-          "Lange onderzoeken laten het venster overlopen, dus de contextbouwer kort oude tooloutput in en houdt een korte lopende samenvatting bij. Wat je weglaat, telt even zwaar als wat je erin stopt."
+          "Lange onderzoeken laten het venster overlopen, dus de <b>contextbouwer</b> kort oude tooloutput in en houdt een korte lopende samenvatting bij. Wat je weglaat, telt even zwaar als wat je erin stopt."
         ],
         "metrics": [
           {
@@ -292,7 +292,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tools: laat het model handelen en geef resultaten terug",
         "text": [
-          "Het model draait geen SQL. Het antwoordt met een gestructureerde tool call zoals <code>sql_query(...)</code>; de harness voert die uit en voegt het resultaat toe aan de volgende prompt.",
+          "Het model draait geen SQL. Het antwoordt met een gestructureerde <b>tool call</b> zoals <code>sql_query(...)</code>; de harness voert die uit en voegt het resultaat toe aan de volgende prompt.",
           "Dit is de lus die er een agent van maakt. De vraag van de analist kostte 6 beurten: de orders vinden, hun zendingen opzoeken, een blokkade bij de vervoerder zien, de datum bevestigen."
         ],
         "metrics": [
@@ -310,7 +310,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Permissies: de harness bepaalt wat mag",
         "text": [
-          "Elke tool call gaat nu door een permissiepoort. Lezen mag vrij; <code>send_email</code> heeft een klik van een mens nodig; alles wat naar het ordersysteem schrijft, wordt simpelweg niet aangeboden.",
+          "Elke tool call gaat nu door een <b>permissiepoort</b>. Lezen mag vrij; <code>send_email</code> heeft een klik van een mens nodig; alles wat naar het ordersysteem schrijft, wordt simpelweg niet aangeboden.",
           "Toen het model ooit een <code>UPDATE</code> voorstelde om de orders \"los te trekken\", weigerde de poort. Veiligheid zit in code die jij beheert, niet in een beleefde regel in de prompt."
         ],
         "flows": [
@@ -323,7 +323,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Verificatie: controleer voordat je antwoordt",
         "text": [
-          "Voor het antwoorden gaat het concept naar een verifier: kloppen de getallen in het antwoord met de rijen die de queries teruggaven? Zijn alle 40 orders verantwoord?",
+          "Voor het antwoorden gaat het concept naar een <b>verifier</b>: kloppen de getallen in het antwoord met de rijen die de queries teruggaven? Zijn alle 40 orders verantwoord?",
           "Het eerste concept zei 38 orders. De verifier stuurde het terug, de agent draaide één query opnieuw en het tweede concept slaagde. Een goedkope check vangt fouten die het model zelf niet opmerkt."
         ],
         "flows": [
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Stopcondities, dan antwoorden",
         "text": [
           "Een lus heeft ook een uitgang nodig: een eindantwoord dat langs de verifier komt, of een harde limiet (hier 12 beurten of $0,50 per vraag), waarna hij teruggeeft aan een mens.",
-          "Als de stappen vooraf bekend zijn (classificeren, dan opzoeken, dan opstellen), laten frameworks zoals LangGraph je de lus als expliciete graaf schrijven, in plaats van het model elke zet te laten kiezen."
+          "Als de stappen vooraf bekend zijn, laten frameworks zoals LangGraph je de lus als <b>expliciete graaf</b> schrijven, in plaats van het model elke zet te laten kiezen."
         ],
         "takeaway": "Een goede harness regelt context, tools, permissies, checks en wanneer te stoppen.",
         "metrics": [

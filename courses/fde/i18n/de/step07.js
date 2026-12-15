@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Das Modell ist eine Box, nicht das Produkt",
         "text": [
           "Ein Logistikkunde will einen Agenten, der festhängende Bestellungen erklärt. Ein LLM allein macht nur aus Text Text: Es kann weder die Lagerdatenbank abfragen noch seine eigene Arbeit prüfen.",
-          "Der Code rund um das Modell heißt <b>Harness</b>. In seinem Kern steckt eine Schleife: Kontext an das Modell senden, eine Aktion zurückbekommen, sie ausführen, wiederholen. Die meisten Qualitätsprobleme bei Agenten sind Harness-Probleme."
+          "Der Code rund um das Modell heißt <b>Harness</b>. In seinem Kern steckt eine Schleife: Kontext an das Modell senden, eine Aktion zurückbekommen, sie ausführen, wiederholen."
         ],
         "takeaway": "Agent = Modell + Harness. Du entwickelst vor allem den Harness.",
         "flows": [
@@ -273,7 +273,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Kontext: entscheiden, was das Modell in jeder Runde sieht",
         "text": [
           "In jeder Runde baut der Harness den Prompt neu: System-Anweisungen, Tool-Beschreibungen, das bisherige Gespräch und frühere Tool-Ergebnisse.",
-          "Lange Untersuchungen sprengen das Fenster, also kürzt der Kontext-Builder alte Tool-Ausgaben und führt eine kurze laufende Zusammenfassung. Was du weglässt, zählt genauso viel wie das, was du hineingibst."
+          "Lange Untersuchungen sprengen das Fenster, also kürzt der <b>Kontext-Builder</b> alte Tool-Ausgaben und führt eine kurze laufende Zusammenfassung. Was du weglässt, zählt genauso viel wie das, was du hineingibst."
         ],
         "metrics": [
           {
@@ -292,7 +292,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tools: das Modell handeln lassen, dann Ergebnisse zurückgeben",
         "text": [
-          "Das Modell führt kein SQL aus. Es antwortet mit einem strukturierten Tool-Call wie <code>sql_query(...)</code>; der Harness führt ihn aus und hängt das Ergebnis an den nächsten Prompt an.",
+          "Das Modell führt kein SQL aus. Es antwortet mit einem strukturierten <b>Tool-Call</b> wie <code>sql_query(...)</code>; der Harness führt ihn aus und hängt das Ergebnis an den nächsten Prompt an.",
           "Diese Schleife macht es zum Agenten. Die Frage der Analystin brauchte 6 Runden: die Bestellungen finden, ihre Sendungen nachschlagen, eine Sperre beim Spediteur entdecken, das Datum bestätigen."
         ],
         "metrics": [
@@ -310,7 +310,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Berechtigungen: Der Harness entscheidet, was erlaubt ist",
         "text": [
-          "Jeder Tool-Call läuft jetzt durch ein Berechtigungs-Gate. Lesezugriffe laufen frei; <code>send_email</code> braucht einen menschlichen Klick; alles, was ins Bestellsystem schreibt, wird gar nicht erst angeboten.",
+          "Jeder Tool-Call läuft jetzt durch ein <b>Berechtigungs-Gate</b>. Lesezugriffe laufen frei; <code>send_email</code> braucht einen menschlichen Klick; alles, was ins Bestellsystem schreibt, wird gar nicht erst angeboten.",
           "Als das Modell einmal ein <code>UPDATE</code> vorschlug, um die Bestellungen „freizubekommen“, hat das Gate es abgelehnt. Sicherheit lebt in Code, den du kontrollierst, nicht in einer höflichen Zeile im Prompt."
         ],
         "flows": [
@@ -323,7 +323,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Verifikation: prüfen, bevor du antwortest",
         "text": [
-          "Vor der Antwort geht der Entwurf an einen Verifier: Passen die Zahlen in der Antwort zu den Zeilen, die die Queries geliefert haben? Sind alle 40 Bestellungen erfasst?",
+          "Vor der Antwort geht der Entwurf an einen <b>Verifier</b>: Passen die Zahlen in der Antwort zu den Zeilen, die die Queries geliefert haben? Sind alle 40 Bestellungen erfasst?",
           "Der erste Entwurf sprach von 38 Bestellungen. Der Verifier schickte ihn zurück, der Agent führte eine Query erneut aus, und der zweite Entwurf bestand. Eine günstige Prüfung fängt Fehler ab, die das Modell von selbst nicht bemerkt."
         ],
         "flows": [
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Stoppbedingungen, dann antworten",
         "text": [
           "Eine Schleife braucht auch einen Ausgang: eine finale Antwort, die den Verifier besteht, oder ein hartes Limit (hier 12 Runden oder 0,50 $ pro Frage), nach dem sie an einen Menschen übergibt.",
-          "Wenn die Schritte vorab feststehen (klassifizieren, dann nachschlagen, dann entwerfen), lassen dich Frameworks wie LangGraph die Schleife als expliziten Graphen schreiben, statt das Modell jeden Zug wählen zu lassen."
+          "Wenn die Schritte vorab feststehen, lassen dich Frameworks wie LangGraph die Schleife als <b>expliziten Graphen</b> schreiben, statt das Modell jeden Zug wählen zu lassen."
         ],
         "takeaway": "Ein guter Harness steuert Kontext, Tools, Berechtigungen, Prüfungen und wann Schluss ist.",
         "metrics": [
