@@ -1520,18 +1520,18 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "\"Praat ik met een robot?\"",
         "text": [
-          "Bellers gaan het vragen. Geef de agent een <b>persona</b> in de prompt: een naam, een warme en beknopte toon, en een eerlijk antwoord op deze vraag: \"Ik ben Maya, de virtuele assistent van de praktijk. Ik kan dit voor u boeken, of u doorverbinden met de balie.\"",
+          "Bellers gaan het vragen. Geef de agent een <b>persona</b> in de prompt: een naam, een warme en beknopte toon, en een eerlijk antwoord op deze vraag: \"Ik ben Nova, de virtuele assistent van de praktijk. Ik kan dit voor u boeken, of u doorverbinden met de balie.\"",
           "Laat hem nooit beweren dat hij een mens is. Bellers die erachter komen voelen zich bedrogen, en in sommige regio's is het melden verplicht."
         ],
         "subs": {
-          "prompt": "+ persona Maya, eerlijk als gevraagd",
+          "prompt": "+ persona Nova, eerlijk als gevraagd",
           "caller": "\"Praat ik met een robot?\""
         },
         "flows": [
           "robot?",
           "persona"
         ],
-        "callout": "\"Ik ben Maya, de virtuele assistent van de praktijk…\""
+        "callout": "\"Ik ben Nova, de virtuele assistent van de praktijk…\""
       },
       {
         "title": "Het model roept midden in het gesprek een tool aan",

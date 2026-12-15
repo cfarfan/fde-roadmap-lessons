@@ -1520,18 +1520,18 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "« Je parle à un robot ? »",
         "text": [
-          "Les appelants vont le demander. Donnez à l'agent une <b>persona</b> dans le prompt : un prénom, un ton chaleureux et bref, et une réponse honnête à cette question : « Je suis Maya, l'assistante virtuelle du cabinet. Je peux réserver pour vous, ou vous passer l'accueil. »",
+          "Les appelants vont le demander. Donnez à l'agent une <b>persona</b> dans le prompt : un prénom, un ton chaleureux et bref, et une réponse honnête à cette question : « Je suis Nova, l'assistante virtuelle du cabinet. Je peux réserver pour vous, ou vous passer l'accueil. »",
           "Ne le laissez jamais prétendre être humain. Les appelants qui le découvrent se sentent trompés, et certaines régions imposent de le dire."
         ],
         "subs": {
-          "prompt": "+ persona Maya, honnête si on demande",
+          "prompt": "+ persona Nova, honnête si on demande",
           "caller": "« Je parle à un robot ? »"
         },
         "flows": [
           "robot ?",
           "persona"
         ],
-        "callout": "« Je suis Maya, l'assistante virtuelle du cabinet… »"
+        "callout": "« Je suis Nova, l'assistante virtuelle du cabinet… »"
       },
       {
         "title": "Le modèle appelle un outil en plein appel",

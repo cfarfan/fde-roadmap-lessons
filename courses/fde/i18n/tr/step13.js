@@ -1520,18 +1520,18 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "\"Bir robotla mı konuşuyorum?\"",
         "text": [
-          "Arayanlar soracak. Prompt'ta agent'a bir <b>persona</b> ver: bir isim, sıcak ve kısa bir ton ve bu soru için dürüst bir cevap: \"Ben Maya, kliniğin sanal asistanıyım. Bunu ayarlayabilirim ya da sizi danışmaya bağlayabilirim.\"",
+          "Arayanlar soracak. Prompt'ta agent'a bir <b>persona</b> ver: bir isim, sıcak ve kısa bir ton ve bu soru için dürüst bir cevap: \"Ben Nova, kliniğin sanal asistanıyım. Bunu ayarlayabilirim ya da sizi danışmaya bağlayabilirim.\"",
           "İnsan olduğunu iddia etmesine asla izin verme. Bunu öğrenen arayanlar kandırılmış hisseder ve bazı bölgeler bu açıklamayı zorunlu tutar."
         ],
         "subs": {
-          "prompt": "+ persona Maya, sorulursa dürüst",
+          "prompt": "+ persona Nova, sorulursa dürüst",
           "caller": "\"Robotla mı konuşuyorum?\""
         },
         "flows": [
           "robot mu?",
           "persona"
         ],
-        "callout": "\"Ben Maya, kliniğin sanal asistanıyım…\""
+        "callout": "\"Ben Nova, kliniğin sanal asistanıyım…\""
       },
       {
         "title": "Model aramanın ortasında bir tool çağırır",

@@ -1520,18 +1520,18 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "\"Tôi đang nói chuyện với robot à?\"",
         "text": [
-          "Người gọi sẽ hỏi. Hãy cho agent một <b>persona</b> trong prompt: một cái tên, giọng ấm áp và ngắn gọn, và một câu trả lời trung thực cho câu hỏi này: \"Tôi là Maya, trợ lý ảo của phòng khám. Tôi có thể đặt lịch giúp anh chị, hoặc nối máy tới quầy lễ tân.\"",
+          "Người gọi sẽ hỏi. Hãy cho agent một <b>persona</b> trong prompt: một cái tên, giọng ấm áp và ngắn gọn, và một câu trả lời trung thực cho câu hỏi này: \"Tôi là Nova, trợ lý ảo của phòng khám. Tôi có thể đặt lịch giúp anh chị, hoặc nối máy tới quầy lễ tân.\"",
           "Đừng bao giờ để nó tự nhận là người thật. Người gọi phát hiện ra sẽ thấy bị lừa, và một số nơi bắt buộc phải công khai."
         ],
         "subs": {
-          "prompt": "+ persona Maya, thật thà khi được hỏi",
+          "prompt": "+ persona Nova, thật thà khi được hỏi",
           "caller": "\"Tôi đang nói với robot à?\""
         },
         "flows": [
           "robot?",
           "persona"
         ],
-        "callout": "\"Tôi là Maya, trợ lý ảo của phòng khám…\""
+        "callout": "\"Tôi là Nova, trợ lý ảo của phòng khám…\""
       },
       {
         "title": "Model gọi tool giữa cuộc gọi",

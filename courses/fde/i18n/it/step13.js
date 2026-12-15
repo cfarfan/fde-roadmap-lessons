@@ -1520,18 +1520,18 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "\"Sto parlando con un robot?\"",
         "text": [
-          "Chi chiama lo chiederà. Dai all'agente una <b>persona</b> nel prompt: un nome, un tono caldo e conciso, e una risposta onesta a questa domanda: \"Sono Maya, l'assistente virtuale dello studio. Posso prenotare io, o passarla alla reception.\"",
+          "Chi chiama lo chiederà. Dai all'agente una <b>persona</b> nel prompt: un nome, un tono caldo e conciso, e una risposta onesta a questa domanda: \"Sono Nova, l'assistente virtuale dello studio. Posso prenotare io, o passarla alla reception.\"",
           "Non lasciargli mai dire di essere umano. Chi lo scopre si sente ingannato, e in alcune regioni dichiararlo è obbligatorio."
         ],
         "subs": {
-          "prompt": "+ persona Maya, onesta se chiesto",
+          "prompt": "+ persona Nova, onesta se chiesto",
           "caller": "\"Sto parlando con un robot?\""
         },
         "flows": [
           "robot?",
           "persona"
         ],
-        "callout": "\"Sono Maya, l'assistente virtuale dello studio…\""
+        "callout": "\"Sono Nova, l'assistente virtuale dello studio…\""
       },
       {
         "title": "Il modello chiama un tool durante la chiamata",

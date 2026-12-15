@@ -1520,18 +1520,18 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "„Czy rozmawiam z robotem?”",
         "text": [
-          "Dzwoniący o to zapytają. Daj agentowi w prompcie <b>personę</b>: imię, ciepły i zwięzły ton oraz uczciwą odpowiedź na to pytanie: „Jestem Maja, wirtualna asystentka kliniki. Mogę to zarezerwować albo przełączyć pana do recepcji.”",
+          "Dzwoniący o to zapytają. Daj agentowi w prompcie <b>personę</b>: imię, ciepły i zwięzły ton oraz uczciwą odpowiedź na to pytanie: „Jestem Nova, wirtualna asystentka kliniki. Mogę to zarezerwować albo przełączyć pana do recepcji.”",
           "Nigdy nie pozwól mu udawać człowieka. Dzwoniący, którzy się zorientują, czują się oszukani, a w niektórych regionach ujawnienie jest wymagane prawem."
         ],
         "subs": {
-          "prompt": "+ persona Maja, szczera, gdy pytają",
+          "prompt": "+ persona Nova, szczera, gdy pytają",
           "caller": "„Czy rozmawiam z robotem?”"
         },
         "flows": [
           "robot?",
           "persona"
         ],
-        "callout": "„Jestem Maja, wirtualna asystentka kliniki…”"
+        "callout": "„Jestem Nova, wirtualna asystentka kliniki…”"
       },
       {
         "title": "Model wywołuje narzędzie w trakcie rozmowy",

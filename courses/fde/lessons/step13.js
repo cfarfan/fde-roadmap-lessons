@@ -884,14 +884,14 @@ window.LESSONS.push({
     {
       title: '"Am I talking to a robot?"',
       text: [
-        'Callers will ask. Give the agent a <b>persona</b> in the prompt: a name, a warm and brief tone, and an honest answer for this question: "I\'m Maya, the clinic\'s virtual assistant. I can book this, or put you through to the front desk."',
+        'Callers will ask. Give the agent a <b>persona</b> in the prompt: a name, a warm and brief tone, and an honest answer for this question: "I\'m Nova, the clinic\'s virtual assistant. I can book this, or put you through to the front desk."',
         'Never let it claim to be human. Callers who find out feel tricked, and some regions require disclosure.',
       ],
       focus: ['prompt', 'llm', 'caller', 'p-l', 'c-l'],
       flows: [{ edge: 'c-l', label: 'robot?', tone: 'info' }, { edge: 'p-l', label: 'persona', tone: 'info', delay: 0.6 }],
       states: { llm: 'good' },
-      subs: { prompt: '+ persona Maya, honest if asked', caller: '"Am I talking to a robot?"' },
-      callout: { node: 'llm', text: '"I\'m Maya, the clinic\'s virtual assistant…"', below: true },
+      subs: { prompt: '+ persona Nova, honest if asked', caller: '"Am I talking to a robot?"' },
+      callout: { node: 'llm', text: '"I\'m Nova, the clinic\'s virtual assistant…"', below: true },
     },
     {
       title: 'The model calls a tool mid-call',

@@ -1520,18 +1520,18 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "\"Saya bicara dengan robot?\"",
         "text": [
-          "Penelepon pasti bertanya. Beri agent <b>persona</b> di prompt: nama, nada hangat dan ringkas, serta jawaban jujur untuk pertanyaan ini: \"Saya Maya, asisten virtual klinik. Saya bisa memesankannya, atau menyambungkan Anda ke resepsionis.\"",
+          "Penelepon pasti bertanya. Beri agent <b>persona</b> di prompt: nama, nada hangat dan ringkas, serta jawaban jujur untuk pertanyaan ini: \"Saya Nova, asisten virtual klinik. Saya bisa memesankannya, atau menyambungkan Anda ke resepsionis.\"",
           "Jangan pernah biarkan ia mengaku manusia. Penelepon yang tahu akan merasa ditipu, dan beberapa wilayah mewajibkan pengungkapan."
         ],
         "subs": {
-          "prompt": "+ persona Maya, jujur jika ditanya",
+          "prompt": "+ persona Nova, jujur jika ditanya",
           "caller": "\"Saya bicara dengan robot?\""
         },
         "flows": [
           "robot?",
           "persona"
         ],
-        "callout": "\"Saya Maya, asisten virtual klinik…\""
+        "callout": "\"Saya Nova, asisten virtual klinik…\""
       },
       {
         "title": "Model memanggil tool di tengah panggilan",
