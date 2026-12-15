@@ -204,7 +204,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "turn": {
         "label": "Sıra dedektörü",
-        "sub": "sessizlik ≥ 700 ms = bitti"
+        "sub": "sessizlik ≥ 300 ms = bitti"
       },
       "llm": {
         "label": "Randevu agent'ı",
@@ -276,7 +276,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Hasta bitirdi mi? Sessizliği say",
         "text": [
-          "Şimdi agent bir sıranın ne zaman bittiğine karar vermeli. Basit yol <b>sessizliğe dayalı</b>: 700 ms sessizlik bitti demek. Her cevap 700 ms geç başlar ve kartını bulmak için bir saniye duraklayan hastanın sözü kesilir.",
+          "Şimdi agent bir sıranın ne zaman bittiğine karar vermeli. Basit yol <b>sessizliğe dayalı</b>: gecikme bütçesindeki gibi 300 ms sessizlik bitti demek. Kartını bulmak için bir saniye duraklayan hastanın sözü kesilir; bunu bir saniyeye çıkarırsan her cevap geç başlar.",
           "Kliniğe açıkça söyle: tek bir sabit zamanlayıcı ya kaba ya yavaştır."
         ],
         "subs": {
@@ -285,7 +285,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Her cevaptan önce bekleme",
-            "value": "700 ms"
+            "value": "300 ms"
           },
           {
             "label": "Sözü kesilen arama",
@@ -294,7 +294,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "\"numaram 555…\"",
-          "700 ms sessizlik",
+          "300 ms sessizlik",
           "bitti mi?"
         ]
       },
@@ -302,7 +302,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Kelimeleri ve ezgiyi dinle",
         "text": [
           "<b>Modele dayalı</b> sıra tespiti: küçük bir model kelimeleri ve prozodiyi, yani ses tonunu ve hızı okur. Düz tonla söylenen \"Numaram 555…\" bitmemiştir, bu yüzden dinlemeye devam eder.",
-          "Alçalan tonla söylenen \"Perşembe olur.\" açıkça bitmiştir, bu yüzden agent 700 yerine yaklaşık 250 ms sonra cevap verir."
+          "Alçalan tonla söylenen \"Perşembe olur.\" açıkça bitmiştir, bu yüzden agent 300 yerine yaklaşık 200 ms sonra cevap verir."
         ],
         "subs": {
           "turn": "kelime + ton → P(bitti)",
@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Net bitişlerde bekleme",
-            "value": "700 → 250 ms"
+            "value": "300 → 200 ms"
           },
           {
             "label": "Sözü kesilen arama",
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "subs": {
           "caller": "yavaş konuşur · duraklama ≈ 1 sn",
-          "turn": "sınır: 700 → 1,400 ms"
+          "turn": "sınır: 1,400 ms"
         },
         "metrics": [
           {
@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Az önce sorduğun soruya uy",
         "text": [
-          "Agent ne sorduğunu bilir, bu yüzden dedektöre söyler. \"Ev adresiniz nedir?\" sorusundan sonra insanlar sokak, şehir ve posta kodu arasında duraklar: yaklaşık 800 ms ekle. \"Saat 15 uygun mu?\" sorusundan sonra bir \"evet\" hemen tamamdır: 300 ms'ye in.",
+          "Agent ne sorduğunu bilir, bu yüzden dedektöre söyler. \"Ev adresiniz nedir?\" sorusundan sonra insanlar sokak, şehir ve posta kodu arasında duraklar: yaklaşık 800 ms ekle. \"Saat 15 uygun mu?\" sorusundan sonra bir \"evet\" hemen tamamdır: 200 ms'ye in.",
           "Bu <b>soru bağlamı</b> sözü kesilen aramaları yaklaşık %1'e indirir."
         ],
         "takeaway": "Konuşurken dinle, \"bitti\"ye kelimelerden ve tondan karar ver, bekleme süresini kişiye ve soruya uydur.",
@@ -370,7 +370,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "\"15:00?\"ten sonra",
-            "value": "300 ms"
+            "value": "200 ms"
           },
           {
             "label": "Sözü kesilen arama",
@@ -389,7 +389,7 @@ Object.assign(FR_I18N.lessons, {
         "q": "Bir bankanın kart aktivasyon agent'ı 16 haneli kart numarasını istiyor. Arayanlar numarayı dörderli gruplar halinde, gruplar arasında yaklaşık bir saniye bekleyerek okuyor ve agent ilk gruptan sonra araya giriyor. Neyi değiştirirsin?",
         "options": [
           "Agent'ı half-duplex yap ki sözü kesilemesin",
-          "Her soru için sessizlik sınırını 300 ms'ye indir",
+          "Her soru için sessizlik sınırını 200 ms'ye indir",
           "O soruya daha uzun bir bekleme ver ve bir sıra modelinin 16 haneden 4'ünün bitmemiş olduğunu görmesini sağla",
           "Daha hızlı bir LLM'e geç"
         ],

@@ -204,7 +204,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "turn": {
         "label": "Turn detector",
-        "sub": "im ≥ 700 ms = xong"
+        "sub": "im ≥ 300 ms = xong"
       },
       "llm": {
         "label": "Agent đặt lịch",
@@ -276,7 +276,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bệnh nhân nói xong chưa? Đếm khoảng im lặng",
         "text": [
-          "Giờ agent phải quyết định khi nào một lượt nói kết thúc. Cách đơn giản là <b>dựa vào im lặng</b>: 700 ms yên tĩnh nghĩa là xong. Câu trả lời nào cũng bắt đầu trễ 700 ms, và bệnh nhân dừng một giây để tìm thẻ sẽ bị cắt lời.",
+          "Giờ agent phải quyết định khi nào một lượt nói kết thúc. Cách đơn giản là <b>dựa vào im lặng</b>: 300 ms yên tĩnh nghĩa là xong, như trong ngân sách độ trễ. Bệnh nhân dừng một giây để tìm thẻ sẽ bị cắt lời; kéo lên một giây thì câu trả lời nào cũng bắt đầu trễ.",
           "Hãy nói thẳng với phòng khám: một bộ đếm giờ cố định thì hoặc bất lịch sự, hoặc chậm."
         ],
         "subs": {
@@ -285,7 +285,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Chờ trước mỗi câu",
-            "value": "700 ms"
+            "value": "300 ms"
           },
           {
             "label": "Cuộc gọi bị cắt lời",
@@ -294,7 +294,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "\"số tôi là 555…\"",
-          "700 ms im",
+          "300 ms im",
           "xong?"
         ]
       },
@@ -302,7 +302,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Nghe cả từ ngữ lẫn ngữ điệu",
         "text": [
           "Phát hiện lượt nói <b>bằng model</b>: một model nhỏ đọc từ ngữ và ngữ điệu (prosody), tức cao độ và nhịp nói. \"Số tôi là 555…\" với giọng đều đều là chưa xong, nên nó tiếp tục nghe.",
-          "\"Thứ Năm được.\" với giọng hạ xuống rõ ràng là đã xong, nên agent trả lời sau khoảng 250 ms thay vì 700."
+          "\"Thứ Năm được.\" với giọng hạ xuống rõ ràng là đã xong, nên agent trả lời sau khoảng 200 ms thay vì 300."
         ],
         "subs": {
           "turn": "từ + cao độ → P(xong)",
@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Chờ khi rõ là xong",
-            "value": "700 → 250 ms"
+            "value": "300 → 200 ms"
           },
           {
             "label": "Cuộc gọi bị cắt lời",
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "subs": {
           "caller": "nói chậm · dừng ≈ 1 s",
-          "turn": "giới hạn: 700 → 1,400 ms"
+          "turn": "giới hạn: 1,400 ms"
         },
         "metrics": [
           {
@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Hợp với câu vừa hỏi",
         "text": [
-          "Agent biết nó vừa hỏi gì, nên nó báo cho detector. Sau câu \"Địa chỉ nhà anh chị là gì?\" người ta hay dừng giữa tên đường, thành phố và mã bưu chính: cộng thêm khoảng 800 ms. Sau câu \"3 giờ chiều được không?\" một tiếng \"được\" là trọn vẹn ngay: giảm xuống 300 ms.",
+          "Agent biết nó vừa hỏi gì, nên nó báo cho detector. Sau câu \"Địa chỉ nhà anh chị là gì?\" người ta hay dừng giữa tên đường, thành phố và mã bưu chính: cộng thêm khoảng 800 ms. Sau câu \"3 giờ chiều được không?\" một tiếng \"được\" là trọn vẹn ngay: giảm xuống 200 ms.",
           "<b>Ngữ cảnh câu hỏi</b> đó đưa tỉ lệ cắt lời xuống khoảng 1%."
         ],
         "takeaway": "Vừa nói vừa nghe, đánh giá \"xong\" bằng từ ngữ và giọng điệu, và để thời gian chờ hợp với từng người và từng câu hỏi.",
@@ -370,7 +370,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Sau \"3 giờ?\"",
-            "value": "300 ms"
+            "value": "200 ms"
           },
           {
             "label": "Cuộc gọi bị cắt lời",
@@ -389,7 +389,7 @@ Object.assign(FR_I18N.lessons, {
         "q": "Agent kích hoạt thẻ của một ngân hàng hỏi số thẻ 16 chữ số. Người gọi đọc từng nhóm bốn số, mỗi nhóm cách nhau khoảng một giây, và agent chen vào ngay sau nhóm đầu tiên. Bạn thay đổi gì?",
         "options": [
           "Chuyển agent sang half-duplex để không ai ngắt lời được",
-          "Hạ giới hạn im lặng xuống 300 ms cho mọi câu hỏi",
+          "Hạ giới hạn im lặng xuống 200 ms cho mọi câu hỏi",
           "Cho câu hỏi đó thời gian chờ dài hơn, và để một turn model thấy 4 trên 16 chữ số là chưa xong",
           "Đổi sang LLM nhanh hơn"
         ],

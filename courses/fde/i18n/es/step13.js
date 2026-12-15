@@ -204,7 +204,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "turn": {
         "label": "Detector de turno",
-        "sub": "silencio ≥ 700 ms = fin"
+        "sub": "silencio ≥ 300 ms = fin"
       },
       "llm": {
         "label": "Agente de citas",
@@ -276,7 +276,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "¿Terminó el paciente? Cuenta el silencio",
         "text": [
-          "Ahora el agente debe decidir cuándo termina un turno. La forma simple es <b>por silencio</b>: 700 ms de calma significa fin. Cada respuesta empieza 700 ms tarde, y a un paciente que hace una pausa de un segundo para buscar una tarjeta le cortan la palabra.",
+          "Ahora el agente debe decidir cuándo termina un turno. La forma simple es <b>por silencio</b>: 300 ms de calma significa fin, como en el presupuesto de latencia. A un paciente que hace una pausa de un segundo para buscar una tarjeta le cortan la palabra; súbelo a un segundo y cada respuesta empieza tarde.",
           "Díselo claro a la clínica: un temporizador fijo es o maleducado o lento."
         ],
         "subs": {
@@ -285,7 +285,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Espera antes de responder",
-            "value": "700 ms"
+            "value": "300 ms"
           },
           {
             "label": "Llamadas con corte",
@@ -294,7 +294,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "\"mi número es 555…\"",
-          "700 ms de calma",
+          "300 ms de calma",
           "¿fin?"
         ]
       },
@@ -302,7 +302,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Escucha las palabras y la entonación",
         "text": [
           "Detección de turno <b>basada en modelo</b>: un modelo pequeño lee las palabras y la prosodia, es decir, el tono y el ritmo. \"Mi número es 555…\" con tono plano está incompleto, así que sigue escuchando.",
-          "\"El jueves me sirve.\" con tono descendente claramente terminó, así que el agente responde tras unos 250 ms en vez de 700."
+          "\"El jueves me sirve.\" con tono descendente claramente terminó, así que el agente responde tras unos 200 ms en vez de 300."
         ],
         "subs": {
           "turn": "palabras + tono → P(fin)",
@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Espera en finales claros",
-            "value": "700 → 250 ms"
+            "value": "300 → 200 ms"
           },
           {
             "label": "Llamadas con corte",
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "subs": {
           "caller": "habla lento · pausas ≈ 1 s",
-          "turn": "límite: 700 → 1,400 ms"
+          "turn": "límite: 1,400 ms"
         },
         "metrics": [
           {
@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ajústalo a la pregunta que hiciste",
         "text": [
-          "El agente sabe lo que preguntó, así que se lo dice al detector. Tras \"¿Cuál es tu dirección?\" la gente hace pausas entre calle, ciudad y código postal: suma unos 800 ms. Tras \"¿Te sirve a las 3 pm?\" un \"sí\" está completo de inmediato: baja a 300 ms.",
+          "El agente sabe lo que preguntó, así que se lo dice al detector. Tras \"¿Cuál es tu dirección?\" la gente hace pausas entre calle, ciudad y código postal: suma unos 800 ms. Tras \"¿Te sirve a las 3 pm?\" un \"sí\" está completo de inmediato: baja a 200 ms.",
           "Ese <b>contexto de la pregunta</b> reduce los cortes a cerca de 1%."
         ],
         "takeaway": "Escucha mientras hablas, juzga \"terminó\" por las palabras y el tono, y deja que la espera se ajuste a la persona y a la pregunta.",
@@ -370,7 +370,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Tras \"¿3 pm?\"",
-            "value": "300 ms"
+            "value": "200 ms"
           },
           {
             "label": "Llamadas con corte",
@@ -389,7 +389,7 @@ Object.assign(FR_I18N.lessons, {
         "q": "El agente de activación de tarjetas de un banco pide el número de 16 dígitos. Quienes llaman lo leen en grupos de cuatro con cerca de un segundo entre grupos, y el agente interrumpe tras el primer grupo. ¿Qué cambias?",
         "options": [
           "Hacer el agente half-duplex para que no lo puedan interrumpir",
-          "Bajar el límite de silencio a 300 ms para todas las preguntas",
+          "Bajar el límite de silencio a 200 ms para todas las preguntas",
           "Darle a esa pregunta una espera más larga, y dejar que un modelo de turno vea que 4 de 16 dígitos está incompleto",
           "Cambiar a un LLM más rápido"
         ],

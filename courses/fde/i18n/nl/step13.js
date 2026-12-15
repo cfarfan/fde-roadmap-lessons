@@ -204,7 +204,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "turn": {
         "label": "Beurtdetector",
-        "sub": "stilte ≥ 700 ms = klaar"
+        "sub": "stilte ≥ 300 ms = klaar"
       },
       "llm": {
         "label": "Boekingsagent",
@@ -276,7 +276,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Is de patiënt klaar? Tel de stilte",
         "text": [
-          "Nu moet de agent beslissen wanneer een beurt eindigt. De simpele manier is <b>op basis van stilte</b>: 700 ms stilte betekent klaar. Elk antwoord begint 700 ms te laat, en een patiënt die even een pasje zoekt, wordt afgekapt.",
+          "Nu moet de agent beslissen wanneer een beurt eindigt. De simpele manier is <b>op basis van stilte</b>: 300 ms stilte betekent klaar, zoals in het latencybudget. Een patiënt die even een pasje zoekt, wordt afgekapt; maak het een seconde en elk antwoord begint te laat.",
           "Zeg het de praktijk eerlijk: één vaste timer is óf onbeleefd óf traag."
         ],
         "subs": {
@@ -285,7 +285,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Wachten voor elk antwoord",
-            "value": "700 ms"
+            "value": "300 ms"
           },
           {
             "label": "Gesprekken met afkappen",
@@ -294,7 +294,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "\"mijn nummer is 555…\"",
-          "700 ms stil",
+          "300 ms stil",
           "klaar?"
         ]
       },
@@ -302,7 +302,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Luister naar de woorden en de melodie",
         "text": [
           "<b>Modelgebaseerde</b> beurtdetectie: een klein model leest de woorden en de prosodie, dus toonhoogte en tempo. \"Mijn nummer is 555…\" met vlakke toon is niet af, dus hij blijft luisteren.",
-          "\"Donderdag is goed.\" met dalende toon is duidelijk klaar, dus de agent antwoordt na zo'n 250 ms in plaats van 700."
+          "\"Donderdag is goed.\" met dalende toon is duidelijk klaar, dus de agent antwoordt na zo'n 200 ms in plaats van 300."
         ],
         "subs": {
           "turn": "woorden + toon → P(klaar)",
@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Wachten bij duidelijk einde",
-            "value": "700 → 250 ms"
+            "value": "300 → 200 ms"
           },
           {
             "label": "Gesprekken met afkappen",
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "subs": {
           "caller": "trage prater · pauzes ≈ 1 s",
-          "turn": "limiet: 700 → 1.400 ms"
+          "turn": "limiet: 1.400 ms"
         },
         "metrics": [
           {
@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pas je aan de vraag die je net stelde aan",
         "text": [
-          "De agent weet wat hij vroeg, dus hij vertelt het de detector. Na \"Wat is uw woonadres?\" pauzeren mensen tussen straat, plaats en postcode: tel er zo'n 800 ms bij op. Na \"Past 15.00 uur?\" is een \"ja\" meteen compleet: omlaag naar 300 ms.",
+          "De agent weet wat hij vroeg, dus hij vertelt het de detector. Na \"Wat is uw woonadres?\" pauzeren mensen tussen straat, plaats en postcode: tel er zo'n 800 ms bij op. Na \"Past 15.00 uur?\" is een \"ja\" meteen compleet: omlaag naar 200 ms.",
           "Die <b>vraagcontext</b> brengt het afkappen terug tot zo'n 1%."
         ],
         "takeaway": "Luister terwijl je praat, beoordeel \"klaar\" op woorden en toon, en laat de wachttijd passen bij de persoon en de vraag.",
@@ -370,7 +370,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Na \"15.00 uur?\"",
-            "value": "300 ms"
+            "value": "200 ms"
           },
           {
             "label": "Gesprekken met afkappen",
@@ -389,7 +389,7 @@ Object.assign(FR_I18N.lessons, {
         "q": "De agent van een bank voor het activeren van passen vraagt om het 16-cijferige kaartnummer. Bellers lezen het voor in groepjes van vier met zo'n seconde ertussen, en de agent valt in na het eerste groepje. Wat verander je?",
         "options": [
           "Maak de agent half duplex zodat hij niet onderbroken kan worden",
-          "Verlaag de stiltelimiet naar 300 ms voor elke vraag",
+          "Verlaag de stiltelimiet naar 200 ms voor elke vraag",
           "Geef die vraag een langere wachttijd, en laat een beurtmodel zien dat 4 van 16 cijfers niet af is",
           "Stap over op een sneller LLM"
         ],

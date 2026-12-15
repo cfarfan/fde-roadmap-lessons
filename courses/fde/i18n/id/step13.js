@@ -204,7 +204,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "turn": {
         "label": "Detektor giliran",
-        "sub": "hening ≥ 700 ms = selesai"
+        "sub": "hening ≥ 300 ms = selesai"
       },
       "llm": {
         "label": "Agent booking",
@@ -276,7 +276,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pasien sudah selesai? Hitung heningnya",
         "text": [
-          "Sekarang agent harus memutuskan kapan giliran berakhir. Cara sederhana adalah <b>berbasis hening</b>: 700 ms sunyi berarti selesai. Setiap balasan mulai 700 ms terlambat, dan pasien yang diam sedetik untuk mencari kartu jadi terpotong.",
+          "Sekarang agent harus memutuskan kapan giliran berakhir. Cara sederhana adalah <b>berbasis hening</b>: 300 ms sunyi berarti selesai, seperti di anggaran latensi. Pasien yang diam sedetik untuk mencari kartu jadi terpotong; naikkan ke satu detik dan setiap balasan mulai terlambat.",
           "Katakan terus terang ke klinik: satu timer tetap itu kalau tidak kasar, ya lambat."
         ],
         "subs": {
@@ -285,7 +285,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Tunggu sebelum balas",
-            "value": "700 ms"
+            "value": "300 ms"
           },
           {
             "label": "Panggilan terpotong",
@@ -294,7 +294,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "\"nomor saya 555…\"",
-          "700 ms sunyi",
+          "300 ms sunyi",
           "selesai?"
         ]
       },
@@ -302,7 +302,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dengarkan kata dan nadanya",
         "text": [
           "Deteksi giliran <b>berbasis model</b>: model kecil membaca kata-kata dan prosodi, yaitu tinggi nada dan tempo. \"Nomor saya 555…\" dengan nada datar belum selesai, jadi ia terus mendengar.",
-          "\"Kamis bisa.\" dengan nada turun jelas selesai, jadi agent membalas setelah sekitar 250 ms, bukan 700."
+          "\"Kamis bisa.\" dengan nada turun jelas selesai, jadi agent membalas setelah sekitar 200 ms, bukan 300."
         ],
         "subs": {
           "turn": "kata + nada → P(selesai)",
@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Tunggu jika jelas",
-            "value": "700 → 250 ms"
+            "value": "300 → 200 ms"
           },
           {
             "label": "Panggilan terpotong",
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "subs": {
           "caller": "bicara pelan · jeda ≈ 1 dtk",
-          "turn": "batas: 700 → 1,400 ms"
+          "turn": "batas: 1,400 ms"
         },
         "metrics": [
           {
@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sesuaikan dengan pertanyaan barusan",
         "text": [
-          "Agent tahu apa yang ia tanyakan, jadi ia memberi tahu detektor. Setelah \"Apa alamat rumah Anda?\" orang berhenti di antara jalan, kota, dan kode pos: tambah sekitar 800 ms. Setelah \"Jam 3 sore bisa?\" jawaban \"ya\" langsung lengkap: turunkan ke 300 ms.",
+          "Agent tahu apa yang ia tanyakan, jadi ia memberi tahu detektor. Setelah \"Apa alamat rumah Anda?\" orang berhenti di antara jalan, kota, dan kode pos: tambah sekitar 800 ms. Setelah \"Jam 3 sore bisa?\" jawaban \"ya\" langsung lengkap: turunkan ke 200 ms.",
           "<b>Konteks pertanyaan</b> itu menurunkan potongan sampai sekitar 1%."
         ],
         "takeaway": "Dengar sambil bicara, nilai \"selesai\" dari kata dan nada, dan biarkan waktu tunggu menyesuaikan orang dan pertanyaannya.",
@@ -370,7 +370,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Setelah \"jam 3?\"",
-            "value": "300 ms"
+            "value": "200 ms"
           },
           {
             "label": "Panggilan terpotong",
@@ -389,7 +389,7 @@ Object.assign(FR_I18N.lessons, {
         "q": "Agent aktivasi kartu sebuah bank meminta nomor kartu 16 digit. Penelepon membacanya per empat digit dengan jeda sekitar sedetik, dan agent menyela setelah kelompok pertama. Apa yang Anda ubah?",
         "options": [
           "Jadikan agent half-duplex agar tidak bisa disela",
-          "Turunkan batas hening ke 300 ms untuk semua pertanyaan",
+          "Turunkan batas hening ke 200 ms untuk semua pertanyaan",
           "Beri pertanyaan itu waktu tunggu lebih lama, dan biarkan model giliran melihat bahwa 4 dari 16 digit belum selesai",
           "Ganti ke LLM yang lebih cepat"
         ],

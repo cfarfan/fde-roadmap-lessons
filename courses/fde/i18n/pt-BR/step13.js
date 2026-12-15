@@ -204,7 +204,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "turn": {
         "label": "Detector de turno",
-        "sub": "silêncio ≥ 700 ms = fim"
+        "sub": "silêncio ≥ 300 ms = fim"
       },
       "llm": {
         "label": "Agente de agenda",
@@ -276,7 +276,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "O paciente terminou? Conte o silêncio",
         "text": [
-          "Agora o agente precisa decidir quando um turno acaba. O jeito simples é <b>por silêncio</b>: 700 ms de quietude significam fim. Toda resposta começa 700 ms atrasada, e um paciente que pausa um segundo para achar a carteirinha é cortado.",
+          "Agora o agente precisa decidir quando um turno acaba. O jeito simples é <b>por silêncio</b>: 300 ms de quietude significam fim, como no orçamento de latência. Um paciente que pausa um segundo para achar a carteirinha é cortado; suba para um segundo e toda resposta começa atrasada.",
           "Diga isso claramente à clínica: um timer fixo é ou grosseiro ou lento."
         ],
         "subs": {
@@ -285,7 +285,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Espera antes de cada resposta",
-            "value": "700 ms"
+            "value": "300 ms"
           },
           {
             "label": "Ligações com corte",
@@ -294,7 +294,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "\"meu número é 555…\"",
-          "700 ms de silêncio",
+          "300 ms de silêncio",
           "terminou?"
         ]
       },
@@ -302,7 +302,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ouça as palavras e a melodia",
         "text": [
           "Detecção de turno <b>baseada em modelo</b>: um modelo pequeno lê as palavras e a prosódia, ou seja, a altura e o ritmo da voz. \"Meu número é 555…\" com entonação plana não terminou, então ele continua ouvindo.",
-          "\"Quinta está ótimo.\" com entonação descendente claramente terminou, então o agente responde depois de uns 250 ms em vez de 700."
+          "\"Quinta está ótimo.\" com entonação descendente claramente terminou, então o agente responde depois de uns 200 ms em vez de 300."
         ],
         "subs": {
           "turn": "palavras + tom → P(fim)",
@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Espera em finais claros",
-            "value": "700 → 250 ms"
+            "value": "300 → 200 ms"
           },
           {
             "label": "Ligações com corte",
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "subs": {
           "caller": "fala devagar · pausas ≈ 1 s",
-          "turn": "limite: 700 → 1.400 ms"
+          "turn": "limite: 1.400 ms"
         },
         "metrics": [
           {
@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ajuste à pergunta que acabou de fazer",
         "text": [
-          "O agente sabe o que perguntou, então avisa o detector. Depois de \"Qual é o seu endereço?\" as pessoas pausam entre rua, cidade e CEP: some uns 800 ms. Depois de \"15h fica bom?\" um \"sim\" já está completo: baixe para 300 ms.",
+          "O agente sabe o que perguntou, então avisa o detector. Depois de \"Qual é o seu endereço?\" as pessoas pausam entre rua, cidade e CEP: some uns 800 ms. Depois de \"15h fica bom?\" um \"sim\" já está completo: baixe para 200 ms.",
           "Esse <b>contexto da pergunta</b> reduz os cortes para cerca de 1%."
         ],
         "takeaway": "Ouça enquanto fala, julgue o \"terminou\" pelas palavras e pelo tom, e deixe a espera se ajustar à pessoa e à pergunta.",
@@ -370,7 +370,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Depois de \"15h?\"",
-            "value": "300 ms"
+            "value": "200 ms"
           },
           {
             "label": "Ligações com corte",
@@ -389,7 +389,7 @@ Object.assign(FR_I18N.lessons, {
         "q": "O agente de ativação de cartões de um banco pede o número de 16 dígitos. As pessoas leem em grupos de quatro, com cerca de um segundo entre os grupos, e o agente entra depois do primeiro grupo. O que você muda?",
         "options": [
           "Tornar o agente half-duplex para que não possa ser interrompido",
-          "Baixar o limite de silêncio para 300 ms em todas as perguntas",
+          "Baixar o limite de silêncio para 200 ms em todas as perguntas",
           "Dar a essa pergunta uma espera maior e deixar um modelo de turno ver que 4 de 16 dígitos não é o fim",
           "Trocar por um LLM mais rápido"
         ],

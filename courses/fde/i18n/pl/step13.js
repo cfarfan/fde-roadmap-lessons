@@ -204,7 +204,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "turn": {
         "label": "Detektor tury",
-        "sub": "cisza ≥ 700 ms = koniec"
+        "sub": "cisza ≥ 300 ms = koniec"
       },
       "llm": {
         "label": "Agent rezerwacji",
@@ -276,7 +276,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Czy pacjent skończył? Policz ciszę",
         "text": [
-          "Teraz agent musi zdecydować, kiedy tura się kończy. Prosty sposób to <b>detekcja oparta na ciszy</b>: 700 ms spokoju oznacza koniec. Każda odpowiedź zaczyna się 700 ms później, a pacjent, który robi sekundę przerwy, żeby znaleźć kartę, zostaje ucięty.",
+          "Teraz agent musi zdecydować, kiedy tura się kończy. Prosty sposób to <b>detekcja oparta na ciszy</b>: 300 ms spokoju oznacza koniec, jak w budżecie opóźnień. Pacjent, który robi sekundę przerwy, żeby znaleźć kartę, zostaje ucięty; wydłuż to do sekundy, a każda odpowiedź zacznie się za późno.",
           "Powiedz klinice wprost: jeden stały timer jest albo niegrzeczny, albo wolny."
         ],
         "subs": {
@@ -285,7 +285,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Czekanie przed odpowiedzią",
-            "value": "700 ms"
+            "value": "300 ms"
           },
           {
             "label": "Rozmowy z ucięciem",
@@ -294,7 +294,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "„mój numer to 555…”",
-          "700 ms ciszy",
+          "300 ms ciszy",
           "koniec?"
         ]
       },
@@ -302,7 +302,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Słuchaj słów i melodii",
         "text": [
           "Detekcja tury <b>oparta na modelu</b>: mały model czyta słowa i prozodię, czyli wysokość i tempo głosu. „Mój numer to 555…” z płaską intonacją jest niedokończone, więc słucha dalej.",
-          "„Czwartek pasuje.” z opadającą intonacją jest wyraźnie skończone, więc agent odpowiada po około 250 ms zamiast 700."
+          "„Czwartek pasuje.” z opadającą intonacją jest wyraźnie skończone, więc agent odpowiada po około 200 ms zamiast 300."
         ],
         "subs": {
           "turn": "słowa + ton → P(koniec)",
@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Czekanie przy jasnym końcu",
-            "value": "700 → 250 ms"
+            "value": "300 → 200 ms"
           },
           {
             "label": "Rozmowy z ucięciem",
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "subs": {
           "caller": "mówi wolno · pauzy ≈ 1 s",
-          "turn": "limit: 700 → 1400 ms"
+          "turn": "limit: 1400 ms"
         },
         "metrics": [
           {
@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Dopasuj się do pytania, które właśnie padło",
         "text": [
-          "Agent wie, o co zapytał, więc mówi o tym detektorowi. Po „Jaki jest pana adres domowy?” ludzie robią pauzy między ulicą, miastem i kodem: dodaj około 800 ms. Po „Czy pasuje 15:00?” „tak” jest od razu kompletne: zejdź do 300 ms.",
+          "Agent wie, o co zapytał, więc mówi o tym detektorowi. Po „Jaki jest pana adres domowy?” ludzie robią pauzy między ulicą, miastem i kodem: dodaj około 800 ms. Po „Czy pasuje 15:00?” „tak” jest od razu kompletne: zejdź do 200 ms.",
           "Ten <b>kontekst pytania</b> zmniejsza ucięcia do około 1%."
         ],
         "takeaway": "Słuchaj, gdy mówisz, oceniaj „koniec” po słowach i tonie, a czekanie dopasuj do osoby i pytania.",
@@ -370,7 +370,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Po „15:00?”",
-            "value": "300 ms"
+            "value": "200 ms"
           },
           {
             "label": "Rozmowy z ucięciem",
@@ -389,7 +389,7 @@ Object.assign(FR_I18N.lessons, {
         "q": "Agent banku do aktywacji kart prosi o 16-cyfrowy numer karty. Dzwoniący czytają go grupami po cztery, z około sekundą przerwy między grupami, a agent wchodzi w słowo po pierwszej grupie. Co zmieniasz?",
         "options": [
           "Robisz agenta half-duplex, żeby nie dało się mu przerwać",
-          "Obniżasz limit ciszy do 300 ms dla każdego pytania",
+          "Obniżasz limit ciszy do 200 ms dla każdego pytania",
           "Dajesz temu pytaniu dłuższe czekanie i pozwalasz modelowi tury zobaczyć, że 4 z 16 cyfr to niedokończona odpowiedź",
           "Przechodzisz na szybszy LLM"
         ],

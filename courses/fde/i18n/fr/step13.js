@@ -204,7 +204,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "turn": {
         "label": "Détecteur de tour",
-        "sub": "silence ≥ 700 ms = fini"
+        "sub": "silence ≥ 300 ms = fini"
       },
       "llm": {
         "label": "Agent de réservation",
@@ -276,7 +276,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Le patient a-t-il fini ? Compter le silence",
         "text": [
-          "L'agent doit maintenant décider quand un tour se termine. La méthode simple est <b>basée sur le silence</b> : 700 ms de calme veut dire fini. Chaque réponse démarre avec 700 ms de retard, et un patient qui s'arrête une seconde pour chercher sa carte se fait couper.",
+          "L'agent doit maintenant décider quand un tour se termine. La méthode simple est <b>basée sur le silence</b> : 300 ms de calme veut dire fini, comme dans le budget de latence. Un patient qui s'arrête une seconde pour chercher sa carte se fait couper ; passez à une seconde et chaque réponse démarre en retard.",
           "Dites-le clairement au client : un minuteur fixe est soit impoli, soit lent."
         ],
         "subs": {
@@ -285,7 +285,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Attente avant réponse",
-            "value": "700 ms"
+            "value": "300 ms"
           },
           {
             "label": "Appels avec coupure",
@@ -294,7 +294,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "« mon numéro est 555… »",
-          "700 ms de calme",
+          "300 ms de calme",
           "fini ?"
         ]
       },
@@ -302,7 +302,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Écouter les mots et la mélodie",
         "text": [
           "Détection de tour <b>par modèle</b> : un petit modèle lit les mots et la prosodie, c'est-à-dire la hauteur et le rythme de la voix. « Mon numéro est 555… » sur un ton plat est inachevé, donc il continue d'écouter.",
-          "« Jeudi, ça me va. » sur un ton descendant est clairement fini, donc l'agent répond après environ 250 ms au lieu de 700."
+          "« Jeudi, ça me va. » sur un ton descendant est clairement fini, donc l'agent répond après environ 200 ms au lieu de 300."
         ],
         "subs": {
           "turn": "mots + ton → P(fini)",
@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Attente, fins nettes",
-            "value": "700 → 250 ms"
+            "value": "300 → 200 ms"
           },
           {
             "label": "Appels avec coupure",
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "subs": {
           "caller": "parle lentement · pauses ≈ 1 s",
-          "turn": "limite : 700 → 1 400 ms"
+          "turn": "limite : 1 400 ms"
         },
         "metrics": [
           {
@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "S'adapter à la question posée",
         "text": [
-          "L'agent sait ce qu'il a demandé, alors il le dit au détecteur. Après « Quelle est votre adresse ? », les gens marquent des pauses entre rue, ville et code postal : ajoutez environ 800 ms. Après « 15 h, ça vous va ? », un « oui » est complet tout de suite : descendez à 300 ms.",
+          "L'agent sait ce qu'il a demandé, alors il le dit au détecteur. Après « Quelle est votre adresse ? », les gens marquent des pauses entre rue, ville et code postal : ajoutez environ 800 ms. Après « 15 h, ça vous va ? », un « oui » est complet tout de suite : descendez à 200 ms.",
           "Ce <b>contexte de la question</b> fait tomber les coupures à environ 1%."
         ],
         "takeaway": "Écoutez en parlant, jugez « fini » d'après les mots et le ton, et adaptez l'attente à la personne et à la question.",
@@ -370,7 +370,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Après « 15 h ? »",
-            "value": "300 ms"
+            "value": "200 ms"
           },
           {
             "label": "Appels avec coupure",
@@ -389,7 +389,7 @@ Object.assign(FR_I18N.lessons, {
         "q": "L'agent d'activation de carte d'une banque demande le numéro de carte à 16 chiffres. Les appelants le lisent par groupes de quatre, avec environ une seconde entre les groupes, et l'agent intervient après le premier groupe. Que changez-vous ?",
         "options": [
           "Rendre l'agent half-duplex pour qu'on ne puisse pas l'interrompre",
-          "Baisser la limite de silence à 300 ms pour toutes les questions",
+          "Baisser la limite de silence à 200 ms pour toutes les questions",
           "Donner une attente plus longue à cette question, et laisser un modèle de tour voir que 4 chiffres sur 16, c'est inachevé",
           "Passer à un LLM plus rapide"
         ],

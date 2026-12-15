@@ -204,7 +204,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "turn": {
         "label": "Turn-Detektor",
-        "sub": "Stille ≥ 700 ms = fertig"
+        "sub": "Stille ≥ 300 ms = fertig"
       },
       "llm": {
         "label": "Buchungsagent",
@@ -276,7 +276,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ist der Patient fertig? Zähl die Stille",
         "text": [
-          "Jetzt muss der Agent entscheiden, wann ein Turn endet. Der einfache Weg ist <b>stillebasiert</b>: 700 ms Ruhe bedeuten fertig. Jede Antwort startet 700 ms zu spät, und ein Patient, der eine Sekunde lang seine Karte sucht, wird unterbrochen.",
+          "Jetzt muss der Agent entscheiden, wann ein Turn endet. Der einfache Weg ist <b>stillebasiert</b>: 300 ms Ruhe bedeuten fertig, wie im Latenzbudget. Ein Patient, der eine Sekunde lang seine Karte sucht, wird unterbrochen; dehnst du es auf eine Sekunde, startet jede Antwort zu spät.",
           "Sag es der Praxis offen: Ein fester Timer ist entweder unhöflich oder langsam."
         ],
         "subs": {
@@ -285,7 +285,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Warten vor jeder Antwort",
-            "value": "700 ms"
+            "value": "300 ms"
           },
           {
             "label": "Anrufe mit Abbruch",
@@ -294,7 +294,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "„meine Nummer ist 555…“",
-          "700 ms Ruhe",
+          "300 ms Ruhe",
           "fertig?"
         ]
       },
@@ -302,7 +302,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Auf Wörter und Melodie hören",
         "text": [
           "<b>Modellbasierte</b> Turn-Erkennung: Ein kleines Modell liest die Wörter und die Prosodie, also Tonhöhe und Tempo. „Meine Nummer ist 555…“ mit flacher Tonhöhe ist unfertig, also hört es weiter zu.",
-          "„Donnerstag passt.“ mit fallender Tonhöhe ist klar fertig, also antwortet der Agent nach etwa 250 ms statt 700."
+          "„Donnerstag passt.“ mit fallender Tonhöhe ist klar fertig, also antwortet der Agent nach etwa 200 ms statt 300."
         ],
         "subs": {
           "turn": "Wörter + Ton → P(fertig)",
@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Warten bei klarem Ende",
-            "value": "700 → 250 ms"
+            "value": "300 → 200 ms"
           },
           {
             "label": "Anrufe mit Abbruch",
@@ -335,7 +335,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "subs": {
           "caller": "langsam · Pausen ≈ 1 s",
-          "turn": "Limit: 700 → 1.400 ms"
+          "turn": "Limit: 1.400 ms"
         },
         "metrics": [
           {
@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Passend zur gerade gestellten Frage",
         "text": [
-          "Der Agent weiß, was er gefragt hat, also sagt er es dem Detektor. Nach „Wie ist Ihre Adresse?“ machen Leute Pausen zwischen Straße, Ort und PLZ: etwa 800 ms dazu. Nach „Passt 15 Uhr?“ ist ein „Ja“ sofort vollständig: runter auf 300 ms.",
+          "Der Agent weiß, was er gefragt hat, also sagt er es dem Detektor. Nach „Wie ist Ihre Adresse?“ machen Leute Pausen zwischen Straße, Ort und PLZ: etwa 800 ms dazu. Nach „Passt 15 Uhr?“ ist ein „Ja“ sofort vollständig: runter auf 200 ms.",
           "Dieser <b>Fragekontext</b> senkt die Abbrüche auf etwa 1%."
         ],
         "takeaway": "Hör zu, während du sprichst, beurteile „fertig“ an Wörtern und Ton, und pass die Wartezeit an Person und Frage an.",
@@ -370,7 +370,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Nach „15 Uhr?“",
-            "value": "300 ms"
+            "value": "200 ms"
           },
           {
             "label": "Anrufe mit Abbruch",
@@ -389,7 +389,7 @@ Object.assign(FR_I18N.lessons, {
         "q": "Der Kartenaktivierungs-Agent einer Bank fragt nach der 16-stelligen Kartennummer. Anrufer lesen sie in Vierergruppen vor, mit etwa einer Sekunde Pause dazwischen, und der Agent springt nach der ersten Gruppe rein. Was änderst du?",
         "options": [
           "Den Agenten auf Halbduplex stellen, damit man ihn nicht unterbrechen kann",
-          "Das Stille-Limit für jede Frage auf 300 ms senken",
+          "Das Stille-Limit für jede Frage auf 200 ms senken",
           "Dieser Frage eine längere Wartezeit geben und ein Turn-Modell erkennen lassen, dass 4 von 16 Ziffern unfertig sind",
           "Auf ein schnelleres LLM wechseln"
         ],
