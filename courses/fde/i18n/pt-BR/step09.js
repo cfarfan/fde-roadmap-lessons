@@ -116,13 +116,13 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ajuste os guards com números, como qualquer modelo",
         "text": [
           "Guards erram nas duas direções. Rígidos demais, e beneficiários são recusados em perguntas normais; frouxos demais, e algo vaza.",
-          "Rode-os em um eval set de 400 mensagens seguras e 200 arriscadas. Aqui a primeira versão bloqueou por engano 6,5% das perguntas normais; depois do ajuste, 1,2%, e todos os casos arriscados continuam sendo pegos."
+          "Rode-os em um eval set de 400 mensagens seguras e 200 arriscadas. Aqui a primeira versão bloqueou por engano 6,5% das perguntas normais; depois do ajuste, 1,5%, e todos os casos arriscados continuam sendo pegos."
         ],
         "takeaway": "Proteja as duas direções, baseie as regras na política do cliente e meça também os bloqueios indevidos.",
         "metrics": [
           {
             "label": "Bloqueios indevidos",
-            "value": "6,5% → 1,2%"
+            "value": "6,5% → 1,5%"
           },
           {
             "label": "Arriscadas pegas",

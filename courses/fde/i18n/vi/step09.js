@@ -116,13 +116,13 @@ Object.assign(FR_I18N.lessons, {
         "title": "Tinh chỉnh guard bằng con số, như mọi model",
         "text": [
           "Guard sai theo cả hai hướng. Quá chặt thì hội viên bị từ chối với câu hỏi bình thường; quá lỏng thì có thứ bị rò rỉ.",
-          "Chạy chúng trên một tập eval gồm 400 tin nhắn an toàn và 200 tin nhắn rủi ro. Ở đây phiên bản đầu chặn nhầm 6.5% câu hỏi bình thường; sau khi tinh chỉnh còn 1.2%, mà mọi ca rủi ro vẫn bị bắt."
+          "Chạy chúng trên một tập eval gồm 400 tin nhắn an toàn và 200 tin nhắn rủi ro. Ở đây phiên bản đầu chặn nhầm 6.5% câu hỏi bình thường; sau khi tinh chỉnh còn 1.5%, mà mọi ca rủi ro vẫn bị bắt."
         ],
         "takeaway": "Bảo vệ cả hai chiều, đặt luật dựa trên chính sách của khách hàng, và đo cả tỷ lệ chặn nhầm.",
         "metrics": [
           {
             "label": "Chặn nhầm",
-            "value": "6.5% → 1.2%"
+            "value": "6.5% → 1.5%"
           },
           {
             "label": "Rủi ro bị bắt",

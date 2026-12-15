@@ -84,11 +84,11 @@ window.LESSONS.push({
       title: 'Tune guards with numbers, like any model',
       text: [
         'Guards make mistakes in both directions. Too strict and members get refused for normal questions; too loose and something leaks.',
-        'Run them on an eval set of 400 safe and 200 risky messages. Here the first version wrongly blocked 6.5% of normal questions; after tuning it is 1.2%, with every risky case still caught.',
+        'Run them on an eval set of 400 safe and 200 risky messages. Here the first version wrongly blocked 6.5% of normal questions; after tuning it is 1.5%, with every risky case still caught.',
       ],
       focus: ['ig', 'og', 'policy'],
       states: { ig: 'good', og: 'good' },
-      metrics: [{ label: 'False blocks', value: '6.5% → 1.2%', tone: 'good' }, { label: 'Risky caught', value: '200 / 200', tone: 'good' }, { label: 'Total overhead', value: '90 ms', tone: 'info' }],
+      metrics: [{ label: 'False blocks', value: '6.5% → 1.5%', tone: 'good' }, { label: 'Risky caught', value: '200 / 200', tone: 'good' }, { label: 'Total overhead', value: '90 ms', tone: 'info' }],
       takeaway: 'Guard both directions, base rules on the customer\'s policy, and measure false blocks too.',
     },
   ],

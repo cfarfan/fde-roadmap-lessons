@@ -116,13 +116,13 @@ Object.assign(FR_I18N.lessons, {
         "title": "Guards mit Zahlen tunen, wie jedes Modell",
         "text": [
           "Guards machen Fehler in beide Richtungen. Zu streng, und Versicherte werden bei normalen Fragen abgewiesen; zu locker, und etwas leakt.",
-          "Lass sie auf einem Eval-Set mit 400 sicheren und 200 riskanten Nachrichten laufen. Hier blockierte die erste Version fälschlich 6,5% der normalen Fragen; nach dem Tuning sind es 1,2%, und jeder riskante Fall wird weiter erkannt."
+          "Lass sie auf einem Eval-Set mit 400 sicheren und 200 riskanten Nachrichten laufen. Hier blockierte die erste Version fälschlich 6,5% der normalen Fragen; nach dem Tuning sind es 1,5%, und jeder riskante Fall wird weiter erkannt."
         ],
         "takeaway": "Sichere beide Richtungen ab, stütze die Regeln auf die Policy des Kunden und miss auch Fehlblockierungen.",
         "metrics": [
           {
             "label": "Fehlblocks",
-            "value": "6,5% → 1,2%"
+            "value": "6,5% → 1,5%"
           },
           {
             "label": "Riskante erkannt",

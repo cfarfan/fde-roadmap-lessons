@@ -116,13 +116,13 @@ Object.assign(FR_I18N.lessons, {
         "title": "Strój straże liczbami, jak każdy model",
         "text": [
           "Straże mylą się w obie strony. Zbyt surowe, a ubezpieczeni dostają odmowy przy zwykłych pytaniach; zbyt luźne, a coś wycieka.",
-          "Uruchom je na zbiorze eval z 400 bezpiecznymi i 200 ryzykownymi wiadomościami. Tu pierwsza wersja błędnie blokowała 6,5% zwykłych pytań; po strojeniu to 1,2%, a każdy ryzykowny przypadek nadal jest łapany."
+          "Uruchom je na zbiorze eval z 400 bezpiecznymi i 200 ryzykownymi wiadomościami. Tu pierwsza wersja błędnie blokowała 6,5% zwykłych pytań; po strojeniu to 1,5%, a każdy ryzykowny przypadek nadal jest łapany."
         ],
         "takeaway": "Strzeż obu kierunków, opieraj zasady na polityce klienta i mierz też fałszywe blokady.",
         "metrics": [
           {
             "label": "Fałszywe blokady",
-            "value": "6,5% → 1,2%"
+            "value": "6,5% → 1,5%"
           },
           {
             "label": "Złapane ryzykowne",

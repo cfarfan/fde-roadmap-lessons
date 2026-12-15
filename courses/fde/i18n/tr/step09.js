@@ -116,13 +116,13 @@ Object.assign(FR_I18N.lessons, {
         "title": "Guard'ları her model gibi sayılarla ayarla",
         "text": [
           "Guard'lar iki yönde de hata yapar. Fazla katıysa üyeler normal sorular için reddedilir; fazla gevşekse bir şey sızar.",
-          "Onları 400 güvenli ve 200 riskli mesajdan oluşan bir eval set'te çalıştır. Burada ilk versiyon normal soruların %6.5'ini yanlışlıkla engelledi; ayardan sonra %1.2 ve her riskli vaka hâlâ yakalanıyor."
+          "Onları 400 güvenli ve 200 riskli mesajdan oluşan bir eval set'te çalıştır. Burada ilk versiyon normal soruların %6.5'ini yanlışlıkla engelledi; ayardan sonra %1.5 ve her riskli vaka hâlâ yakalanıyor."
         ],
         "takeaway": "İki yönü de koru, kuralları müşterinin politikasına dayandır ve yanlış engellemeleri de ölç.",
         "metrics": [
           {
             "label": "Yanlış engelleme",
-            "value": "%6.5 → %1.2"
+            "value": "%6.5 → %1.5"
           },
           {
             "label": "Yakalanan riskli",

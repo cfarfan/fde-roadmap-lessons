@@ -116,13 +116,13 @@ Object.assign(FR_I18N.lessons, {
         "title": "Tune guards met getallen, net als elk model",
         "text": [
           "Guards maken fouten in beide richtingen. Te streng en leden worden geweigerd bij normale vragen; te los en er lekt iets.",
-          "Draai ze op een evalset van 400 veilige en 200 riskante berichten. Hier blokkeerde de eerste versie ten onrechte 6,5% van de normale vragen; na tuning is dat 1,2%, terwijl elk riskant geval nog steeds gevangen wordt."
+          "Draai ze op een evalset van 400 veilige en 200 riskante berichten. Hier blokkeerde de eerste versie ten onrechte 6,5% van de normale vragen; na tuning is dat 1,5%, terwijl elk riskant geval nog steeds gevangen wordt."
         ],
         "takeaway": "Bewaak beide richtingen, baseer regels op het beleid van de klant en meet ook onterechte blokkades.",
         "metrics": [
           {
             "label": "Onterechte blokkades",
-            "value": "6,5% → 1,2%"
+            "value": "6,5% → 1,5%"
           },
           {
             "label": "Riskant gevangen",

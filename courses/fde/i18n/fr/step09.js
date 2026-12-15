@@ -116,13 +116,13 @@ Object.assign(FR_I18N.lessons, {
         "title": "Régler les gardes avec des chiffres, comme tout modèle",
         "text": [
           "Les gardes se trompent dans les deux sens. Trop strictes, et les adhérents se voient refuser des questions normales ; trop laxistes, et quelque chose fuit.",
-          "Faites-les tourner sur un jeu d'eval de 400 messages sûrs et 200 risqués. Ici, la première version bloquait à tort 6,5% des questions normales ; après réglage, c'est 1,2%, et tous les cas risqués sont toujours attrapés."
+          "Faites-les tourner sur un jeu d'eval de 400 messages sûrs et 200 risqués. Ici, la première version bloquait à tort 6,5% des questions normales ; après réglage, c'est 1,5%, et tous les cas risqués sont toujours attrapés."
         ],
         "takeaway": "Gardez les deux sens, fondez les règles sur la politique du client, et mesurez aussi les faux blocages.",
         "metrics": [
           {
             "label": "Faux blocages",
-            "value": "6,5% → 1,2%"
+            "value": "6,5% → 1,5%"
           },
           {
             "label": "Risques attrapés",

@@ -116,13 +116,13 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ajusta los guards con números, como cualquier modelo",
         "text": [
           "Los guards se equivocan en ambas direcciones. Muy estrictos y los afiliados reciben rechazos en preguntas normales; muy laxos y algo se filtra.",
-          "Córrelos sobre un set de evaluación de 400 mensajes seguros y 200 riesgosos. Aquí la primera versión bloqueó por error el 6.5% de las preguntas normales; tras ajustarla es 1.2%, y sigue atrapando todos los casos riesgosos."
+          "Córrelos sobre un set de evaluación de 400 mensajes seguros y 200 riesgosos. Aquí la primera versión bloqueó por error el 6.5% de las preguntas normales; tras ajustarla es 1.5%, y sigue atrapando todos los casos riesgosos."
         ],
         "takeaway": "Protege ambas direcciones, basa las reglas en la política del cliente y mide también los bloqueos falsos.",
         "metrics": [
           {
             "label": "Bloqueos falsos",
-            "value": "6.5% → 1.2%"
+            "value": "6.5% → 1.5%"
           },
           {
             "label": "Riesgos atrapados",

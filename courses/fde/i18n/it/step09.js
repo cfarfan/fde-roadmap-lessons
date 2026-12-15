@@ -116,13 +116,13 @@ Object.assign(FR_I18N.lessons, {
         "title": "Regola le guard con i numeri, come qualsiasi modello",
         "text": [
           "Le guard sbagliano in entrambe le direzioni. Troppo rigide e gli assicurati si vedono rifiutare domande normali; troppo larghe e qualcosa trapela.",
-          "Eseguile su un eval set di 400 messaggi sicuri e 200 rischiosi. Qui la prima versione bloccava per errore il 6.5% delle domande normali; dopo la taratura è l'1.2%, con tutti i casi rischiosi ancora intercettati."
+          "Eseguile su un eval set di 400 messaggi sicuri e 200 rischiosi. Qui la prima versione bloccava per errore il 6.5% delle domande normali; dopo la taratura è l'1.5%, con tutti i casi rischiosi ancora intercettati."
         ],
         "takeaway": "Proteggi entrambe le direzioni, basa le regole sulla policy del cliente e misura anche i falsi blocchi.",
         "metrics": [
           {
             "label": "Falsi blocchi",
-            "value": "6.5% → 1.2%"
+            "value": "6.5% → 1.5%"
           },
           {
             "label": "Rischiosi presi",

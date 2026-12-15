@@ -116,13 +116,13 @@ Object.assign(FR_I18N.lessons, {
         "title": "Setel guard dengan angka, seperti model apa pun",
         "text": [
           "Guard bisa salah ke dua arah. Terlalu ketat, anggota ditolak untuk pertanyaan normal; terlalu longgar, ada yang bocor.",
-          "Jalankan guard pada eval set berisi 400 pesan aman dan 200 pesan berisiko. Di sini versi pertama salah memblokir 6.5% pertanyaan normal; setelah disetel menjadi 1.2%, dengan semua kasus berisiko tetap tertangkap."
+          "Jalankan guard pada eval set berisi 400 pesan aman dan 200 pesan berisiko. Di sini versi pertama salah memblokir 6.5% pertanyaan normal; setelah disetel menjadi 1.5%, dengan semua kasus berisiko tetap tertangkap."
         ],
         "takeaway": "Jaga kedua arah, dasarkan aturan pada kebijakan pelanggan, dan ukur juga blokir yang keliru.",
         "metrics": [
           {
             "label": "Blokir keliru",
-            "value": "6.5% → 1.2%"
+            "value": "6.5% → 1.5%"
           },
           {
             "label": "Risiko tertangkap",
