@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chaque boucle a besoin d'une sortie",
         "text": [
           "La sortie normale : le modèle répond par du texte sans tool call. Cela signifie « terminé ».",
-          "Mais les modèles peuvent boucler : réessayer un appel qui échoue, ou divaguer. Votre code impose donc aussi des limites strictes : un nombre maximal d'étapes, un budget, une limite de temps, et une règle selon laquelle répéter le même appel transmet le ticket à un humain via <code>open_ticket</code>."
+          "Mais les modèles peuvent boucler : réessayer un appel qui échoue, ou divaguer. Votre code impose donc aussi des <b>limites strictes</b> : un nombre maximal d'étapes, un budget, une limite de temps, et une règle selon laquelle répéter le même appel transmet le ticket à un humain via <code>open_ticket</code>."
         ],
         "takeaway": "La condition d'arrêt est du code que vous écrivez, pas quelque chose que vous espérez du modèle.",
         "subs": {

@@ -182,7 +182,7 @@ window.LESSONS.push({
       title: 'Every loop needs a way out',
       text: [
         'The normal exit: the model replies with text and no tool call. That means "done".',
-        'But models can loop: retrying a failing call, or wandering. So your code also enforces hard limits: a maximum number of steps, a cost budget, a time limit, and a rule that repeating the same call hands the ticket to a human via <code>open_ticket</code>.',
+        'But models can loop: retrying a failing call, or wandering. So your code also enforces <b>hard limits</b>: a maximum number of steps, a cost budget, a time limit, and a rule that repeating the same call hands the ticket to a human via <code>open_ticket</code>.',
       ],
       focus: ['guard', 'llm'],
       states: { guard: 'pulse' },

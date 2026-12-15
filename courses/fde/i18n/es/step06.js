@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Todo loop necesita una salida",
         "text": [
           "La salida normal: el modelo responde con texto y sin tool call. Eso significa \"terminado\".",
-          "Pero los modelos pueden quedarse en loop: reintentando una llamada que falla, o divagando. Así que tu código también impone límites duros: un máximo de pasos, un presupuesto de costo, un límite de tiempo y una regla que, si se repite la misma llamada, pasa el ticket a una persona vía <code>open_ticket</code>."
+          "Pero los modelos pueden quedarse en loop: reintentando una llamada que falla, o divagando. Así que tu código también impone <b>límites duros</b>: un máximo de pasos, un presupuesto de costo, un límite de tiempo y una regla que, si se repite la misma llamada, pasa el ticket a una persona vía <code>open_ticket</code>."
         ],
         "takeaway": "La condición de parada es código que tú escribes, no algo que esperas que haga el modelo.",
         "subs": {

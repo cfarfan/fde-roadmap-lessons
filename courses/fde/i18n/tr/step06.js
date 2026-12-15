@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Her döngünün bir çıkışı olmalı",
         "text": [
           "Normal çıkış: model tool call olmadan metinle cevap verir. Bu \"bitti\" demektir.",
-          "Ama modeller döngüye girebilir: başarısız bir çağrıyı tekrar denemek ya da oyalanmak. Bu yüzden kodun ayrıca kesin limitler uygular: maksimum adım sayısı, bir maliyet bütçesi, bir zaman limiti ve aynı çağrıyı tekrarlamanın ticket'ı <code>open_ticket</code> ile bir insana devrettiği bir kural."
+          "Ama modeller döngüye girebilir: başarısız bir çağrıyı tekrar denemek ya da oyalanmak. Bu yüzden kodun ayrıca <b>kesin limitler</b> uygular: maksimum adım sayısı, bir maliyet bütçesi, bir zaman limiti ve aynı çağrıyı tekrarlamanın ticket'ı <code>open_ticket</code> ile bir insana devrettiği bir kural."
         ],
         "takeaway": "Durma koşulu, modelin yapmasını umduğun bir şey değil, senin yazdığın koddur.",
         "subs": {

@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Elke lus heeft een uitgang nodig",
         "text": [
           "De normale uitgang: het model antwoordt met tekst en zonder tool call. Dat betekent \"klaar\".",
-          "Maar modellen kunnen blijven rondjes draaien: een falende call opnieuw proberen, of afdwalen. Dus dwingt je code ook harde limieten af: een maximumaantal stappen, een kostenbudget, een tijdslimiet, en een regel dat dezelfde call herhalen het ticket via <code>open_ticket</code> aan een mens overdraagt."
+          "Maar modellen kunnen blijven rondjes draaien: een falende call opnieuw proberen, of afdwalen. Dus dwingt je code ook <b>harde limieten</b> af: een maximumaantal stappen, een kostenbudget, een tijdslimiet, en een regel dat dezelfde call herhalen het ticket via <code>open_ticket</code> aan een mens overdraagt."
         ],
         "takeaway": "De stopconditie is code die jij schrijft, niet iets waarvan je hoopt dat het model het doet.",
         "subs": {

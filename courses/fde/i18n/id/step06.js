@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Setiap loop butuh jalan keluar",
         "text": [
           "Jalan keluar normal: model membalas dengan teks tanpa tool call. Artinya \"selesai\".",
-          "Tapi model bisa berputar-putar: mengulang panggilan yang gagal, atau melantur. Jadi kodemu juga menerapkan batas keras: jumlah langkah maksimum, budget biaya, batas waktu, dan aturan bahwa panggilan yang sama berulang akan menyerahkan tiket ke manusia lewat <code>open_ticket</code>."
+          "Tapi model bisa berputar-putar: mengulang panggilan yang gagal, atau melantur. Jadi kodemu juga menerapkan <b>batas keras</b>: jumlah langkah maksimum, budget biaya, batas waktu, dan aturan bahwa panggilan yang sama berulang akan menyerahkan tiket ke manusia lewat <code>open_ticket</code>."
         ],
         "takeaway": "Kondisi berhenti adalah kode yang kamu tulis, bukan sesuatu yang kamu harapkan dilakukan model.",
         "subs": {

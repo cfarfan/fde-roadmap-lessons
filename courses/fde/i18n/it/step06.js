@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ogni ciclo ha bisogno di una via d'uscita",
         "text": [
           "L'uscita normale: il modello risponde con del testo e nessuna tool call. Significa \"fatto\".",
-          "Ma i modelli possono entrare in loop: riprovare una chiamata che fallisce, o vagare. Quindi il tuo codice impone anche limiti rigidi: un numero massimo di passi, un budget di costo, un limite di tempo, e una regola per cui ripetere la stessa chiamata passa il ticket a un umano tramite <code>open_ticket</code>."
+          "Ma i modelli possono entrare in loop: riprovare una chiamata che fallisce, o vagare. Quindi il tuo codice impone anche <b>limiti rigidi</b>: un numero massimo di passi, un budget di costo, un limite di tempo, e una regola per cui ripetere la stessa chiamata passa il ticket a un umano tramite <code>open_ticket</code>."
         ],
         "takeaway": "La condizione di stop è codice che scrivi tu, non qualcosa che speri faccia il modello.",
         "subs": {

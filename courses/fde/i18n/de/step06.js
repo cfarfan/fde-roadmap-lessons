@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Jede Schleife braucht einen Ausgang",
         "text": [
           "Der normale Ausgang: Das Modell antwortet mit Text und ohne Tool-Call. Das heißt „fertig“.",
-          "Aber Modelle können sich festfahren: einen fehlschlagenden Aufruf wiederholen oder abschweifen. Deshalb erzwingt dein Code auch harte Limits: eine maximale Anzahl Schritte, ein Kostenbudget, ein Zeitlimit und eine Regel, dass bei Wiederholung desselben Aufrufs das Ticket per <code>open_ticket</code> an einen Menschen geht."
+          "Aber Modelle können sich festfahren: einen fehlschlagenden Aufruf wiederholen oder abschweifen. Deshalb erzwingt dein Code auch <b>harte Limits</b>: eine maximale Anzahl Schritte, ein Kostenbudget, ein Zeitlimit und eine Regel, dass bei Wiederholung desselben Aufrufs das Ticket per <code>open_ticket</code> an einen Menschen geht."
         ],
         "takeaway": "Die Stoppbedingung ist Code, den du schreibst, nicht etwas, worauf du beim Modell hoffst.",
         "subs": {

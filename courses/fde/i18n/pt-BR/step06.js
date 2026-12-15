@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Todo loop precisa de uma saída",
         "text": [
           "A saída normal: o modelo responde com texto e sem tool call. Isso significa \"pronto\".",
-          "Mas modelos podem entrar em loop: repetindo uma chamada que falha, ou se perdendo. Então seu código também impõe limites rígidos: um número máximo de passos, um orçamento de custo, um limite de tempo e uma regra de que repetir a mesma chamada passa o chamado para um humano via <code>open_ticket</code>."
+          "Mas modelos podem entrar em loop: repetindo uma chamada que falha, ou se perdendo. Então seu código também impõe <b>limites rígidos</b>: um número máximo de passos, um orçamento de custo, um limite de tempo e uma regra de que repetir a mesma chamada passa o chamado para um humano via <code>open_ticket</code>."
         ],
         "takeaway": "A condição de parada é código que você escreve, não algo que você espera que o modelo faça.",
         "subs": {

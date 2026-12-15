@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Vòng lặp nào cũng cần lối ra",
         "text": [
           "Lối ra bình thường: model trả lời bằng văn bản và không gọi tool. Điều đó nghĩa là \"xong\".",
-          "Nhưng model có thể lặp mãi: thử lại một lời gọi đang lỗi, hoặc đi lạc. Vì vậy code của bạn cũng áp đặt giới hạn cứng: số bước tối đa, ngân sách chi phí, giới hạn thời gian, và luật rằng lặp lại cùng một lời gọi sẽ chuyển ticket cho người qua <code>open_ticket</code>."
+          "Nhưng model có thể lặp mãi: thử lại một lời gọi đang lỗi, hoặc đi lạc. Vì vậy code của bạn cũng áp đặt <b>giới hạn cứng</b>: số bước tối đa, ngân sách chi phí, giới hạn thời gian, và luật rằng lặp lại cùng một lời gọi sẽ chuyển ticket cho người qua <code>open_ticket</code>."
         ],
         "takeaway": "Điều kiện dừng là code bạn viết, không phải điều bạn hy vọng model sẽ làm.",
         "subs": {

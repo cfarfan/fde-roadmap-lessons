@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Każda pętla potrzebuje wyjścia",
         "text": [
           "Normalne wyjście: model odpowiada tekstem bez wywołania narzędzia. To znaczy „gotowe”.",
-          "Ale modele potrafią się zapętlić: ponawiać nieudane wywołanie albo błądzić. Dlatego twój kod wymusza też twarde limity: maksymalną liczbę kroków, budżet kosztów, limit czasu i regułę, że powtórzenie tego samego wywołania przekazuje zgłoszenie człowiekowi przez <code>open_ticket</code>."
+          "Ale modele potrafią się zapętlić: ponawiać nieudane wywołanie albo błądzić. Dlatego twój kod wymusza też <b>twarde limity</b>: maksymalną liczbę kroków, budżet kosztów, limit czasu i regułę, że powtórzenie tego samego wywołania przekazuje zgłoszenie człowiekowi przez <code>open_ticket</code>."
         ],
         "takeaway": "Warunek stopu to kod, który piszesz, a nie coś, na co liczysz u modelu.",
         "subs": {
