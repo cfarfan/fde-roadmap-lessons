@@ -821,7 +821,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "I subagent lavorano in parallelo e riferiscono in breve",
         "text": [
-          "I quattro girano in contemporanea, ognuno nella propria context window. Il subagent dei bilanci legge 180 pagine di relazioni; l'orchestratore non le vede mai, solo il suo riassunto di 400 parole con riferimenti di pagina.",
+          "I quattro girano in contemporanea, ognuno nella <b>propria context window</b>. Il subagent dei bilanci legge 180 pagine di relazioni; l'orchestratore non le vede mai, solo il suo riassunto di 400 parole con riferimenti di pagina.",
           "È il motivo principale per usare subagent: tengono il lavoro grosso e disordinato fuori dal contesto del coordinatore."
         ],
         "subs": {
@@ -843,7 +843,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Unisci, e fai emergere i conflitti",
         "text": [
-          "L'orchestratore unisce i quattro report in un memo di rischio di due pagine. Li confronta anche tra loro: il subagent di sicurezza ha scoperto che il report SOC 2 è scaduto ad agosto, mentre il contratto dichiara una certificazione in corso di validità.",
+          "L'orchestratore unisce i quattro report in un memo di rischio di due pagine. Li <b>confronta anche tra loro</b>: il subagent di sicurezza ha scoperto che il report SOC 2 è scaduto ad agosto, mentre il contratto dichiara una certificazione in corso di validità.",
           "Segnalare quella discrepanza è più utile di qualsiasi singolo controllo, ed è esattamente ciò che un analista stanco potrebbe non notare."
         ],
         "flows": [
@@ -854,7 +854,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Human in the loop: l'agente si ferma e aspetta",
         "text": [
-          "L'agente può fare ricerche e redigere, ma non può approvare un fornitore. L'approvazione è un passo separato che mette in pausa il flusso finché un compliance officer non agisce.",
+          "L'agente può fare ricerche e redigere, ma non può approvare un fornitore. L'approvazione è un passo separato che <b>mette in pausa il flusso</b> finché un compliance officer non agisce.",
           "L'officer vede il memo, i link alle prove e il conflitto segnalato, e può approvare, respingere o rimandare una domanda di approfondimento agli agenti."
         ],
         "takeaway": "Gli agenti preparano le decisioni; le persone prendono quelle con conseguenze reali.",
@@ -874,8 +874,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Approvato con una condizione, e registrato",
         "text": [
-          "L'officer approva a condizione che un report SOC 2 rinnovato arrivi entro 60 giorni. Solo ora la decisione viene scritta nell'anagrafe fornitori, con chi l'ha approvata e il memo allegato come audit trail.",
-          "Il tempo dell'analista scende da 6 ore a circa 50 minuti di revisione. Quando agenti di aziende diverse devono collaborare, protocolli come A2A permettono loro di scambiarsi compiti nel modo in cui MCP collega i tool."
+          "L'officer approva a condizione che un report SOC 2 rinnovato arrivi entro 60 giorni. Solo allora la decisione viene scritta nell'anagrafe fornitori, con chi l'ha approvata e il memo allegato come <b>audit trail</b>.",
+          "Il tempo dell'analista scende da 6 ore a circa 50 minuti. Tra aziende diverse, gli agenti collaborano tramite protocolli come A2A."
         ],
         "subs": {
           "orch": "fatto · decisione registrata"

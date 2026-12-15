@@ -821,7 +821,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Subagenten arbeiten parallel und berichten kurz zurück",
         "text": [
-          "Die vier laufen gleichzeitig, jeder in seinem eigenen Kontextfenster. Der Finanz-Subagent liest 180 Seiten Berichte; der Orchestrator sieht sie nie, nur seine Zusammenfassung mit 400 Wörtern und Seitenverweisen.",
+          "Die vier laufen gleichzeitig, jeder in seinem <b>eigenen Kontextfenster</b>. Der Finanz-Subagent liest 180 Seiten Berichte; der Orchestrator sieht sie nie, nur seine Zusammenfassung mit 400 Wörtern und Seitenverweisen.",
           "Das ist der Hauptgrund für Subagenten: Sie halten die große, unordentliche Arbeit aus dem Kontext des Koordinators heraus."
         ],
         "subs": {
@@ -843,7 +843,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zusammenführen und Widersprüche aufzeigen",
         "text": [
-          "Der Orchestrator führt die vier Berichte zu einem zweiseitigen Risiko-Memo zusammen. Er gleicht sie auch untereinander ab: Der Security-Subagent hat festgestellt, dass der SOC-2-Bericht im August abgelaufen ist, während der Vertrag eine aktuelle Zertifizierung behauptet.",
+          "Der Orchestrator führt die vier Berichte zu einem zweiseitigen Risiko-Memo zusammen. Er <b>gleicht sie auch untereinander ab</b>: Der Security-Subagent hat festgestellt, dass der SOC-2-Bericht im August abgelaufen ist, während der Vertrag eine aktuelle Zertifizierung behauptet.",
           "Diesen Widerspruch zu markieren ist nützlicher als jede einzelne Prüfung, und genau das könnte ein müder Analyst übersehen."
         ],
         "flows": [
@@ -854,7 +854,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Human in the Loop: Der Agent hält an und wartet",
         "text": [
-          "Der Agent darf recherchieren und entwerfen, aber keinen Lieferanten freigeben. Die Freigabe ist ein eigener Schritt, der den Workflow anhält, bis ein Compliance-Officer handelt.",
+          "Der Agent darf recherchieren und entwerfen, aber keinen Lieferanten freigeben. Die Freigabe ist ein eigener Schritt, der <b>den Workflow anhält</b>, bis ein Compliance-Officer handelt.",
           "Der Officer sieht das Memo, die Belegverweise und den markierten Widerspruch und kann freigeben, ablehnen oder eine Rückfrage an die Agenten schicken."
         ],
         "takeaway": "Agenten bereiten Entscheidungen vor; Menschen treffen die mit echten Konsequenzen.",
@@ -874,8 +874,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Mit Auflage freigegeben und protokolliert",
         "text": [
-          "Der Officer gibt unter der Auflage frei, dass innerhalb von 60 Tagen ein erneuerter SOC-2-Bericht eingeht. Erst jetzt wird die Entscheidung ins Lieferantenregister geschrieben, mit dem Namen der freigebenden Person und dem Memo als Audit-Trail.",
-          "Die Analystenzeit sinkt von 6 Stunden auf etwa 50 Minuten Prüfung. Wenn Agenten verschiedener Unternehmen zusammenarbeiten müssen, lassen Protokolle wie A2A sie Aufgaben austauschen, so wie MCP Tools verbindet."
+          "Der Officer gibt unter der Auflage frei, dass innerhalb von 60 Tagen ein erneuerter SOC-2-Bericht eingeht. Erst dann wird die Entscheidung ins Lieferantenregister geschrieben, mit der freigebenden Person und dem Memo als <b>Audit-Trail</b>.",
+          "Die Analystenzeit sinkt von 6 Stunden auf etwa 50 Minuten. Über Firmengrenzen hinweg arbeiten Agenten über Protokolle wie A2A zusammen."
         ],
         "subs": {
           "orch": "fertig · Entscheidung protokolliert"

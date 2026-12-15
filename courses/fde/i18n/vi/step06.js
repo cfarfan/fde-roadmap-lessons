@@ -821,7 +821,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Subagent làm song song và báo cáo ngắn gọn",
         "text": [
-          "Bốn subagent chạy cùng lúc, mỗi cái trong context window riêng. Subagent tài chính đọc 180 trang báo cáo; orchestrator không bao giờ thấy chúng, chỉ thấy bản tóm tắt 400 từ kèm số trang tham chiếu.",
+          "Bốn subagent chạy cùng lúc, mỗi cái trong <b>context window riêng</b>. Subagent tài chính đọc 180 trang báo cáo; orchestrator không bao giờ thấy chúng, chỉ thấy bản tóm tắt 400 từ kèm số trang tham chiếu.",
           "Đây là lý do chính để dùng subagent: chúng giữ khối việc lớn, lộn xộn ra khỏi context của bên điều phối."
         ],
         "subs": {
@@ -843,7 +843,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Gộp lại, và làm nổi bật mâu thuẫn",
         "text": [
-          "Orchestrator gộp bốn báo cáo thành một bản ghi rủi ro hai trang. Nó cũng đối chiếu chúng với nhau: subagent bảo mật phát hiện báo cáo SOC 2 đã hết hạn vào tháng 8, trong khi hợp đồng khẳng định chứng nhận vẫn còn hiệu lực.",
+          "Orchestrator gộp bốn báo cáo thành một bản ghi rủi ro hai trang. Nó cũng <b>đối chiếu chúng với nhau</b>: subagent bảo mật phát hiện báo cáo SOC 2 đã hết hạn vào tháng 8, trong khi hợp đồng khẳng định chứng nhận vẫn còn hiệu lực.",
           "Gắn cờ sự không khớp đó hữu ích hơn bất kỳ bước kiểm tra đơn lẻ nào, và đó chính là điều một analyst mệt mỏi có thể bỏ sót."
         ],
         "flows": [
@@ -854,7 +854,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Human in the loop: agent dừng lại và chờ",
         "text": [
-          "Agent có thể nghiên cứu và soạn thảo, nhưng không được phép phê duyệt nhà cung cấp. Phê duyệt là một bước riêng, tạm dừng workflow cho đến khi cán bộ tuân thủ hành động.",
+          "Agent có thể nghiên cứu và soạn thảo, nhưng không được phép phê duyệt nhà cung cấp. Phê duyệt là một bước riêng, <b>tạm dừng workflow</b> cho đến khi cán bộ tuân thủ hành động.",
           "Cán bộ xem bản ghi, các đường dẫn bằng chứng và mâu thuẫn được gắn cờ, và có thể phê duyệt, từ chối, hoặc gửi câu hỏi tiếp theo về cho các agent."
         ],
         "takeaway": "Agent chuẩn bị quyết định; con người đưa ra những quyết định có hậu quả thật.",
@@ -874,8 +874,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Duyệt có điều kiện, và được ghi lại",
         "text": [
-          "Cán bộ phê duyệt với điều kiện phải có báo cáo SOC 2 gia hạn trong vòng 60 ngày. Chỉ đến lúc này quyết định mới được ghi vào sổ đăng ký nhà cung cấp, kèm người đã duyệt và bản ghi đính kèm làm dấu vết kiểm toán.",
-          "Thời gian của analyst giảm từ 6 giờ xuống khoảng 50 phút xem xét. Khi agent từ các công ty khác nhau cần làm việc cùng nhau, các giao thức như A2A cho phép chúng trao đổi tác vụ, giống cách MCP kết nối tool."
+          "Cán bộ phê duyệt với điều kiện phải có báo cáo SOC 2 gia hạn trong vòng 60 ngày. Chỉ khi đó quyết định mới được ghi vào sổ đăng ký nhà cung cấp, kèm người đã duyệt và bản ghi đính kèm làm <b>dấu vết kiểm toán</b>.",
+          "Thời gian của analyst giảm từ 6 giờ xuống khoảng 50 phút. Giữa các công ty, agent hợp tác qua các giao thức như A2A."
         ],
         "subs": {
           "orch": "xong · đã ghi quyết định"

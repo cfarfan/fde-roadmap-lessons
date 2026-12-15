@@ -543,7 +543,7 @@ window.LESSONS.push({
     {
       title: 'Subagents work in parallel and report back short',
       text: [
-        'The four run at the same time, each in its own context window. The financials subagent reads 180 pages of reports; the orchestrator never sees them, only its 400-word summary with page references.',
+        'The four run at the same time, each in its <b>own context window</b>. The financials subagent reads 180 pages of reports; the orchestrator never sees them, only its 400-word summary with page references.',
         'This is the main reason to use subagents: they keep the big, messy work out of the coordinator\'s context.',
       ],
       focus: ['orch', 'sanc', 'fin', 'sec', 'con', 'o-1', 'o-2', 'o-3', 'o-4'],
@@ -560,7 +560,7 @@ window.LESSONS.push({
     {
       title: 'Merge, and surface the conflicts',
       text: [
-        'The orchestrator merges the four reports into a two-page risk memo. It also checks them against each other: the security subagent found the SOC 2 report expired in August, while the contract claims current certification.',
+        'The orchestrator merges the four reports into a two-page risk memo. It also <b>checks them against each other</b>: the security subagent found the SOC 2 report expired in August, while the contract claims current certification.',
         'Flagging that mismatch is more useful than any single check, and it is exactly what a tired analyst might miss.',
       ],
       focus: ['orch', 'memo', 'sec', 'con', 'o-m'],
@@ -571,7 +571,7 @@ window.LESSONS.push({
     {
       title: 'Human in the loop: the agent stops and waits',
       text: [
-        'The agent can research and draft, but it is not allowed to approve a vendor. Approval is a separate step that pauses the workflow until a compliance officer acts.',
+        'The agent can research and draft, but it is not allowed to approve a vendor. Approval is a separate step that <b>pauses the workflow</b> until a compliance officer acts.',
         'The officer sees the memo, the evidence links and the flagged conflict, and can approve, reject, or send a follow-up question back to the agents.',
       ],
       focus: ['memo', 'off', 'm-o'],
@@ -584,8 +584,8 @@ window.LESSONS.push({
     {
       title: 'Approved with a condition, and recorded',
       text: [
-        'The officer approves on the condition that a renewed SOC 2 report arrives within 60 days. Only now is the decision written to the vendor registry, with who approved it and the memo attached as an audit trail.',
-        'Analyst time drops from 6 hours to about 50 minutes of review. When agents from different companies need to work together, protocols such as A2A let them exchange tasks the way MCP connects tools.',
+        'The officer approves on the condition that a renewed SOC 2 report arrives within 60 days. Only then is the decision written to the vendor registry, with the approver and the memo attached as an <b>audit trail</b>.',
+        'Analyst time drops from 6 hours to about 50 minutes. Across companies, agents cooperate through protocols such as A2A.',
       ],
       focus: ['off', 'reg', 'o-r'],
       flows: [{ edge: 'o-r', label: 'approved', tone: 'good' }],

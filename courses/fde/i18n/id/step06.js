@@ -821,7 +821,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Subagent bekerja paralel dan melapor singkat",
         "text": [
-          "Keempatnya berjalan bersamaan, masing-masing di context window-nya sendiri. Subagent keuangan membaca 180 halaman laporan; orchestrator tidak pernah melihatnya, hanya ringkasan 400 kata dengan referensi halaman.",
+          "Keempatnya berjalan bersamaan, masing-masing di <b>context window-nya sendiri</b>. Subagent keuangan membaca 180 halaman laporan; orchestrator tidak pernah melihatnya, hanya ringkasan 400 kata dengan referensi halaman.",
           "Inilah alasan utama memakai subagent: mereka menjauhkan pekerjaan yang besar dan berantakan dari konteks koordinator."
         ],
         "subs": {
@@ -843,7 +843,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Gabungkan, dan munculkan konfliknya",
         "text": [
-          "Orchestrator menggabungkan keempat laporan menjadi memo risiko dua halaman. Ia juga mencocokkan laporan satu sama lain: subagent keamanan menemukan laporan SOC 2 kedaluwarsa pada bulan Agustus, sementara kontrak mengklaim sertifikasinya masih berlaku.",
+          "Orchestrator menggabungkan keempat laporan menjadi memo risiko dua halaman. Ia juga <b>mencocokkan laporan satu sama lain</b>: subagent keamanan menemukan laporan SOC 2 kedaluwarsa pada bulan Agustus, sementara kontrak mengklaim sertifikasinya masih berlaku.",
           "Menandai ketidakcocokan itu lebih berguna daripada pengecekan tunggal mana pun, dan justru hal seperti itulah yang mungkin terlewat oleh analis yang lelah."
         ],
         "flows": [
@@ -854,7 +854,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Human in the loop: agent berhenti dan menunggu",
         "text": [
-          "Agent boleh meriset dan membuat draf, tetapi tidak boleh menyetujui vendor. Persetujuan adalah langkah terpisah yang menghentikan sementara workflow sampai petugas compliance bertindak.",
+          "Agent boleh meriset dan membuat draf, tetapi tidak boleh menyetujui vendor. Persetujuan adalah langkah terpisah yang <b>menghentikan sementara workflow</b> sampai petugas compliance bertindak.",
           "Petugas melihat memo, tautan bukti, dan konflik yang ditandai, lalu bisa menyetujui, menolak, atau mengirim pertanyaan lanjutan kembali ke agent."
         ],
         "takeaway": "Agent menyiapkan keputusan; manusia yang mengambil keputusan dengan konsekuensi nyata.",
@@ -874,8 +874,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Disetujui dengan syarat, lalu dicatat",
         "text": [
-          "Petugas menyetujui dengan syarat laporan SOC 2 yang baru harus tiba dalam 60 hari. Baru sekarang keputusan ditulis ke registri vendor, beserta siapa yang menyetujui dan memo terlampir sebagai audit trail.",
-          "Waktu analis turun dari 6 jam menjadi sekitar 50 menit review. Ketika agent dari perusahaan berbeda perlu bekerja sama, protokol seperti A2A memungkinkan mereka bertukar tugas, sebagaimana MCP menghubungkan tool."
+          "Petugas menyetujui dengan syarat laporan SOC 2 yang baru harus tiba dalam 60 hari. Baru setelah itu keputusan ditulis ke registri vendor, beserta siapa yang menyetujui dan memo terlampir sebagai <b>audit trail</b>.",
+          "Waktu analis turun dari 6 jam menjadi sekitar 50 menit. Antarperusahaan, agent bekerja sama lewat protokol seperti A2A."
         ],
         "subs": {
           "orch": "selesai · keputusan dicatat"

@@ -821,7 +821,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Los subagentes trabajan en paralelo y reportan breve",
         "text": [
-          "Los cuatro corren al mismo tiempo, cada uno en su propia ventana de contexto. El subagente de finanzas lee 180 páginas de informes; el orquestador nunca las ve, solo su resumen de 400 palabras con referencias de página.",
+          "Los cuatro corren al mismo tiempo, cada uno en <b>su propia ventana de contexto</b>. El subagente de finanzas lee 180 páginas de informes; el orquestador nunca las ve, solo su resumen de 400 palabras con referencias de página.",
           "Esta es la razón principal para usar subagentes: mantienen el trabajo grande y desordenado fuera del contexto del coordinador."
         ],
         "subs": {
@@ -843,7 +843,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Unir, y sacar a la luz los conflictos",
         "text": [
-          "El orquestador une los cuatro informes en un memo de riesgo de dos páginas. También los contrasta entre sí: el subagente de seguridad encontró que el informe SOC 2 expiró en agosto, mientras que el contrato afirma una certificación vigente.",
+          "El orquestador une los cuatro informes en un memo de riesgo de dos páginas. También <b>los contrasta entre sí</b>: el subagente de seguridad encontró que el informe SOC 2 expiró en agosto, mientras que el contrato afirma una certificación vigente.",
           "Señalar esa discrepancia es más útil que cualquier verificación por separado, y es justo lo que un analista cansado podría pasar por alto."
         ],
         "flows": [
@@ -854,7 +854,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Human in the loop: el agente se detiene y espera",
         "text": [
-          "El agente puede investigar y redactar, pero no puede aprobar un proveedor. La aprobación es un paso aparte que pausa el flujo hasta que actúa un oficial de cumplimiento.",
+          "El agente puede investigar y redactar, pero no puede aprobar un proveedor. La aprobación es un paso aparte que <b>pausa el flujo</b> hasta que actúa un oficial de cumplimiento.",
           "El oficial ve el memo, los enlaces a la evidencia y el conflicto señalado, y puede aprobar, rechazar o devolver una pregunta de seguimiento a los agentes."
         ],
         "takeaway": "Los agentes preparan decisiones; las personas toman las que tienen consecuencias reales.",
@@ -874,8 +874,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Aprobado con una condición, y registrado",
         "text": [
-          "El oficial aprueba con la condición de que llegue un informe SOC 2 renovado en 60 días. Solo ahora se escribe la decisión en el registro de proveedores, con quién la aprobó y el memo adjunto como pista de auditoría.",
-          "El tiempo del analista baja de 6 horas a unos 50 minutos de revisión. Cuando agentes de distintas empresas necesitan trabajar juntos, protocolos como A2A les permiten intercambiar tareas, como MCP conecta herramientas."
+          "El oficial aprueba con la condición de que llegue un informe SOC 2 renovado en 60 días. Solo entonces se escribe la decisión en el registro de proveedores, con quién la aprobó y el memo adjunto como <b>pista de auditoría</b>.",
+          "El tiempo del analista baja de 6 horas a unos 50 minutos. Entre empresas, los agentes cooperan mediante protocolos como A2A."
         ],
         "subs": {
           "orch": "listo · decisión registrada"

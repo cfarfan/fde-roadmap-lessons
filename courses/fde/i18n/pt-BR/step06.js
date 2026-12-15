@@ -821,7 +821,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Subagentes trabalham em paralelo e reportam de forma curta",
         "text": [
-          "Os quatro rodam ao mesmo tempo, cada um na própria janela de contexto. O subagente financeiro lê 180 páginas de relatórios; o orquestrador nunca as vê, só o resumo de 400 palavras com referências de página.",
+          "Os quatro rodam ao mesmo tempo, cada um na <b>própria janela de contexto</b>. O subagente financeiro lê 180 páginas de relatórios; o orquestrador nunca as vê, só o resumo de 400 palavras com referências de página.",
           "Esse é o principal motivo para usar subagentes: eles mantêm o trabalho grande e bagunçado fora do contexto do coordenador."
         ],
         "subs": {
@@ -843,7 +843,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Una, e exponha os conflitos",
         "text": [
-          "O orquestrador une os quatro relatórios em um parecer de risco de duas páginas. Ele também os confronta entre si: o subagente de segurança descobriu que o relatório SOC 2 expirou em agosto, enquanto o contrato afirma que a certificação está vigente.",
+          "O orquestrador une os quatro relatórios em um parecer de risco de duas páginas. Ele também <b>os confronta entre si</b>: o subagente de segurança descobriu que o relatório SOC 2 expirou em agosto, enquanto o contrato afirma que a certificação está vigente.",
           "Sinalizar essa divergência é mais útil que qualquer checagem isolada, e é exatamente o que um analista cansado poderia deixar passar."
         ],
         "flows": [
@@ -854,7 +854,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Human in the loop: o agente para e espera",
         "text": [
-          "O agente pode pesquisar e redigir, mas não tem permissão para aprovar um fornecedor. A aprovação é um passo separado que pausa o fluxo até que um oficial de compliance aja.",
+          "O agente pode pesquisar e redigir, mas não tem permissão para aprovar um fornecedor. A aprovação é um passo separado que <b>pausa o fluxo</b> até que um oficial de compliance aja.",
           "O oficial vê o parecer, os links para as evidências e o conflito sinalizado, e pode aprovar, rejeitar ou mandar uma pergunta de acompanhamento de volta para os agentes."
         ],
         "takeaway": "Agentes preparam decisões; pessoas tomam as que têm consequências reais.",
@@ -874,8 +874,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Aprovado com condição, e registrado",
         "text": [
-          "O oficial aprova com a condição de que um relatório SOC 2 renovado chegue em até 60 dias. Só agora a decisão é gravada no cadastro de fornecedores, com quem aprovou e o parecer anexado como trilha de auditoria.",
-          "O tempo do analista cai de 6 horas para cerca de 50 minutos de revisão. Quando agentes de empresas diferentes precisam trabalhar juntos, protocolos como o A2A permitem que eles troquem tarefas, do jeito que o MCP conecta ferramentas."
+          "O oficial aprova com a condição de que um relatório SOC 2 renovado chegue em até 60 dias. Só então a decisão é gravada no cadastro de fornecedores, com quem aprovou e o parecer anexado como <b>trilha de auditoria</b>.",
+          "O tempo do analista cai de 6 horas para cerca de 50 minutos. Entre empresas, agentes cooperam por protocolos como o A2A."
         ],
         "subs": {
           "orch": "pronto · decisão registrada"

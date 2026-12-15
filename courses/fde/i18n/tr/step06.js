@@ -821,7 +821,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Subagent'lar paralel çalışır ve kısa rapor verir",
         "text": [
-          "Dördü aynı anda, her biri kendi context window'unda çalışır. Finansallar subagent'ı 180 sayfa rapor okur; orchestrator onları hiç görmez, sadece sayfa referanslı 400 kelimelik özetini görür.",
+          "Dördü aynı anda, her biri <b>kendi context window'unda</b> çalışır. Finansallar subagent'ı 180 sayfa rapor okur; orchestrator onları hiç görmez, sadece sayfa referanslı 400 kelimelik özetini görür.",
           "Subagent kullanmanın ana sebebi bu: büyük, dağınık işi koordinatörün context'inin dışında tutarlar."
         ],
         "subs": {
@@ -843,7 +843,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Birleştir ve çelişkileri ortaya çıkar",
         "text": [
-          "Orchestrator dört raporu iki sayfalık bir risk memosunda birleştirir. Onları birbirine karşı da kontrol eder: güvenlik subagent'ı SOC 2 raporunun ağustosta sona erdiğini buldu, sözleşme ise sertifikanın güncel olduğunu iddia ediyor.",
+          "Orchestrator dört raporu iki sayfalık bir risk memosunda birleştirir. Onları <b>birbirine karşı da kontrol eder</b>: güvenlik subagent'ı SOC 2 raporunun ağustosta sona erdiğini buldu, sözleşme ise sertifikanın güncel olduğunu iddia ediyor.",
           "Bu uyumsuzluğu işaretlemek herhangi bir tekil kontrolden daha faydalıdır ve yorgun bir analistin tam da kaçırabileceği şeydir."
         ],
         "flows": [
@@ -854,7 +854,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Human in the loop: agent durur ve bekler",
         "text": [
-          "Agent araştırma yapıp taslak yazabilir, ama bir tedarikçiyi onaylamasına izin yok. Onay, bir uyum yetkilisi harekete geçene kadar iş akışını durduran ayrı bir adımdır.",
+          "Agent araştırma yapıp taslak yazabilir, ama bir tedarikçiyi onaylamasına izin yok. Onay, bir uyum yetkilisi harekete geçene kadar <b>iş akışını durduran</b> ayrı bir adımdır.",
           "Yetkili memoyu, kanıt linklerini ve işaretlenen çelişkiyi görür; onaylayabilir, reddedebilir ya da agent'lara bir takip sorusu gönderebilir."
         ],
         "takeaway": "Agent'lar kararları hazırlar; gerçek sonuçları olan kararları insanlar verir.",
@@ -874,8 +874,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bir koşulla onaylandı ve kaydedildi",
         "text": [
-          "Yetkili, 60 gün içinde yenilenmiş bir SOC 2 raporunun gelmesi koşuluyla onaylıyor. Karar ancak şimdi, kimin onayladığı ve denetim izi olarak eklenmiş memoyla tedarikçi kaydına yazılıyor.",
-          "Analist süresi 6 saatten yaklaşık 50 dakikalık incelemeye düşüyor. Farklı şirketlerin agent'larının birlikte çalışması gerektiğinde, A2A gibi protokoller MCP'nin tool'ları bağladığı gibi görev alışverişi yapmalarını sağlar."
+          "Yetkili, 60 gün içinde yenilenmiş bir SOC 2 raporunun gelmesi koşuluyla onaylıyor. Karar ancak o zaman, kimin onayladığı ve <b>denetim izi</b> olarak eklenmiş memoyla tedarikçi kaydına yazılıyor.",
+          "Analist süresi 6 saatten yaklaşık 50 dakikaya düşüyor. Şirketler arasında agent'lar A2A gibi protokollerle iş birliği yapar."
         ],
         "subs": {
           "orch": "bitti · karar kaydedildi"

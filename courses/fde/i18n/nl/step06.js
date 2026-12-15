@@ -821,7 +821,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Subagents werken parallel en rapporteren kort",
         "text": [
-          "De vier draaien tegelijk, elk in een eigen contextvenster. De financiële subagent leest 180 pagina's verslagen; de orchestrator ziet die nooit, alleen zijn samenvatting van 400 woorden met paginaverwijzingen.",
+          "De vier draaien tegelijk, elk in een <b>eigen contextvenster</b>. De financiële subagent leest 180 pagina's verslagen; de orchestrator ziet die nooit, alleen zijn samenvatting van 400 woorden met paginaverwijzingen.",
           "Dit is de belangrijkste reden om subagents te gebruiken: ze houden het grote, rommelige werk buiten de context van de coördinator."
         ],
         "subs": {
@@ -843,7 +843,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Samenvoegen, en de conflicten zichtbaar maken",
         "text": [
-          "De orchestrator voegt de vier rapporten samen tot een risicomemo van twee pagina's. Hij vergelijkt ze ook met elkaar: de security-subagent vond dat het SOC 2-rapport in augustus verlopen is, terwijl het contract een geldige certificering claimt.",
+          "De orchestrator voegt de vier rapporten samen tot een risicomemo van twee pagina's. Hij <b>vergelijkt ze ook met elkaar</b>: de security-subagent vond dat het SOC 2-rapport in augustus verlopen is, terwijl het contract een geldige certificering claimt.",
           "Die tegenstrijdigheid signaleren is nuttiger dan welke losse check ook, en het is precies wat een vermoeide analist zou kunnen missen."
         ],
         "flows": [
@@ -854,7 +854,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Human in the loop: de agent stopt en wacht",
         "text": [
-          "De agent mag onderzoeken en opstellen, maar mag geen leverancier goedkeuren. Goedkeuring is een aparte stap die de workflow pauzeert tot een compliance officer actie onderneemt.",
+          "De agent mag onderzoeken en opstellen, maar mag geen leverancier goedkeuren. Goedkeuring is een aparte stap die <b>de workflow pauzeert</b> tot een compliance officer actie onderneemt.",
           "De officer ziet het memo, de links naar het bewijs en het gesignaleerde conflict, en kan goedkeuren, afkeuren of een vervolgvraag terugsturen naar de agents."
         ],
         "takeaway": "Agents bereiden beslissingen voor; mensen nemen de beslissingen met echte gevolgen.",
@@ -874,8 +874,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Goedgekeurd onder voorwaarde, en vastgelegd",
         "text": [
-          "De officer keurt goed op voorwaarde dat er binnen 60 dagen een vernieuwd SOC 2-rapport komt. Pas nu wordt de beslissing in het leveranciersregister geschreven, met wie hem goedkeurde en het memo als audit trail bijgevoegd.",
-          "De tijd van de analist daalt van 6 uur naar zo'n 50 minuten beoordelen. Als agents van verschillende bedrijven moeten samenwerken, laten protocollen zoals A2A ze taken uitwisselen, zoals MCP tools verbindt."
+          "De officer keurt goed op voorwaarde dat er binnen 60 dagen een vernieuwd SOC 2-rapport komt. Pas dan wordt de beslissing in het leveranciersregister geschreven, met wie hem goedkeurde en het memo als <b>audit trail</b>.",
+          "De tijd van de analist daalt van 6 uur naar zo'n 50 minuten. Tussen bedrijven werken agents samen via protocollen zoals A2A."
         ],
         "subs": {
           "orch": "klaar · beslissing vastgelegd"

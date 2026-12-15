@@ -821,7 +821,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Subagenci pracują równolegle i raportują krótko",
         "text": [
-          "Cała czwórka działa jednocześnie, każdy w swoim oknie kontekstu. Subagent od finansów czyta 180 stron raportów; orkiestrator nigdy ich nie widzi, tylko jego 400-słowne podsumowanie z odnośnikami do stron.",
+          "Cała czwórka działa jednocześnie, każdy w <b>swoim oknie kontekstu</b>. Subagent od finansów czyta 180 stron raportów; orkiestrator nigdy ich nie widzi, tylko jego 400-słowne podsumowanie z odnośnikami do stron.",
           "To główny powód, by używać subagentów: trzymają dużą, chaotyczną pracę z dala od kontekstu koordynatora."
         ],
         "subs": {
@@ -843,7 +843,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Scal i wyciągnij konflikty na wierzch",
         "text": [
-          "Orkiestrator scala cztery raporty w dwustronicową notatkę o ryzyku. Porównuje je też ze sobą: subagent od bezpieczeństwa ustalił, że raport SOC 2 wygasł w sierpniu, a umowa twierdzi, że certyfikacja jest aktualna.",
+          "Orkiestrator scala cztery raporty w dwustronicową notatkę o ryzyku. <b>Porównuje je też ze sobą</b>: subagent od bezpieczeństwa ustalił, że raport SOC 2 wygasł w sierpniu, a umowa twierdzi, że certyfikacja jest aktualna.",
           "Oflagowanie tej niezgodności jest cenniejsze niż każda pojedyncza kontrola i to dokładnie to, co zmęczony analityk mógłby przeoczyć."
         ],
         "flows": [
@@ -854,7 +854,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Człowiek w pętli: agent zatrzymuje się i czeka",
         "text": [
-          "Agent może badać i przygotowywać projekty, ale nie wolno mu zatwierdzić dostawcy. Zatwierdzenie to osobny krok, który wstrzymuje proces, dopóki oficer compliance nie zareaguje.",
+          "Agent może badać i przygotowywać projekty, ale nie wolno mu zatwierdzić dostawcy. Zatwierdzenie to osobny krok, który <b>wstrzymuje proces</b>, dopóki oficer compliance nie zareaguje.",
           "Oficer widzi notatkę, linki do dowodów i oflagowany konflikt, i może zatwierdzić, odrzucić albo odesłać agentom pytanie uzupełniające."
         ],
         "takeaway": "Agenci przygotowują decyzje; ludzie podejmują te z realnymi konsekwencjami.",
@@ -874,8 +874,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zatwierdzone z warunkiem i zapisane",
         "text": [
-          "Oficer zatwierdza pod warunkiem, że odnowiony raport SOC 2 dotrze w ciągu 60 dni. Dopiero teraz decyzja trafia do rejestru dostawców, z informacją, kto ją zatwierdził, i z notatką dołączoną jako ślad audytowy.",
-          "Czas analityka spada z 6 godzin do około 50 minut przeglądu. Gdy agenci z różnych firm muszą współpracować, protokoły takie jak A2A pozwalają im wymieniać zadania, tak jak MCP łączy narzędzia."
+          "Oficer zatwierdza pod warunkiem, że odnowiony raport SOC 2 dotrze w ciągu 60 dni. Dopiero wtedy decyzja trafia do rejestru dostawców, z informacją, kto ją zatwierdził, i z notatką jako <b>śladem audytowym</b>.",
+          "Czas analityka spada z 6 godzin do około 50 minut. Między firmami agenci współpracują przez protokoły takie jak A2A."
         ],
         "subs": {
           "orch": "gotowe · decyzja zapisana"

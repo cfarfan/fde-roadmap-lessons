@@ -821,7 +821,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Les sous-agents travaillent en parallèle et rendent un compte rendu court",
         "text": [
-          "Les quatre tournent en même temps, chacun dans sa propre fenêtre de contexte. Le sous-agent finances lit 180 pages de rapports ; l'orchestrateur ne les voit jamais, seulement son résumé de 400 mots avec références de pages.",
+          "Les quatre tournent en même temps, chacun dans <b>sa propre fenêtre de contexte</b>. Le sous-agent finances lit 180 pages de rapports ; l'orchestrateur ne les voit jamais, seulement son résumé de 400 mots avec références de pages.",
           "C'est la raison principale d'utiliser des sous-agents : ils gardent le travail lourd et désordonné hors du contexte du coordinateur."
         ],
         "subs": {
@@ -843,7 +843,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Fusionner, et faire ressortir les contradictions",
         "text": [
-          "L'orchestrateur fusionne les quatre rapports en une note de risque de deux pages. Il les confronte aussi entre eux : le sous-agent sécurité a trouvé que le rapport SOC 2 a expiré en août, alors que le contrat affirme une certification à jour.",
+          "L'orchestrateur fusionne les quatre rapports en une note de risque de deux pages. Il <b>les confronte aussi entre eux</b> : le sous-agent sécurité a trouvé que le rapport SOC 2 a expiré en août, alors que le contrat affirme une certification à jour.",
           "Signaler cette incohérence est plus utile que n'importe quelle vérification isolée, et c'est exactement ce qu'un analyste fatigué pourrait manquer."
         ],
         "flows": [
@@ -854,7 +854,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Human in the loop : l'agent s'arrête et attend",
         "text": [
-          "L'agent peut enquêter et rédiger, mais il n'a pas le droit d'approuver un fournisseur. L'approbation est une étape distincte qui met le workflow en pause jusqu'à ce qu'un responsable conformité agisse.",
+          "L'agent peut enquêter et rédiger, mais il n'a pas le droit d'approuver un fournisseur. L'approbation est une étape distincte qui <b>met le workflow en pause</b> jusqu'à ce qu'un responsable conformité agisse.",
           "Le responsable voit la note, les liens vers les preuves et le conflit signalé, et peut approuver, rejeter ou renvoyer une question aux agents."
         ],
         "takeaway": "Les agents préparent les décisions ; les humains prennent celles qui ont de vraies conséquences.",
@@ -874,8 +874,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Approuvé sous condition, et enregistré",
         "text": [
-          "Le responsable approuve à condition qu'un rapport SOC 2 renouvelé arrive sous 60 jours. C'est seulement maintenant que la décision est écrite dans le registre fournisseurs, avec l'identité de l'approbateur et la note jointe comme piste d'audit.",
-          "Le temps analyste passe de 6 heures à environ 50 minutes de relecture. Quand des agents de différentes entreprises doivent collaborer, des protocoles comme A2A leur permettent d'échanger des tâches, comme MCP connecte des outils."
+          "Le responsable approuve à condition qu'un rapport SOC 2 renouvelé arrive sous 60 jours. Alors seulement, la décision est écrite dans le registre fournisseurs, avec l'approbateur et la note jointe comme <b>piste d'audit</b>.",
+          "Le temps analyste passe de 6 heures à environ 50 minutes. Entre entreprises, les agents coopèrent via des protocoles comme A2A."
         ],
         "subs": {
           "orch": "fini · décision enregistrée"
