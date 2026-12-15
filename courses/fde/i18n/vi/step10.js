@@ -243,7 +243,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Mỗi token đang xử lý đều tốn bộ nhớ",
         "text": [
-          "Với model này, mỗi token giữ khoảng 128 KB key và value (32 lớp × 8 head × 128 chiều × 2 × 2 byte). Một cuộc hội thoại 4,000 token chiếm 0.5 GB khi đang chạy.",
+          "Với model này, mỗi token giữ khoảng 128 KB key và value (32 lớp × 8 KV head × 128 chiều × 2 × 2 byte). Một cuộc hội thoại 4,000 token chiếm 0.5 GB khi đang chạy.",
           "Vì vậy số người dùng cùng lúc xấp xỉ bằng bộ nhớ trống chia cho số token đang xử lý. Prompt dài trực tiếp làm giảm số người dùng vừa."
         ],
         "subs": {

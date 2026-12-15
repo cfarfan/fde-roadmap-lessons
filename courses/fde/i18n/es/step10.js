@@ -243,7 +243,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cada token en curso cuesta memoria",
         "text": [
-          "Para este modelo, cada token guarda unos 128 KB de keys y values (32 capas × 8 heads × 128 dims × 2 × 2 bytes). Una conversación de 4,000 tokens ocupa 0.5 GB mientras corre.",
+          "Para este modelo, cada token guarda unos 128 KB de keys y values (32 capas × 8 KV heads × 128 dims × 2 × 2 bytes). Una conversación de 4,000 tokens ocupa 0.5 GB mientras corre.",
           "Así que la cantidad de usuarios simultáneos es aproximadamente la memoria libre dividida entre los tokens en curso. Los prompts largos reducen directamente cuántos usuarios caben."
         ],
         "subs": {

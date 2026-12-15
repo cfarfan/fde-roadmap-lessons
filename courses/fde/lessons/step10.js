@@ -152,7 +152,7 @@ window.LESSONS.push({
     {
       title: 'Every token in flight costs memory',
       text: [
-        'For this model each token keeps about 128 KB of keys and values (32 layers × 8 heads × 128 dims × 2 × 2 bytes). A 4,000-token conversation holds 0.5 GB while it runs.',
+        'For this model each token keeps about 128 KB of keys and values (32 layers × 8 KV heads × 128 dims × 2 × 2 bytes). A 4,000-token conversation holds 0.5 GB while it runs.',
         'So the number of users at once is roughly free memory divided by tokens in flight. Long prompts directly reduce how many users fit.',
       ],
       focus: ['kv', 'batch', 'b-kv'],

@@ -243,7 +243,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Jedes Token in Bearbeitung kostet Speicher",
         "text": [
-          "Bei diesem Modell hält jedes Token etwa 128 KB an Keys und Values (32 Schichten × 8 Heads × 128 Dims × 2 × 2 Bytes). Ein Gespräch mit 4.000 Tokens belegt 0,5 GB, solange es läuft.",
+          "Bei diesem Modell hält jedes Token etwa 128 KB an Keys und Values (32 Schichten × 8 KV-Heads × 128 Dims × 2 × 2 Bytes). Ein Gespräch mit 4.000 Tokens belegt 0,5 GB, solange es läuft.",
           "Die Zahl gleichzeitiger Nutzer ist also grob freier Speicher geteilt durch Tokens in Bearbeitung. Lange Prompts verringern direkt, wie viele Nutzer reinpassen."
         ],
         "subs": {

@@ -243,7 +243,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "İşlemdeki her token bellek tüketir",
         "text": [
-          "Bu model için her token yaklaşık 128 KB key ve value tutar (32 katman × 8 head × 128 boyut × 2 × 2 bayt). 4,000 token'lık bir sohbet çalışırken 0.5 GB tutar.",
+          "Bu model için her token yaklaşık 128 KB key ve value tutar (32 katman × 8 KV head × 128 boyut × 2 × 2 bayt). 4,000 token'lık bir sohbet çalışırken 0.5 GB tutar.",
           "Yani aynı anda kullanıcı sayısı kabaca boş bellek bölü işlemdeki token'dır. Uzun prompt'lar sığan kullanıcı sayısını doğrudan azaltır."
         ],
         "subs": {

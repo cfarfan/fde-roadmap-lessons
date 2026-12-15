@@ -243,7 +243,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chaque token en cours coûte de la mémoire",
         "text": [
-          "Pour ce modèle, chaque token garde environ 128 Ko de clés et de valeurs (32 couches × 8 têtes × 128 dims × 2 × 2 octets). Une conversation de 4 000 tokens occupe 0,5 Go pendant qu'elle tourne.",
+          "Pour ce modèle, chaque token garde environ 128 Ko de clés et de valeurs (32 couches × 8 têtes KV × 128 dims × 2 × 2 octets). Une conversation de 4 000 tokens occupe 0,5 Go pendant qu'elle tourne.",
           "Le nombre d'utilisateurs simultanés est donc à peu près la mémoire libre divisée par les tokens en cours. Les longs prompts réduisent directement le nombre d'utilisateurs possibles."
         ],
         "subs": {

@@ -243,7 +243,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Każdy token w obiegu kosztuje pamięć",
         "text": [
-          "W tym modelu każdy token trzyma około 128 KB kluczy i wartości (32 warstwy × 8 głów × 128 wymiarów × 2 × 2 bajty). Rozmowa na 4000 tokenów zajmuje 0,5 GB, dopóki trwa.",
+          "W tym modelu każdy token trzyma około 128 KB kluczy i wartości (32 warstwy × 8 głów KV × 128 wymiarów × 2 × 2 bajty). Rozmowa na 4000 tokenów zajmuje 0,5 GB, dopóki trwa.",
           "Liczba jednoczesnych użytkowników to więc mniej więcej wolna pamięć podzielona przez tokeny w obiegu. Długie prompty bezpośrednio zmniejszają liczbę użytkowników, którzy się zmieszczą."
         ],
         "subs": {

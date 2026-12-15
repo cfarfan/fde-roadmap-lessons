@@ -243,7 +243,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Setiap token yang sedang diproses memakan memori",
         "text": [
-          "Untuk model ini setiap token menyimpan sekitar 128 KB key dan value (32 layer × 8 head × 128 dim × 2 × 2 byte). Percakapan 4,000 token memegang 0.5 GB selama berjalan.",
+          "Untuk model ini setiap token menyimpan sekitar 128 KB key dan value (32 layer × 8 KV head × 128 dim × 2 × 2 byte). Percakapan 4,000 token memegang 0.5 GB selama berjalan.",
           "Jadi jumlah user bersamaan kira-kira sama dengan memori kosong dibagi token yang sedang diproses. Prompt panjang langsung mengurangi jumlah user yang muat."
         ],
         "subs": {

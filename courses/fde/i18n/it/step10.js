@@ -243,7 +243,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ogni token in volo costa memoria",
         "text": [
-          "Per questo modello ogni token occupa circa 128 KB di key e value (32 layer × 8 head × 128 dim × 2 × 2 byte). Una conversazione di 4,000 token occupa 0.5 GB mentre gira.",
+          "Per questo modello ogni token occupa circa 128 KB di key e value (32 layer × 8 KV head × 128 dim × 2 × 2 byte). Una conversazione di 4,000 token occupa 0.5 GB mentre gira.",
           "Quindi il numero di utenti contemporanei è più o meno la memoria libera divisa per i token in volo. I prompt lunghi riducono direttamente quanti utenti ci stanno."
         ],
         "subs": {

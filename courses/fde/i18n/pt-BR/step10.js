@@ -243,7 +243,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cada token em andamento custa memória",
         "text": [
-          "Neste modelo, cada token guarda cerca de 128 KB de keys e values (32 camadas × 8 heads × 128 dims × 2 × 2 bytes). Uma conversa de 4.000 tokens ocupa 0,5 GB enquanto roda.",
+          "Neste modelo, cada token guarda cerca de 128 KB de keys e values (32 camadas × 8 KV heads × 128 dims × 2 × 2 bytes). Uma conversa de 4.000 tokens ocupa 0,5 GB enquanto roda.",
           "Então o número de usuários simultâneos é, grosso modo, a memória livre dividida pelos tokens em andamento. Prompts longos reduzem diretamente quantos usuários cabem."
         ],
         "subs": {

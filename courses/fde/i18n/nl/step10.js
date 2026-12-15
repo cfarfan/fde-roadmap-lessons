@@ -243,7 +243,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Elk token dat onderweg is, kost geheugen",
         "text": [
-          "Voor dit model houdt elk token zo'n 128 KB aan keys en values vast (32 lagen × 8 heads × 128 dims × 2 × 2 bytes). Een gesprek van 4.000 tokens houdt 0,5 GB vast zolang het loopt.",
+          "Voor dit model houdt elk token zo'n 128 KB aan keys en values vast (32 lagen × 8 KV heads × 128 dims × 2 × 2 bytes). Een gesprek van 4.000 tokens houdt 0,5 GB vast zolang het loopt.",
           "Het aantal gelijktijdige gebruikers is dus ruwweg vrij geheugen gedeeld door tokens onderweg. Lange prompts verminderen direct hoeveel gebruikers erin passen."
         ],
         "subs": {
