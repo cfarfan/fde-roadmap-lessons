@@ -92,7 +92,7 @@ window.LESSONS.push({
     },
     {
       q: 'Why might a regulated customer prefer a cascade over speech-to-speech?',
-      options: ['It is always faster', 'It produces text at each stage that can be checked, logged and controlled', 'It needs no ASR', 'It handles emotion better'],
+      options: ['It replies faster, since each stage is a small model', 'It produces text at each stage that can be checked, logged and controlled', 'It needs no network hops between the stages', 'It hears the caller\'s tone more accurately'],
       answer: 1,
       why: 'The text in the middle gives an audit trail and a place to apply rules and exact wording. Speed and tone favor speech-to-speech.',
     },
@@ -208,13 +208,13 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'A bank\'s card-activation agent asks for the 16-digit card number. Callers read it in groups of four with about a second between groups, and the agent jumps in after the first group. What do you change?',
-      options: ['Make the agent half-duplex so it cannot be interrupted', 'Lower the silence limit to 200 ms for every question', 'Give that question a longer wait, and let a turn model see that 4 of 16 digits is unfinished', 'Switch to a faster LLM'],
+      options: ['Make the agent half-duplex so it cannot be interrupted', 'Lower the silence limit to 200 ms for every question', 'Give that question a longer wait, and let a turn model see that 4 of 16 digits is unfinished', 'Switch to a faster LLM so replies come sooner'],
       answer: 2,
       why: 'The question tells you a long, pause-filled answer is coming. Lengthen the wait for that question only, and let the words decide when it is really finished.',
     },
     {
       q: 'A hotel\'s voice concierge lists eight restaurants. Guests say "wait, the second one!" but it keeps going to the end. What is missing?',
-      options: ['Full-duplex audio: the mic must stay open while the agent speaks', 'A longer silence threshold', 'A bigger language model', 'Shorter restaurant names'],
+      options: ['Full-duplex audio: the mic must stay open while the agent speaks', 'A longer silence threshold', 'A faster TTS voice so the list ends sooner', 'A turn detector that reads the guest\'s words'],
       answer: 0,
       why: 'A half-duplex agent is deaf while speaking. Full-duplex (with echo cancellation) lets it hear and react mid-sentence.',
     },
@@ -552,13 +552,13 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'A bank\'s voice agent was saying "Your balance is $2,310. Your next payment of $95 is due on the 3rd." The caller cut in after the balance. Later the agent says "as I said, $95 is due on the 3rd". What is the bug?',
-      options: ['The interruption gate is too strict', 'The ASR misheard the caller', 'Memory stored the full generated reply instead of the part that was played', 'The TTS voice is too slow'],
+      options: ['The interruption gate is too strict', 'The ASR misheard the caller', 'Memory stored the full generated reply instead of the part that was played', 'The TTS replayed a cached copy of the reply'],
       answer: 2,
       why: 'After a barge-in, the history must be cut at the playback position. Otherwise the agent believes it said things the caller never heard.',
     },
     {
       q: 'The agent stops because a door slammed with a short "oh". Then 1.5 s pass with no words from the caller. What should it do?',
-      options: ['Stay silent until the caller speaks', 'Restart the whole reply from the first sentence', 'Hang up: the line is probably noisy', 'Resume from the cut sentence, e.g. "As I was saying…"'],
+      options: ['Stay silent until the caller speaks', 'Restart the whole reply from the first sentence', 'Ask the caller to move somewhere quieter', 'Resume from the cut sentence, e.g. "As I was saying…"'],
       answer: 3,
       why: 'No real turn followed, so it was a false interruption. Picking up at the cut sentence is the least disruptive way back.',
     },
@@ -668,13 +668,13 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'A voice agent produces correct answers, but callers complain it feels slow. The full reply takes 3 seconds to generate. What helps most?',
-      options: ['A bigger model', 'Chunk the reply by sentence and stream it into a streaming TTS', 'Lower the audio quality', 'Wait for the full reply, then speak faster'],
+      options: ['A larger model that needs fewer retries', 'Chunk the reply by sentence and stream it into a streaming TTS', 'A lower audio bitrate so packets arrive sooner', 'Wait for the full reply, then speak faster'],
       answer: 1,
       why: 'Perceived speed is the time to first audio. Streaming the first sentence lets the agent start talking in about half a second.',
     },
     {
       q: 'When is a filler phrase the right move?',
-      options: ['Before every reply', 'When a tool call is expected to take more than about a second', 'Only when the caller is angry', 'Instead of answering the question'],
+      options: ['Before every reply, so callers always hear something fast', 'When a tool call is expected to take more than about a second', 'Whenever the caller has gone quiet for a second', 'When the LLM is unsure of the answer'],
       answer: 1,
       why: 'Fillers hide real waits. Used on every turn they sound robotic and add delay.',
     },
@@ -1191,7 +1191,7 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'A bank\'s voice agent handles 25-minute mortgage calls. By minute 20 it answers slowly and asks again for the date of birth it already checked. What is the best fix?',
-      options: ['Switch to a model with a bigger context window', 'Keep settled facts in a state object and summarize older turns', 'Shorten the greeting', 'Ask callers to keep calls under 10 minutes'],
+      options: ['Switch to a model with a bigger context window', 'Keep settled facts in a state object and summarize older turns', 'Lower the LLM temperature so answers stay consistent', 'Ask callers to keep calls under 10 minutes'],
       answer: 1,
       why: 'A bigger window still lets the prompt grow and the facts get lost in the middle. A small state plus a rolling summary keeps the prompt flat and the facts on top.',
     },
@@ -1329,7 +1329,7 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'A hotel group\'s voice agent has 5% overall WER, but keeps hearing its resort "Casa Lumbre" as "cause a lumber". What do you try first?',
-      options: ['Switch to a larger LLM', 'Boost the property names in the ASR and measure WER on those names', 'Add "Casa Lumbre" to the TTS pronunciation dictionary', 'Turn up noise suppression'],
+      options: ['Let the LLM fix "cause a lumber" from context', 'Boost the property names in the ASR and measure WER on those names', 'Add "Casa Lumbre" to the TTS pronunciation dictionary', 'Turn up noise suppression on incoming audio'],
       answer: 1,
       why: 'Mishearing is an ASR problem: boost the domain words, then measure WER on exactly those words. The pronunciation dictionary only fixes how the agent speaks.',
     },
@@ -1444,13 +1444,13 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'In a phone call to a voice agent, what do SIP and RTP each carry?',
-      options: ['SIP carries audio, RTP carries the transcript', 'SIP sets up and ends the call; RTP carries the audio packets', 'Both carry audio in different codecs', 'SIP is for mobile, RTP is for landlines'],
+      options: ['SIP carries audio, RTP carries the transcript', 'SIP sets up and ends the call; RTP carries the audio packets', 'Both carry audio in different codecs', 'SIP carries the audio, RTP carries keypad presses'],
       answer: 1,
       why: 'SIP is signaling (who, how, hang up). RTP carries the actual sound in small timed packets.',
     },
     {
       q: 'What makes a transfer to a human "warm" rather than cold?',
-      options: ['It happens faster', 'The human gets the context (a summary) before or as the caller joins, so the caller does not repeat themselves', 'The agent stays on the line forever', 'The caller is put on hold first'],
+      options: ['It connects in under a second, with no hold music', 'The human gets the context (a summary) before or as the caller joins, so the caller does not repeat themselves', 'The agent stays on the line and speaks for the caller', 'The caller hears a friendly message while on hold'],
       answer: 1,
       why: 'The value of a warm transfer is the context handoff. A cold transfer just moves the call.',
     },
@@ -1585,7 +1585,7 @@ window.LESSONS.push({
     },
     {
       q: 'A gym\'s agent calls 800 members about renewals. On many calls its pitch starts over a voicemail greeting and the saved message is cut off. What fixes it?',
-      options: ['Always wait 10 s before speaking, on every call', 'Shorten the pitch to 5 seconds', 'Detect person vs machine in the first seconds; on a machine, wait for the beep before speaking', 'Only call members who have no voicemail'],
+      options: ['Always wait 10 s before speaking, on every call', 'Shorten the pitch to 5 seconds', 'Detect person vs machine in the first seconds; on a machine, wait for the beep before speaking', 'Call again at times members usually pick up'],
       answer: 2,
       why: 'Answering machine detection lets the agent talk at once to people and leave a clean message after the beep on machines. A fixed long wait makes real people hang up.',
     },
@@ -1704,7 +1704,7 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'A hotel\'s voice agent passes 93% of simulated calls, yet guests complain it cuts them off while spelling their surname. What is the best next step?',
-      options: ['Add more angry personas to the simulator', 'Open the trace and recording of a complained-about call, find when the turn ended, and save that turn as a regression test', 'Switch to a larger LLM', 'Tell the hotel 93% is good enough'],
+      options: ['Add more angry personas to the simulator', 'Open the trace and recording of a complained-about call, find when the turn ended, and save that turn as a regression test', 'Raise the silence threshold for every question', 'Run 1,000 more simulated calls to confirm the 93%'],
       answer: 1,
       why: 'Complaints point at real failures the scripts missed. The trace shows the first wrong event, and the clip keeps it from coming back.',
     },

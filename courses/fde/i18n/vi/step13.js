@@ -177,10 +177,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Vì sao một khách hàng trong ngành bị quản lý chặt có thể thích cascade hơn speech-to-speech?",
         "options": [
-          "Nó luôn nhanh hơn",
+          "Trả lời nhanh hơn, vì mỗi bước là một model nhỏ",
           "Nó tạo ra văn bản ở mỗi giai đoạn để có thể kiểm tra, log và kiểm soát",
-          "Nó không cần ASR",
-          "Nó xử lý cảm xúc tốt hơn"
+          "Không cần bước qua mạng giữa các khâu",
+          "Nghe giọng điệu của người gọi chính xác hơn"
         ],
         "why": "Văn bản ở giữa cung cấp dấu vết kiểm toán và một chỗ để áp dụng luật và câu chữ chính xác. Tốc độ và giọng điệu nghiêng về speech-to-speech."
       }
@@ -391,7 +391,7 @@ Object.assign(FR_I18N.lessons, {
           "Chuyển agent sang half-duplex để không ai ngắt lời được",
           "Hạ giới hạn im lặng xuống 200 ms cho mọi câu hỏi",
           "Cho câu hỏi đó thời gian chờ dài hơn, và để một turn model thấy 4 trên 16 chữ số là chưa xong",
-          "Đổi sang LLM nhanh hơn"
+          "Đổi sang LLM nhanh hơn để trả lời sớm hơn"
         ],
         "why": "Câu hỏi cho bạn biết sắp tới là một câu trả lời dài, nhiều chỗ ngập ngừng. Chỉ kéo dài thời gian chờ cho câu hỏi đó, và để từ ngữ quyết định khi nào thật sự xong."
       },
@@ -400,8 +400,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Âm thanh full-duplex: mic phải mở trong lúc agent nói",
           "Ngưỡng im lặng dài hơn",
-          "Một language model lớn hơn",
-          "Tên nhà hàng ngắn hơn"
+          "Giọng TTS nhanh hơn để danh sách kết thúc sớm hơn",
+          "Một turn detector đọc lời của khách"
         ],
         "why": "Agent half-duplex bị điếc trong lúc nói. Full-duplex (có khử tiếng vọng) giúp nó nghe và phản ứng ngay giữa câu."
       }
@@ -963,7 +963,7 @@ Object.assign(FR_I18N.lessons, {
           "Cổng ngắt lời quá khắt khe",
           "ASR nghe nhầm người gọi",
           "Bộ nhớ lưu toàn bộ câu trả lời đã sinh thay vì phần đã được phát",
-          "Giọng TTS quá chậm"
+          "TTS phát lại bản sao câu trả lời trong cache"
         ],
         "why": "Sau barge-in, lịch sử phải được cắt tại vị trí phát. Nếu không, agent tin rằng nó đã nói những điều người gọi chưa từng nghe."
       },
@@ -972,7 +972,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Im lặng cho tới khi người gọi nói",
           "Nói lại toàn bộ câu trả lời từ câu đầu tiên",
-          "Cúp máy: chắc đường dây bị ồn",
+          "Nhờ người gọi chuyển sang chỗ yên tĩnh hơn",
           "Nói tiếp từ câu bị cắt, ví dụ \"Như tôi đang nói…\""
         ],
         "why": "Không có lượt nói thật nào theo sau, nên đó là ngắt lời nhầm. Nói tiếp từ câu bị cắt là cách quay lại ít gây xáo trộn nhất."
@@ -1144,9 +1144,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Một voice agent trả lời đúng, nhưng người gọi phàn nàn nó có vẻ chậm. Sinh toàn bộ câu trả lời mất 3 giây. Điều gì giúp ích nhất?",
         "options": [
-          "Một model lớn hơn",
+          "Model lớn hơn, cần ít lần thử lại hơn",
           "Chia câu trả lời theo câu và stream vào một TTS streaming",
-          "Giảm chất lượng âm thanh",
+          "Bitrate âm thanh thấp hơn để gói tin đến sớm hơn",
           "Đợi toàn bộ câu trả lời, rồi nói nhanh hơn"
         ],
         "why": "Tốc độ cảm nhận là thời gian ra âm thanh đầu tiên. Stream câu đầu tiên giúp agent bắt đầu nói sau khoảng nửa giây."
@@ -1154,10 +1154,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Khi nào dùng câu đệm là đúng?",
         "options": [
-          "Trước mọi câu trả lời",
+          "Trước mọi câu trả lời, để người gọi luôn nghe thấy gì đó thật nhanh",
           "Khi một lời gọi tool dự kiến mất hơn khoảng một giây",
-          "Chỉ khi người gọi tức giận",
-          "Thay cho việc trả lời câu hỏi"
+          "Mỗi khi người gọi im lặng một giây",
+          "Khi LLM không chắc về câu trả lời"
         ],
         "why": "Câu đệm che giấu những khoảng chờ thật. Dùng ở mọi lượt thì nghe như robot và còn thêm độ trễ."
       }
@@ -2019,7 +2019,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Đổi sang model có context window lớn hơn",
           "Giữ các dữ kiện đã chốt trong một state object và tóm tắt các lượt cũ",
-          "Rút ngắn lời chào",
+          "Hạ temperature của LLM để câu trả lời nhất quán",
           "Yêu cầu người gọi giữ cuộc gọi dưới 10 phút"
         ],
         "why": "Window lớn hơn vẫn để prompt phình ra và dữ kiện bị lạc ở giữa. State nhỏ cộng bản tóm tắt cuốn chiếu giữ prompt phẳng và dữ kiện luôn ở trên cùng."
@@ -2267,10 +2267,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Voice agent của một tập đoàn khách sạn có WER chung 5%, nhưng cứ nghe tên resort \"Casa Lumbre\" thành \"cause a lumber\". Bạn thử gì trước?",
         "options": [
-          "Đổi sang LLM lớn hơn",
+          "Để LLM sửa \"cause a lumber\" dựa vào ngữ cảnh",
           "Boost tên các cơ sở trong ASR và đo WER trên chính những tên đó",
           "Thêm \"Casa Lumbre\" vào từ điển phát âm của TTS",
-          "Tăng mức khử tiếng ồn"
+          "Tăng khử nhiễu cho âm thanh đầu vào"
         ],
         "why": "Nghe nhầm là vấn đề của ASR: boost các từ chuyên ngành, rồi đo WER trên đúng những từ đó. Từ điển phát âm chỉ sửa cách agent nói."
       },
@@ -2449,17 +2449,17 @@ Object.assign(FR_I18N.lessons, {
           "SIP mang âm thanh, RTP mang bản ghi",
           "SIP thiết lập và kết thúc cuộc gọi; RTP mang các gói âm thanh",
           "Cả hai đều mang âm thanh ở các codec khác nhau",
-          "SIP dành cho di động, RTP dành cho điện thoại bàn"
+          "SIP mang âm thanh, RTP mang các phím bấm"
         ],
         "why": "SIP là báo hiệu (ai, như thế nào, cúp máy). RTP mang âm thanh thật trong các gói nhỏ có định thời."
       },
       {
         "q": "Điều gì khiến việc chuyển cho người là \"warm\" thay vì \"cold\"?",
         "options": [
-          "Nó diễn ra nhanh hơn",
+          "Kết nối trong chưa tới một giây, không có nhạc chờ",
           "Người nhận có bối cảnh (một bản tóm tắt) trước hoặc ngay khi người gọi tham gia, nên người gọi không phải lặp lại",
-          "Agent ở lại trên đường dây mãi mãi",
-          "Người gọi bị cho chờ máy trước"
+          "Agent ở lại trên cuộc gọi và nói thay người gọi",
+          "Người gọi nghe một lời nhắn thân thiện trong lúc chờ"
         ],
         "why": "Giá trị của warm transfer là việc chuyển giao bối cảnh. Cold transfer chỉ đơn giản là chuyển cuộc gọi."
       }
@@ -2716,7 +2716,7 @@ Object.assign(FR_I18N.lessons, {
           "Luôn chờ 10 s trước khi nói, ở mọi cuộc gọi",
           "Rút lời chào mời xuống 5 giây",
           "Phân biệt người hay máy trong vài giây đầu; nếu là máy, chờ tiếng bíp rồi mới nói",
-          "Chỉ gọi những hội viên không có hộp thư thoại"
+          "Gọi lại vào giờ hội viên thường nghe máy"
         ],
         "why": "Phát hiện máy trả lời tự động giúp agent nói ngay với người thật và để lại tin nhắn trọn vẹn sau tiếng bíp với máy. Chờ cố định thật lâu sẽ khiến người thật cúp máy."
       }
@@ -2925,8 +2925,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Thêm nhiều persona bực bội vào bộ mô phỏng",
           "Mở trace và bản ghi âm của một cuộc gọi bị phàn nàn, tìm lúc lượt nói kết thúc, và lưu lượt đó thành regression test",
-          "Đổi sang LLM lớn hơn",
-          "Nói với khách sạn rằng 93% là đủ tốt"
+          "Tăng ngưỡng im lặng cho mọi câu hỏi",
+          "Chạy thêm 1,000 cuộc gọi giả lập để xác nhận con số 93%"
         ],
         "why": "Lời phàn nàn chỉ ra những lỗi thật mà kịch bản bỏ sót. Trace cho thấy sự kiện sai đầu tiên, và đoạn cắt giữ cho lỗi đó không quay lại."
       },

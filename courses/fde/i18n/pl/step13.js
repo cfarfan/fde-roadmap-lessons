@@ -177,10 +177,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Dlaczego regulowany klient może woleć kaskadę od speech-to-speech?",
         "options": [
-          "Jest zawsze szybsza",
+          "Odpowiada szybciej, bo każdy etap to mały model",
           "Na każdym etapie produkuje tekst, który można sprawdzić, zalogować i kontrolować",
-          "Nie potrzebuje ASR",
-          "Lepiej radzi sobie z emocjami"
+          "Nie potrzebuje przeskoków sieciowych między etapami",
+          "Dokładniej słyszy ton dzwoniącego"
         ],
         "why": "Tekst w środku daje ślad audytowy i miejsce na stosowanie reguł i dokładnych sformułowań. Szybkość i ton przemawiają za speech-to-speech."
       }
@@ -391,7 +391,7 @@ Object.assign(FR_I18N.lessons, {
           "Robisz agenta half-duplex, żeby nie dało się mu przerwać",
           "Obniżasz limit ciszy do 200 ms dla każdego pytania",
           "Dajesz temu pytaniu dłuższe czekanie i pozwalasz modelowi tury zobaczyć, że 4 z 16 cyfr to niedokończona odpowiedź",
-          "Przechodzisz na szybszy LLM"
+          "Przejść na szybszy LLM, żeby odpowiedzi przychodziły wcześniej"
         ],
         "why": "Pytanie mówi ci, że nadchodzi długa odpowiedź pełna pauz. Wydłuż czekanie tylko dla tego pytania i pozwól słowom zdecydować, kiedy naprawdę jest koniec."
       },
@@ -400,8 +400,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Audio full-duplex: mikrofon musi być otwarty, gdy agent mówi",
           "Dłuższego progu ciszy",
-          "Większego modelu językowego",
-          "Krótszych nazw restauracji"
+          "Szybszy głos TTS, żeby lista kończyła się wcześniej",
+          "Detektor tury, który czyta słowa gościa"
         ],
         "why": "Agent half-duplex jest głuchy, gdy mówi. Full-duplex (z usuwaniem echa) pozwala mu słyszeć i reagować w pół zdania."
       }
@@ -963,7 +963,7 @@ Object.assign(FR_I18N.lessons, {
           "Bramka przerwań jest zbyt surowa",
           "ASR źle usłyszał dzwoniącego",
           "Pamięć zapisała całą wygenerowaną odpowiedź zamiast odtworzonej części",
-          "Głos TTS jest zbyt wolny"
+          "TTS odtworzył zapisaną w cache kopię odpowiedzi"
         ],
         "why": "Po barge-in historię trzeba przyciąć na pozycji odtwarzania. Inaczej agent wierzy, że powiedział rzeczy, których dzwoniący nigdy nie usłyszał."
       },
@@ -972,7 +972,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Milczeć, aż dzwoniący się odezwie",
           "Zacząć całą odpowiedź od pierwszego zdania",
-          "Rozłączyć się: linia jest pewnie zaszumiona",
+          "Poprosić dzwoniącego, żeby przeszedł w cichsze miejsce",
           "Wrócić do przerwanego zdania, np. „Jak mówiłem…”"
         ],
         "why": "Nie nastąpiła prawdziwa tura, więc to było fałszywe przerwanie. Powrót do przerwanego zdania to najmniej uciążliwa droga z powrotem."
@@ -1144,9 +1144,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Agent głosowy daje poprawne odpowiedzi, ale dzwoniący skarżą się, że jest wolny. Generowanie pełnej odpowiedzi trwa 3 sekundy. Co pomoże najbardziej?",
         "options": [
-          "Większy model",
+          "Większy model, który wymaga mniej ponownych prób",
           "Dzielenie odpowiedzi na zdania i streamowanie ich do streamingowego TTS",
-          "Obniżenie jakości audio",
+          "Niższy bitrate audio, żeby pakiety docierały wcześniej",
           "Czekanie na pełną odpowiedź i szybsze mówienie"
         ],
         "why": "Odczuwana szybkość to czas do pierwszego audio. Streamowanie pierwszego zdania pozwala agentowi zacząć mówić po około pół sekundy."
@@ -1154,10 +1154,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Kiedy fraza-wypełniacz to dobry ruch?",
         "options": [
-          "Przed każdą odpowiedzią",
+          "Przed każdą odpowiedzią, żeby dzwoniący zawsze szybko coś słyszał",
           "Gdy wywołanie narzędzia ma potrwać dłużej niż około sekundę",
-          "Tylko gdy dzwoniący jest zły",
-          "Zamiast odpowiadania na pytanie"
+          "Zawsze, gdy dzwoniący zamilknie na sekundę",
+          "Gdy LLM nie jest pewien odpowiedzi"
         ],
         "why": "Wypełniacze ukrywają prawdziwe czekanie. Używane w każdej turze brzmią jak robot i dodają opóźnienie."
       }
@@ -2019,7 +2019,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Przejść na model z większym oknem kontekstu",
           "Trzymać ustalone fakty w obiekcie stanu i streszczać starsze tury",
-          "Skrócić powitanie",
+          "Obniżyć temperaturę LLM, żeby odpowiedzi były spójne",
           "Prosić dzwoniących, żeby rozmowy trwały krócej niż 10 minut"
         ],
         "why": "Przy większym oknie prompt wciąż rośnie, a fakty giną w środku. Mały stan plus kroczące streszczenie trzymają prompt płaski, a fakty na wierzchu."
@@ -2267,10 +2267,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Agent głosowy grupy hotelowej ma 5% ogólnego WER, ale nazwę ośrodka „Casa Lumbre” wciąż słyszy jako „cause a lumber”. Co próbujesz najpierw?",
         "options": [
-          "Przejść na większy LLM",
+          "Pozwolić LLM poprawić „cause a lumber” z kontekstu",
           "Wzmocnić nazwy obiektów w ASR i zmierzyć WER na tych nazwach",
           "Dodać „Casa Lumbre” do słownika wymowy TTS",
-          "Podkręcić tłumienie szumu"
+          "Zwiększyć tłumienie szumów w przychodzącym audio"
         ],
         "why": "Złe słyszenie to problem ASR: wzmocnij słowa z domeny, potem mierz WER dokładnie na tych słowach. Słownik wymowy poprawia tylko to, jak agent mówi."
       },
@@ -2449,17 +2449,17 @@ Object.assign(FR_I18N.lessons, {
           "SIP przenosi audio, RTP transkrypt",
           "SIP zestawia i kończy połączenie; RTP przenosi pakiety audio",
           "Oba przenoszą audio w różnych kodekach",
-          "SIP jest dla komórek, RTP dla telefonów stacjonarnych"
+          "SIP przenosi audio, RTP naciśnięcia klawiszy"
         ],
         "why": "SIP to sygnalizacja (kto, jak, rozłączenie). RTP przenosi właściwy dźwięk w małych pakietach z czasem."
       },
       {
         "q": "Co sprawia, że przekazanie do człowieka jest „ciepłe”, a nie „zimne”?",
         "options": [
-          "Dzieje się szybciej",
+          "Łączy w niecałą sekundę, bez muzyki na czekanie",
           "Człowiek dostaje kontekst (podsumowanie) przed dołączeniem dzwoniącego lub w tej chwili, więc dzwoniący nie musi się powtarzać",
-          "Agent zostaje na linii na zawsze",
-          "Dzwoniący jest najpierw zawieszany"
+          "Agent zostaje na linii i mówi w imieniu dzwoniącego",
+          "Dzwoniący słyszy miły komunikat, czekając na linii"
         ],
         "why": "Wartość ciepłego transferu to przekazanie kontekstu. Zimny transfer tylko przenosi rozmowę."
       }
@@ -2716,7 +2716,7 @@ Object.assign(FR_I18N.lessons, {
           "Zawsze czekać 10 s przed mówieniem, w każdej rozmowie",
           "Skrócić ofertę do 5 sekund",
           "W pierwszych sekundach wykryć, czy to człowiek, czy automat; przy automacie poczekać na sygnał przed mówieniem",
-          "Dzwonić tylko do członków bez poczty głosowej"
+          "Dzwonić ponownie o porach, gdy członkowie zwykle odbierają"
         ],
         "why": "Wykrywanie automatycznej sekretarki pozwala agentowi od razu mówić do ludzi, a na automacie zostawić czystą wiadomość po sygnale. Stałe długie czekanie sprawia, że prawdziwi ludzie się rozłączają."
       }
@@ -2925,8 +2925,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Dodać do symulatora więcej złych person",
           "Otworzyć trace i nagranie rozmowy, na którą była skarga, znaleźć moment końca tury i zapisać tę turę jako test regresji",
-          "Przejść na większy LLM",
-          "Powiedzieć hotelowi, że 93% wystarczy"
+          "Podnieść próg ciszy dla każdego pytania",
+          "Puścić kolejne 1000 symulowanych rozmów, żeby potwierdzić 93%"
         ],
         "why": "Skargi wskazują prawdziwe porażki, których skrypty nie złapały. Trace pokazuje pierwsze błędne zdarzenie, a wycinek nie pozwala mu wrócić."
       },

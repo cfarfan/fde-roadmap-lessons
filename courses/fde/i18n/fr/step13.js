@@ -177,10 +177,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Pourquoi un client réglementé pourrait-il préférer une cascade au speech-to-speech ?",
         "options": [
-          "Elle est toujours plus rapide",
+          "Elle répond plus vite, car chaque étape est un petit modèle",
           "Elle produit du texte à chaque étape, qui peut être vérifié, journalisé et contrôlé",
-          "Elle n'a pas besoin d'ASR",
-          "Elle gère mieux les émotions"
+          "Elle n'a pas besoin de sauts réseau entre les étapes",
+          "Elle perçoit plus finement le ton de l'appelant"
         ],
         "why": "Le texte au milieu fournit une piste d'audit et un endroit où appliquer des règles et une formulation exacte. La vitesse et le ton favorisent le speech-to-speech."
       }
@@ -391,7 +391,7 @@ Object.assign(FR_I18N.lessons, {
           "Rendre l'agent half-duplex pour qu'on ne puisse pas l'interrompre",
           "Baisser la limite de silence à 200 ms pour toutes les questions",
           "Donner une attente plus longue à cette question, et laisser un modèle de tour voir que 4 chiffres sur 16, c'est inachevé",
-          "Passer à un LLM plus rapide"
+          "Passer à un LLM plus rapide pour répondre plus tôt"
         ],
         "why": "La question annonce une réponse longue, pleine de pauses. Allongez l'attente pour cette question seulement, et laissez les mots décider quand c'est vraiment fini."
       },
@@ -400,8 +400,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "L'audio full-duplex : le micro doit rester ouvert pendant que l'agent parle",
           "Un seuil de silence plus long",
-          "Un modèle de langage plus gros",
-          "Des noms de restaurants plus courts"
+          "Une voix TTS plus rapide pour que la liste finisse plus tôt",
+          "Un détecteur de tour qui lit les mots du client"
         ],
         "why": "Un agent half-duplex est sourd quand il parle. Le full-duplex (avec annulation d'écho) lui permet d'entendre et de réagir en pleine phrase."
       }
@@ -963,7 +963,7 @@ Object.assign(FR_I18N.lessons, {
           "Le filtre d'interruption est trop strict",
           "L'ASR a mal compris l'appelant",
           "La mémoire a enregistré toute la réponse générée au lieu de la partie jouée",
-          "La voix TTS est trop lente"
+          "Le TTS a rejoué une copie en cache de la réponse"
         ],
         "why": "Après un barge-in, l'historique doit être coupé à la position de lecture. Sinon l'agent croit avoir dit des choses que l'appelant n'a jamais entendues."
       },
@@ -972,7 +972,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Rester silencieux jusqu'à ce que l'appelant parle",
           "Recommencer toute la réponse depuis la première phrase",
-          "Raccrocher : la ligne est sans doute bruyante",
+          "Demander à l'appelant d'aller dans un endroit plus calme",
           "Reprendre à la phrase coupée, par ex. « Comme je le disais… »"
         ],
         "why": "Aucun vrai tour n'a suivi, c'était donc une fausse interruption. Reprendre à la phrase coupée est le retour le moins perturbant."
@@ -1144,9 +1144,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Un agent vocal donne des réponses correctes, mais les appelants le trouvent lent. La réponse complète prend 3 secondes à générer. Qu'est-ce qui aide le plus ?",
         "options": [
-          "Un modèle plus gros",
+          "Un modèle plus grand qui demande moins de nouvelles tentatives",
           "Découper la réponse par phrase et la streamer vers un TTS en streaming",
-          "Baisser la qualité audio",
+          "Un débit audio plus bas pour que les paquets arrivent plus tôt",
           "Attendre la réponse complète, puis parler plus vite"
         ],
         "why": "La vitesse perçue, c'est le délai avant le premier son. Streamer la première phrase permet à l'agent de commencer à parler en une demi-seconde environ."
@@ -1154,10 +1154,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Quand une phrase d'attente est-elle le bon choix ?",
         "options": [
-          "Avant chaque réponse",
+          "Avant chaque réponse, pour que l'appelant entende toujours vite quelque chose",
           "Quand un tool call doit prendre plus d'une seconde environ",
-          "Seulement quand l'appelant est en colère",
-          "À la place de répondre à la question"
+          "Dès que l'appelant se tait pendant une seconde",
+          "Quand le LLM n'est pas sûr de la réponse"
         ],
         "why": "Les phrases d'attente masquent de vraies attentes. Utilisées à chaque tour, elles sonnent robotiques et ajoutent du délai."
       }
@@ -2019,7 +2019,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Passer à un modèle avec une fenêtre de contexte plus grande",
           "Garder les faits établis dans un objet d'état et résumer les anciens tours",
-          "Raccourcir l'accueil",
+          "Baisser la température du LLM pour garder des réponses cohérentes",
           "Demander aux appelants de rester sous 10 minutes"
         ],
         "why": "Une fenêtre plus grande laisse quand même le prompt grossir et les faits se perdre au milieu. Un petit état plus un résumé glissant gardent le prompt plat et les faits en haut."
@@ -2267,10 +2267,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "L'agent vocal d'un groupe hôtelier a un WER global de 5%, mais entend sans cesse son resort « Casa Lumbre » comme « cause a lumber ». Que tentez-vous d'abord ?",
         "options": [
-          "Passer à un LLM plus gros",
+          "Laisser le LLM corriger « cause a lumber » grâce au contexte",
           "Booster les noms des établissements dans l'ASR et mesurer le WER sur ces noms",
           "Ajouter « Casa Lumbre » au dictionnaire de prononciation du TTS",
-          "Augmenter la suppression de bruit"
+          "Renforcer la suppression de bruit sur l'audio entrant"
         ],
         "why": "Mal entendre est un problème d'ASR : boostez les mots du domaine, puis mesurez le WER sur exactement ces mots. Le dictionnaire de prononciation ne corrige que la façon dont l'agent parle."
       },
@@ -2449,17 +2449,17 @@ Object.assign(FR_I18N.lessons, {
           "SIP transporte l'audio, RTP la transcription",
           "SIP établit et termine l'appel ; RTP transporte les paquets audio",
           "Les deux transportent de l'audio avec des codecs différents",
-          "SIP est pour le mobile, RTP pour le fixe"
+          "SIP transporte l'audio, RTP les touches du clavier"
         ],
         "why": "SIP, c'est la signalisation (qui, comment, raccrocher). RTP transporte le son lui-même en petits paquets cadencés."
       },
       {
         "q": "Qu'est-ce qui rend un transfert vers un humain « à chaud » plutôt qu'« à froid » ?",
         "options": [
-          "Il se fait plus vite",
+          "Il se connecte en moins d'une seconde, sans musique d'attente",
           "L'humain reçoit le contexte (un résumé) avant ou au moment où l'appelant arrive, donc l'appelant n'a pas à se répéter",
-          "L'agent reste en ligne indéfiniment",
-          "L'appelant est d'abord mis en attente"
+          "L'agent reste en ligne et parle à la place de l'appelant",
+          "L'appelant entend un message aimable pendant l'attente"
         ],
         "why": "La valeur d'un transfert à chaud, c'est la transmission du contexte. Un transfert à froid ne fait que déplacer l'appel."
       }
@@ -2716,7 +2716,7 @@ Object.assign(FR_I18N.lessons, {
           "Toujours attendre 10 s avant de parler, à chaque appel",
           "Raccourcir le discours à 5 secondes",
           "Détecter personne ou répondeur dans les premières secondes ; sur un répondeur, attendre le bip avant de parler",
-          "N'appeler que les membres sans messagerie"
+          "Rappeler aux heures où les membres décrochent d'habitude"
         ],
         "why": "La détection de répondeur permet de parler tout de suite aux personnes et de laisser un message propre après le bip sur les répondeurs. Une longue attente fixe fait raccrocher les vraies personnes."
       }
@@ -2925,8 +2925,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Ajouter plus de personas furieuses au simulateur",
           "Ouvrir la trace et l'enregistrement d'un appel concerné, trouver quand le tour s'est terminé, et enregistrer ce tour comme test de régression",
-          "Passer à un LLM plus gros",
-          "Dire à l'hôtel que 93% suffit"
+          "Relever le seuil de silence pour toutes les questions",
+          "Lancer 1 000 appels simulés de plus pour confirmer les 93%"
         ],
         "why": "Les plaintes pointent de vrais échecs que les scripts ont ratés. La trace montre le premier événement faux, et l'extrait empêche qu'il revienne."
       },

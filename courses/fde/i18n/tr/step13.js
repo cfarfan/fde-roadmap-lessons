@@ -177,10 +177,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Düzenlemeye tabi bir müşteri neden speech-to-speech yerine cascade'i tercih edebilir?",
         "options": [
-          "Her zaman daha hızlıdır",
+          "Her aşama küçük bir model olduğu için daha hızlı cevap verir",
           "Her aşamada kontrol edilebilen, loglanabilen ve yönetilebilen metin üretir",
-          "ASR gerektirmez",
-          "Duyguyu daha iyi yakalar"
+          "Aşamalar arasında ağ atlaması gerektirmez",
+          "Arayanın ses tonunu daha doğru duyar"
         ],
         "why": "Ortadaki metin bir denetim izi ve kuralları ve tam ifadeleri uygulayacak bir yer sağlar. Hız ve ton speech-to-speech'i öne çıkarır."
       }
@@ -391,7 +391,7 @@ Object.assign(FR_I18N.lessons, {
           "Agent'ı half-duplex yap ki sözü kesilemesin",
           "Her soru için sessizlik sınırını 200 ms'ye indir",
           "O soruya daha uzun bir bekleme ver ve bir sıra modelinin 16 haneden 4'ünün bitmemiş olduğunu görmesini sağla",
-          "Daha hızlı bir LLM'e geç"
+          "Cevaplar daha erken gelsin diye daha hızlı bir LLM'e geçmek"
         ],
         "why": "Soru, uzun ve duraklamalı bir cevap geleceğini söyler. Sadece o soru için beklemeyi uzat ve cevabın gerçekten ne zaman bittiğine kelimeler karar versin."
       },
@@ -400,8 +400,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Full-duplex ses: agent konuşurken mikrofon açık kalmalı",
           "Daha uzun bir sessizlik eşiği",
-          "Daha büyük bir dil modeli",
-          "Daha kısa restoran isimleri"
+          "Liste daha erken bitsin diye daha hızlı bir TTS sesi",
+          "Misafirin kelimelerini okuyan bir sıra dedektörü"
         ],
         "why": "Half-duplex bir agent konuşurken sağırdır. Full-duplex (yankı gidermeyle) cümlenin ortasında duymasını ve tepki vermesini sağlar."
       }
@@ -963,7 +963,7 @@ Object.assign(FR_I18N.lessons, {
           "Kesinti kapısı fazla katı",
           "ASR arayanı yanlış duydu",
           "Bellek, çalınan kısım yerine üretilen tam cevabı kaydetti",
-          "TTS sesi fazla yavaş"
+          "TTS cevabın önbellekteki kopyasını tekrar çaldı"
         ],
         "why": "Barge-in'den sonra geçmiş oynatma konumunda kesilmelidir. Yoksa agent arayanın hiç duymadığı şeyleri söylediğine inanır."
       },
@@ -972,7 +972,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Arayan konuşana kadar sessiz kal",
           "Tüm cevabı ilk cümleden yeniden başlat",
-          "Kapat: hat muhtemelen gürültülü",
+          "Arayandan daha sessiz bir yere geçmesini istemek",
           "Kesilen cümleden devam et, örneğin \"Diyordum ki…\""
         ],
         "why": "Arkasından gerçek bir sıra gelmedi, yani bu yanlış bir kesintiydi. Kesilen cümleden devam etmek geri dönmenin en az rahatsız eden yolu."
@@ -1144,9 +1144,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Bir sesli agent doğru cevaplar üretiyor ama arayanlar yavaş hissettirdiğinden şikâyet ediyor. Tam cevabı üretmek 3 saniye sürüyor. En çok ne yardımcı olur?",
         "options": [
-          "Daha büyük bir model",
+          "Daha az yeniden deneme gerektiren daha büyük bir model",
           "Cevabı cümlelere böl ve streaming bir TTS'e stream et",
-          "Ses kalitesini düşür",
+          "Paketler daha erken ulaşsın diye daha düşük ses bit hızı",
           "Tam cevabı bekle, sonra daha hızlı konuş"
         ],
         "why": "Algılanan hız, ilk sese kadar geçen süredir. İlk cümleyi stream etmek agent'ın yaklaşık yarım saniyede konuşmaya başlamasını sağlar."
@@ -1154,10 +1154,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Bir dolgu ifadesi ne zaman doğru hamledir?",
         "options": [
-          "Her cevaptan önce",
+          "Her cevaptan önce, arayan hep hızlıca bir şey duysun diye",
           "Bir tool call'un yaklaşık bir saniyeden uzun sürmesi beklendiğinde",
-          "Sadece arayan kızgın olduğunda",
-          "Soruyu cevaplamak yerine"
+          "Arayan bir saniye sessiz kaldığında",
+          "LLM cevaptan emin olmadığında"
         ],
         "why": "Dolgu ifadeleri gerçek beklemeleri gizler. Her turda kullanılırsa robotik duyulur ve gecikme ekler."
       }
@@ -2019,7 +2019,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Daha büyük context window'lu bir modele geç",
           "Netleşen bilgileri bir state nesnesinde tut ve eski sıraları özetle",
-          "Karşılama cümlesini kısalt",
+          "Cevaplar tutarlı kalsın diye LLM sıcaklığını düşürmek",
           "Arayanlardan aramaları 10 dakikanın altında tutmalarını iste"
         ],
         "why": "Daha büyük bir pencere de prompt'un büyümesine ve bilgilerin ortada kaybolmasına izin verir. Küçük bir state artı kayan bir özet prompt'u sabit, bilgileri en üstte tutar."
@@ -2267,10 +2267,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Bir otel grubunun sesli agent'ının genel WER'i %5, ama \"Casa Lumbre\" tesisini sürekli \"cause a lumber\" olarak duyuyor. İlk neyi denersin?",
         "options": [
-          "Daha büyük bir LLM'e geç",
+          "LLM'in \"cause a lumber\"ı bağlamdan düzeltmesine izin vermek",
           "Tesis isimlerini ASR'de boost et ve WER'i bu isimler üzerinde ölç",
           "\"Casa Lumbre\"yi TTS telaffuz sözlüğüne ekle",
-          "Gürültü bastırmayı artır"
+          "Gelen seste gürültü bastırmayı artırmak"
         ],
         "why": "Yanlış duymak bir ASR sorunudur: alan kelimelerini boost et, sonra WER'i tam o kelimeler üzerinde ölç. Telaffuz sözlüğü sadece agent'ın nasıl konuştuğunu düzeltir."
       },
@@ -2449,17 +2449,17 @@ Object.assign(FR_I18N.lessons, {
           "SIP sesi, RTP transkripti taşır",
           "SIP aramayı kurar ve bitirir; RTP ses paketlerini taşır",
           "İkisi de farklı codec'lerde ses taşır",
-          "SIP mobil için, RTP sabit hatlar için"
+          "SIP sesi taşır, RTP tuş basışlarını taşır"
         ],
         "why": "SIP sinyalleşmedir (kim, nasıl, kapatma). RTP asıl sesi küçük, zamanlanmış paketler halinde taşır."
       },
       {
         "q": "Bir insana transferi soğuk değil de \"warm\" yapan ne?",
         "options": [
-          "Daha hızlı olması",
+          "Bekleme müziği olmadan bir saniyenin altında bağlanır",
           "İnsanın, arayan katılmadan önce ya da katılırken bağlamı (bir özet) alması; böylece arayan kendini tekrarlamaz",
-          "Agent'ın hatta sonsuza kadar kalması",
-          "Arayanın önce beklemeye alınması"
+          "Agent hatta kalır ve arayanın yerine konuşur",
+          "Arayan beklerken nazik bir mesaj duyar"
         ],
         "why": "Warm transfer'in değeri bağlamın devredilmesidir. Cold transfer sadece aramayı taşır."
       }
@@ -2716,7 +2716,7 @@ Object.assign(FR_I18N.lessons, {
           "Her aramada konuşmadan önce hep 10 sn bekle",
           "Konuşmayı 5 saniyeye kısalt",
           "İlk saniyelerde insan mı makine mi ayırt et; makinede konuşmadan önce bip'i bekle",
-          "Sadece sesli mesajı olmayan üyeleri ara"
+          "Üyelerin genelde açtığı saatlerde yeniden aramak"
         ],
         "why": "Telesekreter tespiti agent'ın insanlarla hemen konuşmasını, makinelerde de bip'ten sonra temiz bir mesaj bırakmasını sağlar. Sabit uzun bir bekleme gerçek insanlara telefonu kapattırır."
       }
@@ -2925,8 +2925,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Simülatöre daha fazla kızgın persona ekle",
           "Şikâyet edilen bir aramanın trace'ini ve kaydını aç, sıranın ne zaman bittiğini bul ve o sırayı bir regresyon testi olarak kaydet",
-          "Daha büyük bir LLM'e geç",
-          "Otele %93'ün yeterince iyi olduğunu söyle"
+          "Her soru için sessizlik eşiğini yükseltmek",
+          "%93'ü doğrulamak için 1,000 simüle arama daha çalıştırmak"
         ],
         "why": "Şikâyetler senaryoların kaçırdığı gerçek hatalara işaret eder. Trace ilk yanlış olayı gösterir, kesit de geri gelmesini engeller."
       },

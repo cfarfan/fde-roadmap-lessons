@@ -177,10 +177,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Warum könnte ein regulierter Kunde eine Kaskade gegenüber Speech-to-Speech bevorzugen?",
         "options": [
-          "Sie ist immer schneller",
+          "Er antwortet schneller, weil jede Stufe ein kleines Modell ist",
           "Sie erzeugt auf jeder Stufe Text, der geprüft, geloggt und kontrolliert werden kann",
-          "Sie braucht keine ASR",
-          "Sie geht besser mit Emotionen um"
+          "Er braucht keine Netzwerk-Hops zwischen den Stufen",
+          "Er erkennt den Tonfall des Anrufers genauer"
         ],
         "why": "Der Text in der Mitte liefert einen Audit-Trail und einen Ort, an dem Regeln und exakte Formulierungen greifen. Tempo und Tonfall sprechen für Speech-to-Speech."
       }
@@ -391,7 +391,7 @@ Object.assign(FR_I18N.lessons, {
           "Den Agenten auf Halbduplex stellen, damit man ihn nicht unterbrechen kann",
           "Das Stille-Limit für jede Frage auf 200 ms senken",
           "Dieser Frage eine längere Wartezeit geben und ein Turn-Modell erkennen lassen, dass 4 von 16 Ziffern unfertig sind",
-          "Auf ein schnelleres LLM wechseln"
+          "Auf ein schnelleres LLM wechseln, damit Antworten früher kommen"
         ],
         "why": "Die Frage verrät, dass eine lange Antwort mit Pausen kommt. Verlängere die Wartezeit nur für diese Frage und lass die Wörter entscheiden, wann sie wirklich fertig ist."
       },
@@ -400,8 +400,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Vollduplex-Audio: Das Mikro muss offen bleiben, während der Agent spricht",
           "Eine längere Stille-Schwelle",
-          "Ein größeres Sprachmodell",
-          "Kürzere Restaurantnamen"
+          "Eine schnellere TTS-Stimme, damit die Liste früher endet",
+          "Ein Turn-Detektor, der die Wörter des Gastes liest"
         ],
         "why": "Ein Halbduplex-Agent ist taub, während er spricht. Vollduplex (mit Echounterdrückung) lässt ihn mitten im Satz hören und reagieren."
       }
@@ -963,7 +963,7 @@ Object.assign(FR_I18N.lessons, {
           "Der Unterbrechungs-Filter ist zu streng",
           "Die ASR hat den Anrufer falsch verstanden",
           "Das Gedächtnis hat die ganze erzeugte Antwort gespeichert statt des abgespielten Teils",
-          "Die TTS-Stimme ist zu langsam"
+          "Das TTS hat eine zwischengespeicherte Kopie der Antwort abgespielt"
         ],
         "why": "Nach einem Barge-in muss der Verlauf an der Abspielposition abgeschnitten werden. Sonst glaubt der Agent, Dinge gesagt zu haben, die der Anrufer nie gehört hat."
       },
@@ -972,7 +972,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Schweigen, bis der Anrufer spricht",
           "Die ganze Antwort ab dem ersten Satz neu beginnen",
-          "Auflegen: Die Leitung ist wohl gestört",
+          "Den Anrufer bitten, an einen ruhigeren Ort zu gehen",
           "Beim abgeschnittenen Satz weitermachen, z. B. „Wie gesagt…“"
         ],
         "why": "Es folgte kein echter Turn, also war es eine falsche Unterbrechung. Beim abgeschnittenen Satz weiterzumachen ist der schonendste Weg zurück."
@@ -1144,9 +1144,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Ein Voice-Agent liefert korrekte Antworten, aber Anrufer beschweren sich, dass er sich langsam anfühlt. Die vollständige Antwort braucht 3 Sekunden zum Erzeugen. Was hilft am meisten?",
         "options": [
-          "Ein größeres Modell",
+          "Ein größeres Modell, das weniger Wiederholungen braucht",
           "Die Antwort satzweise chunken und in eine Streaming-TTS streamen",
-          "Die Audioqualität senken",
+          "Eine niedrigere Audio-Bitrate, damit Pakete früher ankommen",
           "Auf die ganze Antwort warten, dann schneller sprechen"
         ],
         "why": "Gefühltes Tempo ist die Zeit bis zum ersten Audio. Den ersten Satz zu streamen lässt den Agenten nach etwa einer halben Sekunde zu sprechen beginnen."
@@ -1154,10 +1154,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Wann ist eine Füllphrase der richtige Schritt?",
         "options": [
-          "Vor jeder Antwort",
+          "Vor jeder Antwort, damit Anrufer immer schnell etwas hören",
           "Wenn ein Tool-Aufruf voraussichtlich länger als etwa eine Sekunde dauert",
-          "Nur wenn der Anrufer wütend ist",
-          "Statt die Frage zu beantworten"
+          "Immer wenn der Anrufer eine Sekunde still ist",
+          "Wenn sich das LLM bei der Antwort unsicher ist"
         ],
         "why": "Füllphrasen verstecken echte Wartezeiten. Bei jedem Turn eingesetzt, klingen sie roboterhaft und fügen Verzögerung hinzu."
       }
@@ -2019,7 +2019,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Auf ein Modell mit größerem Kontextfenster wechseln",
           "Festgestellte Fakten in einem Zustandsobjekt halten und ältere Turns zusammenfassen",
-          "Die Begrüßung kürzen",
+          "Die LLM-Temperatur senken, damit Antworten konsistent bleiben",
           "Anrufer bitten, unter 10 Minuten zu bleiben"
         ],
         "why": "Mit einem größeren Fenster wächst der Prompt trotzdem, und die Fakten gehen in der Mitte verloren. Ein kleiner Zustand plus laufende Zusammenfassung hält den Prompt flach und die Fakten oben."
@@ -2267,10 +2267,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Der Voice-Agent einer Hotelgruppe hat insgesamt 5% WER, hört ihr Resort „Casa Lumbre“ aber immer wieder als „cause a lumber“. Was probierst du zuerst?",
         "options": [
-          "Auf ein größeres LLM wechseln",
+          "Das LLM „cause a lumber“ aus dem Kontext korrigieren lassen",
           "Die Namen der Häuser in der ASR boosten und die WER genau bei diesen Namen messen",
           "„Casa Lumbre“ ins Aussprache-Wörterbuch der TTS aufnehmen",
-          "Die Rauschunterdrückung hochdrehen"
+          "Die Rauschunterdrückung für eingehendes Audio erhöhen"
         ],
         "why": "Falsch hören ist ein ASR-Problem: Boost die Fachwörter und miss dann die WER genau bei diesen Wörtern. Das Aussprache-Wörterbuch korrigiert nur, wie der Agent spricht."
       },
@@ -2449,17 +2449,17 @@ Object.assign(FR_I18N.lessons, {
           "SIP transportiert Audio, RTP das Transkript",
           "SIP baut den Anruf auf und beendet ihn; RTP transportiert die Audiopakete",
           "Beide transportieren Audio in verschiedenen Codecs",
-          "SIP ist für Mobilfunk, RTP für Festnetz"
+          "SIP trägt das Audio, RTP die Tastendrücke"
         ],
         "why": "SIP ist Signalisierung (wer, wie, auflegen). RTP trägt den eigentlichen Ton in kleinen, getakteten Paketen."
       },
       {
         "q": "Was macht einen Transfer an einen Menschen „warm“ statt „kalt“?",
         "options": [
-          "Er geht schneller",
+          "Sie verbindet in unter einer Sekunde, ohne Warteschleifenmusik",
           "Der Mensch bekommt den Kontext (eine Zusammenfassung), bevor oder während der Anrufer dazukommt, sodass der Anrufer sich nicht wiederholen muss",
-          "Der Agent bleibt für immer in der Leitung",
-          "Der Anrufer wird zuerst in die Warteschleife gelegt"
+          "Der Agent bleibt in der Leitung und spricht für den Anrufer",
+          "Der Anrufer hört in der Warteschleife eine freundliche Ansage"
         ],
         "why": "Der Wert eines Warm Transfers ist die Übergabe des Kontexts. Ein Cold Transfer verschiebt nur den Anruf."
       }
@@ -2716,7 +2716,7 @@ Object.assign(FR_I18N.lessons, {
           "Bei jedem Anruf immer 10 s warten, bevor er spricht",
           "Das Angebot auf 5 Sekunden kürzen",
           "In den ersten Sekunden Mensch vs. Maschine erkennen; bei einer Maschine vor dem Sprechen auf den Piepton warten",
-          "Nur Mitglieder ohne Mailbox anrufen"
+          "Zu Zeiten erneut anrufen, zu denen Mitglieder meist abheben"
         ],
         "why": "Mit Anrufbeantworter-Erkennung spricht der Agent Menschen sofort an und hinterlässt bei Maschinen eine saubere Nachricht nach dem Piepton. Eine feste lange Wartezeit lässt echte Menschen auflegen."
       }
@@ -2925,8 +2925,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Mehr wütende Personas in den Simulator aufnehmen",
           "Trace und Aufnahme eines beanstandeten Anrufs öffnen, finden, wann der Turn endete, und diesen Turn als Regressionstest speichern",
-          "Auf ein größeres LLM wechseln",
-          "Dem Hotel sagen, dass 93% gut genug sind"
+          "Die Stille-Schwelle für jede Frage erhöhen",
+          "Weitere 1.000 simulierte Anrufe laufen lassen, um die 93% zu bestätigen"
         ],
         "why": "Beschwerden zeigen auf echte Fehler, die die Skripte übersehen haben. Der Trace zeigt das erste falsche Event, und der Ausschnitt verhindert, dass es zurückkommt."
       },

@@ -177,10 +177,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Mengapa pelanggan yang diatur regulasi mungkin memilih cascade daripada speech-to-speech?",
         "options": [
-          "Selalu lebih cepat",
+          "Membalas lebih cepat, karena setiap tahap adalah model kecil",
           "Menghasilkan teks di setiap tahap yang bisa diperiksa, dicatat, dan dikendalikan",
-          "Tidak butuh ASR",
-          "Lebih baik menangani emosi"
+          "Tidak butuh lompatan jaringan antartahap",
+          "Menangkap nada penelepon dengan lebih akurat"
         ],
         "why": "Teks di tengah memberi audit trail dan tempat untuk menerapkan aturan dan kata-kata yang persis. Kecepatan dan nada lebih condong ke speech-to-speech."
       }
@@ -391,7 +391,7 @@ Object.assign(FR_I18N.lessons, {
           "Jadikan agent half-duplex agar tidak bisa disela",
           "Turunkan batas hening ke 200 ms untuk semua pertanyaan",
           "Beri pertanyaan itu waktu tunggu lebih lama, dan biarkan model giliran melihat bahwa 4 dari 16 digit belum selesai",
-          "Ganti ke LLM yang lebih cepat"
+          "Ganti ke LLM yang lebih cepat agar balasan datang lebih awal"
         ],
         "why": "Pertanyaannya memberi tahu bahwa jawaban panjang penuh jeda akan datang. Perpanjang waktu tunggu hanya untuk pertanyaan itu, dan biarkan kata-katanya yang menentukan kapan benar-benar selesai."
       },
@@ -400,8 +400,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Audio full-duplex: mic harus tetap terbuka saat agent bicara",
           "Ambang hening yang lebih panjang",
-          "Model bahasa yang lebih besar",
-          "Nama restoran yang lebih pendek"
+          "Suara TTS lebih cepat agar daftarnya selesai lebih awal",
+          "Detektor giliran yang membaca kata-kata tamu"
         ],
         "why": "Agent half-duplex tuli saat bicara. Full-duplex (dengan echo cancellation) membuatnya bisa mendengar dan bereaksi di tengah kalimat."
       }
@@ -963,7 +963,7 @@ Object.assign(FR_I18N.lessons, {
           "Gerbang interupsi terlalu ketat",
           "ASR salah dengar penelepon",
           "Memori menyimpan seluruh balasan yang dihasilkan, bukan bagian yang diputar",
-          "Suara TTS terlalu lambat"
+          "TTS memutar ulang salinan balasan dari cache"
         ],
         "why": "Setelah barge-in, riwayat harus dipotong di posisi pemutaran. Kalau tidak, agent mengira ia sudah mengatakan hal yang tidak pernah didengar penelepon."
       },
@@ -972,7 +972,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Tetap diam sampai penelepon bicara",
           "Ulang seluruh balasan dari kalimat pertama",
-          "Tutup telepon: salurannya mungkin bising",
+          "Minta penelepon pindah ke tempat yang lebih tenang",
           "Lanjutkan dari kalimat yang terpotong, misalnya \"Seperti yang saya katakan…\""
         ],
         "why": "Tidak ada giliran nyata setelahnya, jadi itu interupsi palsu. Melanjutkan dari kalimat yang terpotong adalah cara kembali yang paling tidak mengganggu."
@@ -1144,9 +1144,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Sebuah voice agent menghasilkan jawaban yang benar, tetapi penelepon mengeluh terasa lambat. Balasan penuh butuh 3 detik untuk dihasilkan. Apa yang paling membantu?",
         "options": [
-          "Model yang lebih besar",
+          "Model lebih besar yang butuh lebih sedikit percobaan ulang",
           "Potong balasan per kalimat dan stream ke TTS streaming",
-          "Turunkan kualitas audio",
+          "Bitrate audio lebih rendah agar paket tiba lebih awal",
           "Tunggu balasan penuh, lalu bicara lebih cepat"
         ],
         "why": "Kecepatan yang dirasakan adalah waktu sampai audio pertama. Men-stream kalimat pertama membuat agent mulai bicara dalam sekitar setengah detik."
@@ -1154,10 +1154,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Kapan frasa filler adalah langkah yang tepat?",
         "options": [
-          "Sebelum setiap balasan",
+          "Sebelum setiap balasan, agar penelepon selalu cepat mendengar sesuatu",
           "Saat tool call diperkirakan butuh lebih dari sekitar satu detik",
-          "Hanya saat penelepon marah",
-          "Sebagai ganti menjawab pertanyaan"
+          "Setiap kali penelepon diam selama satu detik",
+          "Saat LLM tidak yakin dengan jawabannya"
         ],
         "why": "Filler menyembunyikan waktu tunggu yang nyata. Dipakai di setiap giliran, filler terdengar seperti robot dan menambah jeda."
       }
@@ -2019,7 +2019,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Ganti ke model dengan context window lebih besar",
           "Simpan fakta yang sudah pasti di objek state dan ringkas giliran lama",
-          "Persingkat salam pembuka",
+          "Turunkan temperature LLM agar jawaban tetap konsisten",
           "Minta penelepon menjaga panggilan di bawah 10 menit"
         ],
         "why": "Window lebih besar tetap membiarkan prompt tumbuh dan fakta hilang di tengah. State kecil plus ringkasan bergulir menjaga prompt datar dan fakta di atas."
@@ -2267,10 +2267,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Voice agent sebuah grup hotel punya WER keseluruhan 5%, tapi terus mendengar resor \"Casa Lumbre\" sebagai \"cause a lumber\". Apa yang Anda coba pertama?",
         "options": [
-          "Ganti ke LLM yang lebih besar",
+          "Biarkan LLM memperbaiki \"cause a lumber\" dari konteks",
           "Boost nama-nama properti di ASR dan ukur WER pada nama-nama itu",
           "Tambahkan \"Casa Lumbre\" ke kamus pelafalan TTS",
-          "Naikkan noise suppression"
+          "Naikkan peredam bising pada audio masuk"
         ],
         "why": "Salah dengar adalah masalah ASR: boost kata-kata domain, lalu ukur WER tepat pada kata-kata itu. Kamus pelafalan hanya memperbaiki cara agent bicara."
       },
@@ -2449,17 +2449,17 @@ Object.assign(FR_I18N.lessons, {
           "SIP membawa audio, RTP membawa transkrip",
           "SIP menyiapkan dan mengakhiri panggilan; RTP membawa paket audio",
           "Keduanya membawa audio dengan codec berbeda",
-          "SIP untuk ponsel, RTP untuk telepon rumah"
+          "SIP membawa audio, RTP membawa tombol keypad yang ditekan"
         ],
         "why": "SIP adalah signaling (siapa, bagaimana, tutup telepon). RTP membawa suara sebenarnya dalam paket kecil berwaktu."
       },
       {
         "q": "Apa yang membuat transfer ke manusia disebut \"warm\", bukan cold?",
         "options": [
-          "Terjadi lebih cepat",
+          "Tersambung dalam kurang dari satu detik, tanpa musik tunggu",
           "Manusia mendapat konteks (ringkasan) sebelum atau saat penelepon bergabung, jadi penelepon tidak perlu mengulang",
-          "Agent tetap di jalur selamanya",
-          "Penelepon ditahan dulu"
+          "Agent tetap di saluran dan berbicara mewakili penelepon",
+          "Penelepon mendengar pesan ramah selama menunggu"
         ],
         "why": "Nilai warm transfer ada pada serah terima konteks. Cold transfer hanya memindahkan panggilan."
       }
@@ -2716,7 +2716,7 @@ Object.assign(FR_I18N.lessons, {
           "Selalu tunggu 10 dtk sebelum bicara, di setiap panggilan",
           "Persingkat tawaran jadi 5 detik",
           "Deteksi orang vs mesin di detik-detik pertama; jika mesin, tunggu bip sebelum bicara",
-          "Hanya telepon anggota yang tidak punya voicemail"
+          "Telepon lagi di jam-jam anggota biasanya mengangkat"
         ],
         "why": "Answering machine detection membuat agent langsung bicara ke orang dan meninggalkan pesan bersih setelah bip di mesin. Tunggu lama yang tetap membuat orang sungguhan menutup telepon."
       }
@@ -2925,8 +2925,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Tambah lebih banyak persona marah di simulator",
           "Buka trace dan rekaman panggilan yang dikeluhkan, cari kapan giliran berakhir, dan simpan giliran itu sebagai regression test",
-          "Ganti ke LLM yang lebih besar",
-          "Bilang ke hotel bahwa 93% sudah cukup"
+          "Naikkan ambang hening untuk setiap pertanyaan",
+          "Jalankan 1,000 panggilan simulasi lagi untuk memastikan 93%"
         ],
         "why": "Keluhan menunjuk kegagalan nyata yang terlewat oleh skrip. Trace menunjukkan event salah yang pertama, dan klipnya mencegah masalah itu kembali."
       },

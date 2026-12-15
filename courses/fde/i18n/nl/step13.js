@@ -177,10 +177,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Waarom zou een gereguleerde klant een cascade verkiezen boven speech-to-speech?",
         "options": [
-          "Het is altijd sneller",
+          "Hij antwoordt sneller, omdat elke stap een klein model is",
           "Het produceert in elke fase tekst die gecontroleerd, gelogd en gestuurd kan worden",
-          "Het heeft geen ASR nodig",
-          "Het gaat beter om met emotie"
+          "Hij heeft geen netwerkstappen tussen de fases nodig",
+          "Hij hoort de toon van de beller nauwkeuriger"
         ],
         "why": "De tekst in het midden geeft een audit trail en een plek om regels en exacte bewoording toe te passen. Snelheid en toon pleiten voor speech-to-speech."
       }
@@ -391,7 +391,7 @@ Object.assign(FR_I18N.lessons, {
           "Maak de agent half duplex zodat hij niet onderbroken kan worden",
           "Verlaag de stiltelimiet naar 200 ms voor elke vraag",
           "Geef die vraag een langere wachttijd, en laat een beurtmodel zien dat 4 van 16 cijfers niet af is",
-          "Stap over op een sneller LLM"
+          "Overstappen op een sneller LLM zodat antwoorden eerder komen"
         ],
         "why": "De vraag vertelt je dat er een lang antwoord vol pauzes aankomt. Verleng de wachttijd alleen voor die vraag, en laat de woorden bepalen wanneer het echt af is."
       },
@@ -400,8 +400,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Full-duplex audio: de mic moet open blijven terwijl de agent praat",
           "Een langere stiltedrempel",
-          "Een groter taalmodel",
-          "Kortere restaurantnamen"
+          "Een snellere TTS-stem zodat de lijst eerder klaar is",
+          "Een beurtdetector die de woorden van de gast leest"
         ],
         "why": "Een half-duplex agent is doof terwijl hij praat. Full duplex (met echo cancellation) laat hem midden in een zin horen en reageren."
       }
@@ -963,7 +963,7 @@ Object.assign(FR_I18N.lessons, {
           "De onderbrekingspoort is te streng",
           "De ASR verstond de beller verkeerd",
           "Het geheugen sloeg het hele gegenereerde antwoord op in plaats van het afgespeelde deel",
-          "De TTS-stem is te traag"
+          "De TTS speelde een gecachte kopie van het antwoord af"
         ],
         "why": "Na een barge-in moet de geschiedenis worden afgekapt op de afspeelpositie. Anders denkt de agent dat hij dingen zei die de beller nooit hoorde."
       },
@@ -972,7 +972,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Stil blijven tot de beller praat",
           "Het hele antwoord opnieuw beginnen vanaf de eerste zin",
-          "Ophangen: de lijn is waarschijnlijk rumoerig",
+          "De beller vragen naar een stillere plek te gaan",
           "Verdergaan bij de afgebroken zin, bijvoorbeeld \"Zoals ik zei…\""
         ],
         "why": "Er volgde geen echte beurt, dus het was een valse onderbreking. De afgebroken zin weer oppakken is de minst storende weg terug."
@@ -1144,9 +1144,9 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Een voice agent geeft correcte antwoorden, maar bellers klagen dat hij traag aanvoelt. Het volledige antwoord genereren duurt 3 seconden. Wat helpt het meest?",
         "options": [
-          "Een groter model",
+          "Een groter model dat minder herhalingen nodig heeft",
           "Het antwoord per zin knippen en naar een streaming TTS streamen",
-          "De audiokwaliteit verlagen",
+          "Een lagere audiobitrate zodat pakketten eerder aankomen",
           "Wachten op het volledige antwoord en dan sneller praten"
         ],
         "why": "Ervaren snelheid is de tijd tot de eerste audio. Door de eerste zin te streamen begint de agent na zo'n halve seconde te praten."
@@ -1154,10 +1154,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Wanneer is een fillerzin de juiste zet?",
         "options": [
-          "Vóór elk antwoord",
+          "Voor elk antwoord, zodat bellers altijd snel iets horen",
           "Als een tool call naar verwachting langer dan zo'n seconde duurt",
-          "Alleen als de beller boos is",
-          "In plaats van de vraag te beantwoorden"
+          "Telkens als de beller een seconde stil is",
+          "Als het LLM niet zeker is van het antwoord"
         ],
         "why": "Fillers verbergen echt wachten. Bij elke beurt gebruikt klinken ze robotachtig en voegen ze vertraging toe."
       }
@@ -2019,7 +2019,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Overstappen op een model met een groter contextvenster",
           "Vastgestelde feiten in een state-object bewaren en oudere beurten samenvatten",
-          "De begroeting inkorten",
+          "De LLM-temperatuur verlagen zodat antwoorden consistent blijven",
           "Bellers vragen gesprekken onder de 10 minuten te houden"
         ],
         "why": "Met een groter venster blijft de prompt groeien en raken de feiten nog steeds kwijt in het midden. Een kleine state plus een doorlopende samenvatting houdt de prompt vlak en de feiten bovenaan."
@@ -2267,10 +2267,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "De voice agent van een hotelgroep heeft 5% WER over alles, maar hoort hun resort \"Casa Lumbre\" steeds als \"cause a lumber\". Wat probeer je eerst?",
         "options": [
-          "Overstappen op een groter LLM",
+          "Het LLM \"cause a lumber\" uit de context laten corrigeren",
           "De namen van de accommodaties boosten in de ASR en de WER op die namen meten",
           "\"Casa Lumbre\" toevoegen aan het uitspraakwoordenboek van de TTS",
-          "De ruisonderdrukking hoger zetten"
+          "De ruisonderdrukking op inkomende audio verhogen"
         ],
         "why": "Verkeerd verstaan is een ASR-probleem: boost de domeinwoorden en meet dan de WER op precies die woorden. Het uitspraakwoordenboek verbetert alleen hoe de agent spreekt."
       },
@@ -2449,17 +2449,17 @@ Object.assign(FR_I18N.lessons, {
           "SIP vervoert audio, RTP het transcript",
           "SIP zet het gesprek op en beëindigt het; RTP vervoert de audiopakketten",
           "Beide vervoeren audio in verschillende codecs",
-          "SIP is voor mobiel, RTP voor vaste lijnen"
+          "SIP vervoert de audio, RTP de toetsaanslagen"
         ],
         "why": "SIP is signalering (wie, hoe, ophangen). RTP vervoert het eigenlijke geluid in kleine getimede pakketten."
       },
       {
         "q": "Wat maakt een overdracht aan een mens \"warm\" in plaats van koud?",
         "options": [
-          "Hij gaat sneller",
+          "Hij verbindt binnen een seconde, zonder wachtmuziek",
           "De mens krijgt de context (een samenvatting) vóór of terwijl de beller erbij komt, zodat de beller zichzelf niet hoeft te herhalen",
-          "De agent blijft voor altijd aan de lijn",
-          "De beller wordt eerst in de wacht gezet"
+          "De agent blijft aan de lijn en spreekt namens de beller",
+          "De beller hoort een vriendelijk bericht in de wacht"
         ],
         "why": "De waarde van een warme overdracht is het overdragen van context. Een koude overdracht verplaatst alleen het gesprek."
       }
@@ -2716,7 +2716,7 @@ Object.assign(FR_I18N.lessons, {
           "Altijd 10 s wachten voordat hij praat, bij elk gesprek",
           "Het verhaal inkorten tot 5 seconden",
           "In de eerste seconden mens of machine herkennen; bij een machine op de piep wachten voordat hij praat",
-          "Alleen leden bellen die geen voicemail hebben"
+          "Opnieuw bellen op tijden dat leden meestal opnemen"
         ],
         "why": "Answering machine detection laat de agent meteen tegen mensen praten en bij machines een schoon bericht achterlaten na de piep. Een vaste lange wachttijd laat echte mensen ophangen."
       }
@@ -2925,8 +2925,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Meer boze persona's aan de simulator toevoegen",
           "De trace en opname van een gesprek met een klacht openen, vinden wanneer de beurt eindigde, en die beurt als regressietest bewaren",
-          "Overstappen op een groter LLM",
-          "Het hotel vertellen dat 93% goed genoeg is"
+          "De stiltedrempel voor elke vraag verhogen",
+          "Nog 1.000 gesimuleerde gesprekken draaien om de 93% te bevestigen"
         ],
         "why": "Klachten wijzen op echte fouten die de scripts misten. De trace toont het eerste foute event, en het fragment voorkomt dat het terugkomt."
       },
