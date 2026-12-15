@@ -914,7 +914,7 @@ window.LESSONS.push({
     { id: 'notes', label: 'Notes', sub: '120 pages read · 85 notes', kind: 'data', icon: 'book', x: 790, y: 300, w: 220, appear: 2 },
     { id: 'report', label: 'Report', sub: '14 pages · 34 citations', kind: 'data', tag: 'output', icon: 'file', x: 790, y: 455, w: 220, appear: 4 },
     { id: 'checks', label: 'Checks', sub: 'claim ↔ source · filings over blogs · stop: 3 rounds or 600k tokens', kind: 'note', x: 450, y: 460, w: 240, appear: 5 },
-    { id: 'rag', label: 'Plain RAG', sub: 'internal docs · ≈ 3 s', kind: 'service', icon: 'database', x: 125, y: 320, w: 200, appear: 6 },
+    { id: 'rag', label: 'Plain RAG', sub: 'internal docs · ≈ 2 s', kind: 'service', icon: 'database', x: 125, y: 320, w: 200, appear: 6 },
   ],
   edges: [
     { id: 'a-g', from: 'analyst', to: 'agent' },
@@ -1010,14 +1010,14 @@ window.LESSONS.push({
     {
       title: 'Deep research or plain RAG?',
       text: [
-        'Tell the customer where each fits. Open question, public sources, minutes are fine: deep research. Answer from <b>known internal docs</b> while someone waits: plain RAG, in about 3 seconds.',
+        'Tell the customer where each fits. Open question, public sources, minutes are fine: deep research. Answer from <b>known internal docs</b> while someone waits: plain RAG, in about 2 seconds.',
         'The analyst team now gets a first draft in 9 minutes and spends half a day checking it, instead of 2 days writing it.',
       ],
       focus: ['analyst', 'rag', 'a-r', 'agent', 'report'],
       flows: [{ edge: 'a-r', label: 'policy Q', tone: 'info' }, { edge: 'a-g', label: 'open Q', delay: 0.6 }],
       states: { rag: 'good', report: 'good' },
       subs: { report: '14 pages · every claim checked' },
-      metrics: [{ label: 'Deep research', value: '≈ 9 min · ≈ 500k tok', tone: 'info' }, { label: 'Plain RAG', value: '≈ 3 s · ≈ 8k tok', tone: 'good' }],
+      metrics: [{ label: 'Deep research', value: '≈ 9 min · ≈ 500k tok', tone: 'info' }, { label: 'Plain RAG', value: '≈ 2 s · ≈ 8k tok', tone: 'good' }],
       takeaway: 'Open question, minutes OK → deep research. Known docs, seconds needed → RAG.',
     },
   ],

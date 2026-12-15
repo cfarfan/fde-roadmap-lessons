@@ -1363,7 +1363,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "rag": {
         "label": "Zwykły RAG",
-        "sub": "dokumenty wewn. · ≈3 s"
+        "sub": "dokumenty wewn. · ≈2 s"
       }
     },
     "edges": {},
@@ -1506,7 +1506,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Deep research czy zwykły RAG?",
         "text": [
-          "Powiedz klientowi, gdzie co pasuje. Otwarte pytanie, publiczne źródła, minuty są w porządku: deep research. Odpowiedź ze <b>znanych dokumentów wewnętrznych</b>, gdy ktoś czeka: zwykły RAG, w około 3 sekundy.",
+          "Powiedz klientowi, gdzie co pasuje. Otwarte pytanie, publiczne źródła, minuty są w porządku: deep research. Odpowiedź ze <b>znanych dokumentów wewnętrznych</b>, gdy ktoś czeka: zwykły RAG, w około 2 sekundy.",
           "Zespół analityków dostaje teraz pierwszy szkic w 9 minut i spędza pół dnia na sprawdzaniu, zamiast 2 dni na pisaniu."
         ],
         "takeaway": "Otwarte pytanie, minuty OK → deep research. Znane dokumenty, potrzebne sekundy → RAG.",
@@ -1520,7 +1520,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Zwykły RAG",
-            "value": "≈3 s · ≈8k tok"
+            "value": "≈2 s · ≈8k tok"
           }
         ],
         "flows": [

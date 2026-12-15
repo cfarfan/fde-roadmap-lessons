@@ -1363,7 +1363,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "rag": {
         "label": "RAG thường",
-        "sub": "tài liệu nội bộ · ≈3 s"
+        "sub": "tài liệu nội bộ · ≈2 s"
       }
     },
     "edges": {},
@@ -1506,7 +1506,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Deep research hay RAG thường?",
         "text": [
-          "Nói với khách hàng chỗ của mỗi cách. Câu hỏi mở, nguồn công khai, chờ vài phút được: deep research. Trả lời từ <b>tài liệu nội bộ đã biết</b> trong khi có người đang chờ: RAG thường, trong khoảng 3 giây.",
+          "Nói với khách hàng chỗ của mỗi cách. Câu hỏi mở, nguồn công khai, chờ vài phút được: deep research. Trả lời từ <b>tài liệu nội bộ đã biết</b> trong khi có người đang chờ: RAG thường, trong khoảng 2 giây.",
           "Đội phân tích giờ nhận bản nháp đầu tiên trong 9 phút và dành nửa ngày để kiểm tra, thay vì 2 ngày để viết."
         ],
         "takeaway": "Câu hỏi mở, vài phút OK → deep research. Tài liệu đã biết, cần vài giây → RAG.",
@@ -1520,7 +1520,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "RAG thường",
-            "value": "≈3 s · ≈8k tok"
+            "value": "≈2 s · ≈8k tok"
           }
         ],
         "flows": [

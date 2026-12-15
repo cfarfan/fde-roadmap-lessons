@@ -1363,7 +1363,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "rag": {
         "label": "Düz RAG",
-        "sub": "dahili dokümanlar · ≈3 sn"
+        "sub": "dahili dokümanlar · ≈2 sn"
       }
     },
     "edges": {},
@@ -1506,7 +1506,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Deep research mı, düz RAG mı?",
         "text": [
-          "Müşteriye hangisinin nereye uyduğunu söyle. Açık soru, açık kaynaklar, dakikalar sorun değil: deep research. Biri beklerken <b>bilinen dahili dokümanlardan</b> cevap: düz RAG, yaklaşık 3 saniyede.",
+          "Müşteriye hangisinin nereye uyduğunu söyle. Açık soru, açık kaynaklar, dakikalar sorun değil: deep research. Biri beklerken <b>bilinen dahili dokümanlardan</b> cevap: düz RAG, yaklaşık 2 saniyede.",
           "Analist ekibi artık ilk taslağı 9 dakikada alıyor ve onu 2 günde yazmak yerine yarım günde kontrol ediyor."
         ],
         "takeaway": "Açık soru, dakikalar OK → deep research. Bilinen dokümanlar, saniyeler gerek → RAG.",
@@ -1520,7 +1520,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Düz RAG",
-            "value": "≈3 sn · ≈8k tok"
+            "value": "≈2 sn · ≈8k tok"
           }
         ],
         "flows": [
