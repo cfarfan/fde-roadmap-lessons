@@ -62,7 +62,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "De standaard: één frontier model voor alles",
         "text": [
-          "De makkelijke start is het grootste algemene model voor alle drie. In de demo werkt het prima.",
+          "De makkelijke start is een <b>frontier-model</b>, het grootste algemene model, voor alle drie. In de demo werkt het prima.",
           "Dan ga je rekenen. 2 miljoen reviews × 300 tokens is 600 miljoen tokens per dag. Tegen $3 per miljoen tokens kosten alleen de reviews al zo'n $54.000 per maand, voor een taak met vaste labels."
         ],
         "metrics": [
@@ -161,7 +161,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Het patroon voor elke klant",
         "text": [
           "Dezelfde retailer, drie modellen, en de rekening daalt van zo'n $65k naar $14k per maand terwijl de kwaliteit bij contracten stijgt.",
-          "De regel: begin met het kleinste model dat je evaluatie voor die taak haalt, en ga alleen omhoog als de eval dat zegt. Modellen veranderen om de paar maanden; met de evalset kun je veilig overstappen."
+          "De regel: begin met <b>het kleinste model dat je evaluatie voor die taak haalt</b>, en ga alleen omhoog als de eval dat zegt. Modellen veranderen om de paar maanden; met de evalset kun je veilig overstappen."
         ],
         "takeaway": "Het kleinste model dat de eval haalt, per workload.",
         "metrics": [

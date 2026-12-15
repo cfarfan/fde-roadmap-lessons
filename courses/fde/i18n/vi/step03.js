@@ -62,7 +62,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Mặc định: một frontier model cho mọi thứ",
         "text": [
-          "Cách bắt đầu dễ nhất là dùng model đa năng lớn nhất cho cả ba. Nó chạy tốt trong bản demo.",
+          "Cách bắt đầu dễ nhất là dùng một <b>model frontier</b>, model đa năng lớn nhất, cho cả ba. Nó chạy tốt trong bản demo.",
           "Rồi bạn làm phép tính. 2 triệu đánh giá × 300 token là 600 triệu token mỗi ngày. Với giá $3 mỗi triệu token, riêng phần đánh giá đã tốn khoảng $54,000 mỗi tháng, cho một tác vụ với nhãn cố định."
         ],
         "metrics": [
@@ -161,7 +161,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Khuôn mẫu mang theo đến mọi khách hàng",
         "text": [
           "Cùng một nhà bán lẻ, ba model, và hóa đơn giảm từ khoảng $65k xuống $14k mỗi tháng trong khi chất lượng rà soát hợp đồng tăng lên.",
-          "Quy tắc: bắt đầu với model nhỏ nhất vượt qua bài đánh giá của bạn cho tác vụ đó, và chỉ nâng lên khi eval bảo vậy. Model thay đổi vài tháng một lần; tập eval là thứ cho phép bạn chuyển đổi an toàn."
+          "Quy tắc: bắt đầu với <b>model nhỏ nhất vượt qua bài đánh giá của bạn</b> cho tác vụ đó, và chỉ nâng lên khi eval bảo vậy. Model thay đổi vài tháng một lần; tập eval là thứ cho phép bạn chuyển đổi an toàn."
         ],
         "takeaway": "Model nhỏ nhất vượt qua eval, cho từng khối việc.",
         "metrics": [

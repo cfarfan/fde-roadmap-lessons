@@ -33,7 +33,7 @@ window.LESSONS.push({
     {
       title: 'The default: one frontier model for everything',
       text: [
-        'The easy start is the biggest general model for all three. It works well in the demo.',
+        'The easy start is a <b>frontier model</b>, the biggest general model, for all three. It works well in the demo.',
         'Then you do the math. 2 million reviews × 300 tokens is 600 million tokens a day. At $3 per million tokens, reviews alone cost about $54,000 a month, for a task with fixed labels.',
       ],
       focus: ['tag', 'chat', 'con', 'fr', 'tag-fr', 'chat-fr', 'con-fr'],
@@ -84,7 +84,7 @@ window.LESSONS.push({
       title: 'The pattern to bring to every customer',
       text: [
         'Same retailer, three models, and the bill drops from about $65k to $14k a month while contract quality goes up.',
-        'The rule: start with the smallest model that passes your evaluation for that task, and move up only when the eval says so. Models change every few months; the eval set is what lets you switch safely.',
+        'The rule: start with <b>the smallest model that passes your evaluation</b> for that task, and move up only when the eval says so. Models change every few months; the eval set is what lets you switch safely.',
       ],
       focus: ['tag', 'chat', 'con', 'slm', 'fr', 'rs', 'tag-slm', 'chat-fr', 'con-rs'],
       flows: [{ edge: 'tag-slm', tone: 'good' }, { edge: 'chat-fr', tone: 'good', delay: 0.3 }, { edge: 'con-rs', tone: 'good', delay: 0.6 }],

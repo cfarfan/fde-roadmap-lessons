@@ -62,7 +62,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Domyślnie: jeden model frontier do wszystkiego",
         "text": [
-          "Najłatwiejszy start to największy model ogólny do wszystkich trzech zadań. Na demo działa dobrze.",
+          "Najłatwiejszy start to <b>model frontier</b>, największy model ogólny, do wszystkich trzech zadań. Na demo działa dobrze.",
           "Potem liczysz. 2 miliony recenzji × 300 tokenów to 600 milionów tokenów dziennie. Przy 3 $ za milion tokenów same recenzje kosztują około 54 000 $ miesięcznie, za zadanie ze stałymi etykietami."
         ],
         "metrics": [
@@ -161,7 +161,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Wzorzec, który zabierasz do każdego klienta",
         "text": [
           "Ten sam sprzedawca, trzy modele, a rachunek spada z około 65k $ do 14k $ miesięcznie, podczas gdy jakość analizy umów rośnie.",
-          "Zasada: zacznij od najmniejszego modelu, który przechodzi twój eval dla danego zadania, i idź w górę tylko wtedy, gdy eval tak mówi. Modele zmieniają się co kilka miesięcy; to zbiór eval pozwala bezpiecznie je wymieniać."
+          "Zasada: zacznij od <b>najmniejszego modelu, który przechodzi twój eval</b> dla danego zadania, i idź w górę tylko wtedy, gdy eval tak mówi. Modele zmieniają się co kilka miesięcy; to zbiór eval pozwala bezpiecznie je wymieniać."
         ],
         "takeaway": "Najmniejszy model, który przechodzi eval, per obciążenie.",
         "metrics": [

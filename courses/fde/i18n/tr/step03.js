@@ -62,7 +62,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Varsayılan: her şey için tek bir frontier model",
         "text": [
-          "Kolay başlangıç, üçü için de en büyük genel modeli kullanmak. Demoda iyi çalışıyor.",
+          "Kolay başlangıç, üçü için de en büyük genel modeli, yani bir <b>frontier model</b> kullanmak. Demoda iyi çalışıyor.",
           "Sonra hesabı yapıyorsun. 2 milyon yorum × 300 token günde 600 milyon token eder. Milyon token başına $3'dan, sadece yorumlar sabit etiketli bir görev için ayda yaklaşık $54,000 tutuyor."
         ],
         "metrics": [
@@ -161,7 +161,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Her müşteriye götüreceğin kalıp",
         "text": [
           "Aynı perakendeci, üç model; fatura ayda yaklaşık $65k'dan $14k'ya düşüyor, sözleşme kalitesi ise artıyor.",
-          "Kural: o görev için eval'ini geçen en küçük modelle başla ve sadece eval öyle dediğinde yukarı çık. Modeller birkaç ayda bir değişir; güvenle geçiş yapmanı sağlayan eval set'tir."
+          "Kural: o görev için <b>eval'ini geçen en küçük modelle</b> başla ve sadece eval öyle dediğinde yukarı çık. Modeller birkaç ayda bir değişir; güvenle geçiş yapmanı sağlayan eval set'tir."
         ],
         "takeaway": "İş yükü başına, eval'i geçen en küçük model.",
         "metrics": [

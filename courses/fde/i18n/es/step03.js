@@ -62,7 +62,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Lo de siempre: un modelo frontier para todo",
         "text": [
-          "El inicio fácil es el modelo general más grande para los tres. Funciona bien en la demo.",
+          "El inicio fácil es un <b>modelo frontier</b>, el modelo general más grande, para los tres. Funciona bien en la demo.",
           "Luego haces las cuentas. 2 millones de reseñas × 300 tokens son 600 millones de tokens al día. A $3 por millón de tokens, solo las reseñas cuestan unos $54,000 al mes, para una tarea con etiquetas fijas."
         ],
         "metrics": [
@@ -161,7 +161,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "El patrón para llevar a cada cliente",
         "text": [
           "Mismo retailer, tres modelos, y la factura baja de unos $65k a $14k al mes mientras la calidad en contratos sube.",
-          "La regla: empieza con el modelo más pequeño que pase tu evaluación para esa tarea, y sube solo cuando el eval lo indique. Los modelos cambian cada pocos meses; el set de evaluación es lo que te permite cambiar con seguridad."
+          "La regla: empieza con <b>el modelo más pequeño que pase tu evaluación</b> para esa tarea, y sube solo cuando el eval lo indique. Los modelos cambian cada pocos meses; el set de evaluación es lo que te permite cambiar con seguridad."
         ],
         "takeaway": "El modelo más pequeño que pase el eval, por carga de trabajo.",
         "metrics": [

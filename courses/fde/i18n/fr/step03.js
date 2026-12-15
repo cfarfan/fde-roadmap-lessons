@@ -62,7 +62,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Le réflexe : un modèle frontier pour tout",
         "text": [
-          "Le départ facile, c'est le plus grand modèle généraliste pour les trois. Ça marche bien en démo.",
+          "Le départ facile, c'est un <b>modèle frontier</b>, le plus grand modèle généraliste, pour les trois. Ça marche bien en démo.",
           "Puis vous faites le calcul. 2 millions d'avis × 300 tokens, c'est 600 millions de tokens par jour. À 3 $ le million de tokens, les avis seuls coûtent environ 54 000 $ par mois, pour une tâche aux étiquettes fixes."
         ],
         "metrics": [
@@ -161,7 +161,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Le schéma à apporter chez chaque client",
         "text": [
           "Même distributeur, trois modèles : la facture passe d'environ 65 k$ à 14 k$ par mois, tandis que la qualité sur les contrats augmente.",
-          "La règle : commencez par le plus petit modèle qui passe votre évaluation pour cette tâche, et ne montez que si l'eval le demande. Les modèles changent tous les quelques mois ; c'est le jeu d'eval qui vous permet de changer sans risque."
+          "La règle : commencez par <b>le plus petit modèle qui passe votre évaluation</b> pour cette tâche, et ne montez que si l'eval le demande. Les modèles changent tous les quelques mois ; c'est le jeu d'eval qui vous permet de changer sans risque."
         ],
         "takeaway": "Le plus petit modèle qui passe l'eval, workload par workload.",
         "metrics": [

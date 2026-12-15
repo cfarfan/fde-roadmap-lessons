@@ -62,7 +62,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Default-nya: satu model frontier untuk semuanya",
         "text": [
-          "Awal yang mudah adalah memakai model umum terbesar untuk ketiganya. Di demo, hasilnya bagus.",
+          "Awal yang mudah adalah memakai <b>model frontier</b>, model umum terbesar, untuk ketiganya. Di demo, hasilnya bagus.",
           "Lalu kamu berhitung. 2 juta ulasan × 300 token berarti 600 juta token per hari. Dengan $3 per juta token, ulasan saja menghabiskan sekitar $54,000 per bulan, untuk tugas dengan label yang tetap."
         ],
         "metrics": [
@@ -161,7 +161,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Pola yang dibawa ke setiap pelanggan",
         "text": [
           "Retailer yang sama, tiga model, dan tagihan turun dari sekitar $65k ke $14k per bulan sementara kualitas review kontrak naik.",
-          "Aturannya: mulai dengan model terkecil yang lolos evaluasi untuk tugas itu, dan naik hanya jika eval mengatakan perlu. Model berganti setiap beberapa bulan; eval set-lah yang memungkinkanmu berpindah dengan aman."
+          "Aturannya: mulai dengan <b>model terkecil yang lolos evaluasi</b> untuk tugas itu, dan naik hanya jika eval mengatakan perlu. Model berganti setiap beberapa bulan; eval set-lah yang memungkinkanmu berpindah dengan aman."
         ],
         "takeaway": "Model terkecil yang lolos eval, per workload.",
         "metrics": [

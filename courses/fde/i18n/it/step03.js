@@ -62,7 +62,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Il default: un modello frontier per tutto",
         "text": [
-          "La partenza facile è il modello generalista più grande per tutti e tre. Nella demo funziona bene.",
+          "La partenza facile è un <b>modello frontier</b>, il generalista più grande, per tutti e tre. Nella demo funziona bene.",
           "Poi fai i conti. 2 milioni di recensioni × 300 token fanno 600 milioni di token al giorno. A $3 per milione di token, le sole recensioni costano circa $54,000 al mese, per un compito con etichette fisse."
         ],
         "metrics": [
@@ -161,7 +161,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Lo schema da portare a ogni cliente",
         "text": [
           "Stesso retailer, tre modelli, e il conto scende da circa $65k a $14k al mese mentre la qualità sui contratti sale.",
-          "La regola: parti dal modello più piccolo che supera la tua valutazione per quel compito, e sali solo quando lo dice l'eval. I modelli cambiano ogni pochi mesi; è l'eval set che ti permette di cambiare in sicurezza."
+          "La regola: parti dal <b>modello più piccolo che supera la tua valutazione</b> per quel compito, e sali solo quando lo dice l'eval. I modelli cambiano ogni pochi mesi; è l'eval set che ti permette di cambiare in sicurezza."
         ],
         "takeaway": "Il modello più piccolo che supera l'eval, per ogni carico di lavoro.",
         "metrics": [

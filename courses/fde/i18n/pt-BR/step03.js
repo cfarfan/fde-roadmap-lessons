@@ -62,7 +62,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "O padrão: um modelo de fronteira para tudo",
         "text": [
-          "O começo fácil é o maior modelo geral para as três. Funciona bem na demo.",
+          "O começo fácil é um <b>modelo de fronteira</b>, o maior modelo geral, para as três. Funciona bem na demo.",
           "Aí você faz as contas. 2 milhões de avaliações × 300 tokens são 600 milhões de tokens por dia. A $3 por milhão de tokens, só as avaliações custam cerca de $54.000 por mês, para uma tarefa com rótulos fixos."
         ],
         "metrics": [
@@ -161,7 +161,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "O padrão para levar a todo cliente",
         "text": [
           "Mesmo varejista, três modelos, e a conta cai de cerca de $65k para $14k por mês enquanto a qualidade nos contratos sobe.",
-          "A regra: comece com o menor modelo que passa na sua avaliação para aquela tarefa e só suba quando a eval mandar. Os modelos mudam a cada poucos meses; o conjunto de eval é o que permite trocar com segurança."
+          "A regra: comece com <b>o menor modelo que passa na sua avaliação</b> para aquela tarefa e só suba quando a eval mandar. Os modelos mudam a cada poucos meses; o conjunto de eval é o que permite trocar com segurança."
         ],
         "takeaway": "O menor modelo que passa na eval, por workload.",
         "metrics": [
