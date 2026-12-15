@@ -63,14 +63,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "Bilgi müşteride, modelde değil",
         "text": [
           "Bir sigortacı destek ekibi için bir asistan istiyor. Cevaplar hiçbir açık modelin eğitilmediği 12,000 yardım merkezi sayfasında ve eski ticket'larda duruyor.",
-          "RAG (retrieval-augmented generation) bunu hiçbir şey eğitmeden çözer: önce ilgili pasajları bul, sonra onları soruyla birlikte modele ver."
+          "<b>RAG</b> (retrieval-augmented generation) bunu hiçbir şey eğitmeden çözer: önce ilgili pasajları bul, sonra onları soruyla birlikte modele ver."
         ],
         "takeaway": "RAG = önce ara, sonra bulduğundan cevap ver."
       },
       {
         "title": "Bir kez indeksle: böl, embed et, sakla",
         "text": [
-          "Önceden bir chunker her sayfayı birkaç yüz token'lık pasajlara böler. Bir embedding modeli her pasajı bir vektöre çevirir: benzer anlamların birbirine yakın düştüğü bir sayı listesi.",
+          "Önceden bir chunker her sayfayı birkaç yüz token'lık pasajlara böler. Bir <b>embedding modeli</b> her pasajı bir vektöre çevirir: benzer anlamların birbirine yakın düştüğü bir sayı listesi.",
           "Vektörler bir vector database'e gider. Bu bir batch job olarak ve dokümanlar her değiştiğinde yeniden çalışır."
         ],
         "metrics": [
@@ -92,7 +92,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bir soru geliyor",
         "text": [
-          "Bir destek temsilcisi soruyor: \"Müşteri 30 günden sonra iptal edebilir mi?\" İstek RAG servisine gidiyor; bir FDE'nin genelde sahada yazdığı kod."
+          "Bir destek temsilcisi soruyor: \"Müşteri 30 günden sonra iptal edebilir mi?\" İstek <b>RAG servisine</b> gidiyor; bir FDE'nin genelde sahada yazdığı kod."
         ],
         "flows": [
           "S"
@@ -118,7 +118,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Prompt'u en iyi sonuçlardan kur",
         "text": [
-          "En iyi eşleşen dört chunk, bir talimatla birlikte sorunun yanına prompt'a yapıştırılır: sadece bu pasajlardan cevap ver ve onlara atıf yap."
+          "En iyi eşleşen dört chunk, bir talimatla birlikte sorunun yanına prompt'a yapıştırılır: <b>sadece bu pasajlardan cevap ver ve onlara atıf yap</b>."
         ],
         "flows": [
           "4 chunk"
@@ -128,7 +128,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLM pasajlardan cevap verir",
         "text": [
-          "Model soruyu ve getirilen pasajları okur, kaynaklarını gösteren bir cevap yazar. Eğitim verisini hatırlamıyor; ona verdiğin şeyi okuyor."
+          "Model soruyu ve getirilen pasajları okur, kaynaklarını gösteren bir cevap yazar. Eğitim verisini hatırlamıyor; <b>ona verdiğin şeyi okuyor</b>."
         ],
         "metrics": [
           {

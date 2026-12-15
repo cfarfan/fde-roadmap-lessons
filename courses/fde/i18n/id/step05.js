@@ -63,14 +63,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "Pelanggan punya pengetahuannya, model tidak",
         "text": [
           "Sebuah perusahaan asuransi ingin asisten untuk tim support-nya. Jawabannya ada di 12,000 halaman help center dan tiket lama, yang tidak pernah dipakai untuk melatih model publik mana pun.",
-          "RAG (retrieval-augmented generation) mengatasinya tanpa melatih apa pun: temukan dulu passage yang relevan, lalu serahkan ke model bersama pertanyaannya."
+          "<b>RAG</b> (retrieval-augmented generation) mengatasinya tanpa melatih apa pun: temukan dulu passage yang relevan, lalu serahkan ke model bersama pertanyaannya."
         ],
         "takeaway": "RAG = cari dulu, lalu jawab dari apa yang ditemukan."
       },
       {
         "title": "Index sekali: pecah, embed, simpan",
         "text": [
-          "Sebelumnya, chunker memecah setiap halaman menjadi passage berukuran beberapa ratus token. Model embedding mengubah setiap passage menjadi vektor: daftar angka tempat makna yang mirip letaknya berdekatan.",
+          "Sebelumnya, chunker memecah setiap halaman menjadi passage berukuran beberapa ratus token. <b>Model embedding</b> mengubah setiap passage menjadi vektor: daftar angka tempat makna yang mirip letaknya berdekatan.",
           "Vektor-vektor itu masuk ke vector database. Ini berjalan sebagai batch job, dan diulang setiap kali dokumen berubah."
         ],
         "metrics": [
@@ -92,7 +92,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sebuah pertanyaan masuk",
         "text": [
-          "Seorang agen support bertanya: \"Bisakah nasabah membatalkan setelah 30 hari?\" Request-nya masuk ke layanan RAG-mu, kode yang biasanya ditulis FDE di tempat pelanggan."
+          "Seorang agen support bertanya: \"Bisakah nasabah membatalkan setelah 30 hari?\" Request-nya masuk ke <b>layanan RAG</b>-mu, kode yang biasanya ditulis FDE di tempat pelanggan."
         ],
         "flows": [
           "Q"
@@ -118,7 +118,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Susun prompt dari hasil teratas",
         "text": [
-          "Empat chunk yang paling cocok ditempel ke prompt di samping pertanyaan, dengan instruksi: jawab hanya dari passage ini dan kutip sumbernya."
+          "Empat chunk yang paling cocok ditempel ke prompt di samping pertanyaan, dengan instruksi: <b>jawab hanya dari passage ini dan kutip sumbernya</b>."
         ],
         "flows": [
           "4 chunk"
@@ -128,7 +128,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLM menjawab dari passage",
         "text": [
-          "Model membaca pertanyaan dan passage hasil retrieval, lalu menulis jawaban yang menunjuk ke sumbernya. Ia tidak mengingat data training; ia membaca apa yang kamu berikan."
+          "Model membaca pertanyaan dan passage hasil retrieval, lalu menulis jawaban yang menunjuk ke sumbernya. Ia tidak mengingat data training; <b>ia membaca apa yang kamu berikan</b>."
         ],
         "metrics": [
           {

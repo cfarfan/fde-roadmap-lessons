@@ -36,7 +36,7 @@ window.LESSONS.push({
       title: 'The customer has the knowledge, the model does not',
       text: [
         'An insurer wants an assistant for its support team. The answers live in 12,000 help-center pages and old tickets, which no public model was trained on.',
-        'RAG (retrieval-augmented generation) solves this without training anything: find the relevant passages first, then hand them to the model with the question.',
+        '<b>RAG</b> (retrieval-augmented generation) solves this without training anything: find the relevant passages first, then hand them to the model with the question.',
       ],
       focus: ['docs'],
       takeaway: 'RAG = look it up first, then answer from what you found.',
@@ -44,7 +44,7 @@ window.LESSONS.push({
     {
       title: 'Index once: split, embed, store',
       text: [
-        'Ahead of time, a chunker splits every page into passages of a few hundred tokens. An embedding model turns each passage into a vector: a list of numbers where similar meanings land close together.',
+        'Ahead of time, a chunker splits every page into passages of a few hundred tokens. An <b>embedding model</b> turns each passage into a vector: a list of numbers where similar meanings land close together.',
         'The vectors go into a vector database. This runs as a batch job and again whenever documents change.',
       ],
       focus: ['docs', 'chunk', 'embed1', 'vdb'],
@@ -57,7 +57,7 @@ window.LESSONS.push({
     },
     {
       title: 'A question arrives',
-      text: ['A support agent asks: "Can a customer cancel after 30 days?" The request goes to your RAG service, the code an FDE usually writes on site.'],
+      text: ['A support agent asks: "Can a customer cancel after 30 days?" The request goes to your <b>RAG service</b>, the code an FDE usually writes on site.'],
       focus: ['user', 'app', 'u-a'],
       flows: [{ edge: 'u-a', label: 'Q' }],
     },
@@ -73,14 +73,14 @@ window.LESSONS.push({
     },
     {
       title: 'Build the prompt from the top results',
-      text: ['The four best-matching chunks are pasted into the prompt next to the question, with an instruction: answer only from these passages and cite them.'],
+      text: ['The four best-matching chunks are pasted into the prompt next to the question, with an instruction: <b>answer only from these passages and cite them</b>.'],
       focus: ['vdb', 'ctx', 'v-ctx'],
       flows: [{ edge: 'v-ctx', label: '4 chunks', tone: 'good' }],
       callout: { node: 'ctx', text: 'Cancellation policy §4.2, FAQ #118, ticket 88213, terms p.3', below: false },
     },
     {
       title: 'The LLM answers from the passages',
-      text: ['The model reads the question and the retrieved passages and writes an answer that points to its sources. It is not recalling training data; it is reading what you gave it.'],
+      text: ['The model reads the question and the retrieved passages and writes an answer that points to its sources. It is not recalling training data; <b>it is reading what you gave it</b>.'],
       focus: ['ctx', 'llm', 'app', 'ctx-llm', 'llm-a'],
       flows: [{ edge: 'ctx-llm', label: 'prompt' }, { edge: 'llm-a', label: 'answer', tone: 'good', delay: 0.9 }],
       metrics: [{ label: 'Retrieval', value: '40 ms', tone: 'good' }, { label: 'Generation', value: '1.8 s', tone: 'warn' }],

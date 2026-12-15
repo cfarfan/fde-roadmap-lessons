@@ -63,14 +63,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "De klant heeft de kennis, het model niet",
         "text": [
           "Een verzekeraar wil een assistent voor zijn supportteam. De antwoorden staan in 12.000 helpcenterpagina's en oude tickets, waarop geen enkel publiek model getraind is.",
-          "RAG (retrieval-augmented generation) lost dit op zonder iets te trainen: zoek eerst de relevante passages op en geef ze dan samen met de vraag aan het model."
+          "<b>RAG</b> (retrieval-augmented generation) lost dit op zonder iets te trainen: zoek eerst de relevante passages op en geef ze dan samen met de vraag aan het model."
         ],
         "takeaway": "RAG = eerst opzoeken, dan antwoorden op basis van wat je vond."
       },
       {
         "title": "Eén keer indexeren: splitsen, embedden, opslaan",
         "text": [
-          "Vooraf knipt een chunker elke pagina in passages van een paar honderd tokens. Een embeddingmodel zet elke passage om in een vector: een lijst getallen waarin vergelijkbare betekenissen dicht bij elkaar liggen.",
+          "Vooraf knipt een chunker elke pagina in passages van een paar honderd tokens. Een <b>embeddingmodel</b> zet elke passage om in een vector: een lijst getallen waarin vergelijkbare betekenissen dicht bij elkaar liggen.",
           "De vectoren gaan in een vectordatabase. Dit draait als batchjob en opnieuw zodra documenten veranderen."
         ],
         "metrics": [
@@ -92,7 +92,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Er komt een vraag binnen",
         "text": [
-          "Een supportmedewerker vraagt: \"Kan een klant na 30 dagen opzeggen?\" Het request gaat naar je RAG-service, de code die een FDE meestal ter plekke schrijft."
+          "Een supportmedewerker vraagt: \"Kan een klant na 30 dagen opzeggen?\" Het request gaat naar je <b>RAG-service</b>, de code die een FDE meestal ter plekke schrijft."
         ],
         "flows": [
           "V"
@@ -118,7 +118,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bouw de prompt uit de topresultaten",
         "text": [
-          "De vier best passende chunks worden naast de vraag in de prompt geplakt, met een instructie: antwoord alleen op basis van deze passages en verwijs ernaar."
+          "De vier best passende chunks worden naast de vraag in de prompt geplakt, met een instructie: <b>antwoord alleen op basis van deze passages en verwijs ernaar</b>."
         ],
         "flows": [
           "4 chunks"
@@ -128,7 +128,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Het LLM antwoordt op basis van de passages",
         "text": [
-          "Het model leest de vraag en de opgehaalde passages en schrijft een antwoord dat naar zijn bronnen verwijst. Het haalt geen trainingsdata op uit het geheugen; het leest wat jij het gaf."
+          "Het model leest de vraag en de opgehaalde passages en schrijft een antwoord dat naar zijn bronnen verwijst. Het haalt geen trainingsdata op uit het geheugen; <b>het leest wat jij het gaf</b>."
         ],
         "metrics": [
           {

@@ -63,14 +63,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "Il cliente ha la conoscenza, il modello no",
         "text": [
           "Un'assicurazione vuole un assistente per il suo team di supporto. Le risposte stanno in 12,000 pagine di help center e vecchi ticket, su cui nessun modello pubblico è stato addestrato.",
-          "RAG (retrieval-augmented generation) risolve il problema senza addestrare nulla: prima trova i passaggi rilevanti, poi passali al modello insieme alla domanda."
+          "<b>RAG</b> (retrieval-augmented generation) risolve il problema senza addestrare nulla: prima trova i passaggi rilevanti, poi passali al modello insieme alla domanda."
         ],
         "takeaway": "RAG = prima cerca, poi rispondi in base a ciò che hai trovato."
       },
       {
         "title": "Indicizza una volta: dividi, embedding, salva",
         "text": [
-          "In anticipo, un chunker divide ogni pagina in passaggi di qualche centinaio di token. Un modello di embedding trasforma ogni passaggio in un vettore: una lista di numeri in cui significati simili finiscono vicini.",
+          "In anticipo, un chunker divide ogni pagina in passaggi di qualche centinaio di token. Un <b>modello di embedding</b> trasforma ogni passaggio in un vettore: una lista di numeri in cui significati simili finiscono vicini.",
           "I vettori vanno in un database vettoriale. Questo gira come job batch, e di nuovo ogni volta che i documenti cambiano."
         ],
         "metrics": [
@@ -92,7 +92,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Arriva una domanda",
         "text": [
-          "Un operatore chiede: \"Un cliente può disdire dopo 30 giorni?\" La richiesta va al tuo servizio RAG, il codice che di solito un FDE scrive presso il cliente."
+          "Un operatore chiede: \"Un cliente può disdire dopo 30 giorni?\" La richiesta va al tuo <b>servizio RAG</b>, il codice che di solito un FDE scrive presso il cliente."
         ],
         "flows": [
           "D"
@@ -118,7 +118,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Costruisci il prompt dai primi risultati",
         "text": [
-          "I quattro chunk più pertinenti vengono incollati nel prompt accanto alla domanda, con un'istruzione: rispondi solo in base a questi passaggi e citali."
+          "I quattro chunk più pertinenti vengono incollati nel prompt accanto alla domanda, con un'istruzione: <b>rispondi solo in base a questi passaggi e citali</b>."
         ],
         "flows": [
           "4 chunk"
@@ -128,7 +128,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "L'LLM risponde dai passaggi",
         "text": [
-          "Il modello legge la domanda e i passaggi recuperati e scrive una risposta che rimanda alle fonti. Non sta ricordando dati di training; sta leggendo ciò che gli hai dato."
+          "Il modello legge la domanda e i passaggi recuperati e scrive una risposta che rimanda alle fonti. Non sta ricordando dati di training; <b>sta leggendo ciò che gli hai dato</b>."
         ],
         "metrics": [
           {

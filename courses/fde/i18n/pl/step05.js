@@ -63,14 +63,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "Wiedzę ma klient, nie model",
         "text": [
           "Ubezpieczyciel chce asystenta dla swojego zespołu supportu. Odpowiedzi są w 12 000 stron centrum pomocy i starych zgłoszeniach, na których nie trenowano żadnego publicznego modelu.",
-          "RAG (retrieval-augmented generation) rozwiązuje to bez trenowania czegokolwiek: najpierw znajdź trafne fragmenty, potem przekaż je modelowi razem z pytaniem."
+          "<b>RAG</b> (retrieval-augmented generation) rozwiązuje to bez trenowania czegokolwiek: najpierw znajdź trafne fragmenty, potem przekaż je modelowi razem z pytaniem."
         ],
         "takeaway": "RAG = najpierw wyszukaj, potem odpowiedz na podstawie tego, co znalazłeś."
       },
       {
         "title": "Indeksuj raz: podziel, osadź, zapisz",
         "text": [
-          "Z wyprzedzeniem chunker dzieli każdą stronę na fragmenty po kilkaset tokenów. Model embeddingów zamienia każdy fragment w wektor: listę liczb, w której podobne znaczenia lądują blisko siebie.",
+          "Z wyprzedzeniem chunker dzieli każdą stronę na fragmenty po kilkaset tokenów. <b>Model embeddingów</b> zamienia każdy fragment w wektor: listę liczb, w której podobne znaczenia lądują blisko siebie.",
           "Wektory trafiają do bazy wektorowej. To działa jako zadanie wsadowe i ponownie przy każdej zmianie dokumentów."
         ],
         "metrics": [
@@ -92,7 +92,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Przychodzi pytanie",
         "text": [
-          "Konsultant pyta: „Czy klient może anulować po 30 dniach?”. Zapytanie trafia do twojego serwisu RAG, kodu, który FDE zwykle pisze na miejscu u klienta."
+          "Konsultant pyta: „Czy klient może anulować po 30 dniach?”. Zapytanie trafia do twojego <b>serwisu RAG</b>, kodu, który FDE zwykle pisze na miejscu u klienta."
         ],
         "flows": [
           "P"
@@ -118,7 +118,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zbuduj prompt z najlepszych wyników",
         "text": [
-          "Cztery najlepiej dopasowane chunki są wklejane do promptu obok pytania, z instrukcją: odpowiadaj tylko na podstawie tych fragmentów i cytuj je."
+          "Cztery najlepiej dopasowane chunki są wklejane do promptu obok pytania, z instrukcją: <b>odpowiadaj tylko na podstawie tych fragmentów i cytuj je</b>."
         ],
         "flows": [
           "4 chunki"
@@ -128,7 +128,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLM odpowiada na podstawie fragmentów",
         "text": [
-          "Model czyta pytanie i pobrane fragmenty i pisze odpowiedź, która wskazuje swoje źródła. Nie przypomina sobie danych treningowych; czyta to, co mu dałeś."
+          "Model czyta pytanie i pobrane fragmenty i pisze odpowiedź, która wskazuje swoje źródła. Nie przypomina sobie danych treningowych; <b>czyta to, co mu dałeś</b>."
         ],
         "metrics": [
           {

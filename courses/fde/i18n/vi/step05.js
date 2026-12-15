@@ -63,14 +63,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "Khách hàng có kiến thức, model thì không",
         "text": [
           "Một công ty bảo hiểm muốn có trợ lý cho đội hỗ trợ. Câu trả lời nằm trong 12,000 trang help center và các ticket cũ, thứ mà không model công khai nào được huấn luyện trên đó.",
-          "RAG (retrieval-augmented generation) giải quyết điều này mà không cần huấn luyện gì: tìm các đoạn liên quan trước, rồi đưa chúng cho model cùng với câu hỏi."
+          "<b>RAG</b> (retrieval-augmented generation) giải quyết điều này mà không cần huấn luyện gì: tìm các đoạn liên quan trước, rồi đưa chúng cho model cùng với câu hỏi."
         ],
         "takeaway": "RAG = tra cứu trước, rồi trả lời từ những gì tìm được."
       },
       {
         "title": "Index một lần: chia, embed, lưu",
         "text": [
-          "Từ trước, một chunker chia mỗi trang thành các đoạn vài trăm token. Một embedding model biến mỗi đoạn thành một vector: một dãy số mà ở đó các ý nghĩa giống nhau nằm gần nhau.",
+          "Từ trước, một chunker chia mỗi trang thành các đoạn vài trăm token. Một <b>embedding model</b> biến mỗi đoạn thành một vector: một dãy số mà ở đó các ý nghĩa giống nhau nằm gần nhau.",
           "Các vector được đưa vào một vector database. Việc này chạy như một batch job và chạy lại mỗi khi tài liệu thay đổi."
         ],
         "metrics": [
@@ -92,7 +92,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Một câu hỏi đến",
         "text": [
-          "Một nhân viên hỗ trợ hỏi: \"Khách hàng có thể hủy sau 30 ngày không?\" Request đi tới dịch vụ RAG của bạn, phần code mà FDE thường viết ngay tại chỗ khách hàng."
+          "Một nhân viên hỗ trợ hỏi: \"Khách hàng có thể hủy sau 30 ngày không?\" Request đi tới <b>dịch vụ RAG</b> của bạn, phần code mà FDE thường viết ngay tại chỗ khách hàng."
         ],
         "flows": [
           "Q"
@@ -118,7 +118,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Dựng prompt từ các kết quả đầu",
         "text": [
-          "Bốn chunk khớp nhất được dán vào prompt cạnh câu hỏi, kèm chỉ dẫn: chỉ trả lời từ các đoạn này và trích dẫn chúng."
+          "Bốn chunk khớp nhất được dán vào prompt cạnh câu hỏi, kèm chỉ dẫn: <b>chỉ trả lời từ các đoạn này và trích dẫn chúng</b>."
         ],
         "flows": [
           "4 chunk"
@@ -128,7 +128,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLM trả lời từ các đoạn văn",
         "text": [
-          "Model đọc câu hỏi và các đoạn đã truy xuất rồi viết câu trả lời có chỉ ra nguồn. Nó không nhớ lại dữ liệu huấn luyện; nó đang đọc những gì bạn đưa cho nó."
+          "Model đọc câu hỏi và các đoạn đã truy xuất rồi viết câu trả lời có chỉ ra nguồn. Nó không nhớ lại dữ liệu huấn luyện; <b>nó đang đọc những gì bạn đưa cho nó</b>."
         ],
         "metrics": [
           {
