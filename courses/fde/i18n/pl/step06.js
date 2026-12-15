@@ -57,7 +57,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Model odpowiada wywołaniem narzędzia, nie tekstem",
         "text": [
           "Zamiast odpowiedzieć, model zwraca ustrukturyzowane żądanie: wywołaj <code>get_booking</code> z <code>{\"pnr\": \"K7Q2LM\"}</code>. Wybrał narzędzie i wypełnił argumenty na podstawie rozmowy.",
-          "Dostawcy używają tu <b>constrained decoding</b>: podczas generowania tokeny, które złamałyby schemat JSON, są blokowane, więc argumenty zawsze się parsują."
+          "Przy włączonym trybie strict dostawcy używają tu <b>constrained decoding</b>: podczas generowania tokeny, które złamałyby schemat JSON, są blokowane, więc argumenty zawsze się parsują."
         ],
         "takeaway": "Model niczego nie uruchamia. Tylko prosi; twój kod decyduje i wykonuje.",
         "flows": [

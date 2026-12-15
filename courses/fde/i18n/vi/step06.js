@@ -57,7 +57,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Model trả lời bằng một lời gọi tool, không phải văn bản",
         "text": [
           "Thay vì trả lời, model trả về một yêu cầu có cấu trúc: gọi <code>get_booking</code> với <code>{\"pnr\": \"K7Q2LM\"}</code>. Nó đã chọn tool và điền tham số từ cuộc hội thoại.",
-          "Các nhà cung cấp dùng <b>constrained decoding</b> ở đây: trong khi sinh, các token làm hỏng JSON schema bị chặn, nên tham số luôn parse được."
+          "Khi bật strict mode, các nhà cung cấp dùng <b>constrained decoding</b> ở đây: trong khi sinh, các token làm hỏng JSON schema bị chặn, nên tham số luôn parse được."
         ],
         "takeaway": "Model không bao giờ chạy gì cả. Nó chỉ yêu cầu; code của bạn quyết định và thực thi.",
         "flows": [

@@ -57,7 +57,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Das Modell antwortet mit einem Tool-Call, nicht mit Text",
         "text": [
           "Statt zu antworten, liefert das Modell eine strukturierte Anfrage: Ruf <code>get_booking</code> mit <code>{\"pnr\": \"K7Q2LM\"}</code> auf. Es hat das Tool gewählt und die Argumente aus dem Gespräch befüllt.",
-          "Anbieter nutzen hier <b>Constrained Decoding</b>: Während der Generierung werden Tokens blockiert, die das JSON-Schema verletzen würden, sodass die Argumente immer parsebar sind."
+          "Mit aktiviertem Strict-Modus nutzen Anbieter hier <b>Constrained Decoding</b>: Während der Generierung werden Tokens blockiert, die das JSON-Schema verletzen würden, sodass die Argumente immer parsebar sind."
         ],
         "takeaway": "Das Modell führt nie etwas aus. Es fragt nur; dein Code entscheidet und führt aus.",
         "flows": [

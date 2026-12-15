@@ -57,7 +57,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Model membalas dengan tool call, bukan teks",
         "text": [
           "Alih-alih menjawab, model mengembalikan request terstruktur: panggil <code>get_booking</code> dengan <code>{\"pnr\": \"K7Q2LM\"}</code>. Ia memilih tool-nya dan mengisi argumen dari percakapan.",
-          "Provider memakai <b>constrained decoding</b> di sini: saat generate, token yang akan merusak JSON schema diblokir, sehingga argumennya selalu bisa di-parse."
+          "Dengan strict mode aktif, provider memakai <b>constrained decoding</b> di sini: saat generate, token yang akan merusak JSON schema diblokir, sehingga argumennya selalu bisa di-parse."
         ],
         "takeaway": "Model tidak pernah menjalankan apa pun. Ia hanya meminta; kodemu yang memutuskan dan mengeksekusi.",
         "flows": [

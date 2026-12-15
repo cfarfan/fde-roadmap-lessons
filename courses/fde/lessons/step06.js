@@ -35,7 +35,7 @@ window.LESSONS.push({
       title: 'The model replies with a tool call, not text',
       text: [
         'Instead of answering, the model returns a structured request: call <code>get_booking</code> with <code>{"pnr": "K7Q2LM"}</code>. It picked the tool and filled the arguments from the conversation.',
-        'Providers use <b>constrained decoding</b> here: while generating, tokens that would break the JSON schema are blocked, so the arguments always parse.',
+        'With strict mode on, providers use <b>constrained decoding</b> here: while generating, tokens that would break the JSON schema are blocked, so the arguments always parse.',
       ],
       focus: ['llm', 'app', 'l-a'],
       flows: [{ edge: 'l-a', label: 'get_booking', tone: 'accent' }],

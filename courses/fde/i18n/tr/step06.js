@@ -57,7 +57,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Model metinle değil, bir tool call ile cevap verir",
         "text": [
           "Model cevap vermek yerine yapılandırılmış bir istek döndürür: <code>get_booking</code>'i <code>{\"pnr\": \"K7Q2LM\"}</code> ile çağır. Tool'u seçti ve argümanları sohbetten doldurdu.",
-          "Sağlayıcılar burada <b>constrained decoding</b> kullanır: üretim sırasında JSON schema'yı bozacak token'lar engellenir, böylece argümanlar her zaman parse edilir."
+          "Strict modu açıkken sağlayıcılar burada <b>constrained decoding</b> kullanır: üretim sırasında JSON schema'yı bozacak token'lar engellenir, böylece argümanlar her zaman parse edilir."
         ],
         "takeaway": "Model hiçbir şey çalıştırmaz. Sadece ister; karar veren ve çalıştıran senin kodun.",
         "flows": [

@@ -57,7 +57,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Le modèle répond par un tool call, pas par du texte",
         "text": [
           "Au lieu de répondre, le modèle renvoie une requête structurée : appeler <code>get_booking</code> avec <code>{\"pnr\": \"K7Q2LM\"}</code>. Il a choisi l'outil et rempli les arguments à partir de la conversation.",
-          "Les fournisseurs utilisent ici le <b>constrained decoding</b> : pendant la génération, les tokens qui casseraient le schéma JSON sont bloqués, donc les arguments se parsent toujours."
+          "Avec le mode strict activé, les fournisseurs utilisent ici le <b>constrained decoding</b> : pendant la génération, les tokens qui casseraient le schéma JSON sont bloqués, donc les arguments se parsent toujours."
         ],
         "takeaway": "Le modèle n'exécute jamais rien. Il demande seulement ; votre code décide et exécute.",
         "flows": [

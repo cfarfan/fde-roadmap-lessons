@@ -57,7 +57,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "O modelo responde com uma tool call, não com texto",
         "text": [
           "Em vez de responder, o modelo devolve uma requisição estruturada: chame <code>get_booking</code> com <code>{\"pnr\": \"K7Q2LM\"}</code>. Ele escolheu a ferramenta e preencheu os argumentos a partir da conversa.",
-          "Os provedores usam <b>constrained decoding</b> aqui: durante a geração, tokens que quebrariam o JSON schema são bloqueados, então os argumentos sempre são parseáveis."
+          "Com o modo strict ativado, os provedores usam <b>constrained decoding</b> aqui: durante a geração, tokens que quebrariam o JSON schema são bloqueados, então os argumentos sempre são parseáveis."
         ],
         "takeaway": "O modelo nunca executa nada. Ele só pede; seu código decide e executa.",
         "flows": [

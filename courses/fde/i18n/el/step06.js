@@ -57,7 +57,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Το μοντέλο απαντά με tool call, όχι με κείμενο",
         "text": [
           "Αντί να απαντήσει, το μοντέλο επιστρέφει ένα δομημένο αίτημα: κάλεσε το <code>get_booking</code> με <code>{\"pnr\": \"K7Q2LM\"}</code>. Διάλεξε το tool και συμπλήρωσε τα ορίσματα από τη συνομιλία.",
-          "Οι providers χρησιμοποιούν εδώ <b>constrained decoding</b>: κατά το generation, τα tokens που θα έσπαγαν το JSON schema μπλοκάρονται, οπότε τα ορίσματα γίνονται πάντα parse."
+          "Με ενεργό το strict mode, οι providers χρησιμοποιούν εδώ <b>constrained decoding</b>: κατά το generation, τα tokens που θα έσπαγαν το JSON schema μπλοκάρονται, οπότε τα ορίσματα γίνονται πάντα parse."
         ],
         "takeaway": "Το μοντέλο δεν τρέχει ποτέ τίποτα. Μόνο ζητά· ο κώδικάς σου αποφασίζει και εκτελεί.",
         "flows": [
