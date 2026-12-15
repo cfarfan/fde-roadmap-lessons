@@ -1577,7 +1577,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Lost in the Middle",
         "text": [
           "Das Modell antwortet „30 Tage“, aus der allgemeinen Kündigungsklausel auf Seite 6. Die richtige Antwort, 90 Tage in §14.2 auf Seite 141, stand die ganze Zeit im Prompt.",
-          "Modelle beachten Anfang und Ende eines langen Prompts am zuverlässigsten; Fakten, die in der Mitte vergraben sind, werden weniger genutzt. Im Fenster heißt nicht <em>genutzt</em>."
+          "Modelle beachten Anfang und Ende eines langen Prompts am zuverlässigsten; Fakten, die <b>in der Mitte vergraben</b> sind, werden weniger genutzt. Im Fenster heißt nicht <em>genutzt</em>."
         ],
         "takeaway": "Langer Kontext ist kein perfektes Erinnern. Die Mitte ist die schwächste Stelle.",
         "subs": {
@@ -1594,7 +1594,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Das Fenster ist ein Budget, keine Garantie",
         "text": [
           "Nächste Woche ergänzt die Kanzlei den 80-seitigen Nachtrag und stellt Folgefragen. Vertrag, Nachtrag, Chatverlauf und Platz für die Antwort brauchen jetzt 230k Tokens, mehr als das Fenster.",
-          "Irgendetwas muss raus, und wenn deine App stillschweigend kürzt, fällt vielleicht genau die Seite weg, auf die es ankommt. Zähl die Tokens, bevor du sendest."
+          "Irgendetwas muss raus, und wenn deine App <b>stillschweigend kürzt</b>, fällt vielleicht genau die Seite weg, auf die es ankommt. Zähl die Tokens, bevor du sendest."
         ],
         "subs": {
           "end": "S. 280–300 + 80-seitiger Nachtrag + Chatverlauf"

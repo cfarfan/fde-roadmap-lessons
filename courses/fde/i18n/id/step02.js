@@ -1577,7 +1577,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Hilang di tengah",
         "text": [
           "Model menjawab \"30 hari\", dari klausul pemberitahuan umum di halaman 6. Jawaban yang benar, 90 hari di §14.2 halaman 141, sebenarnya ada di prompt sejak awal.",
-          "Model paling andal memperhatikan awal dan akhir prompt yang panjang; fakta yang terkubur di tengah lebih jarang dipakai. Ada di dalam window tidak berarti <em>dipakai</em>."
+          "Model paling andal memperhatikan awal dan akhir prompt yang panjang; fakta yang <b>terkubur di tengah</b> lebih jarang dipakai. Ada di dalam window tidak berarti <em>dipakai</em>."
         ],
         "takeaway": "Konteks panjang bukan ingatan sempurna. Bagian tengah adalah titik terlemahnya.",
         "subs": {
@@ -1594,7 +1594,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Window adalah anggaran, bukan jaminan",
         "text": [
           "Minggu berikutnya firma itu menambahkan amandemen 80 halaman dan mengajukan pertanyaan lanjutan. Kontrak, amandemen, riwayat chat, dan ruang untuk balasan kini butuh 230k token, lebih dari window-nya.",
-          "Sesuatu harus dibuang, dan jika aplikasimu memotong diam-diam, bisa jadi yang terbuang justru halaman yang penting. Hitung token sebelum mengirim."
+          "Sesuatu harus dibuang, dan jika aplikasimu <b>memotong diam-diam</b>, bisa jadi yang terbuang justru halaman yang penting. Hitung token sebelum mengirim."
         ],
         "subs": {
           "end": "hlm. 280–300 + amandemen 80 hlm. + riwayat chat"

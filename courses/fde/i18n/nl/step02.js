@@ -1577,7 +1577,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Verloren in het midden",
         "text": [
           "Het model antwoordt \"30 dagen\", uit de algemene opzegclausule op pagina 6. Het echte antwoord, 90 dagen in §14.2 op pagina 141, stond de hele tijd in de prompt.",
-          "Modellen letten het betrouwbaarst op het begin en het eind van een lange prompt; feiten diep in het midden worden minder gebruikt. In het venster betekent niet <em>gebruikt</em>."
+          "Modellen letten het betrouwbaarst op het begin en het eind van een lange prompt; feiten <b>diep in het midden</b> worden minder gebruikt. In het venster betekent niet <em>gebruikt</em>."
         ],
         "takeaway": "Lange context is geen perfect geheugen. Het midden is de zwakste plek.",
         "subs": {
@@ -1594,7 +1594,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Het venster is een budget, geen garantie",
         "text": [
           "Volgende week voegt het kantoor het wijzigingsaddendum van 80 pagina's toe en stelt het vervolgvragen. Contract, addendum, chatgeschiedenis en ruimte voor het antwoord hebben nu 230k tokens nodig, meer dan het venster.",
-          "Er moet iets uit, en als je app stilletjes afkapt, valt misschien precies de pagina weg die ertoe doet. Tel tokens voordat je verstuurt."
+          "Er moet iets uit, en als je app <b>stilletjes afkapt</b>, valt misschien precies de pagina weg die ertoe doet. Tel tokens voordat je verstuurt."
         ],
         "subs": {
           "end": "blz. 280–300 + addendum van 80 blz. + chatgeschiedenis"

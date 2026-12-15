@@ -1577,7 +1577,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Zgubione w środku",
         "text": [
           "Model odpowiada „30 dni”, na podstawie ogólnej klauzuli o wypowiedzeniu ze strony 6. Prawdziwa odpowiedź, 90 dni w §14.2 na stronie 141, cały czas była w prompcie.",
-          "Modele najpewniej korzystają z początku i końca długiego promptu; fakty zakopane w środku są używane rzadziej. To, że coś jest w oknie, nie znaczy, że zostało <em>użyte</em>."
+          "Modele najpewniej korzystają z początku i końca długiego promptu; fakty <b>zakopane w środku</b> są używane rzadziej. To, że coś jest w oknie, nie znaczy, że zostało <em>użyte</em>."
         ],
         "takeaway": "Długi kontekst to nie idealna pamięć. Środek jest najsłabszym miejscem.",
         "subs": {
@@ -1594,7 +1594,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Okno to budżet, nie gwarancja",
         "text": [
           "W następnym tygodniu kancelaria dodaje 80-stronicowy aneks i zadaje pytania uzupełniające. Umowa, aneks, historia czatu i miejsce na odpowiedź potrzebują teraz 230k tokenów, więcej niż okno.",
-          "Coś trzeba wyrzucić, a jeśli twoja aplikacja obcina po cichu, może wyrzucić akurat tę stronę, która się liczy. Licz tokeny przed wysłaniem."
+          "Coś trzeba wyrzucić, a jeśli twoja aplikacja <b>obcina po cichu</b>, może wyrzucić akurat tę stronę, która się liczy. Licz tokeny przed wysłaniem."
         ],
         "subs": {
           "end": "s. 280–300 + 80-stronicowy aneks + historia czatu"

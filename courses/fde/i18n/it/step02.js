@@ -1577,7 +1577,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Perso nel mezzo",
         "text": [
           "Il modello risponde \"30 giorni\", dalla clausola generica di preavviso a pagina 6. La risposta vera, 90 giorni al §14.2 a pagina 141, era nel prompt per tutto il tempo.",
-          "I modelli prestano attenzione in modo più affidabile all'inizio e alla fine di un prompt lungo; i fatti sepolti nel mezzo vengono usati meno. Essere nella finestra non significa essere <em>usati</em>."
+          "I modelli prestano attenzione in modo più affidabile all'inizio e alla fine di un prompt lungo; i fatti <b>sepolti nel mezzo</b> vengono usati meno. Essere nella finestra non significa essere <em>usati</em>."
         ],
         "takeaway": "Un contesto lungo non è memoria perfetta. Il centro è il punto più debole.",
         "subs": {
@@ -1594,7 +1594,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "La finestra è un budget, non una garanzia",
         "text": [
           "La settimana dopo lo studio aggiunge l'emendamento di 80 pagine e fa domande di follow-up. Contratto, emendamento, cronologia della chat e spazio per la risposta ora richiedono 230k token, più della finestra.",
-          "Qualcosa va tolto, e se la tua app tronca in silenzio potrebbe togliere proprio la pagina che conta. Conta i token prima di inviare."
+          "Qualcosa va tolto, e se la tua app <b>tronca in silenzio</b> potrebbe togliere proprio la pagina che conta. Conta i token prima di inviare."
         ],
         "subs": {
           "end": "pp. 280–300 + emendamento di 80 pagine + chat"

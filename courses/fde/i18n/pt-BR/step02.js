@@ -1577,7 +1577,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Perdido no meio",
         "text": [
           "O modelo responde \"30 dias\", a partir da cláusula genérica de aviso na página 6. A resposta real, 90 dias na §14.2 da página 141, esteve no prompt o tempo todo.",
-          "Os modelos dão atenção mais confiável ao início e ao fim de um prompt longo; fatos enterrados no meio são menos usados. Estar na janela não significa ser <em>usado</em>."
+          "Os modelos dão atenção mais confiável ao início e ao fim de um prompt longo; fatos <b>enterrados no meio</b> são menos usados. Estar na janela não significa ser <em>usado</em>."
         ],
         "takeaway": "Contexto longo não é memória perfeita. O meio é o ponto mais fraco.",
         "subs": {
@@ -1594,7 +1594,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "A janela é um orçamento, não uma garantia",
         "text": [
           "Na semana seguinte, o escritório adiciona o aditivo de 80 páginas e faz perguntas de acompanhamento. Contrato, aditivo, histórico do chat e espaço para a resposta agora precisam de 230k tokens, mais que a janela.",
-          "Algo precisa ser descartado e, se o seu app truncar em silêncio, pode descartar justamente a página que importa. Conte os tokens antes de enviar."
+          "Algo precisa ser descartado e, se o seu app <b>truncar em silêncio</b>, pode descartar justamente a página que importa. Conte os tokens antes de enviar."
         ],
         "subs": {
           "end": "pp. 280–300 + aditivo de 80 págs. + histórico"

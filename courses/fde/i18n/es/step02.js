@@ -1577,7 +1577,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Perdido en el medio",
         "text": [
           "El modelo responde \"30 días\", tomado de la cláusula genérica de aviso de la página 6. La respuesta real, 90 días en la §14.2 de la página 141, estuvo en el prompt todo el tiempo.",
-          "Los modelos atienden de forma más confiable al inicio y al final de un prompt largo; los datos enterrados en el medio se usan menos. Estar en la ventana no significa ser <em>usado</em>."
+          "Los modelos atienden de forma más confiable al inicio y al final de un prompt largo; los datos <b>enterrados en el medio</b> se usan menos. Estar en la ventana no significa ser <em>usado</em>."
         ],
         "takeaway": "Contexto largo no es memoria perfecta. El medio es el punto más débil.",
         "subs": {
@@ -1594,7 +1594,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "La ventana es un presupuesto, no una garantía",
         "text": [
           "La semana siguiente el despacho agrega la enmienda de 80 páginas y hace preguntas de seguimiento. Contrato, enmienda, historial y espacio para la respuesta ahora necesitan 230k tokens, más que la ventana.",
-          "Algo hay que descartar, y si tu app trunca en silencio puede descartar justo la página que importa. Cuenta los tokens antes de enviar."
+          "Algo hay que descartar, y si tu app <b>trunca en silencio</b> puede descartar justo la página que importa. Cuenta los tokens antes de enviar."
         ],
         "subs": {
           "end": "pp. 280–300 + enmienda de 80 pp. + historial"

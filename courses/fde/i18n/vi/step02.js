@@ -1577,7 +1577,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Lạc mất ở phần giữa",
         "text": [
           "Model trả lời \"30 ngày\", lấy từ điều khoản báo trước chung ở trang 6. Đáp án thật, 90 ngày tại §14.2 trang 141, nằm trong prompt suốt từ đầu.",
-          "Model chú ý đáng tin cậy nhất vào phần đầu và phần cuối của prompt dài; dữ kiện bị vùi ở giữa ít được dùng hơn. Nằm trong cửa sổ không có nghĩa là <em>được dùng</em>."
+          "Model chú ý đáng tin cậy nhất vào phần đầu và phần cuối của prompt dài; dữ kiện <b>bị vùi ở giữa</b> ít được dùng hơn. Nằm trong cửa sổ không có nghĩa là <em>được dùng</em>."
         ],
         "takeaway": "Context dài không có nghĩa là nhớ hoàn hảo. Phần giữa là điểm yếu nhất.",
         "subs": {
@@ -1594,7 +1594,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Cửa sổ là ngân sách, không phải lời bảo đảm",
         "text": [
           "Tuần sau, công ty luật thêm bản phụ lục 80 trang và hỏi tiếp. Hợp đồng, phụ lục, lịch sử chat và chỗ cho câu trả lời giờ cần 230k token, vượt quá cửa sổ.",
-          "Phải bỏ bớt thứ gì đó, và nếu ứng dụng của bạn cắt bớt một cách im lặng, nó có thể bỏ đúng trang quan trọng. Hãy đếm token trước khi gửi."
+          "Phải bỏ bớt thứ gì đó, và nếu ứng dụng của bạn <b>cắt bớt một cách im lặng</b>, nó có thể bỏ đúng trang quan trọng. Hãy đếm token trước khi gửi."
         ],
         "subs": {
           "end": "tr. 280–300 + phụ lục 80 trang + lịch sử chat"

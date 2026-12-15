@@ -1577,7 +1577,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ortada kaybolmak",
         "text": [
           "Model 6. sayfadaki genel bildirim maddesine dayanarak \"30 gün\" cevabını veriyor. Gerçek cevap, 141. sayfada §14.2'deki 90 gün, baştan beri prompt'taydı.",
-          "Modeller uzun bir prompt'un başına ve sonuna en güvenilir şekilde dikkat eder; ortaya gömülü bilgiler daha az kullanılır. Pencerede olmak <em>kullanılmak</em> demek değildir."
+          "Modeller uzun bir prompt'un başına ve sonuna en güvenilir şekilde dikkat eder; <b>ortaya gömülü</b> bilgiler daha az kullanılır. Pencerede olmak <em>kullanılmak</em> demek değildir."
         ],
         "takeaway": "Uzun context mükemmel hatırlama değildir. Orta en zayıf noktadır.",
         "subs": {
@@ -1594,7 +1594,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Pencere bir bütçedir, garanti değil",
         "text": [
           "Ertesi hafta büro 80 sayfalık ek protokolü ekliyor ve takip soruları soruyor. Sözleşme, ek, sohbet geçmişi ve cevap için yer artık 230k token istiyor; pencereden fazla.",
-          "Bir şeyin atılması gerekiyor ve uygulaman sessizce kırpıyorsa tam da önemli olan sayfayı atabilir. Göndermeden önce token'ları say."
+          "Bir şeyin atılması gerekiyor ve uygulaman <b>sessizce kırpıyorsa</b> tam da önemli olan sayfayı atabilir. Göndermeden önce token'ları say."
         ],
         "subs": {
           "end": "s. 280–300 + 80 sayfalık ek + sohbet geçmişi"

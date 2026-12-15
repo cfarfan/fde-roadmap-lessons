@@ -891,7 +891,7 @@ window.LESSONS.push({
       title: 'Lost in the middle',
       text: [
         'The model answers "30 days", from the generic notice clause on page 6. The real answer, 90 days in §14.2 on page 141, was in the prompt the whole time.',
-        'Models attend most reliably to the start and the end of a long prompt; facts buried in the middle are used less. In the window does not mean <em>used</em>.',
+        'Models attend most reliably to the start and the end of a long prompt; facts <b>buried in the middle</b> are used less. In the window does not mean <em>used</em>.',
       ],
       focus: ['start', 'mid', 'end', 'ans', 'a-ans'],
       flows: [
@@ -906,7 +906,7 @@ window.LESSONS.push({
       title: 'The window is a budget, not a guarantee',
       text: [
         'Next week the firm adds the 80-page amendment and asks follow-ups. Contract, amendment, chat history and room for the reply now need 230k tokens, more than the window.',
-        'Something has to be dropped, and if your app truncates silently it may drop exactly the page that matters. Count tokens before you send.',
+        'Something has to be dropped, and if your app <b>truncates silently</b> it may drop exactly the page that matters. Count tokens before you send.',
       ],
       focus: ['win', 'start', 'mid', 'end'],
       subs: { end: 'pp. 280–300 + 80-page amendment + chat history' },

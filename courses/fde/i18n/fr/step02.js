@@ -1577,7 +1577,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Perdu au milieu",
         "text": [
           "Le modèle répond « 30 jours », d'après la clause générique de préavis de la page 6. La vraie réponse, 90 jours au §14.2 page 141, était dans le prompt depuis le début.",
-          "Les modèles exploitent le plus fiablement le début et la fin d'un long prompt ; les faits enfouis au milieu sont moins utilisés. Être dans la fenêtre ne veut pas dire être <em>utilisé</em>."
+          "Les modèles exploitent le plus fiablement le début et la fin d'un long prompt ; les faits <b>enfouis au milieu</b> sont moins utilisés. Être dans la fenêtre ne veut pas dire être <em>utilisé</em>."
         ],
         "takeaway": "Un long contexte n'est pas une mémoire parfaite. Le milieu est le point faible.",
         "subs": {
@@ -1594,7 +1594,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "La fenêtre est un budget, pas une garantie",
         "text": [
           "La semaine suivante, le cabinet ajoute l'avenant de 80 pages et pose des questions de suivi. Contrat, avenant, historique et place pour la réponse demandent maintenant 230k tokens, plus que la fenêtre.",
-          "Il faut retirer quelque chose, et si votre app tronque en silence, elle risque de retirer précisément la page qui compte. Comptez les tokens avant d'envoyer."
+          "Il faut retirer quelque chose, et si votre app <b>tronque en silence</b>, elle risque de retirer précisément la page qui compte. Comptez les tokens avant d'envoyer."
         ],
         "subs": {
           "end": "p. 280–300 + avenant de 80 p. + historique"
