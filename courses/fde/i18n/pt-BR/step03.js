@@ -261,8 +261,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Divida a camada em experts",
         "text": [
-          "Um modelo <b>Mixture of Experts</b> (MoE) substitui o grande bloco feed-forward de cada camada por vários blocos menores chamados experts, aqui 64, mais um pequeno <b>router</b>.",
-          "Adicionar experts adiciona capacidade de conhecimento: o total de parâmetros cresce para 400B. A questão é quantos deles cada token realmente usa."
+          "Um modelo <b>Mixture of Experts</b> (MoE) substitui o grande bloco feed-forward de cada camada por vários blocos menores chamados experts, mais um pequeno <b>router</b>. Esta lição usa um design ilustrativo com 64 experts por camada; modelos reais variam.",
+          "Os experts guardam a maior parte dos pesos, então o total cresce para 400B. A questão é quantos deles cada token realmente usa."
         ],
         "metrics": [
           {
@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "O router escolhe dois",
         "text": [
           "Para o token \"invoice\" (fatura), o router pontua os 64 experts e fica só com os 2 melhores: Expert 2 (peso 0,7) e Expert 3 (peso 0,3). Os outros 62 não trabalham para este token.",
-          "Isso se chama ativação esparsa. Só cerca de 17B dos 400B parâmetros são usados por token."
+          "Isso se chama <b>ativação esparsa</b>. Por token, as camadas compartilhadas (≈ 5B) mais 2 de 64 experts (≈ 12B) dão cerca de 17B dos 400B."
         ],
         "takeaway": "Roteamento top-k: cada token visita só alguns experts.",
         "subs": {
@@ -312,7 +312,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Outro token, outros experts",
         "text": [
           "O próximo token em uma nota de embarque em alemão, \"Rechnung\", é roteado para o Expert 1 e o Expert 64. Os experts tendem a se especializar em padrões que o modelo descobriu no treinamento (um idioma, sintaxe de código, números), não em temas que você atribui.",
-          "Durante o treinamento, uma regra de balanceamento impede que o router mande tudo para alguns experts favoritos."
+          "Durante o treinamento, uma <b>regra de balanceamento</b> impede que o router mande tudo para alguns experts favoritos."
         ],
         "subs": {
           "tok": "\"Rechnung\"",

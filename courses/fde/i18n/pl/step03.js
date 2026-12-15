@@ -261,8 +261,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Podziel warstwę na ekspertów",
         "text": [
-          "Model <b>Mixture of Experts</b> (MoE) zastępuje duży blok feed-forward w każdej warstwie wieloma mniejszymi blokami zwanymi ekspertami, tu 64, plus małym <b>routerem</b>.",
-          "Więcej ekspertów to większa pojemność wiedzy: łączna liczba parametrów rośnie do 400B. Pytanie brzmi, ilu z nich każdy token faktycznie używa."
+          "Model <b>Mixture of Experts</b> (MoE) zastępuje duży blok feed-forward w każdej warstwie wieloma mniejszymi blokami zwanymi ekspertami, plus małym <b>routerem</b>. Ta lekcja używa poglądowego projektu z 64 ekspertami na warstwę; prawdziwe modele się różnią.",
+          "Eksperci trzymają większość wag, więc łącznie jest ich 400B. Pytanie brzmi, ilu z nich każdy token faktycznie używa."
         ],
         "metrics": [
           {
@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Router wybiera dwóch",
         "text": [
           "Dla tokenu \"invoice\" router ocenia wszystkich 64 ekspertów i zostawia tylko 2 najlepszych: Eksperta 2 (waga 0.7) i Eksperta 3 (waga 0.3). Pozostałych 62 nie wykonuje dla tego tokenu żadnej pracy.",
-          "To się nazywa rzadka aktywacja (sparse activation). Na token używa się tylko około 17B z 400B parametrów."
+          "To <b>rzadka aktywacja</b> (sparse activation). Na token wspólne warstwy (≈ 5B) plus 2 z 64 ekspertów (≈ 12B) dają około 17B z 400B."
         ],
         "takeaway": "Routing top-k: każdy token odwiedza tylko kilku ekspertów.",
         "subs": {
@@ -312,7 +312,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Inny token, inni eksperci",
         "text": [
           "Następny token w niemieckim liście przewozowym, \"Rechnung\", trafia do Eksperta 1 i Eksperta 64. Eksperci zwykle specjalizują się we wzorcach, które model odkrył podczas treningu (język, składnia kodu, liczby), a nie w tematach, które im przypiszesz.",
-          "Podczas treningu reguła równoważenia pilnuje, by router nie wysyłał wszystkiego do kilku ulubionych ekspertów."
+          "Podczas treningu <b>reguła równoważenia</b> pilnuje, by router nie wysyłał wszystkiego do kilku ulubionych ekspertów."
         ],
         "subs": {
           "tok": "\"Rechnung\"",

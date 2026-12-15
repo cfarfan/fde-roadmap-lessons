@@ -261,8 +261,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Katmanı expert'lere böl",
         "text": [
-          "Bir <b>Mixture of Experts</b> (MoE) modeli, her katmandaki büyük feed-forward bloğunu expert denen birçok küçük blokla (burada 64) ve küçük bir <b>router</b>'la değiştirir.",
-          "Expert eklemek bilgi kapasitesi ekler: toplam parametre sayısı 400B'ye çıkar. Soru, her token'ın aslında bunların kaçını kullandığı."
+          "Bir <b>Mixture of Experts</b> (MoE) modeli, her katmandaki büyük feed-forward bloğunu expert denen birçok küçük blokla ve küçük bir <b>router</b>'la değiştirir. Bu derste katman başına 64 expert'li örnek bir tasarım kullanılıyor; gerçek modeller farklılık gösterir.",
+          "Ağırlıkların çoğu expert'lerdedir, bu yüzden toplam 400B'ye çıkar. Soru, her token'ın aslında bunların kaçını kullandığı."
         ],
         "metrics": [
           {
@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Router iki tane seçer",
         "text": [
           "\"invoice\" token'ı için router 64 expert'in hepsini puanlar ve sadece en iyi 2'sini tutar: Expert 2 (ağırlık 0.7) ve Expert 3 (ağırlık 0.3). Diğer 62'si bu token için hiç çalışmaz.",
-          "Buna sparse activation denir. 400B parametrenin token başına sadece yaklaşık 17B'si kullanılır."
+          "Buna <b>sparse activation</b> denir. Token başına ortak katmanlar (≈ 5B) artı 64 expert'ten 2'si (≈ 12B), 400B'nin yaklaşık 17B'sini eder."
         ],
         "takeaway": "Top-k routing: her token sadece birkaç expert'e uğrar.",
         "subs": {
@@ -312,7 +312,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Farklı token, farklı expert'ler",
         "text": [
           "Almanca bir sevkiyat notundaki sonraki token, \"Rechnung\", Expert 1 ve Expert 64'e yönlendirilir. Expert'ler senin atadığın konularda değil, modelin eğitim sırasında keşfettiği kalıplarda (bir dil, kod sözdizimi, sayılar) uzmanlaşma eğilimindedir.",
-          "Eğitim sırasında bir dengeleme kuralı router'ın her şeyi birkaç gözde expert'e göndermesini engeller."
+          "Eğitim sırasında bir <b>dengeleme kuralı</b> router'ın her şeyi birkaç gözde expert'e göndermesini engeller."
         ],
         "subs": {
           "tok": "\"Rechnung\"",

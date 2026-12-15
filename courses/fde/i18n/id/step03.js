@@ -261,8 +261,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pecah layer menjadi expert",
         "text": [
-          "Model <b>Mixture of Experts</b> (MoE) mengganti blok feed-forward besar di setiap layer dengan banyak blok yang lebih kecil yang disebut expert, di sini 64, ditambah sebuah <b>router</b> kecil.",
-          "Menambah expert menambah kapasitas pengetahuan: total parameter tumbuh menjadi 400B. Pertanyaannya, berapa banyak yang benar-benar dipakai setiap token."
+          "Model <b>Mixture of Experts</b> (MoE) mengganti blok feed-forward besar di setiap layer dengan banyak blok yang lebih kecil yang disebut expert, ditambah sebuah <b>router</b> kecil. Pelajaran ini memakai desain ilustratif dengan 64 expert per layer; model nyata bervariasi.",
+          "Expert menyimpan sebagian besar bobot, jadi totalnya tumbuh menjadi 400B. Pertanyaannya, berapa banyak yang benar-benar dipakai setiap token."
         ],
         "metrics": [
           {
@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Router memilih dua",
         "text": [
           "Untuk token \"invoice\", router menilai ke-64 expert dan hanya menyimpan 2 teratas: Expert 2 (bobot 0.7) dan Expert 3 (bobot 0.3). 62 sisanya tidak bekerja untuk token ini.",
-          "Ini disebut sparse activation. Hanya sekitar 17B dari 400B parameter yang dipakai per token."
+          "Ini disebut <b>sparse activation</b>. Per token, layer bersama (≈ 5B) ditambah 2 dari 64 expert (≈ 12B) berjumlah sekitar 17B dari 400B."
         ],
         "takeaway": "Top-k routing: setiap token hanya mengunjungi beberapa expert.",
         "subs": {
@@ -312,7 +312,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Token berbeda, expert berbeda",
         "text": [
           "Token berikutnya dalam catatan pengiriman berbahasa Jerman, \"Rechnung\", diarahkan ke Expert 1 dan Expert 64. Expert cenderung berspesialisasi pada pola yang ditemukan model saat training (sebuah bahasa, sintaks kode, angka), bukan pada topik yang kamu tetapkan.",
-          "Selama training, aturan penyeimbang mencegah router mengirim semuanya ke beberapa expert favorit."
+          "Selama training, <b>aturan penyeimbang</b> mencegah router mengirim semuanya ke beberapa expert favorit."
         ],
         "subs": {
           "tok": "\"Rechnung\"",

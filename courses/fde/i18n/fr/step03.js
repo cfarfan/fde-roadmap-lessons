@@ -261,8 +261,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Découper la couche en experts",
         "text": [
-          "Un modèle <b>Mixture of Experts</b> (MoE) remplace le gros bloc feed-forward de chaque couche par de nombreux blocs plus petits appelés experts, ici 64, plus un petit <b>routeur</b>.",
-          "Ajouter des experts ajoute de la capacité de connaissance : le nombre total de paramètres monte à 400B. La question est de savoir combien chaque token en utilise réellement."
+          "Un modèle <b>Mixture of Experts</b> (MoE) remplace le gros bloc feed-forward de chaque couche par de nombreux blocs plus petits appelés experts, plus un petit <b>routeur</b>. Cette leçon prend un modèle illustratif à 64 experts par couche ; les modèles réels varient.",
+          "Les experts portent l'essentiel des poids, donc le total monte à 400B. La question est de savoir combien chaque token en utilise réellement."
         ],
         "metrics": [
           {
@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Le routeur en choisit deux",
         "text": [
           "Pour le token « facture », le routeur note les 64 experts et ne garde que les 2 meilleurs : l'expert 2 (poids 0,7) et l'expert 3 (poids 0,3). Les 62 autres ne font rien pour ce token.",
-          "C'est ce qu'on appelle l'activation clairsemée (sparse activation). Seuls environ 17B des 400B paramètres servent par token."
+          "C'est l'<b>activation clairsemée</b> (sparse activation). Par token, les couches partagées (≈ 5B) plus 2 experts sur 64 (≈ 12B) font environ 17B sur 400B."
         ],
         "takeaway": "Routage top-k : chaque token ne visite que quelques experts.",
         "subs": {
@@ -312,7 +312,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Un autre token, d'autres experts",
         "text": [
           "Le token suivant d'un bordereau d'expédition allemand, « Rechnung », est routé vers l'expert 1 et l'expert 64. Les experts ont tendance à se spécialiser dans des motifs découverts pendant l'entraînement (une langue, la syntaxe du code, les nombres), pas dans des thèmes que vous leur attribuez.",
-          "Pendant l'entraînement, une règle d'équilibrage empêche le routeur de tout envoyer à quelques experts favoris."
+          "Pendant l'entraînement, une <b>règle d'équilibrage</b> empêche le routeur de tout envoyer à quelques experts favoris."
         ],
         "subs": {
           "tok": "« Rechnung »",

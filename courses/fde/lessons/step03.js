@@ -157,8 +157,8 @@ window.LESSONS.push({
     {
       title: 'Split the layer into experts',
       text: [
-        'A <b>Mixture of Experts</b> (MoE) model replaces the big feed-forward block in each layer with many smaller blocks called experts, here 64, plus a small <b>router</b>.',
-        'Adding experts adds knowledge capacity: the total parameter count grows to 400B. The question is how many of them each token actually uses.',
+        'A <b>Mixture of Experts</b> (MoE) model replaces the big feed-forward block in each layer with many smaller blocks called experts, plus a small <b>router</b>. This lesson uses an illustrative design with 64 experts per layer; real models vary.',
+        'The experts hold most of the weights, so the total grows to 400B. The question is how many of them each token actually uses.',
       ],
       focus: ['router', 'e1', 'e2', 'e3', 'e4'],
       states: { router: 'pulse' },
@@ -168,7 +168,7 @@ window.LESSONS.push({
       title: 'The router picks two',
       text: [
         'For the token "invoice", the router scores all 64 experts and keeps only the top 2: Expert 2 (weight 0.7) and Expert 3 (weight 0.3). The other 62 do no work for this token.',
-        'This is called sparse activation. Only about 17B of the 400B parameters are used per token.',
+        'This is called <b>sparse activation</b>. Per token, the shared layers (≈ 5B) plus 2 of 64 experts (≈ 12B) make about 17B of the 400B.',
       ],
       focus: ['tok', 'router', 'e2', 'e3', 't-r', 'r-2', 'r-3'],
       flows: [{ edge: 't-r', label: 'invoice' }, { edge: 'r-2', label: '0.7', tone: 'good', delay: 0.6 }, { edge: 'r-3', label: '0.3', tone: 'good', delay: 0.6 }],
@@ -190,7 +190,7 @@ window.LESSONS.push({
       title: 'A different token, different experts',
       text: [
         'The next token in a German shipping note, "Rechnung", is routed to Expert 1 and Expert 64. Experts tend to specialize in patterns the model discovered during training (a language, code syntax, numbers), not in topics you assign.',
-        'During training a balancing rule keeps the router from sending everything to a few favorite experts.',
+        'During training a <b>balancing rule</b> keeps the router from sending everything to a few favorite experts.',
       ],
       focus: ['tok', 'router', 'e1', 'e4', 't-r', 'r-1', 'r-4', '1-m', '4-m'],
       flows: [{ edge: 't-r', label: 'Rechnung' }, { edge: 'r-1', label: '0.6', tone: 'good', delay: 0.6 }, { edge: 'r-4', label: '0.4', tone: 'good', delay: 0.6 }],

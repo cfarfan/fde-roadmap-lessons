@@ -261,8 +261,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Dividi il layer in expert",
         "text": [
-          "Un modello <b>Mixture of Experts</b> (MoE) sostituisce il grande blocco feed-forward di ogni layer con tanti blocchi più piccoli chiamati expert, qui 64, più un piccolo <b>router</b>.",
-          "Aggiungere expert aggiunge capacità di conoscenza: il numero totale di parametri sale a 400B. La domanda è quanti di essi usa davvero ogni token."
+          "Un modello <b>Mixture of Experts</b> (MoE) sostituisce il grande blocco feed-forward di ogni layer con tanti blocchi più piccoli chiamati expert, più un piccolo <b>router</b>. Questa lezione usa un design illustrativo con 64 expert per layer; i modelli reali variano.",
+          "Gli expert contengono la maggior parte dei pesi, quindi il totale sale a 400B. La domanda è quanti di essi usa davvero ogni token."
         ],
         "metrics": [
           {
@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Il router ne sceglie due",
         "text": [
           "Per il token \"fattura\", il router valuta tutti i 64 expert e tiene solo i primi 2: Expert 2 (peso 0.7) ed Expert 3 (peso 0.3). Gli altri 62 non lavorano per questo token.",
-          "Si chiama attivazione sparsa. Solo circa 17B dei 400B parametri vengono usati per token."
+          "Si chiama <b>attivazione sparsa</b>. Per token, i layer condivisi (≈ 5B) più 2 expert su 64 (≈ 12B) fanno circa 17B dei 400B."
         ],
         "takeaway": "Routing top-k: ogni token visita solo pochi expert.",
         "subs": {
@@ -312,7 +312,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Un token diverso, expert diversi",
         "text": [
           "Il token successivo in una bolla di spedizione tedesca, \"Rechnung\", viene instradato a Expert 1 ed Expert 64. Gli expert tendono a specializzarsi in pattern scoperti dal modello durante il training (una lingua, la sintassi del codice, i numeri), non in argomenti che assegni tu.",
-          "Durante il training una regola di bilanciamento impedisce al router di mandare tutto a pochi expert preferiti."
+          "Durante il training una <b>regola di bilanciamento</b> impedisce al router di mandare tutto a pochi expert preferiti."
         ],
         "subs": {
           "tok": "\"Rechnung\"",

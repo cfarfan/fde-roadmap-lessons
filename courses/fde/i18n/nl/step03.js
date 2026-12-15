@@ -261,8 +261,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Splits de laag in experts",
         "text": [
-          "Een <b>Mixture of Experts</b>-model (MoE) vervangt het grote feed-forward-blok in elke laag door veel kleinere blokken, experts genoemd, hier 64, plus een kleine <b>router</b>.",
-          "Meer experts betekent meer kenniscapaciteit: het totale aantal parameters groeit naar 400B. De vraag is hoeveel daarvan elk token echt gebruikt."
+          "Een <b>Mixture of Experts</b>-model (MoE) vervangt het grote feed-forward-blok in elke laag door veel kleinere blokken, experts genoemd, plus een kleine <b>router</b>. Deze les gebruikt een illustratief ontwerp met 64 experts per laag; echte modellen verschillen.",
+          "De experts bevatten de meeste gewichten, dus het totaal groeit naar 400B. De vraag is hoeveel daarvan elk token echt gebruikt."
         ],
         "metrics": [
           {
@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "De router kiest er twee",
         "text": [
           "Voor het token \"factuur\" scoort de router alle 64 experts en houdt alleen de top 2: Expert 2 (gewicht 0,7) en Expert 3 (gewicht 0,3). De andere 62 doen niets voor dit token.",
-          "Dit heet sparse activation. Slechts zo'n 17B van de 400B parameters worden per token gebruikt."
+          "Dit heet <b>sparse activation</b>. Per token zijn de gedeelde lagen (≈ 5B) plus 2 van de 64 experts (≈ 12B) samen zo'n 17B van de 400B."
         ],
         "takeaway": "Top-k-routing: elk token bezoekt maar een paar experts.",
         "subs": {
@@ -312,7 +312,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Een ander token, andere experts",
         "text": [
           "Het volgende token in een Duitse vrachtbrief, \"Rechnung\", gaat naar Expert 1 en Expert 64. Experts specialiseren zich vaak in patronen die het model tijdens training ontdekte (een taal, codesyntax, getallen), niet in onderwerpen die jij toewijst.",
-          "Tijdens training zorgt een balansregel ervoor dat de router niet alles naar een paar favoriete experts stuurt."
+          "Tijdens training zorgt een <b>balansregel</b> ervoor dat de router niet alles naar een paar favoriete experts stuurt."
         ],
         "subs": {
           "tok": "\"Rechnung\"",

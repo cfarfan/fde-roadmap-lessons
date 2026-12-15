@@ -261,8 +261,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Die Schicht in Experten aufteilen",
         "text": [
-          "Ein <b>Mixture-of-Experts</b>-Modell (MoE) ersetzt den großen Feed-Forward-Block jeder Schicht durch viele kleinere Blöcke, die Experten heißen, hier 64, plus einen kleinen <b>Router</b>.",
-          "Mehr Experten bringen mehr Wissenskapazität: Die gesamte Parameterzahl wächst auf 400B. Die Frage ist, wie viele davon jedes Token tatsächlich nutzt."
+          "Ein <b>Mixture-of-Experts</b>-Modell (MoE) ersetzt den großen Feed-Forward-Block jeder Schicht durch viele kleinere Blöcke, die Experten heißen, plus einen kleinen <b>Router</b>. Diese Lektion nutzt ein vereinfachtes Beispiel mit 64 Experten pro Schicht; echte Modelle variieren.",
+          "Die Experten halten die meisten Gewichte, also wächst die Gesamtzahl auf 400B. Die Frage ist, wie viele davon jedes Token tatsächlich nutzt."
         ],
         "metrics": [
           {
@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Der Router wählt zwei",
         "text": [
           "Für das Token „invoice“ bewertet der Router alle 64 Experten und behält nur die Top 2: Experte 2 (Gewicht 0,7) und Experte 3 (Gewicht 0,3). Die anderen 62 leisten für dieses Token keine Arbeit.",
-          "Das nennt man Sparse Activation. Nur etwa 17B der 400B Parameter werden pro Token genutzt."
+          "Das nennt man <b>Sparse Activation</b>. Pro Token ergeben die gemeinsamen Schichten (≈ 5B) plus 2 von 64 Experten (≈ 12B) etwa 17B der 400B."
         ],
         "takeaway": "Top-k-Routing: Jedes Token besucht nur wenige Experten.",
         "subs": {
@@ -312,7 +312,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Anderes Token, andere Experten",
         "text": [
           "Das nächste Token in einem deutschen Lieferschein, „Rechnung“, wird an Experte 1 und Experte 64 geleitet. Experten spezialisieren sich eher auf Muster, die das Modell beim Training entdeckt hat (eine Sprache, Code-Syntax, Zahlen), nicht auf Themen, die du zuweist.",
-          "Während des Trainings verhindert eine Balancing-Regel, dass der Router alles an ein paar Lieblingsexperten schickt."
+          "Während des Trainings verhindert eine <b>Balancing-Regel</b>, dass der Router alles an ein paar Lieblingsexperten schickt."
         ],
         "subs": {
           "tok": "\"Rechnung\"",

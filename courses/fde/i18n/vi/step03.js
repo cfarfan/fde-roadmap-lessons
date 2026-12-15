@@ -261,8 +261,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chia lớp thành các expert",
         "text": [
-          "Một model <b>Mixture of Experts</b> (MoE) thay khối feed-forward lớn ở mỗi lớp bằng nhiều khối nhỏ hơn gọi là expert, ở đây là 64, cộng với một <b>router</b> nhỏ.",
-          "Thêm expert là thêm dung lượng kiến thức: tổng số tham số tăng lên 400B. Câu hỏi là mỗi token thực sự dùng bao nhiêu trong số đó."
+          "Một model <b>Mixture of Experts</b> (MoE) thay khối feed-forward lớn ở mỗi lớp bằng nhiều khối nhỏ hơn gọi là expert, cộng với một <b>router</b> nhỏ. Bài này dùng một thiết kế minh họa với 64 expert mỗi lớp; model thực tế thì khác nhau.",
+          "Các expert giữ phần lớn trọng số, nên tổng tăng lên 400B. Câu hỏi là mỗi token thực sự dùng bao nhiêu trong số đó."
         ],
         "metrics": [
           {
@@ -279,7 +279,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Router chọn hai",
         "text": [
           "Với token \"invoice\", router chấm điểm cả 64 expert và chỉ giữ 2 cao nhất: Expert 2 (trọng số 0.7) và Expert 3 (trọng số 0.3). 62 expert còn lại không làm gì cho token này.",
-          "Đây gọi là kích hoạt thưa (sparse activation). Chỉ khoảng 17B trong 400B tham số được dùng cho mỗi token."
+          "Đây gọi là <b>kích hoạt thưa</b> (sparse activation). Mỗi token dùng các lớp chung (≈ 5B) cộng 2 trong 64 expert (≈ 12B), tức khoảng 17B trong 400B."
         ],
         "takeaway": "Top-k routing: mỗi token chỉ ghé qua vài expert.",
         "subs": {
@@ -312,7 +312,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Token khác, expert khác",
         "text": [
           "Token tiếp theo trong một phiếu giao hàng tiếng Đức, \"Rechnung\", được chuyển đến Expert 1 và Expert 64. Các expert có xu hướng chuyên về những mẫu mà model tự phát hiện trong quá trình huấn luyện (một ngôn ngữ, cú pháp code, con số), chứ không phải chủ đề do bạn gán.",
-          "Trong quá trình huấn luyện, một quy tắc cân bằng ngăn router dồn mọi thứ vào vài expert ưa thích."
+          "Trong quá trình huấn luyện, một <b>quy tắc cân bằng</b> ngăn router dồn mọi thứ vào vài expert ưa thích."
         ],
         "subs": {
           "tok": "\"Rechnung\"",
