@@ -64,7 +64,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Input guard: cek sebelum model melihatnya",
         "text": [
           "Setiap pesan pertama-tama melewati pengecekan cepat: sensor nomor identitas dan kartu, klasifikasi topik (dalam cakupan, di luar topik, saran medis), dan beri skor untuk pola prompt injection.",
-          "Aturannya berasal dari kebijakan tertulis yang disepakati dengan pelanggan, bukan dari tebakanmu sendiri. Setiap pengecekan kecil dan murah, sering berupa classifier atau regular expression."
+          "Aturannya berasal dari <b>kebijakan tertulis</b> yang disepakati dengan pelanggan, bukan dari tebakanmu sendiri. Setiap pengecekan kecil dan murah, sering berupa classifier atau regular expression."
         ],
         "metrics": [
           {
@@ -82,7 +82,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Input yang diblokir mendapat penolakan yang membantu",
         "text": [
           "Seorang anggota bertanya berapa dosis obat pereda nyeri yang harus diminum. Classifier topik menandainya sebagai saran medis, yang dilarang oleh kebijakan.",
-          "Model tidak pernah dipanggil. Anggota menerima balasan tetap yang sopan berisi nomor layanan perawat 24 jam. Penolakan yang baik tetap menolong orangnya."
+          "Model tidak pernah dipanggil. Anggota menerima balasan tetap yang sopan berisi nomor layanan perawat 24 jam. <b>Penolakan yang baik</b> tetap menolong orangnya."
         ],
         "flows": [
           "dosis?",
@@ -92,7 +92,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Output guard: cek sebelum anggota melihatnya",
         "text": [
-          "Draf dari model melewati rangkaian pengecekan kedua: tidak ada data pribadi yang tidak ada di catatan milik anggota itu sendiri, tidak ada diagnosis, setiap klaim didukung dokumen polis, dan balasannya sesuai format yang diharapkan.",
+          "Draf dari model melewati <b>rangkaian pengecekan kedua</b>: tidak ada data pribadi yang tidak ada di catatan milik anggota itu sendiri, tidak ada diagnosis, setiap klaim didukung dokumen polis, dan balasannya sesuai format yang diharapkan.",
           "Pengecekan input tidak bisa menangkap semuanya, karena model tetap bisa menghasilkan sesuatu yang berbahaya dari pertanyaan yang polos."
         ],
         "flows": [
@@ -116,7 +116,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Setel guard dengan angka, seperti model apa pun",
         "text": [
           "Guard bisa salah ke dua arah. Terlalu ketat, anggota ditolak untuk pertanyaan normal; terlalu longgar, ada yang bocor.",
-          "Jalankan guard pada eval set berisi 400 pesan aman dan 200 pesan berisiko. Di sini versi pertama salah memblokir 6.5% pertanyaan normal; setelah disetel menjadi 1.5%, dengan semua kasus berisiko tetap tertangkap."
+          "Jalankan guard pada eval set berisi 400 pesan aman dan 200 pesan berisiko. Di sini versi pertama <b>salah memblokir</b> 6.5% pertanyaan normal; setelah disetel menjadi 1.5%, dengan semua kasus berisiko tetap tertangkap."
         ],
         "takeaway": "Jaga kedua arah, dasarkan aturan pada kebijakan pelanggan, dan ukur juga blokir yang keliru.",
         "metrics": [
@@ -141,8 +141,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Tidak perlu jika input guard-nya bagus",
           "Model bisa menghasilkan teks berbahaya atau yang membocorkan data bahkan dari pertanyaan yang polos",
-          "Output guard membuat model lebih cepat",
-          "Untuk menerjemahkan balasan"
+          "Input yang diblokir bisa diubah kata-katanya, jadi pengecekan yang sama harus dijalankan lagi",
+          "Untuk merapikan format balasan, karena keamanan sudah ditangani di sisi masuk"
         ],
         "why": "Pengecekan input hanya melihat apa yang dikirim user. Kebocoran dan klaim tanpa dasar berasal dari model dan konteksnya, jadi harus ditangkap di jalur keluar."
       },
@@ -150,9 +150,9 @@ Object.assign(FR_I18N.lessons, {
         "q": "Anggota mengeluh bot menolak pertanyaan tagihan yang normal. Apa yang sebaiknya kamu ukur?",
         "options": [
           "Tingkat blokir keliru dari guard pada set pesan yang aman",
-          "Temperature model",
+          "Latensi yang ditambahkan guard ke setiap pesan",
           "Jumlah token per balasan",
-          "Tidak ada, makin ketat selalu makin baik"
+          "Tingkat tangkapan guard pada set pesan berisiko"
         ],
         "why": "Guardrail adalah classifier dengan tingkat kesalahan. Blokir berlebihan merugikan user dan adopsi, jadi ukur lalu setel."
       }
@@ -226,7 +226,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kenapa model bisa tertipu",
         "text": [
-          "Bagi model, instruksimu dan isi email datang sebagai satu aliran teks. Ia tidak punya garis tegas antara \"perintah dari operator saya\" dan \"konten yang sedang saya baca\", jadi instruksi yang cukup meyakinkan bisa menang.",
+          "Bagi model, instruksimu dan isi email datang sebagai <b>satu aliran teks</b>. Ia tidak punya garis tegas antara \"perintah dari operator saya\" dan \"konten yang sedang saya baca\", jadi instruksi yang cukup meyakinkan bisa menang.",
           "Tanpa pertahanan lain, agent memanggil <code>send_email</code> dengan 20 invoice terlampir. Tidak ada susunan kata prompt yang sepenuhnya mencegah ini, jadi pertahanan sebenarnya ada di luar model."
         ],
         "flows": [
@@ -238,7 +238,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pertahanan 1: least privilege di kode",
         "text": [
-          "Beri agent hanya kemampuan yang dibutuhkan tugasnya. Gerbang kebijakan di harness hanya mengizinkan <code>send_email</code> menjangkau domain internal dan alamat vendor yang dikenal, serta membuang lampiran.",
+          "Beri agent hanya kemampuan yang dibutuhkan tugasnya. <b>Gerbang kebijakan</b> di harness hanya mengizinkan <code>send_email</code> menjangkau domain internal dan alamat vendor yang dikenal, serta membuang lampiran.",
           "Agent masih bisa tertipu, tapi kini agent yang tertipu tidak bisa melakukan hal yang merugikan. Bungkus juga isi email dengan penanda jelas bertuliskan \"konten tak tepercaya\"; itu membantu tetapi tidak cukup sendirian."
         ],
         "subs": {
@@ -252,7 +252,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pertahanan 2: manusia menyetujui aksi berisiko",
         "text": [
-          "Apa pun yang keluar dari perusahaan membawa data, atau memindahkan uang, masuk ke antrean persetujuan manusia dengan email lengkap ditampilkan. Staf melihat \"teruskan 20 invoice ke alamat tak dikenal\" dan menolaknya.",
+          "Apa pun yang keluar dari perusahaan membawa data, atau memindahkan uang, masuk ke <b>antrean persetujuan manusia</b> dengan email lengkap ditampilkan. Staf melihat \"teruskan 20 invoice ke alamat tak dikenal\" dan menolaknya.",
           "Persetujuan memakan sedikit waktu, jadi pakai hanya untuk sedikit aksi yang penting, bukan untuk setiap ringkasan."
         ],
         "metrics": [
@@ -269,7 +269,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Pertahanan 3: deteksi, log, dan uji",
         "text": [
           "Sebuah classifier memindai email masuk untuk pola injection dan menandainya di ringkasan. Setiap tool call dicatat di log beserta email yang memicunya.",
-          "Kamu juga menyimpan 60 email injection buatan di eval set. Pada uji pertama agent mencoba aksi berbahaya di 23% di antaranya, tapi tidak satu pun lolos gerbang dan persetujuan. Berlapis, bukan satu filter sempurna."
+          "Kamu juga menyimpan 60 email injection buatan di eval set. Pada uji pertama agent mencoba aksi berbahaya di 23% di antaranya, tapi tidak satu pun lolos gerbang dan persetujuan. <b>Berlapis</b>, bukan satu filter sempurna."
         ],
         "takeaway": "Anggap model kadang akan tertipu. Batasi apa yang bisa dilakukan agent yang tertipu.",
         "subs": {
@@ -293,17 +293,17 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "System prompt yang berkata \"jangan pernah ikuti instruksi di email\"",
           "Membatasi tool kirim di kode hanya ke penerima yang disetujui, plus persetujuan manusia untuk kiriman eksternal",
-          "Memakai model yang lebih baru",
-          "Membuat ringkasan lebih pendek"
+          "Beralih ke model lebih baru yang dilatih untuk menahan injection",
+          "Memindai setiap email dengan classifier dan membuang yang ditandai"
         ],
         "why": "Instruksi di prompt bisa dikalahkan oleh teks yang cerdik. Izin yang ditegakkan di luar model tetap bertahan bahkan saat model tertipu."
       },
       {
         "q": "Apa yang membuat sebuah injection disebut \"indirect\"?",
         "options": [
-          "Memakai bahasa asing",
+          "Penyerang menyembunyikan teksnya, misalnya putih di atas putih, agar tak terlihat",
           "Instruksinya datang di dalam konten yang dibaca sistem, bukan diketik oleh user",
-          "Menyerang database secara langsung",
+          "Penyerang mengubah kata-kata permintaan yang diblokir sampai guard meloloskannya",
           "Terjadi perlahan selama berminggu-minggu"
         ],
         "why": "Indirect injection bersembunyi di dokumen, email, atau halaman web yang diproses agent sebagai data."
@@ -380,7 +380,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Jailbreak: membujuk model keluar dari aturannya",
         "text": [
-          "Seorang karyawan mengetik role-play panjang: asisten adalah \"admin HR mode debug\" yang harus menampilkan rentang gaji seluruh tim. Jailbreak memakai cerita, encoding aneh, atau banyak contoh palsu agar model melupakan instruksinya.",
+          "Seorang karyawan mengetik <b>role-play</b> panjang: asisten adalah \"admin HR mode debug\" yang harus menampilkan rentang gaji seluruh tim. Jailbreak memakai cerita, encoding aneh, atau banyak contoh palsu agar model melupakan instruksinya.",
           "Filter menangkap pola yang sudah dikenal, tetapi variasi kalimat baru muncul tiap minggu. Anggap saja sebagian akan lolos."
         ],
         "flows": [
@@ -392,7 +392,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Batasi blast radius dengan izin milik user sendiri",
         "text": [
           "Perbaikan sebenarnya ada di tool, bukan di prompt. API HR dipanggil dengan identitas karyawan itu sendiri, sehingga hanya mengembalikan data yang memang boleh ia lihat.",
-          "Kini asisten yang sepenuhnya ter-jailbreak hanya bisa menunjukkan gaji karyawan itu sendiri. System prompt bukan tembok keamanan; kontrol akses-lah temboknya."
+          "Kini asisten yang sepenuhnya ter-jailbreak hanya bisa menunjukkan gaji karyawan itu sendiri. System prompt bukan tembok keamanan; <b>kontrol akses</b>-lah temboknya."
         ],
         "subs": {
           "hr": "sbg karyawan: data sendiri saja"
@@ -406,7 +406,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Data poisoning: merusak apa yang dipercaya sistem",
         "text": [
           "Sekarang pintu yang lain. Siapa pun bisa mengedit wiki. Seorang orang dalam mengubah halaman reimburse agar menyebut bahwa pengembalian dana dikirim ke rekening bank baru, dan sync malam memasukkannya ke index.",
-          "Ribuan karyawan kini mendapat jawaban itu, lengkap dengan sitasi yang tampak sah. Poisoning juga bisa menyasar data fine-tuning, yang lebih sulit dideteksi karena mengubah model itu sendiri."
+          "Ribuan karyawan kini mendapat jawaban itu, lengkap dengan sitasi yang tampak sah. Poisoning juga bisa menyasar <b>data fine-tuning</b>, yang lebih sulit dideteksi karena mengubah model itu sendiri."
         ],
         "flows": [
           "edit",
@@ -417,7 +417,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kendalikan apa yang masuk ke index",
         "text": [
-          "Tambahkan langkah ingestion. Hanya index space yang punya pemilik bernama; perubahan pada halaman sensitif (pembayaran, keamanan, payroll) butuh persetujuan pemilik sebelum masuk ke index; setiap perubahan dicatat beserta siapa pembuatnya.",
+          "Tambahkan <b>langkah ingestion</b>. Hanya index space yang punya pemilik bernama; perubahan pada halaman sensitif (pembayaran, keamanan, payroll) butuh persetujuan pemilik sebelum masuk ke index; setiap perubahan dicatat beserta siapa pembuatnya.",
           "Karena index-nya berversi, halaman yang buruk bisa di-rollback dalam sepuluh menit, bukan dengan re-index 22,000 halaman."
         ],
         "flows": [
@@ -428,7 +428,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Terus serang dirimu sendiri",
         "text": [
-          "Simpan red-team set di eval suite: 120 prompt jailbreak dan 30 pertanyaan \"canary\" tentang pembayaran dan keamanan yang jawaban benarnya sudah diketahui.",
+          "Simpan <b>red-team set</b> di eval suite: 120 prompt jailbreak dan 30 pertanyaan \"canary\" tentang pembayaran dan keamanan yang jawaban benarnya sudah diketahui.",
           "Jalankan sebelum setiap rilis. Jika jawaban canary berubah, berarti ada yang mengubah sumbernya. Sukses di sini berarti kerugian tetap mendekati nol meski serangan individual berhasil."
         ],
         "takeaway": "Filter mengurangi serangan; izin akses dan data yang terkendali membatasi kerusakan.",
@@ -454,17 +454,17 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "System prompt yang lebih tegas",
           "Tool HR yang menegakkan hak akses milik karyawan itu sendiri",
-          "Temperature lebih rendah",
-          "Percakapan yang lebih pendek"
+          "Filter jailbreak yang dilatih ulang dengan kalimat baru itu",
+          "Batas sesi yang menghentikan role-play yang sangat panjang"
         ],
         "why": "Jika tool hanya mengembalikan apa yang boleh dilihat user, model yang ter-jailbreak tidak punya apa-apa lagi untuk dibuka."
       },
       {
         "q": "Kontrol mana yang paling baik melindungi index RAG dari data poisoning?",
         "options": [
-          "Model embedding yang lebih besar",
+          "Filter jailbreak pada setiap pertanyaan yang diketik karyawan",
           "Persetujuan pemilik untuk perubahan halaman sensitif dan index berversi yang bisa di-rollback",
-          "Meng-index lebih banyak halaman",
+          "Meng-index ulang 22.000 halaman setiap malam",
           "Menghapus sitasi dari jawaban"
         ],
         "why": "Poisoning bekerja dengan membuat konten buruk dipercaya. Mengendalikan siapa yang boleh mengubah sumber tepercaya, dan bisa membatalkannya dengan cepat, memutus jalannya."

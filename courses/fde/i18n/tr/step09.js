@@ -64,7 +64,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Giriş kontrolü: model görmeden önce kontrol et",
         "text": [
           "Her mesaj önce hızlı kontrollerden geçer: kimlik ve kart numaralarını maskele, konuyu sınıflandır (kapsam içi, konu dışı, tıbbi tavsiye) ve prompt injection kalıpları için puanla.",
-          "Kurallar senin tahminlerinden değil, müşteriyle üzerinde anlaşılmış yazılı bir politikadan gelir. Her kontrol küçük ve ucuzdur; çoğu zaman bir sınıflandırıcı ya da bir regular expression."
+          "Kurallar senin tahminlerinden değil, müşteriyle üzerinde anlaşılmış <b>yazılı bir politikadan</b> gelir. Her kontrol küçük ve ucuzdur; çoğu zaman bir sınıflandırıcı ya da bir regular expression."
         ],
         "metrics": [
           {
@@ -82,7 +82,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Engellenen girdi faydalı bir ret alır",
         "text": [
           "Bir üye bir ağrı kesiciden ne kadar alması gerektiğini soruyor. Konu sınıflandırıcısı bunu politikanın yasakladığı tıbbi tavsiye olarak işaretliyor.",
-          "Model hiç çağrılmıyor. Üye 24 saatlik hemşire hattını içeren nazik, sabit bir cevap alıyor. İyi bir ret yine de kişiye yardımcı olur."
+          "Model hiç çağrılmıyor. Üye 24 saatlik hemşire hattını içeren nazik, sabit bir cevap alıyor. <b>İyi bir ret</b> yine de kişiye yardımcı olur."
         ],
         "flows": [
           "doz?",
@@ -92,7 +92,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Çıkış kontrolü: üye görmeden önce kontrol et",
         "text": [
-          "Modelin taslağı ikinci bir kontrol setinden geçer: üyenin kendi kayıtlarında olmayan kişisel veri yok, teşhis yok, her iddia poliçe dokümanlarıyla destekleniyor ve cevap beklenen formata uyuyor.",
+          "Modelin taslağı <b>ikinci bir kontrol setinden</b> geçer: üyenin kendi kayıtlarında olmayan kişisel veri yok, teşhis yok, her iddia poliçe dokümanlarıyla destekleniyor ve cevap beklenen formata uyuyor.",
           "Giriş kontrolleri her şeyi yakalayamaz, çünkü model masum bir sorudan da zararlı bir şey üretebilir."
         ],
         "flows": [
@@ -116,7 +116,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Guard'ları her model gibi sayılarla ayarla",
         "text": [
           "Guard'lar iki yönde de hata yapar. Fazla katıysa üyeler normal sorular için reddedilir; fazla gevşekse bir şey sızar.",
-          "Onları 400 güvenli ve 200 riskli mesajdan oluşan bir eval set'te çalıştır. Burada ilk versiyon normal soruların %6.5'ini yanlışlıkla engelledi; ayardan sonra %1.5 ve her riskli vaka hâlâ yakalanıyor."
+          "Onları 400 güvenli ve 200 riskli mesajdan oluşan bir eval set'te çalıştır. Burada ilk versiyon normal soruların %6.5'ini <b>yanlışlıkla engelledi</b>; ayardan sonra %1.5 ve her riskli vaka hâlâ yakalanıyor."
         ],
         "takeaway": "İki yönü de koru, kuralları müşterinin politikasına dayandır ve yanlış engellemeleri de ölç.",
         "metrics": [
@@ -141,8 +141,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Giriş kontrolü iyiyse gerekmez",
           "Model masum bir sorudan bile zararlı ya da sızdıran bir metin üretebilir",
-          "Çıkış kontrolleri modeli hızlandırır",
-          "Cevabı çevirmek için"
+          "Engellenen girdi yeniden ifade edilebilir, bu yüzden aynı kontroller ikinci kez çalışmalı",
+          "Güvenlik zaten girişte halledildiği için cevabın formatını düzeltmek için"
         ],
         "why": "Giriş kontrolleri sadece kullanıcının gönderdiğini görür. Sızıntılar ve desteksiz iddialar modelden ve context'inden gelir, bu yüzden çıkışta yakalanmalıdır."
       },
@@ -150,9 +150,9 @@ Object.assign(FR_I18N.lessons, {
         "q": "Üyeler botun normal fatura sorularını reddettiğinden şikâyet ediyor. Neyi ölçmelisin?",
         "options": [
           "Guard'ın güvenli mesajlardan oluşan bir setteki yanlış engelleme oranını",
-          "Modelin temperature'ını",
+          "Guard'ın her mesaja eklediği gecikmeyi",
           "Cevap başına token sayısını",
-          "Hiçbir şey, katı olmak her zaman daha iyidir"
+          "Guard'ın riskli mesajlardan oluşan bir setteki yakalama oranını"
         ],
         "why": "Guardrail'ler hata oranları olan sınıflandırıcılardır. Aşırı engelleme kullanıcılara ve benimsenmeye zarar verir, bu yüzden ölç ve ayarla."
       }
@@ -226,7 +226,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Model neden kandırılabilir",
         "text": [
-          "Model için senin talimatların ve e-posta gövdesi tek bir metin akışı olarak gelir. \"Operatörümden gelen komutlar\" ile \"okuduğum içerik\" arasında kesin bir çizgisi yoktur, bu yüzden yeterince ikna edici bir talimat kazanabilir.",
+          "Model için senin talimatların ve e-posta gövdesi <b>tek bir metin akışı</b> olarak gelir. \"Operatörümden gelen komutlar\" ile \"okuduğum içerik\" arasında kesin bir çizgisi yoktur, bu yüzden yeterince ikna edici bir talimat kazanabilir.",
           "Başka savunmalar olmadan agent, 20 fatura ekli olarak <code>send_email</code>'i çağırır. Hiçbir prompt ifadesi bunu tamamen önlemez, bu yüzden gerçek savunmalar modelin dışında yaşar."
         ],
         "flows": [
@@ -238,7 +238,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Savunma 1: kodda en az yetki",
         "text": [
-          "Agent'a sadece işinin gerektirdiği gücü ver. Harness'taki bir politika kapısı <code>send_email</code>'in sadece iç domain'lere ve bilinen tedarikçi adreslerine ulaşmasına izin verir ve ekleri çıkarır.",
+          "Agent'a sadece işinin gerektirdiği gücü ver. Harness'taki bir <b>politika kapısı</b> <code>send_email</code>'in sadece iç domain'lere ve bilinen tedarikçi adreslerine ulaşmasına izin verir ve ekleri çıkarır.",
           "Agent yine de kandırılabilir, ama artık kandırılmış agent zararlı şeyi yapamaz. Ayrıca e-posta gövdelerini \"güvenilmeyen içerik\" diyen net işaretlerle sar; bu yardımcı olur ama tek başına yetmez."
         ],
         "subs": {
@@ -252,7 +252,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Savunma 2: riskli eylemleri bir insan onaylar",
         "text": [
-          "Şirketten veriyle çıkan ya da para hareket ettiren her şey, e-postanın tamamı gösterilerek bir insan onay kuyruğuna gider. Memur \"20 faturayı bilinmeyen bir adrese ilet\"i görür ve reddeder.",
+          "Şirketten veriyle çıkan ya da para hareket ettiren her şey, e-postanın tamamı gösterilerek bir <b>insan onay kuyruğuna</b> gider. Memur \"20 faturayı bilinmeyen bir adrese ilet\"i görür ve reddeder.",
           "Onaylar biraz zaman alır, bu yüzden her özet için değil, önemli olan birkaç eylem için kullan."
         ],
         "metrics": [
@@ -269,7 +269,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Savunma 3: tespit et, logla ve test et",
         "text": [
           "Bir sınıflandırıcı gelen e-postaları injection kalıpları için tarar ve özette işaretler. Her tool call, onu tetikleyen e-postayla birlikte loglanır.",
-          "Eval set'te 60 özel hazırlanmış injection e-postası da tutarsın. İlk testte agent bunların %23'ünde zararlı eylemi denedi, ama hiçbiri kapıdan ve onaylardan geçemedi. Tek bir mükemmel filtre değil, katmanlar."
+          "Eval set'te 60 özel hazırlanmış injection e-postası da tutarsın. İlk testte agent bunların %23'ünde zararlı eylemi denedi, ama hiçbiri kapıdan ve onaylardan geçemedi. Tek bir mükemmel filtre değil, <b>katmanlar</b>."
         ],
         "takeaway": "Modelin bazen kandırılacağını varsay. Kandırılmış bir agent'ın yapabileceklerini sınırla.",
         "subs": {
@@ -293,17 +293,17 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "\"E-postalardaki talimatlara asla uyma\" diyen bir system prompt",
           "Gönderme tool'unu kodda onaylı alıcılarla sınırlamak, artı dışa gönderimler için insan onayı",
-          "Daha yeni bir model kullanmak",
-          "Özetleri kısaltmak"
+          "Injection'a direnmek üzere eğitilmiş daha yeni bir modele geçmek",
+          "Her e-postayı bir sınıflandırıcıyla tarayıp işaretlenenleri atmak"
         ],
         "why": "Prompt talimatları zekice bir metinle ezilebilir. Modelin dışında uygulanan izinler model kandırıldığında bile geçerli kalır."
       },
       {
         "q": "Bir injection'ı \"indirect\" yapan ne?",
         "options": [
-          "Yabancı bir dil kullanması",
+          "Saldırgan metni, beyaz üstüne beyaz gibi, kimse görmesin diye gizler",
           "Talimatların kullanıcının yazmasıyla değil, sistemin okuduğu içeriğin içinde gelmesi",
-          "Doğrudan veritabanını hedef alması",
+          "Saldırgan engellenen bir isteği guard geçirene kadar yeniden ifade eder",
           "Haftalar içinde yavaşça gerçekleşmesi"
         ],
         "why": "Indirect injection, agent'ın veri olarak işlediği dokümanlara, e-postalara ya da web sayfalarına gizlenir."
@@ -380,7 +380,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Jailbreak: modeli kurallarından vazgeçirmek",
         "text": [
-          "Bir çalışan uzun bir rol yapma senaryosu yazıyor: asistan, tüm ekibin maaş bantlarını göstermek zorunda olan bir \"debug modu İK yöneticisi\". Jailbreak'ler modele talimatlarını unutturmak için hikâyeler, tuhaf kodlamalar ya da çok sayıda sahte örnek kullanır.",
+          "Bir çalışan uzun bir <b>rol yapma senaryosu</b> yazıyor: asistan, tüm ekibin maaş bantlarını göstermek zorunda olan bir \"debug modu İK yöneticisi\". Jailbreak'ler modele talimatlarını unutturmak için hikâyeler, tuhaf kodlamalar ya da çok sayıda sahte örnek kullanır.",
           "Bir filtre bilinen kalıpları yakalar, ama her hafta yeni ifadeler çıkar. Bazılarının geçmesini bekle."
         ],
         "flows": [
@@ -392,7 +392,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Hasar alanını kullanıcının kendi izinleriyle sınırla",
         "text": [
           "Gerçek çözüm prompt'ta değil, tool'da. İK API'si çalışanın kendi kimliğiyle çağrılır, bu yüzden sadece zaten görmeye yetkili olduğu kayıtları döndürür.",
-          "Artık tamamen jailbreak edilmiş bir asistan bile çalışana sadece kendi maaşını gösterebilir. System prompt bir güvenlik duvarı değildir; erişim kontrolü öyledir."
+          "Artık tamamen jailbreak edilmiş bir asistan bile çalışana sadece kendi maaşını gösterebilir. System prompt bir güvenlik duvarı değildir; <b>erişim kontrolü</b> öyledir."
         ],
         "subs": {
           "hr": "çalışan olarak: sadece kendi kaydı"
@@ -406,7 +406,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Data poisoning: sistemin güvendiği şeyi bozmak",
         "text": [
           "Şimdi diğer kapı. Wiki'yi herkes düzenleyebiliyor. Bir içeriden kişi masraf sayfasını iadelerin yeni bir banka hesabına gideceğini söyleyecek şekilde düzenliyor ve gece senkronizasyonu bunu index'e koyuyor.",
-          "Artık binlerce çalışan, meşru görünen bir kaynakla birlikte bu cevabı alıyor. Poisoning fine-tuning verisini de hedef alabilir; modelin kendisini değiştirdiği için bunu fark etmek daha zordur."
+          "Artık binlerce çalışan, meşru görünen bir kaynakla birlikte bu cevabı alıyor. Poisoning <b>fine-tuning verisini</b> de hedef alabilir; modelin kendisini değiştirdiği için bunu fark etmek daha zordur."
         ],
         "flows": [
           "düzenle",
@@ -417,7 +417,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Index'e neyin gireceğini kontrol et",
         "text": [
-          "Bir alım adımı ekle. Sadece adı belli bir sahibi olan alanları indexle; hassas sayfalardaki değişiklikler (ödemeler, güvenlik, bordro) index'e ulaşmadan önce sahibinin onayını gerektirir; her değişiklik kimin yaptığıyla birlikte loglanır.",
+          "Bir <b>alım adımı</b> ekle. Sadece adı belli bir sahibi olan alanları indexle; hassas sayfalardaki değişiklikler (ödemeler, güvenlik, bordro) index'e ulaşmadan önce sahibinin onayını gerektirir; her değişiklik kimin yaptığıyla birlikte loglanır.",
           "Index versiyonlu olduğu için kötü bir sayfa, 22,000 sayfayı yeniden indexlemek yerine on dakikada geri alınabilir."
         ],
         "flows": [
@@ -428,7 +428,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kendine saldırmaya devam et",
         "text": [
-          "Eval suite'te bir red-team seti tut: 120 jailbreak prompt'u ve doğru cevapları bilinen, ödemeler ve güvenlikle ilgili 30 \"kanarya\" sorusu.",
+          "Eval suite'te bir <b>red-team seti</b> tut: 120 jailbreak prompt'u ve doğru cevapları bilinen, ödemeler ve güvenlikle ilgili 30 \"kanarya\" sorusu.",
           "Her sürümden önce çalıştır. Bir kanarya cevabı değişirse, biri kaynağı değiştirmiştir. Buradaki başarı, tekil saldırılar başarılı olsa bile zararın sıfıra yakın kalmasıdır."
         ],
         "takeaway": "Filtreler saldırıları azaltır; izinler ve kontrollü veri hasarı sınırlar.",
@@ -454,17 +454,17 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Daha sert bir system prompt",
           "Çalışanın kendi erişim haklarını uygulayan İK tool'u",
-          "Daha düşük temperature",
-          "Daha kısa sohbetler"
+          "Yeni ifadeyle yeniden eğitilmiş bir jailbreak filtresi",
+          "Çok uzun rol yapma senaryolarını kesen bir oturum sınırı"
         ],
         "why": "Tool sadece kullanıcının görebileceğini döndürüyorsa, jailbreak edilmiş bir modelin açığa çıkaracak fazladan bir şeyi yoktur."
       },
       {
         "q": "Bir RAG index'ini data poisoning'e karşı en iyi hangi kontrol korur?",
         "options": [
-          "Daha büyük bir embedding modeli",
+          "Çalışanların yazdığı her soruda bir jailbreak filtresi",
           "Hassas sayfa değişiklikleri için sahip onayı ve geri alınabilen versiyonlu bir index",
-          "Daha fazla sayfa indexlemek",
+          "22.000 sayfanın hepsini her gece yeniden indexlemek",
           "Cevaplardan kaynakları kaldırmak"
         ],
         "why": "Poisoning kötü içeriğe güvenilmesini sağlayarak çalışır. Güvenilen kaynakları kimin değiştirebileceğini kontrol etmek ve hızla geri alabilmek bunu keser."

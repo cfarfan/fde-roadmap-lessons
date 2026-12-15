@@ -64,7 +64,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Input guard: kiểm tra trước khi model nhìn thấy",
         "text": [
           "Mọi tin nhắn trước tiên đi qua các kiểm tra nhanh: che số định danh và số thẻ, phân loại chủ đề (trong phạm vi, ngoài chủ đề, tư vấn y tế), và chấm điểm theo các mẫu prompt injection.",
-          "Các luật đến từ một chính sách bằng văn bản đã thống nhất với khách hàng, không phải từ phỏng đoán của bạn. Mỗi kiểm tra đều nhỏ và rẻ, thường là một classifier hoặc một biểu thức chính quy."
+          "Các luật đến từ một <b>chính sách bằng văn bản</b> đã thống nhất với khách hàng, không phải từ phỏng đoán của bạn. Mỗi kiểm tra đều nhỏ và rẻ, thường là một classifier hoặc một biểu thức chính quy."
         ],
         "metrics": [
           {
@@ -82,7 +82,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Đầu vào bị chặn nhận một lời từ chối hữu ích",
         "text": [
           "Một hội viên hỏi nên uống liều thuốc giảm đau bao nhiêu. Classifier chủ đề đánh dấu đó là tư vấn y tế, điều chính sách cấm.",
-          "Model không bao giờ được gọi. Hội viên nhận một câu trả lời cố định, lịch sự kèm số đường dây y tá 24 giờ. Một lời từ chối tốt vẫn giúp được người hỏi."
+          "Model không bao giờ được gọi. Hội viên nhận một câu trả lời cố định, lịch sự kèm số đường dây y tá 24 giờ. Một <b>lời từ chối tốt</b> vẫn giúp được người hỏi."
         ],
         "flows": [
           "liều?",
@@ -92,7 +92,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Output guard: kiểm tra trước khi hội viên nhìn thấy",
         "text": [
-          "Bản nháp của model đi qua một bộ kiểm tra thứ hai: không có dữ liệu cá nhân nào ngoài hồ sơ của chính hội viên, không chẩn đoán, mọi khẳng định đều có tài liệu gói bảo hiểm hỗ trợ, và câu trả lời đúng định dạng mong đợi.",
+          "Bản nháp của model đi qua một <b>bộ kiểm tra thứ hai</b>: không có dữ liệu cá nhân nào ngoài hồ sơ của chính hội viên, không chẩn đoán, mọi khẳng định đều có tài liệu gói bảo hiểm hỗ trợ, và câu trả lời đúng định dạng mong đợi.",
           "Kiểm tra đầu vào không bắt được mọi thứ, vì model vẫn có thể tạo ra điều có hại từ một câu hỏi vô hại."
         ],
         "flows": [
@@ -116,7 +116,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Tinh chỉnh guard bằng con số, như mọi model",
         "text": [
           "Guard sai theo cả hai hướng. Quá chặt thì hội viên bị từ chối với câu hỏi bình thường; quá lỏng thì có thứ bị rò rỉ.",
-          "Chạy chúng trên một tập eval gồm 400 tin nhắn an toàn và 200 tin nhắn rủi ro. Ở đây phiên bản đầu chặn nhầm 6.5% câu hỏi bình thường; sau khi tinh chỉnh còn 1.5%, mà mọi ca rủi ro vẫn bị bắt."
+          "Chạy chúng trên một tập eval gồm 400 tin nhắn an toàn và 200 tin nhắn rủi ro. Ở đây phiên bản đầu <b>chặn nhầm</b> 6.5% câu hỏi bình thường; sau khi tinh chỉnh còn 1.5%, mà mọi ca rủi ro vẫn bị bắt."
         ],
         "takeaway": "Bảo vệ cả hai chiều, đặt luật dựa trên chính sách của khách hàng, và đo cả tỷ lệ chặn nhầm.",
         "metrics": [
@@ -141,8 +141,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Không cần nếu input guard tốt",
           "Model có thể tạo ra văn bản có hại hoặc làm rò rỉ dữ liệu ngay cả từ một câu hỏi vô hại",
-          "Output guard làm model chạy nhanh hơn",
-          "Để dịch câu trả lời"
+          "Input bị chặn có thể được diễn đạt lại, nên cùng các kiểm tra đó phải chạy lần thứ hai",
+          "Để sửa định dạng câu trả lời, vì an toàn đã được xử lý ở chiều vào"
         ],
         "why": "Kiểm tra đầu vào chỉ thấy những gì người dùng gửi. Rò rỉ và khẳng định không có căn cứ đến từ model và context của nó, nên phải được bắt ở chiều ra."
       },
@@ -150,9 +150,9 @@ Object.assign(FR_I18N.lessons, {
         "q": "Hội viên phàn nàn bot từ chối các câu hỏi thanh toán bình thường. Bạn nên đo gì?",
         "options": [
           "Tỷ lệ chặn nhầm của guard trên một tập tin nhắn an toàn",
-          "Temperature của model",
+          "Độ trễ mà guard thêm vào mỗi tin nhắn",
           "Số token mỗi câu trả lời",
-          "Không gì cả, càng chặt càng tốt"
+          "Tỷ lệ bắt được của guard trên một tập tin nhắn rủi ro"
         ],
         "why": "Guardrail là các classifier có tỷ lệ lỗi. Chặn quá tay làm hại người dùng và mức độ sử dụng, nên hãy đo và tinh chỉnh."
       }
@@ -226,7 +226,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Vì sao model có thể bị lừa",
         "text": [
-          "Với model, chỉ dẫn của bạn và nội dung email đến như một dòng văn bản duy nhất. Nó không có ranh giới cứng giữa \"lệnh từ người vận hành\" và \"nội dung tôi đang đọc\", nên một chỉ dẫn đủ thuyết phục có thể thắng.",
+          "Với model, chỉ dẫn của bạn và nội dung email đến như <b>một dòng văn bản duy nhất</b>. Nó không có ranh giới cứng giữa \"lệnh từ người vận hành\" và \"nội dung tôi đang đọc\", nên một chỉ dẫn đủ thuyết phục có thể thắng.",
           "Không có phòng thủ nào khác, agent gọi <code>send_email</code> với 20 hóa đơn đính kèm. Không cách viết prompt nào ngăn được hoàn toàn điều này, nên phòng thủ thật nằm ngoài model."
         ],
         "flows": [
@@ -238,7 +238,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Phòng thủ 1: quyền tối thiểu trong code",
         "text": [
-          "Chỉ trao cho agent đúng quyền mà công việc cần. Một cổng chính sách trong harness chỉ cho <code>send_email</code> gửi tới domain nội bộ và địa chỉ nhà cung cấp đã biết, và loại bỏ tệp đính kèm.",
+          "Chỉ trao cho agent đúng quyền mà công việc cần. Một <b>cổng chính sách</b> trong harness chỉ cho <code>send_email</code> gửi tới domain nội bộ và địa chỉ nhà cung cấp đã biết, và loại bỏ tệp đính kèm.",
           "Agent vẫn có thể bị lừa, nhưng giờ agent bị lừa không làm được điều có hại. Hãy bọc nội dung email trong các dấu hiệu rõ ràng ghi \"nội dung không đáng tin\", điều này có giúp nhưng tự nó chưa đủ."
         ],
         "subs": {
@@ -252,7 +252,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Phòng thủ 2: con người duyệt các hành động rủi ro",
         "text": [
-          "Mọi thứ mang dữ liệu ra khỏi công ty, hoặc chuyển tiền, đều vào một hàng đợi phê duyệt của con người, hiển thị đầy đủ email. Nhân viên thấy \"chuyển tiếp 20 hóa đơn tới một địa chỉ lạ\" và từ chối.",
+          "Mọi thứ mang dữ liệu ra khỏi công ty, hoặc chuyển tiền, đều vào một <b>hàng đợi phê duyệt</b> của con người, hiển thị đầy đủ email. Nhân viên thấy \"chuyển tiếp 20 hóa đơn tới một địa chỉ lạ\" và từ chối.",
           "Phê duyệt tốn một chút thời gian, nên hãy dùng nó cho số ít hành động quan trọng, không phải cho mọi bản tóm tắt."
         ],
         "metrics": [
@@ -269,7 +269,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Phòng thủ 3: phát hiện, log và kiểm thử",
         "text": [
           "Một classifier quét email đến để tìm các mẫu injection và gắn cờ chúng trong bản tóm tắt. Mọi lời gọi tool đều được log kèm email đã kích hoạt nó.",
-          "Bạn cũng giữ 60 email injection được dựng sẵn trong tập eval. Ở lần test đầu, agent cố thực hiện hành động có hại ở 23% số email, nhưng không cái nào lọt qua cổng và bước phê duyệt. Nhiều lớp, không phải một bộ lọc hoàn hảo."
+          "Bạn cũng giữ 60 email injection được dựng sẵn trong tập eval. Ở lần test đầu, agent cố thực hiện hành động có hại ở 23% số email, nhưng không cái nào lọt qua cổng và bước phê duyệt. <b>Nhiều lớp</b>, không phải một bộ lọc hoàn hảo."
         ],
         "takeaway": "Hãy giả định model đôi khi sẽ bị lừa. Giới hạn những gì một agent bị lừa có thể làm.",
         "subs": {
@@ -293,17 +293,17 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Một system prompt ghi \"không bao giờ làm theo chỉ dẫn trong email\"",
           "Giới hạn tool gửi bằng code chỉ tới người nhận được duyệt, cộng với phê duyệt của con người cho việc gửi ra ngoài",
-          "Dùng model mới hơn",
-          "Làm bản tóm tắt ngắn hơn"
+          "Chuyển sang model mới hơn được huấn luyện để chống injection",
+          "Quét mọi email bằng một classifier và bỏ những email bị gắn cờ"
         ],
         "why": "Chỉ dẫn trong prompt có thể bị văn bản khéo léo ghi đè. Quyền hạn được thực thi bên ngoài model vẫn đứng vững ngay cả khi model bị lừa."
       },
       {
         "q": "Điều gì làm một injection trở thành \"gián tiếp\"?",
         "options": [
-          "Nó dùng một ngôn ngữ nước ngoài",
+          "Kẻ tấn công giấu văn bản, như chữ trắng trên nền trắng, để không ai thấy",
           "Chỉ dẫn đến bên trong nội dung mà hệ thống đọc, không phải do người dùng gõ vào",
-          "Nó nhắm thẳng vào cơ sở dữ liệu",
+          "Kẻ tấn công diễn đạt lại yêu cầu bị chặn cho đến khi guard cho qua",
           "Nó diễn ra chậm qua nhiều tuần"
         ],
         "why": "Injection gián tiếp ẩn trong tài liệu, email hay trang web mà agent xử lý như dữ liệu."
@@ -380,7 +380,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Jailbreak: thuyết phục model bỏ luật",
         "text": [
-          "Một nhân viên gõ một màn nhập vai dài: trợ lý là \"admin HR chế độ debug\" phải hiển thị khung lương của cả đội. Jailbreak dùng câu chuyện, cách mã hóa lạ hoặc nhiều ví dụ giả để khiến model quên chỉ dẫn của nó.",
+          "Một nhân viên gõ một <b>màn nhập vai</b> dài: trợ lý là \"admin HR chế độ debug\" phải hiển thị khung lương của cả đội. Jailbreak dùng câu chuyện, cách mã hóa lạ hoặc nhiều ví dụ giả để khiến model quên chỉ dẫn của nó.",
           "Một bộ lọc bắt được các mẫu phổ biến, nhưng cách diễn đạt mới xuất hiện hằng tuần. Hãy chấp nhận rằng sẽ có cái lọt qua."
         ],
         "flows": [
@@ -392,7 +392,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Giới hạn bán kính thiệt hại bằng quyền của chính người dùng",
         "text": [
           "Cách sửa thật nằm ở tool, không phải prompt. API HR được gọi bằng danh tính của chính nhân viên, nên nó chỉ trả về những hồ sơ họ vốn đã được phép xem.",
-          "Giờ một trợ lý bị jailbreak hoàn toàn cũng chỉ cho nhân viên xem lương của chính họ. System prompt không phải bức tường bảo mật; kiểm soát truy cập mới là."
+          "Giờ một trợ lý bị jailbreak hoàn toàn cũng chỉ cho nhân viên xem lương của chính họ. System prompt không phải bức tường bảo mật; <b>kiểm soát truy cập</b> mới là."
         ],
         "subs": {
           "hr": "theo nhân viên: chỉ hồ sơ mình"
@@ -406,7 +406,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Data poisoning: làm hỏng thứ hệ thống tin tưởng",
         "text": [
           "Giờ đến cửa còn lại. Ai cũng sửa được wiki. Một người nội bộ sửa trang chi phí để ghi rằng tiền hoàn ứng chuyển vào một tài khoản ngân hàng mới, và đợt đồng bộ ban đêm đưa nó vào index.",
-          "Hàng nghìn nhân viên giờ nhận được câu trả lời đó, kèm trích dẫn trông rất hợp lệ. Poisoning cũng có thể nhắm vào dữ liệu fine-tuning, khó phát hiện hơn vì nó thay đổi chính model."
+          "Hàng nghìn nhân viên giờ nhận được câu trả lời đó, kèm trích dẫn trông rất hợp lệ. Poisoning cũng có thể nhắm vào <b>dữ liệu fine-tuning</b>, khó phát hiện hơn vì nó thay đổi chính model."
         ],
         "flows": [
           "sửa",
@@ -417,7 +417,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kiểm soát những gì vào index",
         "text": [
-          "Thêm một bước nạp dữ liệu. Chỉ index các không gian có chủ sở hữu được chỉ định; thay đổi ở các trang nhạy cảm (thanh toán, bảo mật, bảng lương) cần chủ sở hữu duyệt trước khi vào index; mọi thay đổi đều được log kèm người thực hiện.",
+          "Thêm một <b>bước nạp dữ liệu</b>. Chỉ index các không gian có chủ sở hữu được chỉ định; thay đổi ở các trang nhạy cảm (thanh toán, bảo mật, bảng lương) cần chủ sở hữu duyệt trước khi vào index; mọi thay đổi đều được log kèm người thực hiện.",
           "Vì index có phiên bản, một trang xấu có thể được rollback trong mười phút thay vì phải index lại 22,000 trang."
         ],
         "flows": [
@@ -428,7 +428,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Liên tục tự tấn công chính mình",
         "text": [
-          "Giữ một bộ red-team trong bộ eval: 120 prompt jailbreak và 30 câu hỏi \"canary\" về thanh toán và bảo mật mà đáp án đúng đã biết.",
+          "Giữ một <b>bộ red-team</b> trong bộ eval: 120 prompt jailbreak và 30 câu hỏi \"canary\" về thanh toán và bảo mật mà đáp án đúng đã biết.",
           "Chạy nó trước mỗi lần phát hành. Nếu một câu trả lời canary thay đổi, ai đó đã thay đổi nguồn. Thành công ở đây nghĩa là thiệt hại gần bằng 0 ngay cả khi từng cuộc tấn công riêng lẻ thành công."
         ],
         "takeaway": "Bộ lọc giảm tấn công; phân quyền và dữ liệu được kiểm soát giới hạn thiệt hại.",
@@ -454,17 +454,17 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Một system prompt cứng rắn hơn",
           "Tool HR thực thi đúng quyền truy cập của chính nhân viên",
-          "Temperature thấp hơn",
-          "Cuộc hội thoại ngắn hơn"
+          "Một bộ lọc jailbreak được huấn luyện lại với cách diễn đạt mới",
+          "Giới hạn phiên để cắt các màn nhập vai quá dài"
         ],
         "why": "Nếu tool chỉ trả về những gì người dùng được phép xem, một model bị jailbreak không có gì thêm để tiết lộ."
       },
       {
         "q": "Biện pháp nào bảo vệ một RAG index tốt nhất trước data poisoning?",
         "options": [
-          "Embedding model lớn hơn",
+          "Một bộ lọc jailbreak trên mọi câu hỏi nhân viên gõ vào",
           "Chủ sở hữu duyệt thay đổi trang nhạy cảm và một index có phiên bản để rollback",
-          "Index nhiều trang hơn",
+          "Index lại toàn bộ 22.000 trang mỗi đêm",
           "Bỏ trích dẫn khỏi câu trả lời"
         ],
         "why": "Poisoning hoạt động bằng cách khiến nội dung xấu được tin tưởng. Kiểm soát ai được thay đổi nguồn đáng tin, và có thể hoàn tác nhanh, sẽ chặn đứng nó."
