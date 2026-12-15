@@ -1363,7 +1363,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "rag": {
         "label": "Düz RAG",
-        "sub": "dahili dokümanlar · ≈2 sn"
+        "sub": "dahili dokümanlar · ≈ 2 sn"
       }
     },
     "edges": {},

@@ -1363,7 +1363,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "rag": {
         "label": "Einfaches RAG",
-        "sub": "interne Dokus · ≈2 s"
+        "sub": "interne Dokus · ≈ 2 s"
       }
     },
     "edges": {},

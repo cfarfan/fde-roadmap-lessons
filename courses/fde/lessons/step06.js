@@ -914,7 +914,7 @@ window.LESSONS.push({
     { id: 'notes', label: 'Notes', sub: '120 pages read · 85 notes', kind: 'data', icon: 'book', x: 790, y: 300, w: 220, appear: 2 },
     { id: 'report', label: 'Report', sub: '14 pages · 34 citations', kind: 'data', tag: 'output', icon: 'file', x: 790, y: 455, w: 220, appear: 4 },
     { id: 'checks', label: 'Checks', sub: 'claim ↔ source · filings over blogs · stop: 3 rounds or 600k tokens', kind: 'note', x: 450, y: 460, w: 240, appear: 5 },
-    { id: 'rag', label: 'Plain RAG', sub: 'internal docs · ≈ 2 s', kind: 'service', icon: 'database', x: 125, y: 320, w: 200, appear: 6 },
+    { id: 'rag', label: 'Plain RAG', sub: 'internal docs · ≈\u00a02\u00a0s', kind: 'service', icon: 'database', x: 125, y: 320, w: 200, appear: 6 },
   ],
   edges: [
     { id: 'a-g', from: 'analyst', to: 'agent' },

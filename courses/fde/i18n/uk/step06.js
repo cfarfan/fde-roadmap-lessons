@@ -1363,7 +1363,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "rag": {
         "label": "Звичайний RAG",
-        "sub": "внутрішні доки · ≈2 с"
+        "sub": "внутрішні доки · ≈ 2 с"
       }
     },
     "edges": {},

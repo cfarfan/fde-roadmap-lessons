@@ -1363,7 +1363,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "rag": {
         "label": "Απλό RAG",
-        "sub": "εσωτερικά έγγραφα · ≈2 s"
+        "sub": "εσωτερικά έγγραφα · ≈ 2 s"
       }
     },
     "edges": {},

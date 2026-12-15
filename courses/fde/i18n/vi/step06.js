@@ -1363,7 +1363,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "rag": {
         "label": "RAG thường",
-        "sub": "tài liệu nội bộ · ≈2 s"
+        "sub": "tài liệu nội bộ · ≈ 2 s"
       }
     },
     "edges": {},

@@ -1363,7 +1363,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "rag": {
         "label": "通常の RAG",
-        "sub": "社内文書 · ≈2 s"
+        "sub": "社内文書 · ≈ 2 s"
       }
     },
     "edges": {},
