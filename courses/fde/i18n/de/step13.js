@@ -430,10 +430,6 @@ Object.assign(FR_I18N.lessons, {
       "tts": {
         "label": "TTS-Wiedergabe",
         "sub": "spricht mit dem Anrufer"
-      },
-      "mem": {
-        "label": "Gedächtnis",
-        "sub": "was wirklich gesagt wurde"
       }
     },
     "edges": {
@@ -442,14 +438,13 @@ Object.assign(FR_I18N.lessons, {
       "t-l": "Turn vorbei",
       "l-tts": "Antwort",
       "tts-c": "Audio",
-      "v-tts": "Stopp!",
-      "tts-m": "gehörter Teil"
+      "v-tts": "Stopp!"
     },
     "steps": [
       {
         "title": "Zwei Menschen, eine Telefonleitung",
         "text": [
-          "Die Abrechnungs-Hotline eines Energieversorgers nimmt 5.000 Anrufe am Tag an. Ein Telefonat ist <b>Vollduplex</b>: Beide Seiten können gleichzeitig sprechen. Ein Agent im Walkie-Talkie-Stil (Halbduplex), der beim Sprechen taub wird, wirkt roboterhaft.",
+          "Die Abrechnungs-Hotline eines Energieversorgers nimmt 5.000 Anrufe am Tag an, mit demselben Vollduplex-Aufbau wie bei den Zahnarztpraxen. Darunter sitzt ein <b>Sprachaktivitätsdetektor</b> (VAD): Alle paar Millisekunden markiert er das Audio als „Sprache“ oder „Stille“.",
           "Der Agent muss also ständig zwei Fragen beantworten: Ist der Anrufer fertig? Und unterbricht er mich gerade?"
         ],
         "metrics": [
@@ -464,28 +459,10 @@ Object.assign(FR_I18N.lessons, {
         ]
       },
       {
-        "title": "Stille allein schneidet Leuten das Wort ab",
+        "title": "Endpointing: Wörter schlagen einen Stille-Timer",
         "text": [
-          "Die einfache Regel: Ein Voice Activity Detector wartet 500 ms Stille ab und erklärt dann den Turn für beendet. Das ist schnell, aber Menschen machen mitten im Gedanken Pausen.",
-          "Der Anrufer sagt „Meine Kundennummer ist 4471…“ und schaut auf die Rechnung. Der Agent fällt ihm ins Wort: „Entschuldigung, die Nummer ist zu kurz.“ 14% der Anrufe haben so einen Abbruch."
-        ],
-        "metrics": [
-          {
-            "label": "Anrufe mit Abbruch",
-            "value": "14%"
-          }
-        ],
-        "flows": [
-          "4471…",
-          "fertig?"
-        ],
-        "callout": "…9026 (zu spät, der Agent spricht schon)"
-      },
-      {
-        "title": "Auf die Wörter hören, nicht nur auf die Stille",
-        "text": [
-          "Ein <b>Turn-Detektor</b>-Modell schaut sich die bisherigen Wörter an. „Meine Kundennummer ist 4471“ ist klar unvollständig, also wartet er bis zu 2 Sekunden. „Ja, das stimmt.“ ist vollständig, also antwortet der Agent schon nach 200 ms.",
-          "Die Wartezeit kann sich auch an den Sprecher anpassen: Schnellsprecher bekommen kürzere Timeouts, langsame und nachdenkliche längere."
+          "Zu entscheiden, dass der Anrufer fertig ist, heißt <b>Endpointing</b>. Version eins wartete auf 500 ms VAD-Stille, und „Meine Kundennummer ist 4471…“ plus ein Blick auf die Rechnung wurde abgeschnitten: 14% der Anrufe.",
+          "Die Lösung ist der Turn-Detektor aus der Lektion der Zahnarztpraxen. Die Unterbrechungen sinken auf 2%."
         ],
         "subs": {
           "caller": "„…4471… 9026.“"
@@ -494,13 +471,10 @@ Object.assign(FR_I18N.lessons, {
           {
             "label": "Anrufe mit Abbruch",
             "value": "14% → 2%"
-          },
-          {
-            "label": "Pause bei klarem Ende",
-            "value": "200 ms"
           }
         ],
         "flows": [
+          "4471…",
           "Pause",
           "fertig"
         ]
@@ -509,18 +483,12 @@ Object.assign(FR_I18N.lessons, {
         "title": "Barge-in: sofort aufhören zu sprechen",
         "text": [
           "Der Agent liest drei Zahlungsoptionen vor. Mitten in der ersten sagt der Anrufer „die mit Lastschrift“. Das ist ein <b>Barge-in</b>.",
-          "Der Detektor hört Sprache, während der Agent spricht, und sendet Stopp: Die Wiedergabe hält in etwa 150 ms an, die unfertige Antwort des LLM wird abgebrochen, und Audio in der Warteschlange wird verworfen."
+          "Er muss sofort still sein. Wie man in unter 200 ms stoppt und sich nur merkt, was gehört wurde, steht in der Lektion zu Unterbrechungen weiter hinten in diesem Schritt."
         ],
         "subs": {
           "caller": "„Die mit Lastschrift.“",
           "tts": "mitten im Satz gestoppt"
         },
-        "metrics": [
-          {
-            "label": "Stoppzeit",
-            "value": "≈ 150 ms"
-          }
-        ],
         "flows": [
           "Sprache",
           "Stopp"
@@ -530,7 +498,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Nicht jedes Geräusch ist eine Unterbrechung",
         "text": [
           "Ein Husten, ein Fernseher oder ein höfliches „mhm“ sollten den Agenten nicht stoppen. Diese kleinen „Ich höre zu“-Laute sind <b>Backchannels</b>.",
-          "Verlange echte Wörter und mindestens etwa 300 ms Sprache, bevor du stoppst. Wenn der Agent doch gestoppt hat und der Anrufer dann nichts sagt, behandle es als falsche Unterbrechung und setz den Satz fort."
+          "Kurze Laute ohne echte Wörter sind Hintergrund: weitersprechen. Die Lektion zu Unterbrechungen legt die genaue Regel fest und macht nach einem Fehlalarm weiter."
         ],
         "subs": {
           "caller": "„mhm“",
@@ -542,37 +510,41 @@ Object.assign(FR_I18N.lessons, {
         "callout": "kurz + keine echten Wörter → ignorieren"
       },
       {
-        "title": "Nur behalten, was der Anrufer gehört hat",
+        "title": "Drei Laute, drei Reaktionen",
         "text": [
-          "Nach dem Barge-in hatte das LLM alle drei Optionen geschrieben, aber der Anrufer hat nur die Hälfte der ersten gehört. Wenn das Gedächtnis den vollen Text behält, sagt der Agent später „wie erwähnt, Option drei…“, die der Anrufer nie gehört hat.",
-          "Die Wiedergabe-Komponente meldet genau, wo sie gestoppt hat, und das Gedächtnis wird dort abgeschnitten."
+          "Alles, was der Anrufer tut, landet an einer von drei Stellen. Eine Pause nach einem fertigen Gedanken: antworten. Echte Wörter über dem Agenten: stoppen. Ein Husten oder „mhm“: weitermachen.",
+          "Die meisten Turn-Taking-Bugs sind einer davon, an die falsche Stelle geschickt."
         ],
         "takeaway": "Gutes Turn-Taking = auf fertige Gedanken warten, bei echten Unterbrechungen sofort stoppen, den Rest ignorieren.",
         "subs": {
-          "mem": "auf den gehörten Teil gekürzt"
+          "caller": "Pause · Barge-in · mhm",
+          "tts": "spricht mit dem Anrufer"
         },
         "flows": [
-          "kürzen"
+          "Pause",
+          "fertig",
+          "Stopp",
+          "mhm"
         ]
       }
     ],
     "quiz": [
       {
-        "q": "Anrufern wird beim Vorlesen langer Nummern immer wieder das Wort abgeschnitten. Was ist der beste Fix?",
+        "q": "Was sagt dir auf der Abrechnungs-Hotline der Sprachaktivitätsdetektor allein?",
         "options": [
-          "Den Stille-Timeout auf 200 ms verkürzen",
-          "Einen Turn-Detektor nutzen, der erkennt, dass der Satz unfertig ist, und länger wartet",
-          "Barge-in deaktivieren",
-          "Ein schnelleres LLM verwenden"
+          "Ob gerade Sprache oder Stille anliegt",
+          "Ob der Anrufer seinen Gedanken beendet hat",
+          "Ob ein Laut eine echte Unterbrechung oder ein Husten ist",
+          "Welche Wörter der Anrufer bisher gesagt hat"
         ],
-        "why": "Stille allein kann eine Pause nicht von einem Ende unterscheiden. Der Blick auf die Wörter lässt den Agenten nur dann länger warten, wenn der Gedanke unvollständig ist."
+        "why": "Der VAD markiert Audio nur als Sprache oder Stille. Für „fertig“, „unterbricht“ oder „nur ein Husten“ braucht es zusätzlich die Wörter und den Kontext."
       },
       {
         "q": "Während der Agent spricht, sagt der Anrufer „mhm“. Was sollte passieren?",
         "options": [
           "Sofort stoppen und fragen, was er meinte",
           "Weitersprechen: Das ist ein Backchannel, keine Unterbrechung",
-          "Den Anruf beenden",
+          "Still warten, bis der Anrufer noch etwas sagt",
           "Den Satz von vorn beginnen"
         ],
         "why": "Backchannels signalisieren „Ich höre zu“. Dafür anzuhalten, lässt den Agenten nervös wirken."

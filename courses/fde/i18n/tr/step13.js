@@ -430,10 +430,6 @@ Object.assign(FR_I18N.lessons, {
       "tts": {
         "label": "TTS oynatma",
         "sub": "arayana konuşuyor"
-      },
-      "mem": {
-        "label": "Sohbet belleği",
-        "sub": "gerçekte söylenen"
       }
     },
     "edges": {
@@ -442,14 +438,13 @@ Object.assign(FR_I18N.lessons, {
       "t-l": "sıra bitti",
       "l-tts": "cevap",
       "tts-c": "ses",
-      "v-tts": "dur!",
-      "tts-m": "duyulan kısım"
+      "v-tts": "dur!"
     },
     "steps": [
       {
         "title": "İki kişi, tek telefon hattı",
         "text": [
-          "Bir enerji şirketinin fatura hattı günde 5,000 arama alıyor. Bir telefon görüşmesi <b>full duplex</b>'tir: iki taraf aynı anda konuşabilir. Konuşurken sağırlaşan telsiz tarzı (half-duplex) bir agent robotik hissettirir.",
+          "Bir enerji şirketinin fatura hattı, diş kliniklerindekiyle aynı full duplex kurulumla günde 5,000 arama alıyor. Altta bir <b>ses aktivite dedektörü</b> (VAD) var: birkaç milisaniyede bir sesi \"konuşma\" ya da \"sessizlik\" diye etiketler.",
           "Bu yüzden agent iki soruyu sürekli cevaplamalı: arayan bitirdi mi? Ve sözümü kesiyor mu?"
         ],
         "metrics": [
@@ -464,28 +459,10 @@ Object.assign(FR_I18N.lessons, {
         ]
       },
       {
-        "title": "Tek başına sessizlik insanların sözünü keser",
+        "title": "Endpointing: kelimeler sessizlik sayacını yener",
         "text": [
-          "Basit kural: bir ses aktivite dedektörü 500 ms sessizlik bekler, sonra sıranın bittiğini ilan eder. Hızlıdır, ama insanlar düşüncenin ortasında duraklar.",
-          "Arayan \"Hesap numaram 4471…\" diyor ve faturaya bakıyor. Agent araya giriyor: \"Üzgünüm, bu numara çok kısa.\" Aramaların %14'ünde böyle bir kesinti var."
-        ],
-        "metrics": [
-          {
-            "label": "Kesintili arama",
-            "value": "%14"
-          }
-        ],
-        "flows": [
-          "4471…",
-          "bitti?"
-        ],
-        "callout": "…9026 (çok geç, agent zaten konuşuyor)"
-      },
-      {
-        "title": "Sadece sessizliği değil, kelimeleri dinle",
-        "text": [
-          "Bir <b>sıra dedektörü</b> modeli şimdiye kadarki kelimelere bakar. \"Hesap numaram 4471\" açıkça bitmemiş, bu yüzden 2 saniyeye kadar bekler. \"Evet, doğru.\" tamamlanmış, bu yüzden agent sadece 200 ms sonra cevap verir.",
-          "Bekleme konuşana da uyum sağlayabilir: hızlı konuşanlar daha kısa, yavaş ve düşünceli olanlar daha uzun timeout alır."
+          "Arayanın bitirdiğine karar vermek <b>endpointing</b>'dir. İlk sürüm 500 ms VAD sessizliği bekliyordu; \"Hesap numaram 4471…\" deyip faturaya göz atan arayanın sözü kesiliyordu: aramaların %14'ü.",
+          "Çözüm, diş klinikleri dersindeki sıra dedektörü. Söz kesmeler %2'ye iner."
         ],
         "subs": {
           "caller": "\"…4471… 9026.\""
@@ -494,13 +471,10 @@ Object.assign(FR_I18N.lessons, {
           {
             "label": "Kesintili arama",
             "value": "%14 → %2"
-          },
-          {
-            "label": "Net bitişte boşluk",
-            "value": "200 ms"
           }
         ],
         "flows": [
+          "4471…",
           "duraklama",
           "bitti"
         ]
@@ -509,18 +483,12 @@ Object.assign(FR_I18N.lessons, {
         "title": "Barge-in: hemen konuşmayı kes",
         "text": [
           "Agent üç ödeme seçeneğini okuyor. Birincinin ortasında arayan \"otomatik ödeme olanı\" diyor. Bu bir <b>barge-in</b>'dir.",
-          "Dedektör agent konuşurken konuşma duyar ve dur sinyali gönderir: oynatma yaklaşık 150 ms içinde durur, LLM'in bitmemiş cevabı iptal edilir ve kuyruktaki ses atılır."
+          "Hemen susmalı. 200 ms'nin altında nasıl durulacağı ve sadece duyulanın nasıl hatırlanacağı, bu adımın ilerisindeki kesintiler dersinde."
         ],
         "subs": {
           "caller": "\"Otomatik ödeme olanı.\"",
           "tts": "cümle ortasında durdu"
         },
-        "metrics": [
-          {
-            "label": "Durma süresi",
-            "value": "≈ 150 ms"
-          }
-        ],
         "flows": [
           "konuşma",
           "dur"
@@ -530,7 +498,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Her ses bir kesinti değildir",
         "text": [
           "Bir öksürük, bir televizyon ya da kibar bir \"hı hı\" agent'ı durdurmamalı. Bu küçük \"dinliyorum\" sesleri <b>backchannel</b>'lardır.",
-          "Durmadan önce gerçek kelimeler ve en az yaklaşık 300 ms konuşma şartı koy. Agent durduysa ve arayan sonra hiçbir şey söylemiyorsa, bunu yanlış bir kesinti say ve cümleye devam et."
+          "Gerçek kelime içermeyen kısa sesler arka plandır: konuşmaya devam et. Kesintiler dersi kesin kuralı koyar ve yanlış alarmdan sonra kaldığı yerden sürdürür."
         ],
         "subs": {
           "caller": "\"hı hı\"",
@@ -542,37 +510,41 @@ Object.assign(FR_I18N.lessons, {
         "callout": "kısa + gerçek kelime yok → yok say"
       },
       {
-        "title": "Sadece arayanın duyduğunu hatırla",
+        "title": "Üç ses, üç tepki",
         "text": [
-          "Barge-in'den sonra LLM üç seçeneğin hepsini yazmıştı, ama arayan sadece birincinin yarısını duydu. Bellek tam metni tutarsa, agent sonra \"bahsettiğim gibi, üçüncü seçenek…\" der; arayan bunu hiç duymadı.",
-          "Oynatma bileşeni tam olarak nerede durduğunu bildirir ve bellek oradan kesilir."
+          "Arayanın yaptığı her şey üç yerden birine düşer. Biten bir düşünceden sonra duraklama: cevap ver. Agent'ın üstüne gerçek kelimeler: dur. Öksürük ya da \"hı-hı\": devam et.",
+          "Sıra alma hatalarının çoğu, bunlardan birinin yanlış yere gönderilmesidir."
         ],
         "takeaway": "İyi sıra alma = bitmiş düşünceleri bekle, gerçek kesintilerde anında dur, gerisini yok say.",
         "subs": {
-          "mem": "duyulan kısma kırpıldı"
+          "caller": "duraklama · barge-in · hı-hı",
+          "tts": "arayana konuşuyor"
         },
         "flows": [
-          "kes"
+          "duraklama",
+          "bitti",
+          "dur",
+          "hı hı"
         ]
       }
     ],
     "quiz": [
       {
-        "q": "Arayanların uzun numaraları okurken sözleri kesilip duruyor. En iyi çözüm ne?",
+        "q": "Fatura hattında ses aktivite dedektörü tek başına sana ne söyler?",
         "options": [
-          "Sessizlik timeout'unu 200 ms'ye indir",
-          "Cümlenin bitmediğini görüp daha uzun bekleyen bir sıra dedektörü kullan",
-          "Barge-in'i kapat",
-          "Daha hızlı bir LLM kullan"
+          "Şu anda konuşma mı sessizlik mi olduğunu",
+          "Arayanın düşüncesini bitirip bitirmediğini",
+          "Bir sesin gerçek bir kesinti mi öksürük mü olduğunu",
+          "Arayanın şimdiye kadar hangi kelimeleri söylediğini"
         ],
-        "why": "Tek başına sessizlik bir duraklamayı bir bitişten ayıramaz. Kelimelere bakmak, agent'ın sadece düşünce eksikken daha uzun beklemesini sağlar."
+        "why": "VAD sesi sadece konuşma ya da sessizlik diye etiketler. \"Bitti\", \"araya giriyor\" ya da \"sadece öksürük\" kararı için üstüne kelimeler ve bağlam gerekir."
       },
       {
         "q": "Agent konuşurken arayan \"hı hı\" diyor. Ne olmalı?",
         "options": [
           "Hemen dur ve ne demek istediğini sor",
           "Konuşmaya devam et: bu bir kesinti değil, backchannel",
-          "Aramayı sonlandır",
+          "Arayan bir şey daha söyleyene kadar sessizce beklemek",
           "Cümleyi baştan başlat"
         ],
         "why": "Backchannel'lar \"dinliyorum\" sinyali verir. Onlar için durmak agent'ı ürkek hissettirir."

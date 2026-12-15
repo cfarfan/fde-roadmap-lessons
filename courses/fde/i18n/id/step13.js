@@ -430,10 +430,6 @@ Object.assign(FR_I18N.lessons, {
       "tts": {
         "label": "Pemutaran TTS",
         "sub": "bicara ke penelepon"
-      },
-      "mem": {
-        "label": "Memori percakapan",
-        "sub": "apa yang benar-benar diucapkan"
       }
     },
     "edges": {
@@ -442,14 +438,13 @@ Object.assign(FR_I18N.lessons, {
       "t-l": "giliran selesai",
       "l-tts": "balasan",
       "tts-c": "audio",
-      "v-tts": "stop!",
-      "tts-m": "bagian terdengar"
+      "v-tts": "stop!"
     },
     "steps": [
       {
         "title": "Dua orang, satu jalur telepon",
         "text": [
-          "Jalur tagihan sebuah perusahaan utilitas menerima 5,000 panggilan per hari. Panggilan telepon bersifat <b>full duplex</b>: kedua pihak bisa bicara bersamaan. Agent bergaya walkie-talkie (half-duplex) yang tuli saat bicara terasa seperti robot.",
+          "Jalur tagihan sebuah perusahaan utilitas menerima 5,000 panggilan per hari, dengan susunan full duplex yang sama seperti klinik gigi. Di bawahnya ada <b>detektor aktivitas suara</b> (VAD): setiap beberapa milidetik ia melabeli audio sebagai \"suara\" atau \"hening\".",
           "Jadi agent harus terus menjawab dua pertanyaan: apakah penelepon sudah selesai? Dan apakah mereka sedang menyela saya?"
         ],
         "metrics": [
@@ -464,28 +459,10 @@ Object.assign(FR_I18N.lessons, {
         ]
       },
       {
-        "title": "Hening saja memotong pembicaraan orang",
+        "title": "Endpointing: kata-kata mengalahkan timer hening",
         "text": [
-          "Aturan sederhananya: detektor aktivitas suara menunggu 500 ms hening, lalu menyatakan giliran selesai. Cepat, tetapi orang berhenti sejenak di tengah pikiran.",
-          "Penelepon berkata \"Nomor akun saya 4471…\" lalu melihat tagihannya. Agent langsung menyela dengan \"Maaf, nomor itu terlalu pendek.\" 14% panggilan mengalami pemotongan seperti ini."
-        ],
-        "metrics": [
-          {
-            "label": "Panggilan terpotong",
-            "value": "14%"
-          }
-        ],
-        "flows": [
-          "4471…",
-          "selesai?"
-        ],
-        "callout": "…9026 (terlambat, agent sudah bicara)"
-      },
-      {
-        "title": "Dengarkan kata-katanya, bukan hanya heningnya",
-        "text": [
-          "Model <b>detektor giliran</b> melihat kata-kata sejauh ini. \"Nomor akun saya 4471\" jelas belum selesai, jadi ia menunggu hingga 2 detik. \"Ya, betul.\" sudah lengkap, jadi agent membalas setelah hanya 200 ms.",
-          "Waktu tunggunya juga bisa menyesuaikan pembicara: yang bicara cepat mendapat timeout lebih pendek, yang lambat dan penuh pertimbangan lebih panjang."
+          "Memutuskan bahwa penelepon sudah selesai disebut <b>endpointing</b>. Versi pertama menunggu 500 ms hening dari VAD, sehingga \"Nomor akun saya 4471…\" plus melirik tagihan jadi terpotong: 14% panggilan.",
+          "Solusinya adalah detektor giliran dari pelajaran klinik gigi. Pemotongan turun ke 2%."
         ],
         "subs": {
           "caller": "\"…4471… 9026.\""
@@ -494,13 +471,10 @@ Object.assign(FR_I18N.lessons, {
           {
             "label": "Panggilan terpotong",
             "value": "14% → 2%"
-          },
-          {
-            "label": "Jeda balas di akhir jelas",
-            "value": "200 ms"
           }
         ],
         "flows": [
+          "4471…",
           "jeda",
           "selesai"
         ]
@@ -509,18 +483,12 @@ Object.assign(FR_I18N.lessons, {
         "title": "Barge-in: langsung berhenti bicara",
         "text": [
           "Agent sedang membacakan tiga opsi pembayaran. Di tengah opsi pertama, penelepon berkata \"yang autodebet\". Itulah <b>barge-in</b>.",
-          "Detektor mendengar suara saat agent sedang bicara dan mengirim stop: pemutaran berhenti dalam sekitar 150 ms, balasan LLM yang belum selesai dibatalkan, dan audio yang mengantre dibuang."
+          "Ia harus langsung diam. Cara berhenti dalam kurang dari 200 ms dan hanya mengingat yang terdengar ada di pelajaran interupsi, nanti di langkah ini."
         ],
         "subs": {
           "caller": "\"Yang autodebet.\"",
           "tts": "berhenti di tengah kalimat"
         },
-        "metrics": [
-          {
-            "label": "Waktu berhenti",
-            "value": "≈ 150 ms"
-          }
-        ],
         "flows": [
           "suara",
           "stop"
@@ -530,7 +498,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Tidak setiap suara adalah interupsi",
         "text": [
           "Batuk, suara TV, atau \"mm-hmm\" yang sopan seharusnya tidak menghentikan agent. Suara-suara kecil \"saya mendengarkan\" itu disebut <b>backchannel</b>.",
-          "Syaratkan kata-kata sungguhan dan setidaknya sekitar 300 ms ucapan sebelum berhenti. Jika agent sempat berhenti lalu penelepon tidak berkata apa-apa, anggap itu interupsi palsu dan lanjutkan kalimatnya."
+          "Suara pendek tanpa kata nyata adalah latar: terus bicara. Pelajaran interupsi menetapkan aturan persisnya dan melanjutkan setelah alarm palsu."
         ],
         "subs": {
           "caller": "\"mm-hmm\"",
@@ -542,37 +510,41 @@ Object.assign(FR_I18N.lessons, {
         "callout": "pendek + tanpa kata → abaikan"
       },
       {
-        "title": "Ingat hanya apa yang didengar penelepon",
+        "title": "Tiga suara, tiga respons",
         "text": [
-          "Setelah barge-in, LLM sudah menulis ketiga opsi, tetapi penelepon hanya mendengar separuh opsi pertama. Jika memori menyimpan teks lengkapnya, agent nanti berkata \"seperti yang saya sebutkan, opsi ketiga…\" yang tidak pernah didengar penelepon.",
-          "Komponen pemutaran melaporkan persis di mana ia berhenti, dan memori dipotong di titik itu."
+          "Semua yang dilakukan penelepon jatuh ke salah satu dari tiga tempat. Jeda setelah pikiran yang selesai: balas. Kata nyata di atas suara agent: berhenti. Batuk atau \"mm-hmm\": lanjutkan.",
+          "Sebagian besar bug giliran bicara adalah salah satunya yang dikirim ke tempat yang salah."
         ],
         "takeaway": "Turn-taking yang baik = tunggu pikiran yang selesai, berhenti seketika untuk interupsi sungguhan, abaikan sisanya.",
         "subs": {
-          "mem": "dipangkas ke bagian terdengar"
+          "caller": "jeda · barge-in · mm-hmm",
+          "tts": "bicara ke penelepon"
         },
         "flows": [
-          "potong"
+          "jeda",
+          "selesai",
+          "stop",
+          "mm-hmm"
         ]
       }
     ],
     "quiz": [
       {
-        "q": "Penelepon terus terpotong saat membacakan nomor panjang. Apa perbaikan terbaiknya?",
+        "q": "Di jalur tagihan, apa yang diberitahukan detektor aktivitas suara saja?",
         "options": [
-          "Perpendek timeout hening menjadi 200 ms",
-          "Pakai detektor giliran yang melihat kalimatnya belum selesai dan menunggu lebih lama",
-          "Matikan barge-in",
-          "Pakai LLM yang lebih cepat"
+          "Apakah saat ini ada suara atau hening",
+          "Apakah penelepon sudah menyelesaikan pikirannya",
+          "Apakah sebuah suara adalah interupsi nyata atau batuk",
+          "Kata-kata apa yang sudah diucapkan penelepon"
         ],
-        "why": "Hening saja tidak bisa membedakan jeda dari akhir. Melihat kata-katanya membuat agent menunggu lebih lama hanya saat pikirannya belum lengkap."
+        "why": "VAD hanya melabeli audio sebagai suara atau hening. Memutuskan \"selesai\", \"menyela\", atau \"cuma batuk\" butuh kata-kata dan konteks di atasnya."
       },
       {
         "q": "Saat agent bicara, penelepon berkata \"mm-hmm\". Apa yang seharusnya terjadi?",
         "options": [
           "Langsung berhenti dan tanyakan maksudnya",
           "Terus bicara: itu backchannel, bukan interupsi",
-          "Akhiri panggilan",
+          "Diam menunggu sampai penelepon bicara lagi",
           "Ulangi kalimat dari awal"
         ],
         "why": "Backchannel menandakan \"saya mendengarkan\". Berhenti karenanya membuat agent terasa gugup."

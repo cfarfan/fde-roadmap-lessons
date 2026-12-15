@@ -430,10 +430,6 @@ Object.assign(FR_I18N.lessons, {
       "tts": {
         "label": "TTS-weergave",
         "sub": "spreekt tegen de beller"
-      },
-      "mem": {
-        "label": "Gespreksgeheugen",
-        "sub": "wat er echt gezegd is"
       }
     },
     "edges": {
@@ -442,14 +438,13 @@ Object.assign(FR_I18N.lessons, {
       "t-l": "beurt voorbij",
       "l-tts": "antwoord",
       "tts-c": "audio",
-      "v-tts": "stop!",
-      "tts-m": "gehoord deel"
+      "v-tts": "stop!"
     },
     "steps": [
       {
         "title": "Twee mensen, één telefoonlijn",
         "text": [
-          "De factuurlijn van een energiebedrijf krijgt 5.000 telefoontjes per dag. Een telefoongesprek is <b>full duplex</b>: beide kanten kunnen tegelijk praten. Een agent in walkietalkiestijl (half duplex) die doof wordt terwijl hij praat, voelt robotachtig.",
+          "De factuurlijn van een energiebedrijf krijgt 5.000 telefoontjes per dag, met dezelfde full-duplexopzet als bij de tandartspraktijken. Daaronder zit een <b>voice activity detector</b> (VAD): om de paar milliseconden labelt hij de audio als \"spraak\" of \"stilte\".",
           "Dus de agent moet steeds twee vragen beantwoorden: is de beller klaar? En onderbreekt hij me?"
         ],
         "metrics": [
@@ -464,28 +459,10 @@ Object.assign(FR_I18N.lessons, {
         ]
       },
       {
-        "title": "Alleen stilte kapt mensen af",
+        "title": "Endpointing: woorden verslaan een stiltetimer",
         "text": [
-          "De simpele regel: een voice activity detector wacht op 500 ms stilte en verklaart de beurt dan voorbij. Dat is snel, maar mensen pauzeren midden in een gedachte.",
-          "De beller zegt \"Mijn klantnummer is 4471…\" en kijkt op de rekening. De agent valt in met \"Sorry, dat nummer is te kort.\" 14% van de gesprekken heeft zo'n onderbreking."
-        ],
-        "metrics": [
-          {
-            "label": "Gesprekken afgekapt",
-            "value": "14%"
-          }
-        ],
-        "flows": [
-          "4471…",
-          "klaar?"
-        ],
-        "callout": "…9026 (te laat, de agent praat al)"
-      },
-      {
-        "title": "Luister naar de woorden, niet alleen naar de stilte",
-        "text": [
-          "Een <b>beurtdetector</b>-model kijkt naar de woorden tot nu toe. \"Mijn klantnummer is 4471\" is duidelijk niet af, dus hij wacht tot 2 seconden. \"Ja, dat klopt.\" is compleet, dus de agent antwoordt al na 200 ms.",
-          "De wachttijd kan zich ook aanpassen aan de spreker: snelle praters krijgen kortere timeouts, langzame en bedachtzame sprekers langere."
+          "Beslissen dat de beller klaar is, heet <b>endpointing</b>. Versie één wachtte op 500 ms VAD-stilte, en \"Mijn klantnummer is 4471…\" plus een blik op de rekening werd afgekapt: 14% van de gesprekken.",
+          "De oplossing is de beurtdetector uit de les over de tandartspraktijken. Het afkappen daalt naar 2%."
         ],
         "subs": {
           "caller": "\"…4471… 9026.\""
@@ -494,13 +471,10 @@ Object.assign(FR_I18N.lessons, {
           {
             "label": "Gesprekken afgekapt",
             "value": "14% → 2%"
-          },
-          {
-            "label": "Pauze bij duidelijk einde",
-            "value": "200 ms"
           }
         ],
         "flows": [
+          "4471…",
           "pauze",
           "klaar"
         ]
@@ -509,18 +483,12 @@ Object.assign(FR_I18N.lessons, {
         "title": "Barge-in: meteen stoppen met praten",
         "text": [
           "De agent leest drie betaalopties voor. Halverwege de eerste zegt de beller \"die met automatische incasso\". Dat is een <b>barge-in</b>.",
-          "De detector hoort spraak terwijl de agent praat en stuurt stop: de weergave stopt binnen zo'n 150 ms, het onafgemaakte antwoord van het LLM wordt geannuleerd en audio in de wachtrij wordt weggegooid."
+          "Hij moet meteen stil zijn. Hoe je in minder dan 200 ms stopt en alleen onthoudt wat gehoord is, staat in de les over onderbrekingen verderop in deze stap."
         ],
         "subs": {
           "caller": "\"Die met incasso.\"",
           "tts": "midden in de zin gestopt"
         },
-        "metrics": [
-          {
-            "label": "Stoptijd",
-            "value": "≈ 150 ms"
-          }
-        ],
         "flows": [
           "spraak",
           "stop"
@@ -530,7 +498,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Niet elk geluid is een onderbreking",
         "text": [
           "Een kuch, een tv of een beleefd \"mm-hm\" mag de agent niet stoppen. Die kleine \"ik luister\"-geluidjes zijn <b>backchannels</b>.",
-          "Eis echte woorden en minstens zo'n 300 ms spraak voordat je stopt. Als de agent toch stopte en de beller zegt daarna niets, behandel het dan als een valse onderbreking en ga verder met de zin."
+          "Korte geluiden zonder echte woorden zijn achtergrond: blijf praten. De les over onderbrekingen legt de precieze regel vast en gaat verder na vals alarm."
         ],
         "subs": {
           "caller": "\"mm-hm\"",
@@ -542,37 +510,41 @@ Object.assign(FR_I18N.lessons, {
         "callout": "kort + geen echte woorden → negeren"
       },
       {
-        "title": "Onthoud alleen wat de beller hoorde",
+        "title": "Drie geluiden, drie reacties",
         "text": [
-          "Na de barge-in had het LLM alle drie de opties geschreven, maar de beller hoorde maar de helft van de eerste. Als het geheugen de volledige tekst bewaart, zegt de agent later \"zoals ik al zei, optie drie…\", die de beller nooit heeft gehoord.",
-          "Het weergaveonderdeel meldt precies waar het stopte, en het geheugen wordt daar afgekapt."
+          "Alles wat de beller doet, komt op een van drie plekken terecht. Een pauze na een afgeronde gedachte: antwoorden. Echte woorden over de agent heen: stoppen. Een kuch of \"mm-hm\": doorgaan.",
+          "De meeste beurtwisselingsbugs zijn een van deze, naar de verkeerde plek gestuurd."
         ],
         "takeaway": "Goede beurtwisseling = wacht op afgeronde gedachten, stop direct bij echte onderbrekingen, negeer de rest.",
         "subs": {
-          "mem": "ingekort tot het gehoorde deel"
+          "caller": "pauze · barge-in · mm-hm",
+          "tts": "spreekt tegen de beller"
         },
         "flows": [
-          "knip"
+          "pauze",
+          "klaar",
+          "stop",
+          "mm-hm"
         ]
       }
     ],
     "quiz": [
       {
-        "q": "Bellers worden steeds afgekapt als ze lange nummers voorlezen. Wat is de beste oplossing?",
+        "q": "Wat vertelt de voice activity detector op de factuurlijn je in zijn eentje?",
         "options": [
-          "De stiltetimeout inkorten tot 200 ms",
-          "Een beurtdetector gebruiken die ziet dat de zin niet af is en langer wacht",
-          "Barge-in uitzetten",
-          "Een sneller LLM gebruiken"
+          "Of er nu spraak of stilte is",
+          "Of de beller zijn gedachte heeft afgemaakt",
+          "Of een geluid een echte onderbreking of een kuch is",
+          "Welke woorden de beller tot nu toe zei"
         ],
-        "why": "Alleen stilte kan een pauze niet van een einde onderscheiden. Door naar de woorden te kijken wacht de agent alleen langer als de gedachte onvolledig is."
+        "why": "De VAD labelt audio alleen als spraak of stilte. Om \"klaar\", \"onderbreekt\" of \"alleen een kuch\" te bepalen heb je ook de woorden en context nodig."
       },
       {
         "q": "Terwijl de agent praat, zegt de beller \"mm-hm\". Wat moet er gebeuren?",
         "options": [
           "Direct stoppen en vragen wat hij bedoelde",
           "Doorpraten: het is een backchannel, geen onderbreking",
-          "Het gesprek beëindigen",
+          "Stil wachten tot de beller nog iets zegt",
           "De zin opnieuw beginnen"
         ],
         "why": "Backchannels geven aan \"ik luister\". Ervoor stoppen maakt de agent schrikachtig."

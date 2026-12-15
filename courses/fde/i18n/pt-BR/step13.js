@@ -430,10 +430,6 @@ Object.assign(FR_I18N.lessons, {
       "tts": {
         "label": "Reprodução TTS",
         "sub": "falando com o cliente"
-      },
-      "mem": {
-        "label": "Memória da conversa",
-        "sub": "o que foi dito de fato"
       }
     },
     "edges": {
@@ -442,14 +438,13 @@ Object.assign(FR_I18N.lessons, {
       "t-l": "fim do turno",
       "l-tts": "resposta",
       "tts-c": "áudio",
-      "v-tts": "pare!",
-      "tts-m": "parte ouvida"
+      "v-tts": "pare!"
     },
     "steps": [
       {
         "title": "Duas pessoas, uma linha telefônica",
         "text": [
-          "A linha de cobrança de uma concessionária de energia recebe 5.000 ligações por dia. Uma ligação é <b>full duplex</b>: os dois lados podem falar ao mesmo tempo. Um agente no estilo walkie-talkie (half-duplex), que fica surdo enquanto fala, soa robótico.",
+          "A linha de cobrança de uma concessionária de energia recebe 5.000 ligações por dia, no mesmo esquema full duplex das clínicas odontológicas. Por baixo fica um <b>detector de atividade de voz</b> (VAD): a cada poucos milissegundos ele marca o áudio como \"fala\" ou \"silêncio\".",
           "Então o agente precisa responder o tempo todo a duas perguntas: a pessoa terminou? E ela está me interrompendo?"
         ],
         "metrics": [
@@ -464,28 +459,10 @@ Object.assign(FR_I18N.lessons, {
         ]
       },
       {
-        "title": "Só o silêncio corta as pessoas",
+        "title": "Endpointing: palavras vencem um timer de silêncio",
         "text": [
-          "A regra simples: um detector de atividade de voz espera 500 ms de silêncio e então declara o fim do turno. É rápido, mas as pessoas fazem pausas no meio do raciocínio.",
-          "O cliente diz \"O número da minha conta é 4471…\" e olha a fatura. O agente entra com \"Desculpe, esse número é curto demais.\" 14% das ligações têm um corte assim."
-        ],
-        "metrics": [
-          {
-            "label": "Ligações com corte",
-            "value": "14%"
-          }
-        ],
-        "flows": [
-          "4471…",
-          "fim?"
-        ],
-        "callout": "…9026 (tarde demais, o agente já está falando)"
-      },
-      {
-        "title": "Ouça as palavras, não só o silêncio",
-        "text": [
-          "Um modelo <b>detector de turno</b> olha as palavras ditas até ali. \"O número da minha conta é 4471\" claramente não terminou, então ele espera até 2 segundos. \"Sim, isso mesmo.\" está completo, então o agente responde depois de só 200 ms.",
-          "A espera também pode se adaptar a quem fala: quem fala rápido ganha timeouts mais curtos, quem é lento e pensativo, mais longos."
+          "Decidir que o cliente terminou é o <b>endpointing</b>. A versão um esperava 500 ms de silêncio do VAD, e \"O número da minha conta é 4471…\" mais uma olhada na fatura era cortado: 14% das ligações.",
+          "A solução é o detector de turno da lição das clínicas odontológicas. Os cortes caem para 2%."
         ],
         "subs": {
           "caller": "\"…4471… 9026.\""
@@ -494,13 +471,10 @@ Object.assign(FR_I18N.lessons, {
           {
             "label": "Ligações com corte",
             "value": "14% → 2%"
-          },
-          {
-            "label": "Pausa em finais claros",
-            "value": "200 ms"
           }
         ],
         "flows": [
+          "4471…",
           "pausa",
           "fim"
         ]
@@ -509,18 +483,12 @@ Object.assign(FR_I18N.lessons, {
         "title": "Barge-in: parar de falar na hora",
         "text": [
           "O agente está lendo três opções de pagamento. No meio da primeira, o cliente diz \"a do débito automático\". Isso é um <b>barge-in</b>.",
-          "O detector ouve fala enquanto o agente está falando e manda parar: a reprodução para em cerca de 150 ms, a resposta inacabada do LLM é cancelada e o áudio na fila é descartado."
+          "Ele precisa se calar na hora. Como parar em menos de 200 ms e lembrar só do que foi ouvido está na lição de interrupções, mais adiante nesta etapa."
         ],
         "subs": {
           "caller": "\"A do débito automático.\"",
           "tts": "parou no meio da frase"
         },
-        "metrics": [
-          {
-            "label": "Tempo para parar",
-            "value": "≈ 150 ms"
-          }
-        ],
         "flows": [
           "fala",
           "pare"
@@ -530,7 +498,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Nem todo som é uma interrupção",
         "text": [
           "Uma tosse, uma TV ou um educado \"uhum\" não devem fazer o agente parar. Esses pequenos sons de \"estou ouvindo\" são <b>backchannels</b>.",
-          "Exija palavras de verdade e pelo menos uns 300 ms de fala antes de parar. Se o agente parou e o cliente não diz nada, trate como falsa interrupção e retome a frase."
+          "Sons curtos sem palavras reais são ruído de fundo: continue falando. A lição de interrupções define a regra exata e retoma depois de um alarme falso."
         ],
         "subs": {
           "caller": "\"uhum\"",
@@ -542,37 +510,41 @@ Object.assign(FR_I18N.lessons, {
         "callout": "curto + sem palavras → ignore"
       },
       {
-        "title": "Lembre só do que o cliente ouviu",
+        "title": "Três sons, três respostas",
         "text": [
-          "Depois do barge-in, o LLM tinha escrito as três opções, mas o cliente ouviu só metade da primeira. Se a memória guardar o texto completo, depois o agente diz \"como eu mencionei, a opção três…\", que o cliente nunca ouviu.",
-          "O componente de reprodução informa exatamente onde parou, e a memória é cortada ali."
+          "Tudo o que o cliente faz cai em um de três lugares. Uma pausa depois de uma ideia completa: responder. Palavras reais por cima do agente: parar. Uma tosse ou um \"uhum\": seguir.",
+          "A maioria dos bugs de turnos é um desses mandado para o lugar errado."
         ],
         "takeaway": "Boa troca de turnos = esperar ideias completas, parar na hora em interrupções reais, ignorar o resto.",
         "subs": {
-          "mem": "cortada na parte ouvida"
+          "caller": "pausa · barge-in · uhum",
+          "tts": "falando com o cliente"
         },
         "flows": [
-          "corte"
+          "pausa",
+          "fim",
+          "pare",
+          "uhum"
         ]
       }
     ],
     "quiz": [
       {
-        "q": "Clientes vivem sendo cortados enquanto leem números longos. Qual é a melhor correção?",
+        "q": "Na linha de cobrança, o que o detector de atividade de voz sozinho te diz?",
         "options": [
-          "Reduzir o timeout de silêncio para 200 ms",
-          "Usar um detector de turno que percebe que a frase não terminou e espera mais",
-          "Desativar o barge-in",
-          "Usar um LLM mais rápido"
+          "Se há fala ou silêncio neste momento",
+          "Se o cliente terminou a ideia",
+          "Se um som é uma interrupção real ou uma tosse",
+          "Quais palavras o cliente disse até agora"
         ],
-        "why": "Só o silêncio não distingue uma pausa de um final. Olhar as palavras permite ao agente esperar mais apenas quando a ideia está incompleta."
+        "why": "O VAD só marca o áudio como fala ou silêncio. Decidir \"terminou\", \"interrompeu\" ou \"só uma tosse\" exige as palavras e o contexto por cima."
       },
       {
         "q": "Enquanto o agente fala, o cliente diz \"uhum\". O que deve acontecer?",
         "options": [
           "Parar na hora e perguntar o que ele quis dizer",
           "Continuar falando: é um backchannel, não uma interrupção",
-          "Encerrar a ligação",
+          "Ficar calado até o cliente dizer mais alguma coisa",
           "Recomeçar a frase do início"
         ],
         "why": "Backchannels sinalizam \"estou ouvindo\". Parar por causa deles deixa o agente nervoso demais."

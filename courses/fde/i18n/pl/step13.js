@@ -430,10 +430,6 @@ Object.assign(FR_I18N.lessons, {
       "tts": {
         "label": "Odtwarzanie TTS",
         "sub": "mówi do dzwoniącego"
-      },
-      "mem": {
-        "label": "Pamięć rozmowy",
-        "sub": "co faktycznie padło"
       }
     },
     "edges": {
@@ -442,14 +438,13 @@ Object.assign(FR_I18N.lessons, {
       "t-l": "koniec tury",
       "l-tts": "odpowiedź",
       "tts-c": "audio",
-      "v-tts": "stop!",
-      "tts-m": "usłyszana część"
+      "v-tts": "stop!"
     },
     "steps": [
       {
         "title": "Dwie osoby, jedna linia telefoniczna",
         "text": [
-          "Infolinia rozliczeń firmy energetycznej odbiera 5000 telefonów dziennie. Rozmowa telefoniczna jest <b>full duplex</b>: obie strony mogą mówić jednocześnie. Agent w stylu krótkofalówki (half-duplex), który głuchnie, gdy mówi, brzmi jak robot.",
+          "Infolinia rozliczeń firmy energetycznej odbiera 5000 telefonów dziennie, w tym samym układzie full duplex co kliniki stomatologiczne. Pod spodem działa <b>detektor aktywności głosowej</b> (VAD): co kilka milisekund oznacza dźwięk jako „mowa” albo „cisza”.",
           "Agent musi więc stale odpowiadać na dwa pytania: czy dzwoniący skończył? I czy mi przerywa?"
         ],
         "metrics": [
@@ -464,28 +459,10 @@ Object.assign(FR_I18N.lessons, {
         ]
       },
       {
-        "title": "Sama cisza przerywa ludziom",
+        "title": "Endpointing: słowa wygrywają z licznikiem ciszy",
         "text": [
-          "Prosta reguła: detektor aktywności głosowej czeka na 500 ms ciszy, a potem ogłasza koniec tury. To szybkie, ale ludzie robią pauzy w pół myśli.",
-          "Dzwoniący mówi „Mój numer konta to 4471…” i zerka na rachunek. Agent wcina się: „Przepraszam, ten numer jest za krótki”. 14% rozmów ma takie przerwanie."
-        ],
-        "metrics": [
-          {
-            "label": "Rozmowy z przerwaniem",
-            "value": "14%"
-          }
-        ],
-        "flows": [
-          "4471…",
-          "koniec?"
-        ],
-        "callout": "…9026 (za późno, agent już mówi)"
-      },
-      {
-        "title": "Słuchaj słów, nie tylko ciszy",
-        "text": [
-          "Model <b>detektora tury</b> patrzy na dotychczasowe słowa. „Mój numer konta to 4471” jest wyraźnie niedokończone, więc czeka do 2 sekund. „Tak, zgadza się.” jest kompletne, więc agent odpowiada już po 200 ms.",
-          "Czekanie może też dopasowywać się do mówiącego: szybcy mówcy dostają krótsze timeouty, powolni i rozważni dłuższe."
+          "Decyzja, że dzwoniący skończył, to <b>endpointing</b>. Wersja pierwsza czekała na 500 ms ciszy z VAD, więc „Mój numer konta to 4471…” i zerknięcie na rachunek kończyły się ucięciem: 14% rozmów.",
+          "Rozwiązaniem jest detektor tury z lekcji o klinikach stomatologicznych. Ucięcia spadają do 2%."
         ],
         "subs": {
           "caller": "„…4471… 9026.”"
@@ -494,13 +471,10 @@ Object.assign(FR_I18N.lessons, {
           {
             "label": "Rozmowy z przerwaniem",
             "value": "14% → 2%"
-          },
-          {
-            "label": "Przerwa przy wyraźnym końcu",
-            "value": "200 ms"
           }
         ],
         "flows": [
+          "4471…",
           "pauza",
           "koniec"
         ]
@@ -509,18 +483,12 @@ Object.assign(FR_I18N.lessons, {
         "title": "Barge-in: przestań mówić natychmiast",
         "text": [
           "Agent odczytuje trzy opcje płatności. W połowie pierwszej dzwoniący mówi „to z polecenia zapłaty”. To <b>barge-in</b>.",
-          "Detektor słyszy mowę, gdy agent mówi, i wysyła stop: odtwarzanie zatrzymuje się w ciągu około 150 ms, niedokończona odpowiedź LLM jest anulowana, a audio w kolejce wyrzucane."
+          "Musi od razu zamilknąć. Jak zatrzymać się w mniej niż 200 ms i pamiętać tylko to, co usłyszano, opisuje lekcja o przerwaniach dalej w tym kroku."
         ],
         "subs": {
           "caller": "„To z polecenia zapłaty.”",
           "tts": "zatrzymane w pół zdania"
         },
-        "metrics": [
-          {
-            "label": "Czas zatrzymania",
-            "value": "≈ 150 ms"
-          }
-        ],
         "flows": [
           "mowa",
           "stop"
@@ -530,7 +498,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Nie każdy dźwięk to przerwanie",
         "text": [
           "Kaszel, telewizor czy uprzejme „mhm” nie powinny zatrzymywać agenta. Te małe dźwięki „słucham cię” to <b>backchannele</b>.",
-          "Wymagaj prawdziwych słów i co najmniej około 300 ms mowy, zanim się zatrzymasz. Jeśli agent jednak przestał, a dzwoniący potem nic nie mówi, potraktuj to jako fałszywe przerwanie i dokończ zdanie."
+          "Krótkie dźwięki bez prawdziwych słów to tło: mów dalej. Lekcja o przerwaniach ustala dokładną regułę i wraca do zdania po fałszywym alarmie."
         ],
         "subs": {
           "caller": "„mhm”",
@@ -542,37 +510,41 @@ Object.assign(FR_I18N.lessons, {
         "callout": "krótko + bez słów → ignoruj"
       },
       {
-        "title": "Pamiętaj tylko to, co dzwoniący usłyszał",
+        "title": "Trzy dźwięki, trzy reakcje",
         "text": [
-          "Po barge-in LLM miał napisane wszystkie trzy opcje, ale dzwoniący usłyszał tylko połowę pierwszej. Jeśli pamięć trzyma cały tekst, agent powie później „jak wspomniałem, opcja trzecia…”, której dzwoniący nigdy nie usłyszał.",
-          "Komponent odtwarzania raportuje dokładnie, gdzie się zatrzymał, i pamięć jest tam przycinana."
+          "Wszystko, co robi dzwoniący, trafia w jedno z trzech miejsc. Pauza po skończonej myśli: odpowiedz. Prawdziwe słowa na mowę agenta: zatrzymaj się. Kaszel albo „mhm”: mów dalej.",
+          "Większość błędów w zmianie tur to jeden z tych przypadków wysłany w złe miejsce."
         ],
         "takeaway": "Dobry turn-taking = czekaj na skończone myśli, zatrzymuj się natychmiast przy prawdziwych przerwaniach, ignoruj resztę.",
         "subs": {
-          "mem": "przycięta do usłyszanej części"
+          "caller": "pauza · barge-in · mhm",
+          "tts": "mówi do dzwoniącego"
         },
         "flows": [
-          "cięcie"
+          "pauza",
+          "koniec",
+          "stop",
+          "mhm"
         ]
       }
     ],
     "quiz": [
       {
-        "q": "Dzwoniącym ciągle się przerywa, gdy dyktują długie numery. Jaka jest najlepsza poprawka?",
+        "q": "Co na infolinii rozliczeń mówi ci sam detektor aktywności głosowej?",
         "options": [
-          "Skrócić timeout ciszy do 200 ms",
-          "Użyć detektora tury, który widzi, że zdanie jest niedokończone, i czeka dłużej",
-          "Wyłączyć barge-in",
-          "Użyć szybszego LLM"
+          "Czy w tej chwili jest mowa, czy cisza",
+          "Czy dzwoniący skończył myśl",
+          "Czy dźwięk to prawdziwe przerwanie, czy kaszel",
+          "Jakie słowa dzwoniący powiedział do tej pory"
         ],
-        "why": "Sama cisza nie odróżni pauzy od końca. Patrzenie na słowa pozwala agentowi czekać dłużej tylko wtedy, gdy myśl jest niepełna."
+        "why": "VAD oznacza dźwięk tylko jako mowę lub ciszę. Do decyzji „skończył”, „przerywa” czy „to tylko kaszel” potrzeba jeszcze słów i kontekstu."
       },
       {
         "q": "Gdy agent mówi, dzwoniący mówi „mhm”. Co powinno się stać?",
         "options": [
           "Natychmiast przestać i zapytać, o co chodziło",
           "Mówić dalej: to backchannel, nie przerwanie",
-          "Zakończyć rozmowę",
+          "Milczeć, aż dzwoniący powie coś więcej",
           "Zacząć zdanie od początku"
         ],
         "why": "Backchannele sygnalizują „słucham”. Zatrzymywanie się przy nich sprawia, że agent wydaje się nerwowy."

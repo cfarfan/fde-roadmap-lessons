@@ -430,10 +430,6 @@ Object.assign(FR_I18N.lessons, {
       "tts": {
         "label": "Lecture TTS",
         "sub": "parle à l'appelant"
-      },
-      "mem": {
-        "label": "Mémoire de conversation",
-        "sub": "ce qui a vraiment été dit"
       }
     },
     "edges": {
@@ -442,14 +438,13 @@ Object.assign(FR_I18N.lessons, {
       "t-l": "tour fini",
       "l-tts": "réponse",
       "tts-c": "audio",
-      "v-tts": "stop !",
-      "tts-m": "partie entendue"
+      "v-tts": "stop !"
     },
     "steps": [
       {
         "title": "Deux personnes, une ligne téléphonique",
         "text": [
-          "La ligne facturation d'un fournisseur d'énergie reçoit 5 000 appels par jour. Un appel téléphonique est en <b>full duplex</b> : les deux côtés peuvent parler en même temps. Un agent façon talkie-walkie (half-duplex) qui devient sourd quand il parle semble robotique.",
+          "La ligne facturation d'un fournisseur d'énergie reçoit 5 000 appels par jour, avec le même montage full duplex que les cabinets dentaires. En dessous se trouve un <b>détecteur d'activité vocale</b> (VAD) : toutes les quelques millisecondes, il marque l'audio « parole » ou « silence ».",
           "L'agent doit donc sans cesse répondre à deux questions : l'appelant a-t-il fini ? Et est-il en train de m'interrompre ?"
         ],
         "metrics": [
@@ -464,28 +459,10 @@ Object.assign(FR_I18N.lessons, {
         ]
       },
       {
-        "title": "Le silence seul coupe la parole",
+        "title": "Endpointing : les mots battent un minuteur de silence",
         "text": [
-          "La règle simple : un détecteur d'activité vocale attend 500 ms de silence, puis déclare le tour terminé. C'est rapide, mais les gens font des pauses au milieu d'une pensée.",
-          "L'appelant dit « Mon numéro de client est 4471… » et regarde sa facture. L'agent enchaîne : « Désolé, ce numéro est trop court. » 14% des appels subissent une coupure de ce genre."
-        ],
-        "metrics": [
-          {
-            "label": "Appels avec coupure",
-            "value": "14%"
-          }
-        ],
-        "flows": [
-          "4471…",
-          "fini ?"
-        ],
-        "callout": "…9026 (trop tard, l'agent parle déjà)"
-      },
-      {
-        "title": "Écouter les mots, pas seulement le silence",
-        "text": [
-          "Un modèle <b>détecteur de tour</b> regarde les mots prononcés jusqu'ici. « Mon numéro de client est 4471 » est clairement inachevé, donc il attend jusqu'à 2 secondes. « Oui, c'est ça. » est complet, donc l'agent répond après seulement 200 ms.",
-          "L'attente peut aussi s'adapter à la personne : ceux qui parlent vite ont des délais plus courts, les lents et réfléchis plus longs."
+          "Décider que l'appelant a fini, c'est l'<b>endpointing</b>. La version un attendait 500 ms de silence du VAD, et « Mon numéro de client est 4471… » suivi d'un coup d'œil à la facture se faisait couper : 14% des appels.",
+          "La solution est le détecteur de tour de la leçon des cabinets dentaires. Les coupures tombent à 2%."
         ],
         "subs": {
           "caller": "« …4471… 9026. »"
@@ -494,13 +471,10 @@ Object.assign(FR_I18N.lessons, {
           {
             "label": "Appels avec coupure",
             "value": "14% → 2%"
-          },
-          {
-            "label": "Délai sur fins nettes",
-            "value": "200 ms"
           }
         ],
         "flows": [
+          "4471…",
           "pause",
           "fini"
         ]
@@ -509,18 +483,12 @@ Object.assign(FR_I18N.lessons, {
         "title": "Barge-in : se taire immédiatement",
         "text": [
           "L'agent énumère trois options de paiement. À mi-chemin de la première, l'appelant dit « le prélèvement automatique ». C'est un <b>barge-in</b>.",
-          "Le détecteur entend de la parole pendant que l'agent parle et envoie stop : la lecture s'interrompt en environ 150 ms, la réponse inachevée du LLM est annulée, et l'audio en file est jeté."
+          "Il doit se taire tout de suite. Comment s'arrêter en moins de 200 ms et ne retenir que ce qui a été entendu, c'est la leçon sur les interruptions, plus loin dans cette étape."
         ],
         "subs": {
           "caller": "« Le prélèvement automatique. »",
           "tts": "coupé en pleine phrase"
         },
-        "metrics": [
-          {
-            "label": "Temps d'arrêt",
-            "value": "≈ 150 ms"
-          }
-        ],
         "flows": [
           "parole",
           "stop"
@@ -530,7 +498,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Tout son n'est pas une interruption",
         "text": [
           "Une toux, une télé ou un « mm-hmm » poli ne doivent pas arrêter l'agent. Ces petits sons « je vous écoute » sont des <b>backchannels</b>.",
-          "Exigez de vrais mots et au moins environ 300 ms de parole avant de s'arrêter. Si l'agent s'est arrêté et que l'appelant ne dit ensuite rien, traitez-le comme une fausse interruption et reprenez la phrase."
+          "Les sons courts sans vrais mots sont du bruit de fond : continuez de parler. La leçon sur les interruptions fixe la règle exacte et reprend après une fausse alerte."
         ],
         "subs": {
           "caller": "« mm-hmm »",
@@ -542,37 +510,41 @@ Object.assign(FR_I18N.lessons, {
         "callout": "court + pas de vrais mots → ignorer"
       },
       {
-        "title": "Ne retenir que ce que l'appelant a entendu",
+        "title": "Trois sons, trois réponses",
         "text": [
-          "Après le barge-in, le LLM avait rédigé les trois options, mais l'appelant n'a entendu que la moitié de la première. Si la mémoire garde le texte complet, l'agent dira plus tard « comme je le disais, l'option trois… », que l'appelant n'a jamais entendue.",
-          "Le composant de lecture indique exactement où il s'est arrêté, et la mémoire est coupée à cet endroit."
+          "Tout ce que fait l'appelant tombe dans l'une de trois cases. Une pause après une idée finie : répondre. De vrais mots par-dessus l'agent : s'arrêter. Une toux ou un « mmh » : continuer.",
+          "La plupart des bugs de tours de parole sont l'un de ces cas envoyé dans la mauvaise case."
         ],
         "takeaway": "De bons tours de parole = attendre les pensées finies, s'arrêter net pour les vraies interruptions, ignorer le reste.",
         "subs": {
-          "mem": "coupée à la partie entendue"
+          "caller": "pause · barge-in · mmh",
+          "tts": "parle à l'appelant"
         },
         "flows": [
-          "coupe"
+          "pause",
+          "fini",
+          "stop",
+          "mm-hmm"
         ]
       }
     ],
     "quiz": [
       {
-        "q": "Les appelants se font sans cesse couper en lisant de longs numéros. Quelle est la meilleure correction ?",
+        "q": "Sur la ligne facturation, que vous dit le détecteur d'activité vocale à lui seul ?",
         "options": [
-          "Raccourcir le délai de silence à 200 ms",
-          "Utiliser un détecteur de tour qui voit que la phrase est inachevée et attend plus longtemps",
-          "Désactiver le barge-in",
-          "Utiliser un LLM plus rapide"
+          "S'il y a de la parole ou du silence en ce moment",
+          "Si l'appelant a fini sa pensée",
+          "Si un son est une vraie interruption ou une toux",
+          "Quels mots l'appelant a dits jusqu'ici"
         ],
-        "why": "Le silence seul ne distingue pas une pause d'une fin. Regarder les mots permet à l'agent d'attendre plus longtemps seulement quand la pensée est incomplète."
+        "why": "Le VAD ne fait que marquer l'audio comme parole ou silence. Décider « fini », « interrompt » ou « juste une toux » demande en plus les mots et le contexte."
       },
       {
         "q": "Pendant que l'agent parle, l'appelant dit « mm-hmm ». Que doit-il se passer ?",
         "options": [
           "S'arrêter immédiatement et demander ce qu'il voulait dire",
           "Continuer de parler : c'est un backchannel, pas une interruption",
-          "Raccrocher",
+          "Se taire jusqu'à ce que l'appelant dise autre chose",
           "Reprendre la phrase depuis le début"
         ],
         "why": "Les backchannels signifient « je vous écoute ». S'arrêter pour eux rend l'agent nerveux."

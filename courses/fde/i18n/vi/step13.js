@@ -430,10 +430,6 @@ Object.assign(FR_I18N.lessons, {
       "tts": {
         "label": "Phát TTS",
         "sub": "đang nói với người gọi"
-      },
-      "mem": {
-        "label": "Bộ nhớ hội thoại",
-        "sub": "những gì thực sự đã nói"
       }
     },
     "edges": {
@@ -442,14 +438,13 @@ Object.assign(FR_I18N.lessons, {
       "t-l": "hết lượt",
       "l-tts": "trả lời",
       "tts-c": "âm thanh",
-      "v-tts": "dừng!",
-      "tts-m": "phần đã nghe"
+      "v-tts": "dừng!"
     },
     "steps": [
       {
         "title": "Hai người, một đường dây",
         "text": [
-          "Đường dây thanh toán của một công ty điện nước nhận 5,000 cuộc gọi mỗi ngày. Cuộc gọi điện thoại là <b>full duplex</b>: cả hai bên có thể nói cùng lúc. Một agent kiểu bộ đàm (half-duplex), bị điếc trong lúc đang nói, sẽ có cảm giác như robot.",
+          "Đường dây thanh toán của một công ty điện nước nhận 5,000 cuộc gọi mỗi ngày, với cùng thiết lập full duplex như các phòng khám nha khoa. Bên dưới là một <b>voice activity detector</b> (VAD): cứ vài mili giây nó gắn nhãn âm thanh là \"giọng nói\" hoặc \"im lặng\".",
           "Vì vậy agent phải liên tục trả lời hai câu hỏi: người gọi đã nói xong chưa? Và họ có đang ngắt lời mình không?"
         ],
         "metrics": [
@@ -464,28 +459,10 @@ Object.assign(FR_I18N.lessons, {
         ]
       },
       {
-        "title": "Chỉ dựa vào im lặng thì sẽ cắt lời người khác",
+        "title": "Endpointing: lời nói thắng bộ đếm im lặng",
         "text": [
-          "Luật đơn giản: một voice activity detector đợi 500 ms im lặng, rồi tuyên bố hết lượt. Nó nhanh, nhưng người ta hay ngập ngừng giữa chừng.",
-          "Người gọi nói \"Số tài khoản của tôi là 4471…\" rồi nhìn hóa đơn. Agent chen vào: \"Xin lỗi, số đó quá ngắn.\" 14% cuộc gọi bị cắt lời kiểu này."
-        ],
-        "metrics": [
-          {
-            "label": "Cuộc gọi bị cắt lời",
-            "value": "14%"
-          }
-        ],
-        "flows": [
-          "4471…",
-          "xong?"
-        ],
-        "callout": "…9026 (quá muộn, agent đã đang nói)"
-      },
-      {
-        "title": "Nghe nội dung, không chỉ nghe im lặng",
-        "text": [
-          "Một model <b>turn detector</b> nhìn vào những từ đã nói. \"Số tài khoản của tôi là 4471\" rõ ràng chưa xong, nên nó đợi tới 2 giây. \"Vâng, đúng rồi.\" là trọn vẹn, nên agent trả lời chỉ sau 200 ms.",
-          "Thời gian chờ cũng có thể thích ứng theo người nói: người nói nhanh có timeout ngắn hơn, người chậm rãi, cân nhắc có timeout dài hơn."
+          "Quyết định rằng người gọi đã nói xong là <b>endpointing</b>. Phiên bản một chờ 500 ms im lặng từ VAD, nên \"Số tài khoản của tôi là 4471…\" cộng một lần liếc hóa đơn bị cắt lời: 14% cuộc gọi.",
+          "Cách sửa là turn detector từ bài về các phòng khám nha khoa. Tỷ lệ bị cắt lời giảm còn 2%."
         ],
         "subs": {
           "caller": "\"…4471… 9026.\""
@@ -494,13 +471,10 @@ Object.assign(FR_I18N.lessons, {
           {
             "label": "Cuộc gọi bị cắt lời",
             "value": "14% → 2%"
-          },
-          {
-            "label": "Khoảng trả lời khi rõ ràng",
-            "value": "200 ms"
           }
         ],
         "flows": [
+          "4471…",
           "ngập ngừng",
           "xong"
         ]
@@ -509,18 +483,12 @@ Object.assign(FR_I18N.lessons, {
         "title": "Barge-in: ngừng nói ngay lập tức",
         "text": [
           "Agent đang đọc ba phương án thanh toán. Mới được nửa phương án đầu, người gọi nói \"cái ghi nợ tự động\". Đó là một <b>barge-in</b>.",
-          "Detector nghe thấy tiếng nói trong lúc agent đang nói và gửi lệnh dừng: việc phát dừng lại trong khoảng 150 ms, câu trả lời dở dang của LLM bị hủy, và âm thanh đang xếp hàng bị bỏ đi."
+          "Nó phải im ngay. Cách dừng dưới 200 ms và chỉ nhớ những gì đã được nghe nằm ở bài về ngắt lời, phía sau trong bước này."
         ],
         "subs": {
           "caller": "\"Cái ghi nợ tự động.\"",
           "tts": "dừng giữa câu"
         },
-        "metrics": [
-          {
-            "label": "Thời gian dừng",
-            "value": "≈ 150 ms"
-          }
-        ],
         "flows": [
           "tiếng nói",
           "dừng"
@@ -530,7 +498,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Không phải âm thanh nào cũng là ngắt lời",
         "text": [
           "Một tiếng ho, tiếng TV, hay một tiếng \"ừm\" lịch sự không nên làm agent dừng lại. Những âm thanh nhỏ kiểu \"tôi đang nghe\" đó là <b>backchannel</b>.",
-          "Hãy yêu cầu có từ ngữ thật và ít nhất khoảng 300 ms tiếng nói trước khi dừng. Nếu agent đã dừng mà người gọi sau đó không nói gì, hãy coi đó là ngắt lời nhầm và nói tiếp câu đang dở."
+          "Âm thanh ngắn không có từ thật là tiếng nền: cứ nói tiếp. Bài về ngắt lời đặt quy tắc chính xác và nói tiếp sau một báo động giả."
         ],
         "subs": {
           "caller": "\"ừm\"",
@@ -542,37 +510,41 @@ Object.assign(FR_I18N.lessons, {
         "callout": "ngắn + không có từ thật → bỏ qua"
       },
       {
-        "title": "Chỉ nhớ những gì người gọi đã nghe",
+        "title": "Ba âm thanh, ba phản ứng",
         "text": [
-          "Sau barge-in, LLM đã viết cả ba phương án, nhưng người gọi chỉ nghe được nửa phương án đầu. Nếu bộ nhớ giữ toàn bộ văn bản, về sau agent sẽ nói \"như tôi đã nói, phương án ba…\", điều người gọi chưa bao giờ nghe.",
-          "Thành phần phát âm thanh báo chính xác nó đã dừng ở đâu, và bộ nhớ được cắt tại đó."
+          "Mọi thứ người gọi làm đều rơi vào một trong ba chỗ. Một khoảng dừng sau ý đã trọn: trả lời. Từ thật chen ngang agent: dừng. Tiếng ho hay \"ừm\": nói tiếp.",
+          "Phần lớn lỗi lượt lời là một trong ba thứ này bị đưa nhầm chỗ."
         ],
         "takeaway": "Luân phiên lượt nói tốt = đợi ý trọn vẹn, dừng ngay khi bị ngắt lời thật, bỏ qua phần còn lại.",
         "subs": {
-          "mem": "cắt còn phần đã nghe"
+          "caller": "dừng · barge-in · ừm",
+          "tts": "đang nói với người gọi"
         },
         "flows": [
-          "cắt"
+          "ngập ngừng",
+          "xong",
+          "dừng",
+          "ừm"
         ]
       }
     ],
     "quiz": [
       {
-        "q": "Người gọi liên tục bị cắt lời khi đọc những dãy số dài. Cách sửa tốt nhất là gì?",
+        "q": "Trên đường dây thanh toán, riêng voice activity detector cho bạn biết điều gì?",
         "options": [
-          "Rút timeout im lặng xuống 200 ms",
-          "Dùng một turn detector nhận ra câu chưa xong và đợi lâu hơn",
-          "Tắt barge-in",
-          "Dùng LLM nhanh hơn"
+          "Lúc này đang có giọng nói hay im lặng",
+          "Người gọi đã nói xong ý chưa",
+          "Một âm thanh là ngắt lời thật hay tiếng ho",
+          "Người gọi đã nói những từ nào"
         ],
-        "why": "Chỉ dựa vào im lặng thì không phân biệt được ngập ngừng với kết thúc. Nhìn vào nội dung giúp agent chỉ đợi lâu hơn khi ý còn dang dở."
+        "why": "VAD chỉ gắn nhãn âm thanh là giọng nói hay im lặng. Để quyết định \"xong\", \"ngắt lời\" hay \"chỉ là tiếng ho\" cần thêm lời nói và ngữ cảnh."
       },
       {
         "q": "Trong lúc agent đang nói, người gọi nói \"ừm\". Điều gì nên xảy ra?",
         "options": [
           "Dừng ngay và hỏi họ muốn nói gì",
           "Tiếp tục nói: đó là backchannel, không phải ngắt lời",
-          "Kết thúc cuộc gọi",
+          "Im lặng chờ đến khi người gọi nói thêm",
           "Nói lại câu từ đầu"
         ],
         "why": "Backchannel báo hiệu \"tôi đang nghe\". Dừng lại vì chúng khiến agent có vẻ giật cục."

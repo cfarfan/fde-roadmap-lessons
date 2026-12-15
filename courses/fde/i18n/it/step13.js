@@ -430,10 +430,6 @@ Object.assign(FR_I18N.lessons, {
       "tts": {
         "label": "Riproduzione TTS",
         "sub": "parla al chiamante"
-      },
-      "mem": {
-        "label": "Memoria conversazione",
-        "sub": "ciò che è stato detto davvero"
       }
     },
     "edges": {
@@ -442,14 +438,13 @@ Object.assign(FR_I18N.lessons, {
       "t-l": "turno finito",
       "l-tts": "risposta",
       "tts-c": "audio",
-      "v-tts": "stop!",
-      "tts-m": "parte ascoltata"
+      "v-tts": "stop!"
     },
     "steps": [
       {
         "title": "Due persone, una linea telefonica",
         "text": [
-          "La linea di fatturazione di un'azienda di servizi riceve 5,000 chiamate al giorno. Una telefonata è <b>full duplex</b>: entrambe le parti possono parlare contemporaneamente. Un agente in stile walkie-talkie (half-duplex) che diventa sordo mentre parla sembra un robot.",
+          "La linea di fatturazione di un'azienda di servizi riceve 5,000 chiamate al giorno, con lo stesso impianto full duplex degli studi dentistici. Sotto c'è un <b>voice activity detector</b> (VAD): ogni pochi millisecondi etichetta l'audio come \"voce\" o \"silenzio\".",
           "Quindi l'agente deve continuare a rispondere a due domande: chi chiama ha finito? E mi sta interrompendo?"
         ],
         "metrics": [
@@ -464,28 +459,10 @@ Object.assign(FR_I18N.lessons, {
         ]
       },
       {
-        "title": "Il solo silenzio taglia la parola alle persone",
+        "title": "Endpointing: le parole battono un timer di silenzio",
         "text": [
-          "La regola semplice: un voice activity detector aspetta 500 ms di silenzio, poi dichiara finito il turno. È veloce, ma le persone fanno pause a metà pensiero.",
-          "Il chiamante dice \"Il mio numero cliente è 4471…\" e guarda la bolletta. L'agente si inserisce con \"Mi scusi, quel numero è troppo corto.\" Il 14% delle chiamate ha un'interruzione così."
-        ],
-        "metrics": [
-          {
-            "label": "Chiamate interrotte",
-            "value": "14%"
-          }
-        ],
-        "flows": [
-          "4471…",
-          "finito?"
-        ],
-        "callout": "…9026 (troppo tardi, l'agente sta già parlando)"
-      },
-      {
-        "title": "Ascolta le parole, non solo il silenzio",
-        "text": [
-          "Un modello <b>turn detector</b> guarda le parole dette finora. \"Il mio numero cliente è 4471\" è chiaramente incompleto, quindi aspetta fino a 2 secondi. \"Sì, esatto.\" è completo, quindi l'agente risponde dopo soli 200 ms.",
-          "L'attesa può anche adattarsi a chi parla: chi parla veloce riceve timeout più brevi, chi è lento e riflessivo più lunghi."
+          "Decidere che il chiamante ha finito è l'<b>endpointing</b>. La versione uno aspettava 500 ms di silenzio del VAD, e \"Il mio numero cliente è 4471…\" più un'occhiata alla bolletta veniva interrotto: il 14% delle chiamate.",
+          "La soluzione è il turn detector della lezione degli studi dentistici. Le interruzioni scendono al 2%."
         ],
         "subs": {
           "caller": "\"…4471… 9026.\""
@@ -494,13 +471,10 @@ Object.assign(FR_I18N.lessons, {
           {
             "label": "Chiamate interrotte",
             "value": "14% → 2%"
-          },
-          {
-            "label": "Pausa su fine netta",
-            "value": "200 ms"
           }
         ],
         "flows": [
+          "4471…",
           "pausa",
           "finito"
         ]
@@ -509,18 +483,12 @@ Object.assign(FR_I18N.lessons, {
         "title": "Barge-in: smetti subito di parlare",
         "text": [
           "L'agente sta leggendo tre opzioni di pagamento. A metà della prima, il chiamante dice \"quella con l'addebito diretto\". Questo è un <b>barge-in</b>.",
-          "Il detector sente voce mentre l'agente parla e manda lo stop: la riproduzione si ferma in circa 150 ms, la risposta non finita dell'LLM viene annullata e l'audio in coda viene scartato."
+          "Deve tacere subito. Come fermarsi in meno di 200 ms e ricordare solo ciò che è stato sentito è nella lezione sulle interruzioni, più avanti in questo step."
         ],
         "subs": {
           "caller": "\"Quella con l'addebito diretto.\"",
           "tts": "fermato a metà frase"
         },
-        "metrics": [
-          {
-            "label": "Tempo di stop",
-            "value": "≈ 150 ms"
-          }
-        ],
         "flows": [
           "voce",
           "stop"
@@ -530,7 +498,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Non ogni suono è un'interruzione",
         "text": [
           "Un colpo di tosse, una TV o un educato \"mm-hmm\" non dovrebbero fermare l'agente. Quei piccoli suoni da \"ti sto ascoltando\" sono <b>backchannel</b>.",
-          "Richiedi parole vere e almeno circa 300 ms di voce prima di fermarti. Se l'agente si è fermato e poi il chiamante non dice nulla, trattala come una falsa interruzione e riprendi la frase."
+          "I suoni brevi senza parole vere sono rumore di fondo: continua a parlare. La lezione sulle interruzioni fissa la regola esatta e riprende dopo un falso allarme."
         ],
         "subs": {
           "caller": "\"mm-hmm\"",
@@ -542,37 +510,41 @@ Object.assign(FR_I18N.lessons, {
         "callout": "breve + niente parole vere → ignora"
       },
       {
-        "title": "Ricorda solo ciò che il chiamante ha sentito",
+        "title": "Tre suoni, tre risposte",
         "text": [
-          "Dopo il barge-in, l'LLM aveva scritto tutte e tre le opzioni, ma il chiamante ha sentito solo metà della prima. Se la memoria tiene il testo completo, più tardi l'agente dice \"come dicevo, l'opzione tre…\" che il chiamante non ha mai sentito.",
-          "Il componente di riproduzione riporta esattamente dove si è fermato, e la memoria viene tagliata lì."
+          "Tutto ciò che fa il chiamante finisce in uno di tre posti. Una pausa dopo un pensiero finito: rispondere. Parole vere sopra l'agente: fermarsi. Un colpo di tosse o un \"mm-hm\": andare avanti.",
+          "La maggior parte dei bug di turn-taking è uno di questi mandato nel posto sbagliato."
         ],
         "takeaway": "Buoni turni di parola = aspetta i pensieri finiti, fermati subito per le vere interruzioni, ignora il resto.",
         "subs": {
-          "mem": "tagliata alla parte ascoltata"
+          "caller": "pausa · barge-in · mm-hm",
+          "tts": "parla al chiamante"
         },
         "flows": [
-          "taglia"
+          "pausa",
+          "finito",
+          "stop",
+          "mm-hmm"
         ]
       }
     ],
     "quiz": [
       {
-        "q": "I chiamanti vengono continuamente interrotti mentre dettano numeri lunghi. Qual è il rimedio migliore?",
+        "q": "Sulla linea di fatturazione, cosa ti dice da solo il voice activity detector?",
         "options": [
-          "Accorciare il timeout di silenzio a 200 ms",
-          "Usare un turn detector che vede che la frase è incompleta e aspetta di più",
-          "Disattivare il barge-in",
-          "Usare un LLM più veloce"
+          "Se in questo momento c'è voce o silenzio",
+          "Se il chiamante ha finito il suo pensiero",
+          "Se un suono è una vera interruzione o un colpo di tosse",
+          "Quali parole ha detto finora il chiamante"
         ],
-        "why": "Il solo silenzio non distingue una pausa da una fine. Guardare le parole permette all'agente di aspettare di più solo quando il pensiero è incompleto."
+        "why": "Il VAD etichetta l'audio solo come voce o silenzio. Per decidere \"finito\", \"interrompe\" o \"solo un colpo di tosse\" servono le parole e il contesto sopra."
       },
       {
         "q": "Mentre l'agente parla, il chiamante dice \"mm-hmm\". Cosa dovrebbe succedere?",
         "options": [
           "Fermarsi subito e chiedere cosa intendeva",
           "Continuare a parlare: è un backchannel, non un'interruzione",
-          "Chiudere la chiamata",
+          "Restare in silenzio finché il chiamante non dice altro",
           "Ricominciare la frase dall'inizio"
         ],
         "why": "I backchannel segnalano \"ti sto ascoltando\". Fermarsi per quelli rende l'agente nervoso."
