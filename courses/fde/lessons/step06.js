@@ -447,7 +447,7 @@ window.LESSONS.push({
     {
       title: 'The server is where you put the guardrails',
       text: [
-        'Each MCP server is code the FDE controls, so it is the natural place for <b>guardrails</b>. The orders server uses a read-only database role and returns at most 200 rows; the tickets server acts with the signed-in user\'s permissions; every call is logged.',
+        'Each MCP server is FDE-controlled code, so it is the natural place for <b>guardrails</b>. The orders server uses a read-only database role and returns at most 200 rows; the tickets server acts with the signed-in user\'s permissions; every call is logged.',
         'The model can only do what the server exposes: with no <code>delete_order</code> tool, it cannot delete an order.',
       ],
       focus: ['sCrm', 'sTix', 'sOrd', 'sDoc'],
