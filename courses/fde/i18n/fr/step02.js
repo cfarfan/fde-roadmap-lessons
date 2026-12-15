@@ -1118,14 +1118,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "Prolonger chaque beam, noter la réponse entière",
         "text": [
           "Chaque réponse gardée est prolongée. Multiplier beaucoup de petites cotes donne des nombres minuscules, donc le beam additionne plutôt des <b>log-probabilités</b> : plus c'est proche de 0, plus c'est probable.",
-          "« à cause de » obtient −1,05 − 0,05 = −1,10. « de plus » −2,12, « de 45 » −2,31. La plus faible des trois est élaguée, on revient à 2."
+          "« à cause de » obtient −1,05 − 0,05 = −1,10. « de plus » −2,12, « de 45 » −2,30. La plus faible des trois est élaguée, on revient à 2."
         ],
         "takeaway": "Le beam compare des réponses partielles entières, pas des tokens isolés.",
         "subs": {
           "by": "log −0,92",
           "due": "log −1,05",
           "approx": "somme −2,12 · 12%",
-          "n45": "somme −2,31 · élagué",
+          "n45": "somme −2,30 · élagué",
           "to": "somme −1,10 · 33%"
         },
         "metrics": [
@@ -1140,7 +1140,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "−2,12",
-          "−2,31",
+          "−2,30",
           "−1,10"
         ]
       },

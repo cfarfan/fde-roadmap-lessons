@@ -1118,14 +1118,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "Estenda cada beam, pontue a resposta inteira",
         "text": [
           "Cada resposta mantida é estendida. Multiplicar muitas chances pequenas dá números minúsculos, então o beam soma <b>log-probabilidades</b>: mais perto de 0 significa mais provável.",
-          "\"due to\" pontua −1,05 − 0,05 = −1,10. \"by approximately\" −2,12, \"by 45\" −2,31. O mais fraco dos três é podado, voltando a 2."
+          "\"due to\" pontua −1,05 − 0,05 = −1,10. \"by approximately\" −2,12, \"by 45\" −2,30. O mais fraco dos três é podado, voltando a 2."
         ],
         "takeaway": "O beam compara respostas parciais inteiras, não tokens isolados.",
         "subs": {
           "by": "log −0,92",
           "due": "log −1,05",
           "approx": "soma −2,12 · 12%",
-          "n45": "soma −2,31 · podado",
+          "n45": "soma −2,30 · podado",
           "to": "soma −1,10 · 33%"
         },
         "metrics": [
@@ -1140,7 +1140,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "−2,12",
-          "−2,31",
+          "−2,30",
           "−1,10"
         ]
       },

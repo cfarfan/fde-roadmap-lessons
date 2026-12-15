@@ -1118,14 +1118,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "Verleng elke beam, scoor het hele antwoord",
         "text": [
           "Elk bewaard antwoord wordt verlengd. Veel kleine kansen vermenigvuldigen geeft piepkleine getallen, dus beam telt in plaats daarvan <b>log-kansen</b> op: dichter bij 0 is waarschijnlijker.",
-          "\"door het\" scoort −1,05 − 0,05 = −1,10. \"van ongeveer\" −2,12, \"van 45\" −2,31. De zwakste van de drie wordt gesnoeid, terug naar 2."
+          "\"door het\" scoort −1,05 − 0,05 = −1,10. \"van ongeveer\" −2,12, \"van 45\" −2,30. De zwakste van de drie wordt gesnoeid, terug naar 2."
         ],
         "takeaway": "Beam vergelijkt hele halve antwoorden, geen losse tokens.",
         "subs": {
           "by": "log −0,92",
           "due": "log −1,05",
           "approx": "som −2,12 · 12%",
-          "n45": "som −2,31 · gesnoeid",
+          "n45": "som −2,30 · gesnoeid",
           "to": "som −1,10 · 33%"
         },
         "metrics": [
@@ -1140,7 +1140,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "−2,12",
-          "−2,31",
+          "−2,30",
           "−1,10"
         ]
       },

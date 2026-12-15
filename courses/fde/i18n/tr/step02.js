@@ -1118,14 +1118,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "Her beam'i uzat, cevabın tamamını puanla",
         "text": [
           "Tutulan her cevap uzatılır. Birçok küçük olasılığı çarpmak minicik sayılar verir, bu yüzden beam bunun yerine <b>log-probability</b>'leri toplar: 0'a yakın olan daha olasıdır.",
-          "\"due to\" −1.05 − 0.05 = −1.10 alır. \"by approximately\" −2.12, \"by 45\" −2.31. Üçünün en zayıfı budanır, yine 2 kalır."
+          "\"due to\" −1.05 − 0.05 = −1.10 alır. \"by approximately\" −2.12, \"by 45\" −2.30. Üçünün en zayıfı budanır, yine 2 kalır."
         ],
         "takeaway": "Beam tek token'ları değil, yarım cevapların tamamını karşılaştırır.",
         "subs": {
           "by": "log −0.92",
           "due": "log −1.05",
           "approx": "toplam −2.12 · %12",
-          "n45": "toplam −2.31 · budandı",
+          "n45": "toplam −2.30 · budandı",
           "to": "toplam −1.10 · %33"
         },
         "metrics": [
@@ -1140,7 +1140,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "−2.12",
-          "−2.31",
+          "−2.30",
           "−1.10"
         ]
       },

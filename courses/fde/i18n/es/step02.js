@@ -1118,14 +1118,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "Extender cada beam, puntuar la respuesta completa",
         "text": [
           "Cada respuesta conservada se extiende. Multiplicar muchas probabilidades pequeñas da números diminutos, así que beam suma <b>log-probabilidades</b>: más cerca de 0 significa más probable.",
-          "\"debido a\" da −1.05 − 0.05 = −1.10. \"por aproximadamente\" −2.12, \"por 45\" −2.31. La más débil de las tres se poda, y quedan 2."
+          "\"debido a\" da −1.05 − 0.05 = −1.10. \"por aproximadamente\" −2.12, \"por 45\" −2.30. La más débil de las tres se poda, y quedan 2."
         ],
         "takeaway": "Beam compara respuestas parciales completas, no tokens sueltos.",
         "subs": {
           "by": "log −0.92",
           "due": "log −1.05",
           "approx": "suma −2.12 · 12%",
-          "n45": "suma −2.31 · podado",
+          "n45": "suma −2.30 · podado",
           "to": "suma −1.10 · 33%"
         },
         "metrics": [
@@ -1140,7 +1140,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "−2.12",
-          "−2.31",
+          "−2.30",
           "−1.10"
         ]
       },

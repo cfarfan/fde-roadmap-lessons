@@ -1118,14 +1118,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "Estendi ogni beam, valuta l'intera risposta",
         "text": [
           "Ogni risposta tenuta viene estesa. Moltiplicare tante piccole probabilità dà numeri minuscoli, quindi il beam somma invece le <b>log-probabilità</b>: più vicino a 0 significa più probabile.",
-          "\"a causa\" fa −1.05 − 0.05 = −1.10. \"di circa\" −2.12, \"di 45\" −2.31. La più debole delle tre viene scartata, e si torna a 2."
+          "\"a causa\" fa −1.05 − 0.05 = −1.10. \"di circa\" −2.12, \"di 45\" −2.30. La più debole delle tre viene scartata, e si torna a 2."
         ],
         "takeaway": "Il beam confronta intere risposte parziali, non singoli token.",
         "subs": {
           "by": "log −0.92",
           "due": "log −1.05",
           "approx": "somma −2.12 · 12%",
-          "n45": "somma −2.31 · scartato",
+          "n45": "somma −2.30 · scartato",
           "to": "somma −1.10 · 33%"
         },
         "metrics": [
@@ -1140,7 +1140,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "−2.12",
-          "−2.31",
+          "−2.30",
           "−1.10"
         ]
       },

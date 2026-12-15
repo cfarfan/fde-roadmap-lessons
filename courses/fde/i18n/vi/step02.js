@@ -1118,14 +1118,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "Mở rộng mọi beam, chấm điểm cả câu",
         "text": [
           "Mỗi câu được giữ lại được viết tiếp. Nhân nhiều xác suất nhỏ cho ra những số rất nhỏ, nên beam cộng <b>log-probability</b> thay vào đó: càng gần 0 càng có khả năng cao.",
-          "\"due to\" được −1.05 − 0.05 = −1.10. \"by approximately\" −2.12, \"by 45\" −2.31. Cái yếu nhất trong ba bị cắt, quay về 2."
+          "\"due to\" được −1.05 − 0.05 = −1.10. \"by approximately\" −2.12, \"by 45\" −2.30. Cái yếu nhất trong ba bị cắt, quay về 2."
         ],
         "takeaway": "Beam so sánh cả câu dở dang, không chỉ từng token.",
         "subs": {
           "by": "log −0.92",
           "due": "log −1.05",
           "approx": "tổng −2.12 · 12%",
-          "n45": "tổng −2.31 · bị cắt",
+          "n45": "tổng −2.30 · bị cắt",
           "to": "tổng −1.10 · 33%"
         },
         "metrics": [
@@ -1140,7 +1140,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "−2.12",
-          "−2.31",
+          "−2.30",
           "−1.10"
         ]
       },

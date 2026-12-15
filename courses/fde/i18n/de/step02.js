@@ -1118,14 +1118,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "Jeden Beam erweitern, die ganze Antwort bewerten",
         "text": [
           "Jede behaltene Antwort wird erweitert. Viele kleine Chancen zu multiplizieren ergibt winzige Zahlen, also addiert Beam stattdessen <b>Log-Wahrscheinlichkeiten</b>: näher an 0 heißt wahrscheinlicher.",
-          "„due to“ ergibt −1,05 − 0,05 = −1,10. „by approximately“ −2,12, „by 45“ −2,31. Die schwächste der drei wird gestrichen, zurück auf 2."
+          "„due to“ ergibt −1,05 − 0,05 = −1,10. „by approximately“ −2,12, „by 45“ −2,30. Die schwächste der drei wird gestrichen, zurück auf 2."
         ],
         "takeaway": "Beam vergleicht ganze Teilantworten, nicht einzelne Tokens.",
         "subs": {
           "by": "log −0,92",
           "due": "log −1,05",
           "approx": "Summe −2,12 · 12%",
-          "n45": "Summe −2,31 · weg",
+          "n45": "Summe −2,30 · weg",
           "to": "Summe −1,10 · 33%"
         },
         "metrics": [
@@ -1140,7 +1140,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "−2,12",
-          "−2,31",
+          "−2,30",
           "−1,10"
         ]
       },

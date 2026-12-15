@@ -1118,14 +1118,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "Perpanjang setiap beam, nilai seluruh balasan",
         "text": [
           "Setiap balasan yang disimpan diperpanjang. Mengalikan banyak peluang kecil menghasilkan angka yang sangat kecil, jadi beam menjumlahkan <b>log-probability</b>: makin dekat ke 0, makin mungkin.",
-          "\"karena adanya\" mendapat −1.05 − 0.05 = −1.10. \"sekitar setengah\" −2.12, \"sekitar 45\" −2.31. Yang terlemah dari ketiganya dipangkas, kembali ke 2."
+          "\"karena adanya\" mendapat −1.05 − 0.05 = −1.10. \"sekitar setengah\" −2.12, \"sekitar 45\" −2.30. Yang terlemah dari ketiganya dipangkas, kembali ke 2."
         ],
         "takeaway": "Beam membandingkan seluruh balasan parsial, bukan token tunggal.",
         "subs": {
           "by": "log −0.92",
           "due": "log −1.05",
           "approx": "total −2.12 · 12%",
-          "n45": "total −2.31 · dipangkas",
+          "n45": "total −2.30 · dipangkas",
           "to": "total −1.10 · 33%"
         },
         "metrics": [
@@ -1140,7 +1140,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "−2.12",
-          "−2.31",
+          "−2.30",
           "−1.10"
         ]
       },

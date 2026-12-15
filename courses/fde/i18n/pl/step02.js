@@ -1118,14 +1118,14 @@ Object.assign(FR_I18N.lessons, {
         "title": "Rozwiń każdą wiązkę, oceń całą odpowiedź",
         "text": [
           "Każda zachowana odpowiedź jest rozwijana. Mnożenie wielu małych szans daje maleńkie liczby, więc beam zamiast tego dodaje <b>log-prawdopodobieństwa</b>: bliżej 0 znaczy bardziej prawdopodobne.",
-          "\"due to\" dostaje −1.05 − 0.05 = −1.10. \"by approximately\" −2.12, \"by 45\" −2.31. Najsłabsza z trzech zostaje odcięta, znowu są 2."
+          "\"due to\" dostaje −1.05 − 0.05 = −1.10. \"by approximately\" −2.12, \"by 45\" −2.30. Najsłabsza z trzech zostaje odcięta, znowu są 2."
         ],
         "takeaway": "Beam porównuje całe częściowe odpowiedzi, nie pojedyncze tokeny.",
         "subs": {
           "by": "log −0.92",
           "due": "log −1.05",
           "approx": "suma −2.12 · 12%",
-          "n45": "suma −2.31 · odcięte",
+          "n45": "suma −2.30 · odcięte",
           "to": "suma −1.10 · 33%"
         },
         "metrics": [
@@ -1140,7 +1140,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "flows": [
           "−2.12",
-          "−2.31",
+          "−2.30",
           "−1.10"
         ]
       },
