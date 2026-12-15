@@ -55,8 +55,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Échantillonner de vraies questions, étiqueter les bonnes réponses",
         "text": [
-          "Tirez 150 questions de vrais tickets, dans la même proportion qu'en production : 40% facturation, 35% forfaits, 25% pannes, plus 20 cas difficiles connus.",
-          "Le responsable support du client rédige ce qu'une bonne réponse doit contenir. Ce sont leurs noms sur le corrigé qui rendent le chiffre final crédible aux yeux du client."
+          "Tirez 150 questions de vrais tickets, dans la même proportion qu'en production : 40% facturation, 35% forfaits, 25% pannes, dont 20 cas difficiles connus.",
+          "Le responsable support du client rédige ce qu'une bonne réponse doit contenir. Ce sont leurs noms sur le <b>corrigé</b> qui rendent le chiffre final crédible aux yeux du client."
         ],
         "metrics": [
           {
@@ -81,7 +81,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Définir « correct », par écrit",
         "text": [
           "Le scorer compare chaque réponse au corrigé : les faits requis sont-ils présents, énonce-t-elle une règle fausse, cite-t-elle une source ?",
-          "Les contrôles simples (la réponse mentionne-t-elle le bon prix de forfait ?) tournent en code. Les plus flous utilisent une grille d'évaluation, que la leçon suivante fait noter par un LLM juge."
+          "Les contrôles simples (la réponse mentionne-t-elle le bon prix de forfait ?) tournent en code. Les plus flous utilisent une <b>grille d'évaluation</b>, que la leçon suivante fait noter par un LLM juge."
         ]
       },
       {
@@ -138,7 +138,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Fixer la barre d'avance, puis continuer à la mesurer",
         "text": [
-          "Avant tout cela, vous et le client vous êtes mis d'accord sur une barre de mise en production : au moins 80% au global et aucune catégorie sous 75%. La v3 corrige le prompt des forfaits et passe la barre à 84%.",
+          "Avant tout cela, vous et le client vous êtes mis d'accord sur une <b>barre de mise en production</b> : au moins 80% au global et aucune catégorie sous 75%. La v3 corrige le prompt des forfaits et passe la barre à 84%.",
           "Le jeu d'eval tourne ensuite à chaque changement, comme des tests unitaires. Chaque nouvel échec en production devient un nouveau cas de test, si bien que le jeu grandit avec le produit."
         ],
         "takeaway": "Un jeu d'eval fixe transforme des opinions en chiffres que le client peut valider.",
@@ -172,10 +172,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Qui doit rédiger les réponses attendues du jeu d'eval ?",
         "options": [
-          "Le LLM, pour gagner du temps",
+          "Le LLM, à partir des documents du support",
           "Le FDE seul, puisqu'il a construit le système",
           "Un expert métier côté client",
-          "Quiconque a du temps libre"
+          "Une société d'annotation externe, payée à la réponse"
         ],
         "why": "Les experts du client savent ce que « correct » signifie pour leur métier, et leur validation rend les scores crédibles."
       }
@@ -295,7 +295,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ne faire confiance au juge qu'après l'avoir vérifié",
         "text": [
           "Les avocats notent 50 réponses à la main, et vous comparez. La première grille concordait 78% du temps : le juge aimait les réponses longues et assurées. Une grille plus stricte avec des exemples a atteint 92%.",
-          "Refaites ce contrôle ponctuel toutes les quelques semaines. Un juge est aussi un modèle et peut dériver quand vous changez son prompt ou sa version."
+          "Refaites ce <b>contrôle ponctuel</b> toutes les quelques semaines. Un juge est aussi un modèle et peut dériver quand vous changez son prompt ou sa version."
         ],
         "subs": {
           "judge": "d'accord avec les avocats à 92%"
@@ -354,10 +354,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Pourquoi comparer le LLM juge à des étiquettes humaines avant de s'y fier ?",
         "options": [
-          "Les juges ont toujours tort",
+          "Pour prouver que le juge ne se trompe jamais, et que les avocats arrêtent de noter",
           "Pour mesurer si ses verdicts concordent avec les experts, et corriger la grille sinon",
-          "Parce que l'API l'exige",
-          "Pour entraîner le générateur"
+          "Parce qu'un juge doit être fine-tuné sur les étiquettes des avocats avant de noter",
+          "Pour entraîner le générateur sur les étiquettes des avocats, sans plus besoin de juge"
         ],
         "why": "Un juge non calibré peut être biaisé avec assurance (par exemple en faveur des réponses longues). C'est l'accord avec les experts qui lui vaut la confiance."
       }
@@ -422,7 +422,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "« Hier, il était lent et à côté de la plaque »",
         "text": [
           "L'agent de contestation d'une banque est en production depuis un mois. Un directeur d'agence signale qu'un client a attendu sept secondes avant d'obtenir une mauvaise réponse.",
-          "Si vous n'avez journalisé que la réponse finale, vous ne pouvez que deviner. L'observabilité, c'est enregistrer ce qui s'est passé à l'intérieur de chaque requête."
+          "Si vous n'avez journalisé que la réponse finale, vous ne pouvez que deviner. <b>L'observabilité</b>, c'est enregistrer ce qui s'est passé à l'intérieur de chaque requête."
         ],
         "takeaway": "On ne peut pas corriger ce qu'on ne voit pas de l'intérieur."
       },
@@ -512,7 +512,7 @@ Object.assign(FR_I18N.lessons, {
           "Passer à un LLM plus petit",
           "L'appel d'outil lent",
           "Raccourcir le system prompt",
-          "Ajouter plus de spans"
+          "Mettre en cache les réponses du LLM"
         ],
         "why": "Le span de l'outil représente l'essentiel de la latence. Accélérer le modèle ferait gagner au mieux une fraction des 1,6 s."
       },

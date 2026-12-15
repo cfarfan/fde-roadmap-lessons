@@ -33,8 +33,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Amostre perguntas reais, rotule as respostas certas",
         "text": [
-          "Separe 150 perguntas de tickets reais, na mesma proporção da produção: 40% cobrança, 35% planos, 25% quedas, mais 20 casos difíceis conhecidos.",
-          "O líder de suporte do cliente escreve o que uma resposta correta precisa conter. Os nomes deles no gabarito são o que torna o número final crível para o cliente."
+          "Separe 150 perguntas de tickets reais, na mesma proporção da produção: 40% cobrança, 35% planos, 25% quedas, incluindo 20 casos difíceis conhecidos.",
+          "O líder de suporte do cliente escreve o que uma resposta correta precisa conter. Os nomes deles no <b>gabarito</b> são o que torna o número final crível para o cliente."
         ],
         "metrics": [
           { "label": "Cobrança", "value": "60" },
@@ -47,7 +47,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Defina por escrito o que é \"correto\"",
         "text": [
           "O avaliador compara cada resposta com o gabarito: os fatos obrigatórios estão lá, ela afirma alguma política errada, ela cita uma fonte?",
-          "Checagens simples (a resposta menciona o preço certo do plano?) rodam como código. As mais subjetivas usam uma rubrica, que a próxima lição avalia com um LLM juiz."
+          "Checagens simples (a resposta menciona o preço certo do plano?) rodam como código. As mais subjetivas usam uma <b>rubrica</b>, que a próxima lição avalia com um LLM juiz."
         ]
       },
       {
@@ -79,7 +79,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Combine a régua antes e continue rodando",
         "text": [
-          "Antes de tudo isso, você e o cliente combinaram uma régua para o go-live: pelo menos 80% no geral e nenhuma categoria abaixo de 75%. A v3 corrige o prompt de planos e passa com 84%.",
+          "Antes de tudo isso, você e o cliente combinaram uma <b>régua para o go-live</b>: pelo menos 80% no geral e nenhuma categoria abaixo de 75%. A v3 corrige o prompt de planos e passa com 84%.",
           "Depois disso, o eval set roda a cada mudança, como testes unitários. Cada nova falha em produção vira um novo caso de teste, então o conjunto cresce junto com o produto."
         ],
         "takeaway": "Um eval set fixo transforma opiniões em números que o cliente pode aprovar.",
@@ -107,10 +107,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Quem deve escrever as respostas esperadas do eval set?",
         "options": [
-          "O LLM, para ganhar tempo",
+          "O LLM, a partir dos documentos de suporte",
           "O FDE sozinho, já que construiu o sistema",
           "Um especialista do domínio, do lado do cliente",
-          "Quem tiver tempo sobrando"
+          "Uma empresa externa de rotulagem, paga por resposta"
         ],
         "why": "Os próprios especialistas do cliente sabem o que é \"correto\" para o negócio deles, e a aprovação deles torna as notas críveis."
       }
@@ -185,7 +185,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Só confie no juiz depois de checá-lo",
         "text": [
           "Os advogados avaliam 50 respostas à mão, e você compara. A primeira rubrica concordou 78% das vezes: o juiz gostava de respostas longas e confiantes. Uma rubrica mais rígida, com exemplos, chegou a 92%.",
-          "Repita essa checagem por amostragem a cada poucas semanas. O juiz também é um modelo e pode desviar quando você muda o prompt ou a versão dele."
+          "Repita essa <b>checagem por amostragem</b> a cada poucas semanas. O juiz também é um modelo e pode desviar quando você muda o prompt ou a versão dele."
         ],
         "subs": { "judge": "concorda 92% c/ advogados" },
         "metrics": [
@@ -223,10 +223,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Por que comparar o LLM juiz com rótulos humanos antes de confiar nele?",
         "options": [
-          "Juízes estão sempre errados",
+          "Para provar que o juiz nunca erra, e os advogados poderem parar de avaliar",
           "Para medir se os vereditos dele concordam com especialistas, e corrigir a rubrica se não concordarem",
-          "Porque a API exige",
-          "Para treinar o gerador"
+          "Porque um juiz precisa de fine-tuning com os rótulos dos advogados antes de avaliar",
+          "Para treinar o gerador com os rótulos dos advogados e não precisar mais de juiz"
         ],
         "why": "Um juiz não calibrado pode ter um viés confiante (por exemplo, a favor de respostas longas). A concordância com especialistas é o que faz ele merecer confiança."
       }
@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "\"Ontem ficou lento e errado\"",
         "text": [
           "O agente de contestações de um banco está no ar há um mês. Um gerente de agência relata que um cliente esperou sete segundos e depois recebeu uma resposta errada.",
-          "Se você só registrou a resposta final, só dá para chutar. Observabilidade significa registrar o que aconteceu dentro de cada requisição."
+          "Se você só registrou a resposta final, só dá para chutar. <b>Observabilidade</b> significa registrar o que aconteceu dentro de cada requisição."
         ],
         "takeaway": "Você não consegue corrigir o que não consegue ver por dentro."
       },
@@ -323,7 +323,7 @@ Object.assign(FR_I18N.lessons, {
           "Trocar por um LLM menor",
           "A chamada de ferramenta lenta",
           "Encurtar o system prompt",
-          "Adicionar mais spans"
+          "Fazer cache das respostas do LLM"
         ],
         "why": "O span da ferramenta é a maior parte da latência. Acelerar o modelo economizaria no máximo uma fração de 1,6 s."
       },

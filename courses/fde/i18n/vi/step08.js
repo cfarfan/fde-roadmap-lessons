@@ -55,8 +55,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Lấy mẫu câu hỏi thật, gán nhãn đáp án đúng",
         "text": [
-          "Lấy 150 câu hỏi từ ticket thật, với tỷ lệ giống production: 40% thanh toán, 35% gói cước, 25% sự cố mạng, cộng thêm 20 ca khó đã biết.",
-          "Trưởng nhóm hỗ trợ của khách hàng viết ra một câu trả lời đúng phải chứa những gì. Tên họ trên bộ đáp án là thứ khiến con số cuối cùng đáng tin với khách hàng."
+          "Lấy 150 câu hỏi từ ticket thật, với tỷ lệ giống production: 40% thanh toán, 35% gói cước, 25% sự cố mạng, trong đó có 20 ca khó đã biết.",
+          "Trưởng nhóm hỗ trợ của khách hàng viết ra một câu trả lời đúng phải chứa những gì. Tên họ trên <b>bộ đáp án</b> là thứ khiến con số cuối cùng đáng tin với khách hàng."
         ],
         "metrics": [
           {
@@ -81,7 +81,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Quyết định \"đúng\" nghĩa là gì, bằng văn bản",
         "text": [
           "Scorer kiểm tra từng câu trả lời với bộ đáp án: có đủ các dữ kiện bắt buộc không, có nêu chính sách sai nào không, có trích nguồn không?",
-          "Các kiểm tra đơn giản (câu trả lời có nhắc đúng giá gói cước không?) chạy bằng code. Các kiểm tra mơ hồ hơn dùng một rubric, mà bài tiếp theo sẽ chấm bằng một LLM judge."
+          "Các kiểm tra đơn giản (câu trả lời có nhắc đúng giá gói cước không?) chạy bằng code. Các kiểm tra mơ hồ hơn dùng một <b>rubric</b>, mà bài tiếp theo sẽ chấm bằng một LLM judge."
         ]
       },
       {
@@ -138,7 +138,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Thống nhất ngưỡng từ đầu, rồi chạy nó liên tục",
         "text": [
-          "Trước tất cả những việc này, bạn và khách hàng đã thống nhất một ngưỡng go-live: ít nhất 80% tổng thể và không danh mục nào dưới 75%. v3 sửa prompt gói cước và vượt ngưỡng với 84%.",
+          "Trước tất cả những việc này, bạn và khách hàng đã thống nhất một <b>ngưỡng go-live</b>: ít nhất 80% tổng thể và không danh mục nào dưới 75%. v3 sửa prompt gói cước và vượt ngưỡng với 84%.",
           "Sau đó tập eval chạy với mọi thay đổi, như unit test. Mỗi lỗi mới trên production trở thành một test case mới, nên tập eval lớn lên cùng sản phẩm."
         ],
         "takeaway": "Một tập eval cố định biến ý kiến thành con số mà khách hàng có thể ký duyệt.",
@@ -172,10 +172,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Ai nên viết đáp án mong đợi trong tập eval?",
         "options": [
-          "LLM, để tiết kiệm thời gian",
+          "LLM, dựa trên tài liệu hỗ trợ",
           "Riêng FDE, vì họ xây hệ thống",
           "Một chuyên gia nghiệp vụ phía khách hàng",
-          "Bất kỳ ai rảnh"
+          "Một công ty gán nhãn bên ngoài, trả tiền theo câu"
         ],
         "why": "Chính các chuyên gia của khách hàng biết \"đúng\" nghĩa là gì với công việc của họ, và sự ký duyệt của họ làm điểm số đáng tin."
       }
@@ -295,7 +295,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chỉ tin judge sau khi đã kiểm tra nó",
         "text": [
           "Luật sư chấm tay 50 câu trả lời, và bạn so sánh. Rubric đầu tiên đồng ý 78% số lần: judge thích các câu trả lời dài, tự tin. Một rubric chặt hơn kèm ví dụ đạt 92%.",
-          "Lặp lại phép kiểm tra ngẫu nhiên này vài tuần một lần. Judge cũng là một model và có thể bị lệch khi bạn đổi prompt hay phiên bản của nó."
+          "Lặp lại phép <b>kiểm tra ngẫu nhiên</b> này vài tuần một lần. Judge cũng là một model và có thể bị lệch khi bạn đổi prompt hay phiên bản của nó."
         ],
         "subs": {
           "judge": "khớp với luật sư 92%"
@@ -354,10 +354,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Vì sao phải so sánh LLM judge với nhãn của con người trước khi dựa vào nó?",
         "options": [
-          "Judge luôn sai",
+          "Để chứng minh judge không bao giờ sai, để luật sư thôi chấm hẳn",
           "Để đo xem phán quyết của nó có khớp với chuyên gia không, và sửa rubric nếu không",
-          "Vì API yêu cầu vậy",
-          "Để huấn luyện generator"
+          "Vì judge phải được fine-tune trên nhãn của luật sư trước khi chấm",
+          "Để huấn luyện generator trên nhãn của luật sư, để không cần judge nữa"
         ],
         "why": "Một judge chưa hiệu chỉnh có thể thiên lệch một cách tự tin (ví dụ ưu ái câu trả lời dài). Mức khớp với chuyên gia là thứ giúp nó có được sự tin tưởng."
       }
@@ -422,7 +422,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "\"Hôm qua nó vừa chậm vừa sai\"",
         "text": [
           "Agent khiếu nại giao dịch của một ngân hàng đã chạy thật được một tháng. Một quản lý chi nhánh báo rằng một khách hàng phải đợi bảy giây rồi nhận một câu trả lời sai.",
-          "Nếu bạn chỉ log câu trả lời cuối cùng, bạn chỉ có thể đoán. Observability nghĩa là ghi lại những gì đã xảy ra bên trong mỗi request."
+          "Nếu bạn chỉ log câu trả lời cuối cùng, bạn chỉ có thể đoán. <b>Observability</b> nghĩa là ghi lại những gì đã xảy ra bên trong mỗi request."
         ],
         "takeaway": "Bạn không thể sửa thứ bạn không nhìn thấy bên trong."
       },
@@ -512,7 +512,7 @@ Object.assign(FR_I18N.lessons, {
           "Chuyển sang LLM nhỏ hơn",
           "Lời gọi tool chậm",
           "Rút ngắn system prompt",
-          "Thêm nhiều span hơn"
+          "Cache các câu trả lời của LLM"
         ],
         "why": "Tool span chiếm phần lớn độ trễ. Tăng tốc model chỉ tiết kiệm được tối đa một phần của 1.6 s."
       },

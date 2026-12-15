@@ -55,8 +55,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ambil sampel pertanyaan nyata, beri label jawaban yang benar",
         "text": [
-          "Ambil 150 pertanyaan dari tiket nyata, dengan komposisi yang sama seperti di production: 40% tagihan, 35% paket, 25% gangguan, ditambah 20 kasus sulit yang sudah dikenal.",
-          "Kepala support pelanggan menuliskan apa yang wajib ada dalam jawaban yang benar. Nama mereka pada kunci jawaban itulah yang membuat angka akhirnya kredibel bagi pelanggan."
+          "Ambil 150 pertanyaan dari tiket nyata, dengan komposisi yang sama seperti di production: 40% tagihan, 35% paket, 25% gangguan, termasuk 20 kasus sulit yang sudah dikenal.",
+          "Kepala support pelanggan menuliskan apa yang wajib ada dalam jawaban yang benar. Nama mereka pada <b>kunci jawaban</b> itulah yang membuat angka akhirnya kredibel bagi pelanggan."
         ],
         "metrics": [
           {
@@ -81,7 +81,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Tentukan arti \"benar\", secara tertulis",
         "text": [
           "Scorer mengecek setiap jawaban terhadap kunci: apakah fakta yang wajib ada, apakah ia menyebut kebijakan yang salah, apakah ia mengutip sumber?",
-          "Pengecekan sederhana (apakah jawaban menyebut harga paket yang benar?) dijalankan sebagai kode. Yang lebih kabur memakai rubrik, yang di pelajaran berikutnya dinilai oleh LLM judge."
+          "Pengecekan sederhana (apakah jawaban menyebut harga paket yang benar?) dijalankan sebagai kode. Yang lebih kabur memakai <b>rubrik</b>, yang di pelajaran berikutnya dinilai oleh LLM judge."
         ]
       },
       {
@@ -138,7 +138,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sepakati ambang di awal, lalu terus jalankan",
         "text": [
-          "Sebelum semua ini, kamu dan pelanggan menyepakati ambang go-live: minimal 80% keseluruhan dan tidak ada kategori di bawah 75%. v3 memperbaiki prompt paket dan melewatinya dengan 84%.",
+          "Sebelum semua ini, kamu dan pelanggan menyepakati <b>ambang go-live</b>: minimal 80% keseluruhan dan tidak ada kategori di bawah 75%. v3 memperbaiki prompt paket dan melewatinya dengan 84%.",
           "Setelah itu eval set dijalankan di setiap perubahan, seperti unit test. Setiap kegagalan baru di production menjadi test case baru, sehingga set-nya tumbuh bersama produknya."
         ],
         "takeaway": "Eval set yang tetap mengubah opini menjadi angka yang bisa disetujui pelanggan.",
@@ -172,10 +172,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Siapa yang sebaiknya menulis jawaban acuan di eval set?",
         "options": [
-          "LLM, untuk menghemat waktu",
+          "LLM, berdasarkan dokumen support",
           "FDE sendiri, karena dia yang membangun sistemnya",
           "Pakar domain dari pihak pelanggan",
-          "Siapa saja yang sedang senggang"
+          "Perusahaan pelabelan luar, dibayar per jawaban"
         ],
         "why": "Pakar milik pelanggan sendiri tahu arti \"benar\" bagi bisnis mereka, dan persetujuan mereka membuat skornya kredibel."
       }
@@ -295,7 +295,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Percayai judge hanya setelah mengeceknya",
         "text": [
           "Pengacara menilai 50 jawaban secara manual, lalu kamu bandingkan. Rubrik pertama hanya cocok 78%: judge menyukai jawaban panjang yang terdengar yakin. Rubrik yang lebih ketat dengan contoh mencapai 92%.",
-          "Ulangi pengecekan sampel ini setiap beberapa minggu. Judge juga sebuah model dan bisa bergeser saat kamu mengubah prompt atau versinya."
+          "Ulangi <b>pengecekan sampel</b> ini setiap beberapa minggu. Judge juga sebuah model dan bisa bergeser saat kamu mengubah prompt atau versinya."
         ],
         "subs": {
           "judge": "cocok dgn pengacara 92%"
@@ -354,10 +354,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Kenapa membandingkan LLM judge dengan label manusia sebelum mengandalkannya?",
         "options": [
-          "Judge selalu salah",
+          "Untuk membuktikan judge tidak pernah salah, agar pengacara bisa berhenti menilai",
           "Untuk mengukur apakah vonisnya sejalan dengan pakar, dan memperbaiki rubrik jika tidak",
-          "Karena API mewajibkannya",
-          "Untuk melatih generator"
+          "Karena judge harus di-fine-tune dengan label pengacara sebelum bisa menilai",
+          "Untuk melatih generator dengan label pengacara, agar tidak perlu judge lagi"
         ],
         "why": "Judge yang belum dikalibrasi bisa bias dengan penuh keyakinan (misalnya condong ke jawaban panjang). Kecocokan dengan pakar itulah yang membuatnya layak dipercaya."
       }
@@ -422,7 +422,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "\"Kemarin lambat dan salah\"",
         "text": [
           "Agent sanggahan transaksi sebuah bank sudah live selama sebulan. Seorang manajer cabang melapor bahwa seorang nasabah menunggu tujuh detik lalu mendapat jawaban yang salah.",
-          "Kalau yang kamu log hanya jawaban akhirnya, kamu cuma bisa menebak. Observability berarti mencatat apa yang terjadi di dalam setiap request."
+          "Kalau yang kamu log hanya jawaban akhirnya, kamu cuma bisa menebak. <b>Observability</b> berarti mencatat apa yang terjadi di dalam setiap request."
         ],
         "takeaway": "Kamu tidak bisa memperbaiki apa yang tidak bisa kamu lihat dari dalam."
       },
@@ -512,7 +512,7 @@ Object.assign(FR_I18N.lessons, {
           "Ganti ke LLM yang lebih kecil",
           "Tool call yang lambat",
           "Perpendek system prompt",
-          "Tambah lebih banyak span"
+          "Cache jawaban LLM"
         ],
         "why": "Span tool adalah sebagian besar latensinya. Mempercepat model paling banyak hanya menghemat sebagian dari 1.6 dtk."
       },

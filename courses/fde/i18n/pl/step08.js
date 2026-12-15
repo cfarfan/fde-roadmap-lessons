@@ -55,8 +55,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Weź prawdziwe pytania, oznacz właściwe odpowiedzi",
         "text": [
-          "Wyciągnij 150 pytań z prawdziwych zgłoszeń, w takich proporcjach jak na produkcji: 40% rozliczenia, 35% plany, 25% awarie, plus 20 znanych trudnych przypadków.",
-          "Lider supportu po stronie klienta zapisuje, co musi zawierać poprawna odpowiedź. To ich nazwiska na kluczu odpowiedzi sprawiają, że końcowa liczba jest dla klienta wiarygodna."
+          "Wyciągnij 150 pytań z prawdziwych zgłoszeń, w takich proporcjach jak na produkcji: 40% rozliczenia, 35% plany, 25% awarie, w tym 20 znanych trudnych przypadków.",
+          "Lider supportu po stronie klienta zapisuje, co musi zawierać poprawna odpowiedź. To ich nazwiska na <b>kluczu odpowiedzi</b> sprawiają, że końcowa liczba jest dla klienta wiarygodna."
         ],
         "metrics": [
           {
@@ -81,7 +81,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Zapisz, co znaczy „poprawnie”",
         "text": [
           "Oceniacz porównuje każdą odpowiedź z kluczem: czy są wymagane fakty, czy podaje jakąś błędną zasadę, czy cytuje źródło?",
-          "Proste kontrole (czy odpowiedź wspomina właściwą cenę planu?) działają jako kod. Mniej ostre używają rubryki, którą w następnej lekcji ocenia LLM-sędzia."
+          "Proste kontrole (czy odpowiedź wspomina właściwą cenę planu?) działają jako kod. Mniej ostre używają <b>rubryki</b>, którą w następnej lekcji ocenia LLM-sędzia."
         ]
       },
       {
@@ -138,7 +138,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ustal poprzeczkę z góry, potem uruchamiaj stale",
         "text": [
-          "Zanim to wszystko się zaczęło, ty i klient uzgodniliście poprzeczkę do startu: co najmniej 80% ogółem i żadna kategoria poniżej 75%. v3 poprawia prompt dla planów i przeskakuje ją z 84%.",
+          "Zanim to wszystko się zaczęło, ty i klient uzgodniliście <b>poprzeczkę do startu</b>: co najmniej 80% ogółem i żadna kategoria poniżej 75%. v3 poprawia prompt dla planów i przeskakuje ją z 84%.",
           "Zbiór eval działa potem przy każdej zmianie, jak testy jednostkowe. Każdy nowy błąd z produkcji staje się nowym przypadkiem testowym, więc zbiór rośnie razem z produktem."
         ],
         "takeaway": "Stały zbiór eval zamienia opinie w liczby, które klient może zatwierdzić.",
@@ -172,10 +172,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Kto powinien pisać oczekiwane odpowiedzi w zbiorze eval?",
         "options": [
-          "LLM, żeby zaoszczędzić czas",
+          "LLM, na podstawie dokumentów supportu",
           "Sam FDE, bo zbudował system",
           "Ekspert dziedzinowy po stronie klienta",
-          "Ktokolwiek ma wolną chwilę"
+          "Zewnętrzna firma od etykietowania, płatna za odpowiedź"
         ],
         "why": "Eksperci klienta wiedzą, co znaczy „poprawnie” w ich biznesie, a ich akceptacja czyni wyniki wiarygodnymi."
       }
@@ -295,7 +295,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ufaj sędziemu dopiero po sprawdzeniu",
         "text": [
           "Prawnicy oceniają ręcznie 50 odpowiedzi, a ty porównujesz. Pierwsza rubryka zgadzała się w 78% przypadków: sędzia lubił długie, pewne siebie odpowiedzi. Ściślejsza rubryka z przykładami osiągnęła 92%.",
-          "Powtarzaj wyrywkową kontrolę co kilka tygodni. Sędzia też jest modelem i może dryfować, gdy zmienisz jego prompt lub wersję."
+          "Powtarzaj <b>wyrywkową kontrolę</b> co kilka tygodni. Sędzia też jest modelem i może dryfować, gdy zmienisz jego prompt lub wersję."
         ],
         "subs": {
           "judge": "zgodny z prawnikami w 92%"
@@ -354,10 +354,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Dlaczego porównać LLM-sędziego z ocenami ludzi, zanim się na nim oprzesz?",
         "options": [
-          "Sędziowie zawsze się mylą",
+          "Żeby udowodnić, że sędzia nigdy się nie myli, i prawnicy mogli przestać oceniać",
           "Żeby zmierzyć, czy jego werdykty zgadzają się z ekspertami, i poprawić rubrykę, jeśli nie",
-          "Bo wymaga tego API",
-          "Żeby wytrenować generator"
+          "Bo sędzię trzeba najpierw dostroić na etykietach prawników, zanim zacznie oceniać",
+          "Żeby wytrenować generator na etykietach prawników, aby nie potrzebował już sędziego"
         ],
         "why": "Nieskalibrowany sędzia może być pewnie stronniczy (np. wobec długich odpowiedzi). Zgodność z ekspertami to to, co zdobywa mu zaufanie."
       }
@@ -422,7 +422,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "„Wczoraj było wolno i źle”",
         "text": [
           "Agent do reklamacji w banku działa od miesiąca. Kierownik oddziału zgłasza, że klient czekał siedem sekund, a potem dostał błędną odpowiedź.",
-          "Jeśli logowałeś tylko końcową odpowiedź, możesz jedynie zgadywać. Obserwowalność oznacza zapisywanie tego, co działo się wewnątrz każdego zapytania."
+          "Jeśli logowałeś tylko końcową odpowiedź, możesz jedynie zgadywać. <b>Obserwowalność</b> oznacza zapisywanie tego, co działo się wewnątrz każdego zapytania."
         ],
         "takeaway": "Nie naprawisz tego, czego nie widzisz od środka."
       },
@@ -512,7 +512,7 @@ Object.assign(FR_I18N.lessons, {
           "Przejście na mniejszy LLM",
           "Wolne wywołanie narzędzia",
           "Skrócenie system promptu",
-          "Dodanie większej liczby spanów"
+          "Cache'owanie odpowiedzi LLM"
         ],
         "why": "Span narzędzia to większość opóźnienia. Przyspieszenie modelu oszczędziłoby najwyżej ułamek z 1,6 s."
       },

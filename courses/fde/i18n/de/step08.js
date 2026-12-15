@@ -33,8 +33,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Echte Fragen ziehen, richtige Antworten labeln",
         "text": [
-          "Zieh 150 Fragen aus echten Tickets, im selben Mix wie in Produktion: 40% Rechnung, 35% Tarife, 25% Störungen, dazu 20 bekannte schwierige Fälle.",
-          "Der Support-Lead des Kunden schreibt auf, was eine korrekte Antwort enthalten muss. Ihre Namen auf dem Antwortschlüssel machen die finale Zahl für den Kunden glaubwürdig."
+          "Zieh 150 Fragen aus echten Tickets, im selben Mix wie in Produktion: 40% Rechnung, 35% Tarife, 25% Störungen, darunter 20 bekannte schwierige Fälle.",
+          "Der Support-Lead des Kunden schreibt auf, was eine korrekte Antwort enthalten muss. Ihre Namen auf dem <b>Antwortschlüssel</b> machen die finale Zahl für den Kunden glaubwürdig."
         ],
         "metrics": [
           { "label": "Rechnung", "value": "60" },
@@ -47,7 +47,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Schriftlich festlegen, was „korrekt“ heißt",
         "text": [
           "Der Scorer prüft jede Antwort gegen den Schlüssel: Sind die nötigen Fakten drin, nennt sie eine falsche Policy, zitiert sie eine Quelle?",
-          "Einfache Checks (nennt die Antwort den richtigen Tarifpreis?) laufen als Code. Unschärfere nutzen eine Rubrik, die in der nächsten Lektion ein LLM-Judge bewertet."
+          "Einfache Checks (nennt die Antwort den richtigen Tarifpreis?) laufen als Code. Unschärfere nutzen eine <b>Rubrik</b>, die in der nächsten Lektion ein LLM-Judge bewertet."
         ]
       },
       {
@@ -79,7 +79,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Die Latte vorher vereinbaren, dann laufend messen",
         "text": [
-          "Vor alldem habt ihr, du und der Kunde, eine Go-live-Latte vereinbart: mindestens 80% gesamt und keine Kategorie unter 75%. v3 repariert den Tarif-Prompt und schafft sie mit 84%.",
+          "Vor alldem habt ihr, du und der Kunde, eine <b>Go-live-Latte</b> vereinbart: mindestens 80% gesamt und keine Kategorie unter 75%. v3 repariert den Tarif-Prompt und schafft sie mit 84%.",
           "Das Eval-Set läuft dann bei jeder Änderung, wie Unit-Tests. Jeder neue Fehler in Produktion wird ein neuer Testfall, so wächst das Set mit dem Produkt."
         ],
         "takeaway": "Ein festes Eval-Set macht aus Meinungen Zahlen, die der Kunde abnehmen kann.",
@@ -107,10 +107,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Wer sollte die Soll-Antworten im Eval-Set schreiben?",
         "options": [
-          "Das LLM, um Zeit zu sparen",
+          "Das LLM, aus den Support-Dokumenten",
           "Der FDE allein, weil er das System gebaut hat",
           "Ein Fachexperte auf Kundenseite",
-          "Wer gerade Zeit hat"
+          "Eine externe Labeling-Firma, bezahlt pro Antwort"
         ],
         "why": "Die eigenen Experten des Kunden wissen, was „korrekt“ für ihr Geschäft bedeutet, und ihre Abnahme macht die Scores glaubwürdig."
       }
@@ -185,7 +185,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dem Judge erst trauen, wenn du ihn geprüft hast",
         "text": [
           "Anwälte bewerten 50 Antworten von Hand, und du vergleichst. Die erste Rubrik stimmte in 78% der Fälle überein: Der Judge mochte lange, selbstsichere Antworten. Eine strengere Rubrik mit Beispielen kam auf 92%.",
-          "Wiederhole die Stichprobe alle paar Wochen. Ein Judge ist auch ein Modell und kann driften, wenn du seinen Prompt oder seine Version änderst."
+          "Wiederhole die <b>Stichprobe</b> alle paar Wochen. Ein Judge ist auch ein Modell und kann driften, wenn du seinen Prompt oder seine Version änderst."
         ],
         "subs": { "judge": "92% einig mit Anwälten" },
         "metrics": [
@@ -223,10 +223,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Warum solltest du das Judge-LLM mit menschlichen Labels vergleichen, bevor du dich darauf verlässt?",
         "options": [
-          "Judges liegen immer falsch",
+          "Um zu beweisen, dass der Judge nie irrt, damit Anwälte nie mehr bewerten müssen",
           "Um zu messen, ob seine Urteile mit Experten übereinstimmen, und sonst die Rubrik zu korrigieren",
-          "Weil die API es verlangt",
-          "Um den Generator zu trainieren"
+          "Weil ein Judge erst auf Anwalts-Labels feinabgestimmt werden muss, bevor er bewertet",
+          "Um den Generator mit den Anwalts-Labels zu trainieren, damit er keinen Judge braucht"
         ],
         "why": "Ein unkalibrierter Judge kann selbstsicher voreingenommen sein (zum Beispiel zugunsten langer Antworten). Erst die Übereinstimmung mit Experten macht ihn vertrauenswürdig."
       }
@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "„Gestern war es langsam und falsch“",
         "text": [
           "Der Reklamations-Agent einer Bank ist seit einem Monat live. Ein Filialleiter meldet, dass ein Kunde sieben Sekunden gewartet und dann eine falsche Antwort bekommen hat.",
-          "Wenn du nur die finale Antwort geloggt hast, kannst du nur raten. Observability heißt, aufzuzeichnen, was in jeder Anfrage passiert ist."
+          "Wenn du nur die finale Antwort geloggt hast, kannst du nur raten. <b>Observability</b> heißt, aufzuzeichnen, was in jeder Anfrage passiert ist."
         ],
         "takeaway": "Was du nicht von innen sehen kannst, kannst du nicht fixen."
       },
@@ -323,7 +323,7 @@ Object.assign(FR_I18N.lessons, {
           "Auf ein kleineres LLM wechseln",
           "Den langsamen Tool-Aufruf",
           "Den System-Prompt kürzen",
-          "Mehr Spans hinzufügen"
+          "Die LLM-Antworten cachen"
         ],
         "why": "Der Tool-Span macht den Großteil der Latenz aus. Ein schnelleres Modell würde höchstens einen Bruchteil der 1,6 s sparen."
       },

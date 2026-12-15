@@ -55,8 +55,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Toma preguntas reales, etiqueta las respuestas correctas",
         "text": [
-          "Saca 150 preguntas de tickets reales, con la misma mezcla que en producción: 40% facturación, 35% planes, 25% caídas, más 20 casos difíciles conocidos.",
-          "El líder de soporte del cliente escribe lo que debe contener una respuesta correcta. Que su nombre esté en la clave de respuestas es lo que hace creíble el número final para el cliente."
+          "Saca 150 preguntas de tickets reales, con la misma mezcla que en producción: 40% facturación, 35% planes, 25% caídas, incluidos 20 casos difíciles conocidos.",
+          "El líder de soporte del cliente escribe lo que debe contener una respuesta correcta. Que su nombre esté en la <b>clave de respuestas</b> es lo que hace creíble el número final para el cliente."
         ],
         "metrics": [
           {
@@ -81,7 +81,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Define por escrito qué significa “correcto”",
         "text": [
           "El calificador compara cada respuesta con la clave: ¿están los datos requeridos?, ¿afirma alguna política equivocada?, ¿cita una fuente?",
-          "Las verificaciones simples (¿la respuesta menciona el precio correcto del plan?) se ejecutan como código. Las más difusas usan una rúbrica, que la siguiente lección califica con un LLM juez."
+          "Las verificaciones simples (¿la respuesta menciona el precio correcto del plan?) se ejecutan como código. Las más difusas usan una <b>rúbrica</b>, que la siguiente lección califica con un LLM juez."
         ]
       },
       {
@@ -138,7 +138,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Acuerda el umbral desde el inicio y sigue corriéndolo",
         "text": [
-          "Antes de todo esto, tú y el cliente acordaron un umbral para salir a producción: al menos 80% en general y ninguna categoría por debajo de 75%. v3 corrige el prompt de planes y lo supera con 84%.",
+          "Antes de todo esto, tú y el cliente acordaron un <b>umbral para salir a producción</b>: al menos 80% en general y ninguna categoría por debajo de 75%. v3 corrige el prompt de planes y lo supera con 84%.",
           "Desde entonces, el set de evaluación corre en cada cambio, como las pruebas unitarias. Cada nueva falla en producción se convierte en un caso de prueba nuevo, así que el set crece con el producto."
         ],
         "takeaway": "Un set de evaluación fijo convierte opiniones en números que el cliente puede aprobar.",
@@ -172,10 +172,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "¿Quién debería escribir las respuestas esperadas del set de evaluación?",
         "options": [
-          "El LLM, para ahorrar tiempo",
+          "El LLM, a partir de los documentos de soporte",
           "Solo el FDE, ya que construyó el sistema",
           "Un experto del dominio del lado del cliente",
-          "Quien tenga tiempo libre"
+          "Una empresa externa de etiquetado, pagada por respuesta"
         ],
         "why": "Los propios expertos del cliente saben qué significa “correcto” para su negocio, y su aprobación hace creíbles los puntajes."
       }
@@ -295,7 +295,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Confía en el juez solo después de verificarlo",
         "text": [
           "Los abogados califican 50 respuestas a mano y comparas. La primera rúbrica coincidió el 78% de las veces: al juez le gustaban las respuestas largas y seguras. Una rúbrica más estricta, con ejemplos, llegó a 92%.",
-          "Repite esa revisión por muestreo cada pocas semanas. Un juez también es un modelo y puede desviarse cuando cambias su prompt o su versión."
+          "Repite esa <b>revisión por muestreo</b> cada pocas semanas. Un juez también es un modelo y puede desviarse cuando cambias su prompt o su versión."
         ],
         "subs": {
           "judge": "coincide con abogados 92%"
@@ -354,10 +354,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "¿Por qué comparar el LLM juez con etiquetas humanas antes de depender de él?",
         "options": [
-          "Los jueces siempre se equivocan",
+          "Para probar que el juez nunca se equivoca y que los abogados dejen de calificar",
           "Para medir si sus veredictos coinciden con los expertos, y corregir la rúbrica si no",
-          "Porque la API lo exige",
-          "Para entrenar al generador"
+          "Porque un juez debe ajustarse con las etiquetas de los abogados antes de calificar",
+          "Para entrenar al generador con las etiquetas de los abogados y no necesitar juez"
         ],
         "why": "Un juez sin calibrar puede tener un sesgo con mucha seguridad (por ejemplo, hacia respuestas largas). Coincidir con los expertos es lo que le gana la confianza."
       }
@@ -422,7 +422,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "“Ayer fue lento y se equivocó”",
         "text": [
           "El agente de disputas de un banco lleva un mes en producción. Un gerente de sucursal reporta que un cliente esperó siete segundos y luego recibió una respuesta incorrecta.",
-          "Si solo registraste la respuesta final, solo puedes adivinar. Observabilidad significa registrar lo que pasó dentro de cada solicitud."
+          "Si solo registraste la respuesta final, solo puedes adivinar. <b>Observabilidad</b> significa registrar lo que pasó dentro de cada solicitud."
         ],
         "takeaway": "No puedes arreglar lo que no puedes ver por dentro."
       },
@@ -512,7 +512,7 @@ Object.assign(FR_I18N.lessons, {
           "Cambiar a un LLM más pequeño",
           "La llamada lenta a la herramienta",
           "Acortar el system prompt",
-          "Agregar más spans"
+          "Cachear las respuestas del LLM"
         ],
         "why": "El span de la herramienta es la mayor parte de la latencia. Acelerar el modelo ahorraría como mucho una fracción de los 1.6 s."
       },

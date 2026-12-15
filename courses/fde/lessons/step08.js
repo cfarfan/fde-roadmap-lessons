@@ -36,8 +36,8 @@ window.LESSONS.push({
     {
       title: 'Sample real questions, label the right answers',
       text: [
-        'Pull 150 questions from real tickets, in the same mix as production: 40% billing, 35% plans, 25% outages, plus 20 known hard cases.',
-        'The customer\'s support lead writes what a correct answer must contain. Their names on the answer key are what make the final number credible to the customer.',
+        'Pull 150 questions from real tickets, in the same mix as production: 40% billing, 35% plans, 25% outages, including 20 known hard cases.',
+        'The customer\'s support lead writes what a correct answer must contain. Their names on the <b>answer key</b> are what make the final number credible to the customer.',
       ],
       focus: ['tickets', 'golden', 'lead', 't-g', 'l-g'],
       flows: [{ edge: 't-g', label: 'Q', count: 3 }, { edge: 'l-g', label: 'A', tone: 'good', delay: 0.5, count: 2 }],
@@ -47,7 +47,7 @@ window.LESSONS.push({
       title: 'Decide what "correct" means, in writing',
       text: [
         'The scorer checks each answer against the key: are the required facts there, does it state any wrong policy, does it cite a source?',
-        'Simple checks (does the answer mention the right plan price?) run as code. Fuzzier ones use a rubric, which the next lesson grades with an LLM judge.',
+        'Simple checks (does the answer mention the right plan price?) run as code. Fuzzier ones use a <b>rubric</b>, which the next lesson grades with an LLM judge.',
       ],
       focus: ['scorer'],
       states: { scorer: 'pulse' },
@@ -86,7 +86,7 @@ window.LESSONS.push({
     {
       title: 'Agree the bar up front, then keep running it',
       text: [
-        'Before any of this, you and the customer agreed on a go-live bar: at least 80% overall and no category under 75%. v3 fixes the plans prompt and clears it at 84%.',
+        'Before any of this, you and the customer agreed on a <b>go-live bar</b>: at least 80% overall and no category under 75%. v3 fixes the plans prompt and clears it at 84%.',
         'The eval set then runs on every change, like unit tests. Every new production failure becomes a new test case, so the set grows with the product.',
       ],
       focus: ['board', 'scorer', 'golden'],
@@ -105,7 +105,7 @@ window.LESSONS.push({
     },
     {
       q: 'Who should write the expected answers in the eval set?',
-      options: ['The LLM, to save time', 'The FDE alone, since they built the system', 'A domain expert on the customer side', 'Whoever has spare time'],
+      options: ['The LLM, from the support documents', 'The FDE alone, since they built the system', 'A domain expert on the customer side', 'An outside labeling firm, paid per answer'],
       answer: 2,
       why: 'The customer\'s own experts know what "correct" means for their business, and their sign-off makes the scores credible.',
     },
@@ -189,7 +189,7 @@ window.LESSONS.push({
       title: 'Trust the judge only after checking it',
       text: [
         'Lawyers grade 50 answers by hand, and you compare. The first rubric agreed 78% of the time: the judge liked long, confident answers. A tighter rubric with examples reached 92%.',
-        'Repeat the spot check every few weeks. A judge is a model too and can drift when you change its prompt or version.',
+        'Repeat the <b>spot check</b> every few weeks. A judge is a model too and can drift when you change its prompt or version.',
       ],
       focus: ['human', 'judge', 'h-j'],
       flows: [{ edge: 'h-j', label: '50', tone: 'info' }],
@@ -220,7 +220,7 @@ window.LESSONS.push({
     },
     {
       q: 'Why compare the judge LLM with human labels before relying on it?',
-      options: ['Judges are always wrong', 'To measure whether its verdicts agree with experts, and fix the rubric if not', 'Because the API requires it', 'To train the generator'],
+      options: ['To prove the judge is never wrong, so lawyers can stop grading for good', 'To measure whether its verdicts agree with experts, and fix the rubric if not', 'Because a judge must be fine-tuned on lawyer labels before it can grade', 'To train the generator on the lawyer labels, so it no longer needs a judge'],
       answer: 1,
       why: 'An uncalibrated judge can be confidently biased (for example toward long answers). Agreement with experts is what earns it trust.',
     },
@@ -265,7 +265,7 @@ window.LESSONS.push({
       title: '"It was slow and wrong yesterday"',
       text: [
         'A bank\'s dispute agent has been live for a month. A branch manager reports that a customer waited seven seconds and then got a wrong answer.',
-        'If all you logged was the final answer, you can only guess. Observability means recording what happened inside each request.',
+        'If all you logged was the final answer, you can only guess. <b>Observability</b> means recording what happened inside each request.',
       ],
       focus: ['user'],
       states: { user: 'bad' },
@@ -329,7 +329,7 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'A trace shows 4.2 s in a tool span and 1.6 s in the final LLM span. What should you optimize first?',
-      options: ['Switch to a smaller LLM', 'The slow tool call', 'Shorten the system prompt', 'Add more spans'],
+      options: ['Switch to a smaller LLM', 'The slow tool call', 'Shorten the system prompt', 'Cache the LLM\'s answers'],
       answer: 1,
       why: 'The tool span is most of the latency. Speeding up the model would save at most a fraction of the 1.6 s.',
     },

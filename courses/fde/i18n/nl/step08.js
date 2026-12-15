@@ -55,8 +55,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Trek echte vragen, label de juiste antwoorden",
         "text": [
-          "Haal 150 vragen uit echte tickets, in dezelfde mix als in productie: 40% facturatie, 35% abonnementen, 25% storingen, plus 20 bekende lastige gevallen.",
-          "De supportlead van de klant schrijft op wat een correct antwoord moet bevatten. Hun namen op de antwoordsleutel maken het eindgetal geloofwaardig voor de klant."
+          "Haal 150 vragen uit echte tickets, in dezelfde mix als in productie: 40% facturatie, 35% abonnementen, 25% storingen, waaronder 20 bekende lastige gevallen.",
+          "De supportlead van de klant schrijft op wat een correct antwoord moet bevatten. Hun namen op de <b>antwoordsleutel</b> maken het eindgetal geloofwaardig voor de klant."
         ],
         "metrics": [
           {
@@ -81,7 +81,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Leg zwart op wit vast wat \"correct\" betekent",
         "text": [
           "De scorer controleert elk antwoord tegen de sleutel: staan de vereiste feiten erin, noemt het een fout beleid, verwijst het naar een bron?",
-          "Simpele checks (noemt het antwoord de juiste abonnementsprijs?) draaien als code. Vagere checks gebruiken een rubric, die de volgende les met een LLM-judge beoordeelt."
+          "Simpele checks (noemt het antwoord de juiste abonnementsprijs?) draaien als code. Vagere checks gebruiken een <b>rubric</b>, die de volgende les met een LLM-judge beoordeelt."
         ]
       },
       {
@@ -138,7 +138,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Spreek de lat vooraf af, en blijf hem draaien",
         "text": [
-          "Vóór dit alles spraken jij en de klant een go-live-lat af: minstens 80% totaal en geen categorie onder 75%. v3 repareert de abonnementsprompt en haalt de lat met 84%.",
+          "Vóór dit alles spraken jij en de klant een <b>go-live-lat</b> af: minstens 80% totaal en geen categorie onder 75%. v3 repareert de abonnementsprompt en haalt de lat met 84%.",
           "Daarna draait de evalset bij elke wijziging, net als unit tests. Elke nieuwe fout in productie wordt een nieuwe testcase, dus de set groeit mee met het product."
         ],
         "takeaway": "Een vaste evalset maakt van meningen getallen waarvoor de klant kan tekenen.",
@@ -172,10 +172,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Wie moet de verwachte antwoorden in de evalset schrijven?",
         "options": [
-          "Het LLM, om tijd te besparen",
+          "Het LLM, op basis van de supportdocumenten",
           "De FDE alleen, want die bouwde het systeem",
           "Een domeinexpert aan de kant van de klant",
-          "Wie er maar tijd over heeft"
+          "Een extern labelbureau, betaald per antwoord"
         ],
         "why": "De eigen experts van de klant weten wat \"correct\" betekent voor hun bedrijf, en hun akkoord maakt de scores geloofwaardig."
       }
@@ -295,7 +295,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Vertrouw de judge pas nadat je hem hebt gecontroleerd",
         "text": [
           "Juristen beoordelen 50 antwoorden met de hand, en jij vergelijkt. De eerste rubric was het in 78% van de gevallen eens: de judge hield van lange, zelfverzekerde antwoorden. Een strakkere rubric met voorbeelden haalde 92%.",
-          "Herhaal de steekproef om de paar weken. Een judge is ook een model en kan verschuiven als je zijn prompt of versie verandert."
+          "Herhaal de <b>steekproef</b> om de paar weken. Een judge is ook een model en kan verschuiven als je zijn prompt of versie verandert."
         ],
         "subs": {
           "judge": "eens met juristen: 92%"
@@ -354,10 +354,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Waarom vergelijk je de judge-LLM met menselijke labels voordat je erop vertrouwt?",
         "options": [
-          "Judges hebben altijd ongelijk",
+          "Om te bewijzen dat de judge nooit fout zit, zodat advocaten kunnen stoppen met beoordelen",
           "Om te meten of zijn oordelen overeenkomen met experts, en de rubric te repareren als dat niet zo is",
-          "Omdat de API het vereist",
-          "Om de generator te trainen"
+          "Omdat een judge eerst gefinetuned moet worden op labels van advocaten voordat hij beoordeelt",
+          "Om de generator te trainen op de labels van advocaten, zodat er geen judge meer nodig is"
         ],
         "why": "Een niet-gekalibreerde judge kan zelfverzekerd bevooroordeeld zijn (bijvoorbeeld richting lange antwoorden). Overeenstemming met experts is wat hem vertrouwen oplevert."
       }
@@ -422,7 +422,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "\"Hij was gisteren traag en fout\"",
         "text": [
           "De betwistingsagent van een bank draait een maand live. Een filiaalmanager meldt dat een klant zeven seconden wachtte en toen een fout antwoord kreeg.",
-          "Als je alleen het eindantwoord logde, kun je alleen gissen. Observability betekent vastleggen wat er binnen elk request gebeurde."
+          "Als je alleen het eindantwoord logde, kun je alleen gissen. <b>Observability</b> betekent vastleggen wat er binnen elk request gebeurde."
         ],
         "takeaway": "Je kunt niet repareren waar je niet in kunt kijken."
       },
@@ -512,7 +512,7 @@ Object.assign(FR_I18N.lessons, {
           "Overstappen op een kleiner LLM",
           "De trage tool call",
           "De system prompt inkorten",
-          "Meer spans toevoegen"
+          "De LLM-antwoorden cachen"
         ],
         "why": "De toolspan is het grootste deel van de latency. Het model versnellen zou hoogstens een fractie van de 1,6 s besparen."
       },

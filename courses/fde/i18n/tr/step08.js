@@ -55,8 +55,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Gerçek sorulardan örnek al, doğru cevapları etiketle",
         "text": [
-          "Gerçek ticket'lardan production ile aynı dağılımda 150 soru çek: %40 fatura, %35 paketler, %25 kesintiler, artı bilinen 20 zor vaka.",
-          "Müşterinin destek lideri doğru bir cevabın neler içermesi gerektiğini yazar. Cevap anahtarındaki onların isimleri, nihai sayıyı müşteri için inandırıcı yapan şeydir."
+          "Gerçek ticket'lardan production ile aynı dağılımda 150 soru çek: %40 fatura, %35 paketler, %25 kesintiler, bunların 20'si bilinen zor vakalar.",
+          "Müşterinin destek lideri doğru bir cevabın neler içermesi gerektiğini yazar. <b>Cevap anahtarındaki</b> onların isimleri, nihai sayıyı müşteri için inandırıcı yapan şeydir."
         ],
         "metrics": [
           {
@@ -81,7 +81,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "\"Doğru\"nun ne demek olduğuna yazılı karar ver",
         "text": [
           "Puanlayıcı her cevabı anahtara karşı kontrol eder: gerekli bilgiler var mı, yanlış bir politika söylüyor mu, bir kaynak gösteriyor mu?",
-          "Basit kontroller (cevap doğru paket fiyatından bahsediyor mu?) kod olarak çalışır. Daha bulanık olanlar bir rubric kullanır; bir sonraki ders bunu bir LLM judge ile puanlıyor."
+          "Basit kontroller (cevap doğru paket fiyatından bahsediyor mu?) kod olarak çalışır. Daha bulanık olanlar bir <b>rubric</b> kullanır; bir sonraki ders bunu bir LLM judge ile puanlıyor."
         ]
       },
       {
@@ -138,7 +138,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Çıtayı baştan kararlaştır, sonra çalıştırmaya devam et",
         "text": [
-          "Bunların hiçbirinden önce sen ve müşteri bir canlıya geçiş çıtasında anlaştınız: genelde en az %80 ve hiçbir kategori %75'in altında değil. v3 paket prompt'unu düzeltiyor ve %84 ile çıtayı geçiyor.",
+          "Bunların hiçbirinden önce sen ve müşteri bir <b>canlıya geçiş çıtasında</b> anlaştınız: genelde en az %80 ve hiçbir kategori %75'in altında değil. v3 paket prompt'unu düzeltiyor ve %84 ile çıtayı geçiyor.",
           "Eval set bundan sonra unit test'ler gibi her değişiklikte çalışır. Production'daki her yeni hata yeni bir test vakasına dönüşür, böylece set ürünle birlikte büyür."
         ],
         "takeaway": "Sabit bir eval set, görüşleri müşterinin onaylayabileceği sayılara çevirir.",
@@ -172,10 +172,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Eval set'teki beklenen cevapları kim yazmalı?",
         "options": [
-          "Zaman kazanmak için LLM",
+          "Destek dokümanlarından yola çıkan LLM",
           "Sistemi kurduğu için tek başına FDE",
           "Müşteri tarafında bir alan uzmanı",
-          "Boş vakti olan kim varsa"
+          "Cevap başına ücret alan dış bir etiketleme firması"
         ],
         "why": "Müşterinin kendi uzmanları kendi işleri için \"doğru\"nun ne demek olduğunu bilir ve onların onayı skorları inandırıcı yapar."
       }
@@ -295,7 +295,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Judge'a ancak kontrol ettikten sonra güven",
         "text": [
           "Avukatlar 50 cevabı elle puanlıyor ve karşılaştırıyorsun. İlk rubric %78 oranında uyuştu: judge uzun, kendinden emin cevapları seviyordu. Örnekli daha sıkı bir rubric %92'ye ulaştı.",
-          "Bu nokta kontrolünü birkaç haftada bir tekrarla. Judge da bir model ve prompt'unu ya da versiyonunu değiştirdiğinde kayabilir."
+          "Bu <b>nokta kontrolünü</b> birkaç haftada bir tekrarla. Judge da bir model ve prompt'unu ya da versiyonunu değiştirdiğinde kayabilir."
         ],
         "subs": {
           "judge": "avukatlarla %92 uyumlu"
@@ -354,10 +354,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Judge LLM'e güvenmeden önce neden onu insan etiketleriyle karşılaştırırsın?",
         "options": [
-          "Judge'lar her zaman yanılır",
+          "Judge'ın hiç yanılmadığını kanıtlayıp avukatların puanlamayı bırakması için",
           "Hükümlerinin uzmanlarla uyuşup uyuşmadığını ölçmek ve uyuşmuyorsa rubric'i düzeltmek için",
-          "Çünkü API bunu gerektirir",
-          "Generator'ı eğitmek için"
+          "Çünkü judge puanlamadan önce avukat etiketleriyle fine-tune edilmelidir",
+          "Generator'ı avukat etiketleriyle eğitip artık judge'a ihtiyaç duymamak için"
         ],
         "why": "Kalibre edilmemiş bir judge kendinden emin bir şekilde önyargılı olabilir (örneğin uzun cevaplara karşı). Ona güveni kazandıran, uzmanlarla uyumudur."
       }
@@ -422,7 +422,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "\"Dün hem yavaştı hem yanlıştı\"",
         "text": [
           "Bir bankanın itiraz agent'ı bir aydır canlıda. Bir şube müdürü, bir müşterinin yedi saniye beklediğini ve sonra yanlış bir cevap aldığını bildiriyor.",
-          "Logladığın tek şey son cevapsa sadece tahmin edebilirsin. Observability, her isteğin içinde ne olduğunu kaydetmek demektir."
+          "Logladığın tek şey son cevapsa sadece tahmin edebilirsin. <b>Observability</b>, her isteğin içinde ne olduğunu kaydetmek demektir."
         ],
         "takeaway": "İçini göremediğin şeyi düzeltemezsin."
       },
@@ -512,7 +512,7 @@ Object.assign(FR_I18N.lessons, {
           "Daha küçük bir LLM'e geç",
           "Yavaş tool call'u",
           "System prompt'u kısalt",
-          "Daha fazla span ekle"
+          "LLM cevaplarını önbelleğe al"
         ],
         "why": "Latency'nin çoğu tool span'inde. Modeli hızlandırmak en fazla 1.6 sn'nin bir kısmını kazandırır."
       },
