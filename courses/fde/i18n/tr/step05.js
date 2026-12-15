@@ -1169,7 +1169,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Kanıtı kontrol et, tekrar ara",
         "text": [
           "Agent gelen sonucu okuyor. Ulaşım yardımı satırı \"sadece ABD ofisleri\" diyor; bu yüzden orada durmuyor, sorguyu \"Almanya mobilite ödeneği\" olarak yeniden yazıyor ve Berlin karşılığını buluyor: aylık €63'lük toplu taşıma bileti.",
-          "Her alt sorunun bir kaynağı olduğunda ya da 6 aramalık sabit bir bütçe dolduğunda, hangisi önce gelirse, durur."
+          "Her alt sorunun bir kaynağı olduğunda ya da <b>6 aramalık sabit bir bütçe</b> dolduğunda, hangisi önce gelirse, durur."
         ],
         "takeaway": "Agentic RAG bir döngüdür: ara, oku, tekrar arayıp aramayacağına karar ver.",
         "subs": {
@@ -1190,7 +1190,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Daha iyi cevaplar, bir bedelle",
         "text": [
           "Çalışan iki cevabı da dört kaynakla alıyor. Bedeli: 1 yerine 5 LLM çağrısı ve 2 yerine yaklaşık 7 saniye.",
-          "Pratikte FDE yönlendirir: basit, tek konulu sorular düz pipeline'dan geçer, sadece karmaşık olanlar agent'a gider."
+          "Pratikte <b>FDE yönlendirir</b>: basit, tek konulu sorular düz pipeline'dan geçer, sadece karmaşık olanlar agent'a gider."
         ],
         "takeaway": "Soru zorluğuna göre yönlendir: basit sorular için düz RAG, zor olanlar için agentic RAG.",
         "metrics": [

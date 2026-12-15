@@ -1169,7 +1169,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Cek buktinya, cari lagi",
         "text": [
           "Agent membaca apa yang kembali. Baris tunjangan transport menyebut \"hanya kantor AS\", jadi ia tidak berhenti di situ; ia menulis ulang query menjadi \"tunjangan mobilitas Jerman\" dan menemukan padanannya di Berlin: tiket transportasi bulanan €63.",
-          "Ia berhenti saat setiap sub-pertanyaan punya sumber, atau setelah anggaran tetap 6 pencarian, mana yang lebih dulu."
+          "Ia berhenti saat setiap sub-pertanyaan punya sumber, atau setelah <b>anggaran tetap 6 pencarian</b>, mana yang lebih dulu."
         ],
         "takeaway": "Agentic RAG adalah loop: cari, baca, putuskan apakah perlu mencari lagi.",
         "subs": {
@@ -1190,7 +1190,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Jawaban lebih baik, dengan harga",
         "text": [
           "Karyawan mendapat kedua jawaban dengan empat sumber yang dikutip. Biayanya: 5 panggilan LLM alih-alih 1, dan sekitar 7 detik alih-alih 2.",
-          "Dalam praktiknya FDE melakukan routing: pertanyaan sederhana dengan satu topik lewat pipeline biasa, dan hanya yang kompleks yang dikirim ke agent."
+          "Dalam praktiknya <b>FDE melakukan routing</b>: pertanyaan sederhana dengan satu topik lewat pipeline biasa, dan hanya yang kompleks yang dikirim ke agent."
         ],
         "takeaway": "Arahkan berdasarkan tingkat kesulitan: RAG biasa untuk pertanyaan sederhana, agentic RAG untuk yang sulit.",
         "metrics": [

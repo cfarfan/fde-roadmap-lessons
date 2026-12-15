@@ -1169,7 +1169,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Cheque as evidências, busque de novo",
         "text": [
           "O agente lê o que voltou. A linha do vale-transporte diz \"só escritórios dos EUA\", então ele não para aí; reescreve a query para \"auxílio mobilidade Alemanha\" e encontra o equivalente em Berlim: um bilhete mensal de transporte de €63.",
-          "Ele para quando toda subpergunta tem uma fonte, ou depois de um orçamento fixo de 6 buscas, o que vier primeiro."
+          "Ele para quando toda subpergunta tem uma fonte, ou depois de um <b>orçamento fixo de 6 buscas</b>, o que vier primeiro."
         ],
         "takeaway": "RAG agêntico é um loop: buscar, ler, decidir se busca de novo.",
         "subs": {
@@ -1190,7 +1190,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Respostas melhores, a um preço",
         "text": [
           "O funcionário recebe as duas respostas com quatro fontes citadas. O custo: 5 chamadas de LLM em vez de 1, e cerca de 7 segundos em vez de 2.",
-          "Na prática, o FDE roteia: perguntas simples de um tema só passam pelo pipeline simples, e só as complexas vão para o agente."
+          "Na prática, <b>o FDE roteia</b>: perguntas simples de um tema só passam pelo pipeline simples, e só as complexas vão para o agente."
         ],
         "takeaway": "Roteie pela dificuldade: RAG simples para perguntas simples, RAG agêntico para as difíceis.",
         "metrics": [

@@ -1169,7 +1169,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Verifica le prove, cerca di nuovo",
         "text": [
           "L'agente legge ciò che è tornato. La riga del rimborso trasporti dice \"solo uffici USA\", quindi non si ferma lì; riscrive la query in \"indennità mobilità Germania\" e trova l'equivalente di Berlino: un abbonamento ai trasporti da €63 al mese.",
-          "Si ferma quando ogni sotto-domanda ha una fonte, o dopo un budget fisso di 6 ricerche, quale delle due arriva prima."
+          "Si ferma quando ogni sotto-domanda ha una fonte, o dopo un <b>budget fisso di 6 ricerche</b>, quale delle due arriva prima."
         ],
         "takeaway": "L'agentic RAG è un ciclo: cerca, leggi, decidi se cercare di nuovo.",
         "subs": {
@@ -1190,7 +1190,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Risposte migliori, a un prezzo",
         "text": [
           "Il dipendente riceve entrambe le risposte con quattro fonti citate. Il costo: 5 chiamate LLM invece di 1, e circa 7 secondi invece di 2.",
-          "In pratica l'FDE instrada: le domande semplici su un solo tema passano per la pipeline base, e solo quelle complesse vanno all'agente."
+          "In pratica <b>l'FDE instrada</b>: le domande semplici su un solo tema passano per la pipeline base, e solo quelle complesse vanno all'agente."
         ],
         "takeaway": "Instrada per difficoltà: RAG semplice per le domande facili, agentic RAG per quelle difficili.",
         "metrics": [

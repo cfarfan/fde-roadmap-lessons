@@ -1169,7 +1169,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Kiểm tra bằng chứng, tìm lại",
         "text": [
           "Agent đọc những gì trả về. Dòng trợ cấp đi lại ghi \"chỉ văn phòng ở Mỹ\", nên nó không dừng ở đó; nó viết lại truy vấn thành \"trợ cấp di chuyển Đức\" và tìm ra phương án tương đương ở Berlin: vé giao thông công cộng €63 mỗi tháng.",
-          "Nó dừng khi mọi câu hỏi con đều có nguồn, hoặc sau một ngân sách cố định 6 lượt tìm, tùy điều nào đến trước."
+          "Nó dừng khi mọi câu hỏi con đều có nguồn, hoặc sau một <b>ngân sách cố định 6 lượt tìm</b>, tùy điều nào đến trước."
         ],
         "takeaway": "Agentic RAG là một vòng lặp: tìm, đọc, quyết định có tìm tiếp hay không.",
         "subs": {
@@ -1190,7 +1190,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Câu trả lời tốt hơn, với một cái giá",
         "text": [
           "Nhân viên nhận được cả hai câu trả lời với bốn nguồn trích dẫn. Cái giá: 5 lời gọi LLM thay vì 1, và khoảng 7 giây thay vì 2.",
-          "Trong thực tế, FDE dùng routing: câu hỏi đơn giản một chủ đề đi qua pipeline thường, và chỉ câu hỏi phức tạp mới đi tới agent."
+          "Trong thực tế, <b>FDE dùng routing</b>: câu hỏi đơn giản một chủ đề đi qua pipeline thường, và chỉ câu hỏi phức tạp mới đi tới agent."
         ],
         "takeaway": "Route theo độ khó câu hỏi: RAG thường cho câu đơn giản, agentic RAG cho câu khó.",
         "metrics": [

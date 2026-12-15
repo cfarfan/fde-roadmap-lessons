@@ -732,7 +732,7 @@ window.LESSONS.push({
       title: 'Check the evidence, search again',
       text: [
         'The agent reads what came back. The commuter benefit row says "US offices only", so it does not stop there; it rewrites the query to "Germany mobility allowance" and finds the Berlin equivalent: a €63 monthly transit ticket.',
-        'It stops when every sub-question has a source, or after a fixed budget of 6 searches, whichever comes first.',
+        'It stops when every sub-question has a source, or after a <b>fixed budget of 6 searches</b>, whichever comes first.',
       ],
       focus: ['ben', 'q3', 'wiki', 'b-3', '3-w2'],
       flows: [{ edge: 'b-3', label: 'not it', tone: 'warn' }, { edge: '3-w2', label: 'retry', tone: 'good', delay: 1.0 }],
@@ -745,7 +745,7 @@ window.LESSONS.push({
       title: 'Better answers, at a price',
       text: [
         'The employee gets both answers with four cited sources. The cost: 5 LLM calls instead of 1, and about 7 seconds instead of 2.',
-        'In practice the FDE routes: simple one-topic questions go through the plain pipeline, and only complex ones go to the agent.',
+        'In practice <b>the FDE routes</b>: simple one-topic questions go through the plain pipeline, and only complex ones go to the agent.',
       ],
       focus: ['plan', 'emp', 'p-e'],
       flows: [{ edge: 'p-e', label: '✓', tone: 'good' }],

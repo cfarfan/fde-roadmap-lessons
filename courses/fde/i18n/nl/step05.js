@@ -1169,7 +1169,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Controleer het bewijs, zoek opnieuw",
         "text": [
           "De agent leest wat er terugkwam. De rij voor de reiskostenvergoeding zegt \"alleen kantoren in de VS\", dus hij stopt daar niet; hij herschrijft de query naar \"mobiliteitsvergoeding Duitsland\" en vindt het Berlijnse equivalent: een ov-abonnement van €63 per maand.",
-          "Hij stopt zodra elke subvraag een bron heeft, of na een vast budget van 6 zoekopdrachten, wat het eerst komt."
+          "Hij stopt zodra elke subvraag een bron heeft, of na een <b>vast budget van 6 zoekopdrachten</b>, wat het eerst komt."
         ],
         "takeaway": "Agentic RAG is een lus: zoeken, lezen, beslissen of je opnieuw zoekt.",
         "subs": {
@@ -1190,7 +1190,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Betere antwoorden, tegen een prijs",
         "text": [
           "De medewerker krijgt beide antwoorden met vier geciteerde bronnen. De prijs: 5 LLM-calls in plaats van 1, en zo'n 7 seconden in plaats van 2.",
-          "In de praktijk routeert de FDE: eenvoudige vragen over één onderwerp gaan door de gewone pipeline, en alleen complexe vragen gaan naar de agent."
+          "In de praktijk <b>routeert de FDE</b>: eenvoudige vragen over één onderwerp gaan door de gewone pipeline, en alleen complexe vragen gaan naar de agent."
         ],
         "takeaway": "Routeer op moeilijkheid: gewone RAG voor simpele vragen, agentic RAG voor lastige.",
         "metrics": [

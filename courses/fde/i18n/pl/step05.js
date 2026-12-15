@@ -1169,7 +1169,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Sprawdź dowody, szukaj ponownie",
         "text": [
           "Agent czyta, co wróciło. Wiersz z dopłatą do dojazdów mówi „tylko biura w USA”, więc się nie zatrzymuje; przepisuje zapytanie na „dodatek mobilnościowy Niemcy” i znajduje berliński odpowiednik: miesięczny bilet komunikacyjny za 63 €.",
-          "Zatrzymuje się, gdy każde podpytanie ma źródło, albo po wyczerpaniu stałego budżetu 6 wyszukiwań, zależnie od tego, co nastąpi pierwsze."
+          "Zatrzymuje się, gdy każde podpytanie ma źródło, albo po wyczerpaniu <b>stałego budżetu 6 wyszukiwań</b>, zależnie od tego, co nastąpi pierwsze."
         ],
         "takeaway": "Agentic RAG to pętla: szukaj, czytaj, zdecyduj, czy szukać dalej.",
         "subs": {
@@ -1190,7 +1190,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Lepsze odpowiedzi, za określoną cenę",
         "text": [
           "Pracownik dostaje obie odpowiedzi z czterema cytowanymi źródłami. Koszt: 5 wywołań LLM zamiast 1 i około 7 sekund zamiast 2.",
-          "W praktyce FDE stosuje routing: proste, jednotematyczne pytania idą zwykłym pipeline'em, a tylko złożone trafiają do agenta."
+          "W praktyce <b>FDE stosuje routing</b>: proste, jednotematyczne pytania idą zwykłym pipeline'em, a tylko złożone trafiają do agenta."
         ],
         "takeaway": "Kieruj według trudności pytania: zwykły RAG dla prostych, agentic RAG dla trudnych.",
         "metrics": [

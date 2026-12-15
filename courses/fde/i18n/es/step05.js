@@ -1169,7 +1169,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Revisa la evidencia, busca otra vez",
         "text": [
           "El agente lee lo que volvió. La fila del beneficio de transporte dice \"solo oficinas de EE. UU.\", así que no se detiene ahí; reescribe la consulta como \"subsidio de movilidad Alemania\" y encuentra el equivalente en Berlín: un pase mensual de transporte de €63.",
-          "Se detiene cuando cada subpregunta tiene una fuente, o tras un presupuesto fijo de 6 búsquedas, lo que ocurra primero."
+          "Se detiene cuando cada subpregunta tiene una fuente, o tras un <b>presupuesto fijo de 6 búsquedas</b>, lo que ocurra primero."
         ],
         "takeaway": "El agentic RAG es un loop: buscar, leer, decidir si buscar de nuevo.",
         "subs": {
@@ -1190,7 +1190,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Mejores respuestas, a un precio",
         "text": [
           "El empleado recibe ambas respuestas con cuatro fuentes citadas. El costo: 5 llamadas al LLM en vez de 1, y unos 7 segundos en vez de 2.",
-          "En la práctica el FDE rutea: las preguntas simples de un solo tema van por el pipeline básico, y solo las complejas van al agente."
+          "En la práctica <b>el FDE rutea</b>: las preguntas simples de un solo tema van por el pipeline básico, y solo las complejas van al agente."
         ],
         "takeaway": "Rutea según la dificultad: RAG básico para preguntas simples, agentic RAG para las difíciles.",
         "metrics": [

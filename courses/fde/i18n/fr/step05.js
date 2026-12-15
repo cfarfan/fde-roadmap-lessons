@@ -1169,7 +1169,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Vérifier les preuves, chercher à nouveau",
         "text": [
           "L'agent lit ce qui est revenu. La ligne de la prime transport dit « bureaux US uniquement », donc il ne s'arrête pas là ; il réécrit la requête en « indemnité mobilité Allemagne » et trouve l'équivalent berlinois : un abonnement de transport à 63 € par mois.",
-          "Il s'arrête quand chaque sous-question a une source, ou après un budget fixe de 6 recherches, selon ce qui arrive en premier."
+          "Il s'arrête quand chaque sous-question a une source, ou après un <b>budget fixe de 6 recherches</b>, selon ce qui arrive en premier."
         ],
         "takeaway": "L'agentic RAG est une boucle : chercher, lire, décider s'il faut chercher encore.",
         "subs": {
@@ -1190,7 +1190,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "De meilleures réponses, à un prix",
         "text": [
           "L'employé obtient les deux réponses avec quatre sources citées. Le coût : 5 appels LLM au lieu d'un, et environ 7 secondes au lieu de 2.",
-          "En pratique, le FDE route : les questions simples à un seul sujet passent par le pipeline classique, et seules les complexes vont à l'agent."
+          "En pratique, <b>le FDE route</b> : les questions simples à un seul sujet passent par le pipeline classique, et seules les complexes vont à l'agent."
         ],
         "takeaway": "Routez selon la difficulté : RAG simple pour les questions simples, agentic RAG pour les difficiles.",
         "metrics": [

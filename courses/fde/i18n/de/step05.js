@@ -1169,7 +1169,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Belege prüfen, erneut suchen",
         "text": [
           "Der Agent liest, was zurückkam. Die Zeile zum Pendlerzuschuss sagt „nur US-Büros“, also hört er dort nicht auf; er schreibt die Query zu „Mobilitätszuschuss Deutschland“ um und findet das Berliner Gegenstück: ein Nahverkehrsticket für 63 € im Monat.",
-          "Er hört auf, wenn jede Teilfrage eine Quelle hat oder nach einem festen Budget von 6 Suchen, je nachdem, was zuerst eintritt."
+          "Er hört auf, wenn jede Teilfrage eine Quelle hat oder nach einem <b>festen Budget von 6 Suchen</b>, je nachdem, was zuerst eintritt."
         ],
         "takeaway": "Agentic RAG ist eine Schleife: suchen, lesen, entscheiden, ob erneut gesucht wird.",
         "subs": {
@@ -1190,7 +1190,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Bessere Antworten, zu einem Preis",
         "text": [
           "Die Mitarbeiterin bekommt beide Antworten mit vier zitierten Quellen. Der Preis: 5 LLM-Aufrufe statt 1 und etwa 7 Sekunden statt 2.",
-          "In der Praxis routet der FDE: Einfache Fragen zu einem Thema laufen durch die normale Pipeline, nur komplexe gehen an den Agenten."
+          "In der Praxis <b>routet der FDE</b>: Einfache Fragen zu einem Thema laufen durch die normale Pipeline, nur komplexe gehen an den Agenten."
         ],
         "takeaway": "Route nach Schwierigkeit: einfaches RAG für einfache Fragen, Agentic RAG für schwierige.",
         "metrics": [
