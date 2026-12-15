@@ -44,7 +44,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "net": {
         "label": "Network",
-        "sub": "attention + feed-forward ×96"
+        "sub": "attention + feed-forward ×~100"
       },
       "odds": {
         "label": "Sonraki token olasılığı",
@@ -169,11 +169,11 @@ Object.assign(FR_I18N.lessons, {
         "title": "Transformer her şeyi aynı anda okur",
         "text": [
           "Bir <b>transformer</b> tüm token'ları birlikte alır. Her biri bir embedding olur, sonra bir blok yığınından geçer: attention her token'ın diğer her token'a bakmasını sağlar, bir feed-forward katmanı da her birini rafine eder. Sonunda sonraki token'ın olasılıkları çıkar.",
-          "GPT tarzı modeller sadece bu sonraki-token-tahmini yığınını tutar ve onu devleştirir: 2018'de 12 blok, bugün yaklaşık 96 ya da daha fazla."
+          "GPT tarzı modeller sadece bu sonraki-token-tahmini yığınını tutar ve onu devleştirir: 2018'de 12 blok, bugün büyük modellerde 100 civarı."
         ],
         "takeaway": "Trilyonlarca token'la eğitimi mümkün kılan paralel okumadır.",
         "subs": {
-          "net": "attention + feed-forward ×96"
+          "net": "attention + feed-forward ×~100"
         },
         "metrics": [
           {
@@ -182,7 +182,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Blok",
-            "value": "12 → 96+"
+            "value": "12 → ~100"
           }
         ],
         "flows": [

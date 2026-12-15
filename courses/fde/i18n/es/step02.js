@@ -44,7 +44,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "net": {
         "label": "Red",
-        "sub": "atención + feed-forward ×96"
+        "sub": "atención + feed-forward ×~100"
       },
       "odds": {
         "label": "Prob. sig. token",
@@ -169,11 +169,11 @@ Object.assign(FR_I18N.lessons, {
         "title": "El transformer lee todo a la vez",
         "text": [
           "Un <b>transformer</b> toma todos los tokens juntos. Cada uno se vuelve un embedding y luego pasa por una pila de bloques: la atención deja que cada token mire a todos los demás, y una capa feed-forward refina cada uno. Al final salen las probabilidades del siguiente token.",
-          "Los modelos estilo GPT conservan solo esta pila que predice el siguiente token y la hacen enorme: 12 bloques en 2018, unos 96 o más hoy."
+          "Los modelos estilo GPT conservan solo esta pila que predice el siguiente token y la hacen enorme: 12 bloques en 2018, unos 100 en los modelos grandes de hoy."
         ],
         "takeaway": "Leer en paralelo es lo que hizo posible entrenar con billones de tokens.",
         "subs": {
-          "net": "atención + feed-forward ×96"
+          "net": "atención + feed-forward ×~100"
         },
         "metrics": [
           {
@@ -182,7 +182,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Bloques",
-            "value": "12 → 96+"
+            "value": "12 → ~100"
           }
         ],
         "flows": [

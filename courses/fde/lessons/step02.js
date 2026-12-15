@@ -17,7 +17,7 @@ window.LESSONS.push({
     { id: 'priv', label: 'Airline data', sub: 'bookings, fee rules', kind: 'data', icon: 'lock', tag: 'private', x: 830, y: 270, w: 170, appear: 6 },
     { id: 'tok', label: 'Tokens', sub: 'Your flight to Denver', kind: 'data', icon: 'token', x: 105, y: 455, w: 150, appear: 4 },
     { id: 'emb', label: 'Embeddings', sub: 'token → numbers', kind: 'model', icon: 'vectors', x: 345, y: 455, w: 160, appear: 4 },
-    { id: 'net', label: 'Network', sub: 'attention + feed-forward ×96', kind: 'model', icon: 'layers', x: 585, y: 455, w: 170, appear: 4 },
+    { id: 'net', label: 'Network', sub: 'attention + feed-forward ×~100', kind: 'model', icon: 'layers', x: 585, y: 455, w: 170, appear: 4 },
     { id: 'odds', label: 'Next-token odds', sub: '"has" 71% · "is" 12% · …', kind: 'note', x: 835, y: 455, w: 170, appear: 4 },
   ],
   edges: [
@@ -101,13 +101,13 @@ window.LESSONS.push({
       title: 'The transformer reads everything at once',
       text: [
         'A <b>transformer</b> takes all tokens together. Each becomes an embedding, then passes through a stack of blocks: attention lets every token look at every other, a feed-forward layer refines each one. Out comes the odds for the next token.',
-        'GPT-style models keep just this predict-the-next-token stack and make it huge: 12 blocks in 2018, about 96 or more now.',
+        'GPT-style models keep just this predict-the-next-token stack and make it huge: 12 blocks in 2018, around 100 in large models today.',
       ],
       focus: ['tok', 'emb', 'net', 'odds', 'k-e', 'e-n', 'n-o', 'inside'],
       flows: [{ edge: 'k-e', label: '4 at once', size: 1.4 }, { edge: 'e-n', label: 'in parallel', size: 1.4, delay: 0.6 }, { edge: 'n-o', label: 'has', tone: 'good', delay: 1.2 }],
-      subs: { net: 'attention + feed-forward ×96' },
+      subs: { net: 'attention + feed-forward ×~100' },
       states: { net: 'good' },
-      metrics: [{ label: 'Steps to read 4 words', value: '1, together', tone: 'good' }, { label: 'Blocks', value: '12 → 96+', tone: 'info' }],
+      metrics: [{ label: 'Steps to read 4 words', value: '1, together', tone: 'good' }, { label: 'Blocks', value: '12 → ~100', tone: 'info' }],
       takeaway: 'Parallel reading is what made training on trillions of tokens possible.',
     },
     {

@@ -44,7 +44,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "net": {
         "label": "Mạng",
-        "sub": "attention + feed-forward ×96"
+        "sub": "attention + feed-forward ×~100"
       },
       "odds": {
         "label": "Xác suất token kế",
@@ -169,11 +169,11 @@ Object.assign(FR_I18N.lessons, {
         "title": "Transformer đọc tất cả cùng lúc",
         "text": [
           "Một <b>transformer</b> nhận tất cả token cùng nhau. Mỗi token thành một embedding, rồi đi qua một chồng block: attention cho mỗi token nhìn vào mọi token khác, một layer feed-forward tinh chỉnh từng token. Đầu ra là xác suất cho token tiếp theo.",
-          "Các model kiểu GPT chỉ giữ chồng dự-đoán-token-tiếp-theo này và làm nó thật lớn: 12 block năm 2018, khoảng 96 hoặc hơn bây giờ."
+          "Các model kiểu GPT chỉ giữ chồng dự-đoán-token-tiếp-theo này và làm nó thật lớn: 12 block năm 2018, khoảng 100 ở các model lớn ngày nay."
         ],
         "takeaway": "Đọc song song là điều làm cho việc train trên hàng nghìn tỷ token trở nên khả thi.",
         "subs": {
-          "net": "attention + feed-forward ×96"
+          "net": "attention + feed-forward ×~100"
         },
         "metrics": [
           {
@@ -182,7 +182,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Block",
-            "value": "12 → 96+"
+            "value": "12 → ~100"
           }
         ],
         "flows": [

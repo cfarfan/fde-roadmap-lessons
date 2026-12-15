@@ -44,7 +44,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "net": {
         "label": "Δίκτυο",
-        "sub": "attention + feed-forward ×96"
+        "sub": "attention + feed-forward ×~100"
       },
       "odds": {
         "label": "Πιθανότητες token",
@@ -169,11 +169,11 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ο transformer τα διαβάζει όλα μαζί",
         "text": [
           "Ένας <b>transformer</b> παίρνει όλα τα tokens μαζί. Το καθένα γίνεται ένα embedding και μετά περνά από μια στοίβα από blocks: το attention αφήνει κάθε token να κοιτάξει όλα τα άλλα, ένα feed-forward layer βελτιώνει το καθένα. Βγαίνουν οι πιθανότητες για το επόμενο token.",
-          "Τα μοντέλα τύπου GPT κρατούν μόνο αυτή τη στοίβα που προβλέπει το επόμενο token και την κάνουν τεράστια: 12 blocks το 2018, περίπου 96 ή περισσότερα σήμερα."
+          "Τα μοντέλα τύπου GPT κρατούν μόνο αυτή τη στοίβα που προβλέπει το επόμενο token και την κάνουν τεράστια: 12 blocks το 2018, γύρω στα 100 στα μεγάλα μοντέλα σήμερα."
         ],
         "takeaway": "Το παράλληλο διάβασμα έκανε δυνατό το training σε τρισεκατομμύρια tokens.",
         "subs": {
-          "net": "attention + feed-forward ×96"
+          "net": "attention + feed-forward ×~100"
         },
         "metrics": [
           {
@@ -182,7 +182,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Blocks",
-            "value": "12 → 96+"
+            "value": "12 → ~100"
           }
         ],
         "flows": [

@@ -44,7 +44,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "net": {
         "label": "ネットワーク",
-        "sub": "attention + FFN ×96"
+        "sub": "attention + FFN ×~100"
       },
       "odds": {
         "label": "次トークン確率",
@@ -169,11 +169,11 @@ Object.assign(FR_I18N.lessons, {
         "title": "Transformer はすべてを一度に読む",
         "text": [
           "<b>Transformer</b> はすべてのトークンをまとめて受け取ります。それぞれが埋め込みになり、ブロックの積み重ねを通ります。attention で各トークンが他のすべてのトークンを見て、feed-forward 層が1つずつ磨きます。出てくるのは次のトークンの確率です。",
-          "GPT 系のモデルは、この次トークン予測の積み重ねだけを残して巨大にしたものです。2018年は12ブロック、今は約96以上です。"
+          "GPT 系のモデルは、この次トークン予測の積み重ねだけを残して巨大にしたものです。2018年は12ブロック、今の大規模モデルでは約100です。"
         ],
         "takeaway": "並列に読めるからこそ、何兆トークンでの訓練が可能になりました。",
         "subs": {
-          "net": "attention + FFN ×96"
+          "net": "attention + FFN ×~100"
         },
         "metrics": [
           {
@@ -182,7 +182,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "ブロック",
-            "value": "12 → 96+"
+            "value": "12 → ~100"
           }
         ],
         "flows": [

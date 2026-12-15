@@ -44,7 +44,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "net": {
         "label": "Network",
-        "sub": "attention + feed-forward ×96"
+        "sub": "attention + feed-forward ×~100"
       },
       "odds": {
         "label": "Peluang token berikut",
@@ -169,11 +169,11 @@ Object.assign(FR_I18N.lessons, {
         "title": "Transformer membaca semuanya sekaligus",
         "text": [
           "Sebuah <b>transformer</b> mengambil semua token bersamaan. Masing-masing menjadi embedding, lalu melewati tumpukan blok: attention membuat setiap token bisa melihat token lainnya, dan layer feed-forward memperhalus masing-masing. Keluarlah peluang untuk token berikutnya.",
-          "Model bergaya GPT hanya mempertahankan tumpukan prediksi-token-berikutnya ini dan membuatnya sangat besar: 12 blok di 2018, sekarang sekitar 96 atau lebih."
+          "Model bergaya GPT hanya mempertahankan tumpukan prediksi-token-berikutnya ini dan membuatnya sangat besar: 12 blok di 2018, sekarang sekitar 100 pada model besar."
         ],
         "takeaway": "Membaca secara paralel yang membuat training atas triliunan token menjadi mungkin.",
         "subs": {
-          "net": "attention + feed-forward ×96"
+          "net": "attention + feed-forward ×~100"
         },
         "metrics": [
           {
@@ -182,7 +182,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Blok",
-            "value": "12 → 96+"
+            "value": "12 → ~100"
           }
         ],
         "flows": [

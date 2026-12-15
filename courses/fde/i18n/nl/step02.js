@@ -44,7 +44,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "net": {
         "label": "Netwerk",
-        "sub": "attention + feed-forward ×96"
+        "sub": "attention + feed-forward ×~100"
       },
       "odds": {
         "label": "Kansen volgend token",
@@ -169,11 +169,11 @@ Object.assign(FR_I18N.lessons, {
         "title": "De transformer leest alles tegelijk",
         "text": [
           "Een <b>transformer</b> neemt alle tokens samen. Elk wordt een embedding en gaat dan door een stapel blokken: attention laat elk token naar elk ander kijken, een feed-forward-laag verfijnt elk token. Eruit komen de kansen voor het volgende token.",
-          "GPT-achtige modellen houden alleen deze stapel die het volgende token voorspelt en maken hem enorm: 12 blokken in 2018, nu zo'n 96 of meer."
+          "GPT-achtige modellen houden alleen deze stapel die het volgende token voorspelt en maken hem enorm: 12 blokken in 2018, nu zo'n 100 in grote modellen."
         ],
         "takeaway": "Parallel lezen maakte trainen op biljoenen tokens mogelijk.",
         "subs": {
-          "net": "attention + feed-forward ×96"
+          "net": "attention + feed-forward ×~100"
         },
         "metrics": [
           {
@@ -182,7 +182,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Blokken",
-            "value": "12 → 96+"
+            "value": "12 → ~100"
           }
         ],
         "flows": [

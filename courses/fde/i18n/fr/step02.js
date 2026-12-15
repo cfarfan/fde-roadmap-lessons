@@ -44,7 +44,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "net": {
         "label": "Réseau",
-        "sub": "attention + feed-forward ×96"
+        "sub": "attention + feed-forward ×~100"
       },
       "odds": {
         "label": "Cotes du token suivant",
@@ -169,11 +169,11 @@ Object.assign(FR_I18N.lessons, {
         "title": "Le transformer lit tout d'un coup",
         "text": [
           "Un <b>transformer</b> prend tous les tokens ensemble. Chacun devient un embedding, puis traverse une pile de blocs : l'attention permet à chaque token de regarder tous les autres, une couche feed-forward affine chacun. En sortie, les cotes du token suivant.",
-          "Les modèles de type GPT ne gardent que cette pile qui prédit le token suivant, et la rendent énorme : 12 blocs en 2018, environ 96 ou plus aujourd'hui."
+          "Les modèles de type GPT ne gardent que cette pile qui prédit le token suivant, et la rendent énorme : 12 blocs en 2018, environ 100 dans les grands modèles d'aujourd'hui."
         ],
         "takeaway": "La lecture en parallèle a rendu possible l'entraînement sur des milliers de milliards de tokens.",
         "subs": {
-          "net": "attention + feed-forward ×96"
+          "net": "attention + feed-forward ×~100"
         },
         "metrics": [
           {
@@ -182,7 +182,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Blocs",
-            "value": "12 → 96+"
+            "value": "12 → ~100"
           }
         ],
         "flows": [
