@@ -695,7 +695,7 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Wydawca skanuje tekst na 2000 słów detektorem watermarku jednego dostawcy. Wynik: 51% zielonych, z ≈ 0,4. Redaktor mówi: „Świetnie, napisał to człowiek.” Co odpowiadasz?",
+        "q": "Wydawca skanuje tekst na 2000 słów detektorem watermarku jednego dostawcy. Wynik: 51% zielonych, z ≈ 1. Redaktor mówi: „Świetnie, napisał to człowiek.” Co odpowiadasz?",
         "options": [
           "Słusznie: z-score bliski 0 dowodzi, że tekst jest ludzki",
           "Tekst jest za długi, by detektor zadziałał",

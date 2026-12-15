@@ -695,7 +695,7 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Een uitgever scant een inzending van 2.000 woorden met de watermarkdetector van één provider. Die scoort 51% groen, z ≈ 0,4. De redacteur zegt: \"Mooi, een mens heeft het geschreven.\" Wat zeg je?",
+        "q": "Een uitgever scant een inzending van 2.000 woorden met de watermarkdetector van één provider. Die scoort 51% groen, z ≈ 1. De redacteur zegt: \"Mooi, een mens heeft het geschreven.\" Wat zeg je?",
         "options": [
           "Klopt: een z-score rond 0 bewijst dat de tekst menselijk is",
           "De tekst is te lang voor de detector",

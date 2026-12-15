@@ -695,7 +695,7 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Un editore analizza un testo di 2,000 parole con il detector di watermark di un provider. Ottiene 51% verdi, z ≈ 0.4. L'editor dice: \"Perfetto, l'ha scritto un umano.\" Cosa gli dici?",
+        "q": "Un editore analizza un testo di 2,000 parole con il detector di watermark di un provider. Ottiene 51% verdi, z ≈ 1. L'editor dice: \"Perfetto, l'ha scritto un umano.\" Cosa gli dici?",
         "options": [
           "Giusto: uno z-score vicino a 0 dimostra che il testo è umano",
           "Il testo è troppo lungo perché il detector funzioni",

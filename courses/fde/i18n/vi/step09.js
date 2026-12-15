@@ -695,7 +695,7 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Một nhà xuất bản quét một bài gửi 2,000 từ bằng watermark detector của một nhà cung cấp. Nó đạt 51% xanh, z ≈ 0.4. Biên tập viên nói: \"Tuyệt, người viết đấy.\" Bạn nói gì?",
+        "q": "Một nhà xuất bản quét một bài gửi 2,000 từ bằng watermark detector của một nhà cung cấp. Nó đạt 51% xanh, z ≈ 1. Biên tập viên nói: \"Tuyệt, người viết đấy.\" Bạn nói gì?",
         "options": [
           "Đúng: z-score gần 0 chứng minh văn bản do người viết",
           "Văn bản quá dài để detector hoạt động",

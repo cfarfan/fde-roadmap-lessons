@@ -459,7 +459,7 @@ window.LESSONS.push({
   ],
   quiz: [
     {
-      q: 'A publisher scans a 2,000-word submission with one provider\'s watermark detector. It scores 51% green, z ≈ 0.4. The editor says: "Great, a human wrote it." What do you tell them?',
+      q: 'A publisher scans a 2,000-word submission with one provider\'s watermark detector. It scores 51% green, z ≈ 1. The editor says: "Great, a human wrote it." What do you tell them?',
       options: [
         'Right: a z-score near 0 proves the text is human',
         'The text is too long for the detector to work',

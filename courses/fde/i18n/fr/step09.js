@@ -695,7 +695,7 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Un éditeur passe un manuscrit de 2 000 mots dans le détecteur de watermark d'un fournisseur. Score : 51 % de vert, z ≈ 0,4. L'éditeur dit : « Parfait, c'est un humain qui l'a écrit. » Que lui répondez-vous ?",
+        "q": "Un éditeur passe un manuscrit de 2 000 mots dans le détecteur de watermark d'un fournisseur. Score : 51 % de vert, z ≈ 1. L'éditeur dit : « Parfait, c'est un humain qui l'a écrit. » Que lui répondez-vous ?",
         "options": [
           "Exact : un z-score proche de 0 prouve que le texte est humain",
           "Le texte est trop long pour que le détecteur fonctionne",

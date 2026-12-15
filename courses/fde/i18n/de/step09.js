@@ -695,7 +695,7 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Ein Verlag prüft eine Einsendung mit 2.000 Wörtern mit dem Wasserzeichen-Detektor eines Anbieters. Sie kommt auf 51 % Grün, z ≈ 0,4. Der Lektor sagt: „Super, ein Mensch hat das geschrieben.“ Was sagst du?",
+        "q": "Ein Verlag prüft eine Einsendung mit 2.000 Wörtern mit dem Wasserzeichen-Detektor eines Anbieters. Sie kommt auf 51 % Grün, z ≈ 1. Der Lektor sagt: „Super, ein Mensch hat das geschrieben.“ Was sagst du?",
         "options": [
           "Stimmt: Ein z-Score nahe 0 beweist, dass der Text menschlich ist",
           "Der Text ist zu lang, als dass der Detektor funktionieren könnte",

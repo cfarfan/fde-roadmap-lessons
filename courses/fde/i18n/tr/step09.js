@@ -695,7 +695,7 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Bir yayınevi 2,000 kelimelik bir gönderiyi bir sağlayıcının watermark detektörüyle tarıyor. 51% yeşil, z ≈ 0.4 alıyor. Editör diyor ki: \"Harika, bunu bir insan yazmış.\" Ona ne söylersin?",
+        "q": "Bir yayınevi 2,000 kelimelik bir gönderiyi bir sağlayıcının watermark detektörüyle tarıyor. 51% yeşil, z ≈ 1 alıyor. Editör diyor ki: \"Harika, bunu bir insan yazmış.\" Ona ne söylersin?",
         "options": [
           "Doğru: 0'a yakın bir z-score metnin insan yazısı olduğunu kanıtlar",
           "Metin detektörün çalışması için fazla uzun",

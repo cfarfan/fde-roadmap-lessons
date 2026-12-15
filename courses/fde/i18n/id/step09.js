@@ -695,7 +695,7 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Sebuah penerbit memindai naskah 2,000 kata dengan detektor watermark satu provider. Skornya 51% hijau, z ≈ 0.4. Editornya bilang: \"Bagus, manusia yang menulisnya.\" Apa yang kamu sampaikan?",
+        "q": "Sebuah penerbit memindai naskah 2,000 kata dengan detektor watermark satu provider. Skornya 51% hijau, z ≈ 1. Editornya bilang: \"Bagus, manusia yang menulisnya.\" Apa yang kamu sampaikan?",
         "options": [
           "Benar: z-score mendekati 0 membuktikan teksnya buatan manusia",
           "Teksnya terlalu panjang untuk detektor",

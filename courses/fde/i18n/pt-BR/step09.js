@@ -695,7 +695,7 @@ Object.assign(FR_I18N.lessons, {
     ],
     "quiz": [
       {
-        "q": "Uma editora analisa um texto de 2.000 palavras com o detector de marca d'água de um provedor. Ele marca 51% de verdes, z ≈ 0,4. O editor diz: \"Ótimo, foi um humano que escreveu.\" O que você responde?",
+        "q": "Uma editora analisa um texto de 2.000 palavras com o detector de marca d'água de um provedor. Ele marca 51% de verdes, z ≈ 1. O editor diz: \"Ótimo, foi um humano que escreveu.\" O que você responde?",
         "options": [
           "Certo: um z-score perto de 0 prova que o texto é humano",
           "O texto é longo demais para o detector funcionar",
