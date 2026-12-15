@@ -988,7 +988,7 @@ Object.assign(FR_I18N.lessons, {
           "50",
           "50"
         ],
-        "callout": "§7.3 : 1/64+1/62 = 0,032 · SB-2291 : 1/61+1/98 = 0,026"
+        "callout": "§7.3 : 1/64+1/62 = 0,032 · SB-2291 : 1/61+1/98 = 0,027"
       },
       {
         "title": "Un reranker lit requête et document ensemble",

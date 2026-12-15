@@ -602,7 +602,7 @@ window.LESSONS.push({
       ],
       focus: ['bm25', 'dense', 'rrf', 'b-r', 'd-r'],
       flows: [{ edge: 'b-r', label: '50', delay: 0 }, { edge: 'd-r', label: '50', delay: 0.2 }],
-      callout: { node: 'bm25', text: '§7.3: 1/64+1/62 = 0.032 · SB-2291: 1/61+1/98 = 0.026', below: false },
+      callout: { node: 'bm25', text: '§7.3: 1/64+1/62 = 0.032 · SB-2291: 1/61+1/98 = 0.027', below: false },
       metrics: [{ label: 'Recall@5', value: '64% → 81%', tone: 'good' }],
     },
     {
