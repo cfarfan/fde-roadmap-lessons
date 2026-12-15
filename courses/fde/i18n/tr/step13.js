@@ -77,7 +77,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Cascade, bölüm 2: LLM karar verir",
         "text": [
           "Transkript şimdiye kadarki sohbetle birlikte LLM'e gider. Ne yapılacağına karar verir, gerekirse klinik takvimini çağırır ve bir cevap yazmaya başlar.",
-          "Bütçe için sadece <em>ilk</em> token'lar önemlidir, çünkü sonrasındaki her şey stream edilir. Buradaki ilk token süresi yaklaşık 350 ms."
+          "Bütçe için sadece <em>ilk</em> token'lar önemlidir, çünkü sonrasındaki her şey stream edilir. Buradaki <b>ilk token süresi</b> yaklaşık 350 ms."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cascade, bölüm 3: konuş, sonra topla",
         "text": [
-          "Streaming TTS ilk kelimeleri yaklaşık 150 ms'de sese çevirir ve ağ yaklaşık 100 ms ekler. WebRTC (gerçek zamanlı ses için yapılmış), kötü bir bağlantıda bunu düz bir WebSocket'ten daha düşük tutar.",
+          "Streaming TTS ilk kelimeleri yaklaşık 150 ms'de sese çevirir ve ağ yaklaşık 100 ms ekler. <b>WebRTC</b> (gerçek zamanlı ses için yapılmış), kötü bir bağlantıda bunu düz bir WebSocket'ten daha düşük tutar.",
           "Toplam: yaklaşık 1,000 ms. Bütçenin üstünde, ama her aşama görünür ve ayrı ayrı ayarlanabilir."
         ],
         "metrics": [
@@ -130,8 +130,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Alternatif: tek bir speech-to-speech modeli",
         "text": [
-          "Bir speech-to-speech modeli sesi duyar ve doğrudan sesle cevap verir. Modeller arasında devir yok, bu yüzden cevaplar 400–600 ms'de başlayabilir ve tonu duyar: endişeli bir hasta endişeli gibi duyulur.",
-          "Sorun şu: ortada kontrol edilecek ya da loglanacak bir metin yok, tam ifade ve tool call'ları kontrol etmek daha zor ve dakika başına daha yüksek fiyatla seçilecek daha az model var."
+          "Bir <b>speech-to-speech modeli</b> sesi duyar ve sesle cevap verir. Devir yok, bu yüzden cevaplar 400–600 ms'de başlayabilir ve tonu duyar: endişeli bir hasta endişeli duyulur.",
+          "Sorun şu: ortada kontrol edilecek ya da loglanacak metin yok, ifade ve tool call'ları kontrol etmek daha zor ve daha az model var, dakikası daha pahalı."
         ],
         "metrics": [
           {
@@ -605,7 +605,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Agent neden hâlâ söz kesiyor",
         "text": [
-          "Enerji şirketinin fatura hattına dönelim: sıra dedektörü söz kesmeyi %2'ye, günde yaklaşık 100 aramaya indirdi. Bunların 40'ını dinliyorsun. Çoğu telefon numarasını ya da e-postasını güncelleyen arayanlar.",
+          "Fatura hattına dönelim: söz kesme %2'ye, günde yaklaşık 100 aramaya indi. Dinlediğin 40 aramanın çoğu telefon numarasını ya da e-postasını güncelleyen arayanlar.",
           "Her bekleme hâlâ sabit bir <b>sessizlik eşiği</b>yle bitiyor: en fazla 2 sn sessizlik, sonra agent konuşuyor. \"Şey… bir bulayım…\" artı 3.5 sn arama, sırayı kaybettirir."
         ],
         "metrics": [
@@ -1058,7 +1058,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Streaming TTS sentezlerken konuşur",
         "text": [
-          "Streaming bir TTS modeli, önce tüm cümleyi işlemek yerine cümlenin ilk kelimelerinden itibaren küçük frame'ler halinde ses göndermeye başlar. Ses, metin geldikten yaklaşık 120 ms sonra başlar.",
+          "<b>Streaming bir TTS modeli</b>, önce tüm cümleyi işlemek yerine cümlenin ilk kelimelerinden itibaren küçük frame'ler halinde ses göndermeye başlar. Ses, metin geldikten yaklaşık 120 ms sonra başlar.",
           "Artık cevap yaklaşık yarım saniyede başlıyor; cevabın geri kalanı ise hâlâ yazılıyor."
         ],
         "subs": {
@@ -1080,7 +1080,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Yavaş bir tool call ölü sessizlik demek",
         "text": [
           "\"İlacım hazır mı?\" eczane sisteminde yaklaşık 2.5 saniye süren bir sorgu gerektiriyor. LLM o dönene kadar cevap veremez.",
-          "Telefonda 2.5 saniyelik sessizlik düşmüş bir arama gibi duyulur. Arayanlar \"Alo?\" der, bu da sıra dedektörünün kafasını karıştırır."
+          "Telefonda <b>2.5 saniyelik sessizlik</b> düşmüş bir arama gibi duyulur. Arayanlar \"Alo?\" der, bu da sıra dedektörünün kafasını karıştırır."
         ],
         "subs": {
           "caller": "\"…Alo?\""
@@ -1099,7 +1099,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Boşluğu doğal bir ifadeyle doldur",
         "text": [
-          "Bir tool call başladığında ve yaklaşık bir saniyeden uzun sürmesi beklendiğinde, kısa, önceden kaydedilmiş bir ifade çal: \"Hemen sizin için kontrol ediyorum.\" Hiç LLM zamanı harcamaz ve beklemeyi dürüstçe doldurur.",
+          "Bir tool call başladığında ve yaklaşık bir saniyeden uzun sürmesi beklendiğinde, <b>kısa, önceden kaydedilmiş bir ifade</b> çal: \"Hemen sizin için kontrol ediyorum.\" Hiç LLM zamanı harcamaz ve beklemeyi dürüstçe doldurur.",
           "Ezberlenmiş gibi duyulmasın diye birkaç ifadeyi dönüşümlü kullan ve sorgu uzarsa \"Hâlâ getiriyorum\" gibi bir ilerleme satırı ekle."
         ],
         "subs": {
@@ -2358,7 +2358,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Telefon sesini agent'a köprüle",
         "text": [
-          "Media gateway dar bantlı telefon sesini ASR'ının beklediği stream'e çevirir ve TTS sesini RTP'ye geri çevirir. Tuş basışlarını (DTMF) da temiz event'ler olarak iletir.",
+          "<b>Media gateway</b> dar bantlı telefon sesini ASR'ının beklediği stream'e çevirir ve TTS sesini RTP'ye geri çevirir. Tuş basışlarını (DTMF) da temiz event'ler olarak iletir.",
           "12 haneli bir poliçe numarası için \"lütfen tuşlayın\" demek, rüzgârlı bir yol kenarında konuşma tanımayı yener."
         ],
         "flows": [
@@ -2387,7 +2387,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Lansmandan önce simüle arayanlarla test et",
         "text": [
-          "Canlıya geçmeden önce 500 simüle arayan gerçek telefon yolundan arıyor: kızgın bir sürücü, ağır bir aksan, otoyol gürültüsü, yanlış poliçe numarası veren biri.",
+          "Canlıya geçmeden önce 500 <b>simüle arayan</b> gerçek telefon yolundan arıyor: kızgın bir sürücü, ağır bir aksan, otoyol gürültüsü, yanlış poliçe numarası veren biri.",
           "Bir LLM judge her transkripti beklenen sonuca karşı puanlıyor. İlk koşu %87 geçiyor ve hatalar bir düzeltme listesine dönüşüyor."
         ],
         "metrics": [
@@ -2405,7 +2405,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Production'da önemli olanı ölç",
         "text": [
           "Canlıda ekip günlük birkaç sayıyı izliyor: görev tamamlama (hasar doğru açıldı), transfer oranı, p50 ve p95'te sesten sese latency, arama başına kesinti ve dakika başına maliyet.",
-          "p95 ortalamadan daha önemli: arayanların kapattığı yer, en yavaş 20 aramadan 1'idir."
+          "<b>p95</b> ortalamadan daha önemli: arayanların kapattığı yer, her 20 konuşma sırasının en yavaşıdır."
         ],
         "metrics": [
           {

@@ -77,7 +77,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Cascade, bagian 2: LLM memutuskan",
         "text": [
           "Transkrip dikirim ke LLM bersama percakapan sejauh ini. Ia memutuskan apa yang harus dilakukan, memanggil kalender klinik jika perlu, dan mulai menulis balasan.",
-          "Hanya token <em>pertama</em> yang penting untuk anggaran, karena semua setelahnya di-stream. Time to first token di sini sekitar 350 ms."
+          "Hanya token <em>pertama</em> yang penting untuk anggaran, karena semua setelahnya di-stream. <b>Time to first token</b> di sini sekitar 350 ms."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cascade, bagian 3: bicara, lalu jumlahkan",
         "text": [
-          "TTS streaming mengubah kata-kata pertama menjadi audio dalam sekitar 150 ms, dan jaringan menambah sekitar 100 ms. WebRTC (dibuat untuk audio real-time) menjaganya tetap lebih rendah daripada WebSocket biasa pada koneksi yang buruk.",
+          "TTS streaming mengubah kata-kata pertama menjadi audio dalam sekitar 150 ms, dan jaringan menambah sekitar 100 ms. <b>WebRTC</b> (dibuat untuk audio real-time) menjaganya tetap lebih rendah daripada WebSocket biasa pada koneksi yang buruk.",
           "Total: sekitar 1,000 ms. Melebihi anggaran, tetapi setiap tahap terlihat dan bisa di-tuning secara terpisah."
         ],
         "metrics": [
@@ -130,8 +130,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Alternatifnya: satu model speech-to-speech",
         "text": [
-          "Model speech-to-speech mendengar audio dan langsung menjawab dalam audio. Tidak ada serah terima antarmodel, jadi balasan bisa dimulai dalam 400–600 ms, dan ia menangkap nada: pasien yang cemas terdengar cemas.",
-          "Kelemahannya: tidak ada teks di tengah untuk diperiksa atau dicatat, kata-kata yang persis dan tool call lebih sulit dikendalikan, dan pilihan modelnya lebih sedikit dengan harga per menit yang lebih tinggi."
+          "<b>Model speech-to-speech</b> mendengar audio dan menjawab dalam audio. Tanpa serah terima, balasan bisa dimulai dalam 400–600 ms, dan ia menangkap nada: pasien yang cemas terdengar cemas.",
+          "Kelemahannya: tidak ada teks di tengah untuk diperiksa atau dicatat, kata-kata dan tool call lebih sulit dikendalikan, dan modelnya lebih sedikit, lebih mahal per menit."
         ],
         "metrics": [
           {
@@ -605,7 +605,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kenapa agent masih menyela",
         "text": [
-          "Kembali ke saluran tagihan perusahaan utilitas: detektor giliran menurunkan potongan ke 2%, sekitar 100 panggilan sehari. Anda mendengarkan 40 di antaranya. Kebanyakan penelepon sedang memperbarui nomor telepon atau email.",
+          "Kembali ke saluran tagihan: potongan turun ke 2%, sekitar 100 panggilan sehari. Dari 40 yang Anda dengarkan, kebanyakan penelepon sedang memperbarui nomor telepon atau email.",
           "Setiap penantian masih berakhir pada <b>ambang hening</b> tetap: paling lama 2 dtk sunyi, lalu agent bicara. \"Eh… sebentar saya cari…\" ditambah 3.5 dtk mencari membuat gilirannya hilang."
         ],
         "metrics": [
@@ -1058,7 +1058,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "TTS streaming bicara sambil menyintesis",
         "text": [
-          "Model TTS streaming mulai mengirim audio dari kata-kata pertama kalimat, dalam frame kecil, alih-alih merender seluruh kalimat dulu. Audio mulai sekitar 120 ms setelah teks tiba.",
+          "Model <b>TTS streaming</b> mulai mengirim audio dari kata-kata pertama kalimat, dalam frame kecil, alih-alih merender seluruh kalimat dulu. Audio mulai sekitar 120 ms setelah teks tiba.",
           "Kini balasan dimulai dalam sekitar setengah detik, selagi sisa jawabannya masih ditulis."
         ],
         "subs": {
@@ -1080,7 +1080,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Tool call yang lambat berarti hening",
         "text": [
           "\"Obat saya sudah siap?\" butuh pencarian di sistem apotek, yang memakan sekitar 2.5 detik. LLM tidak bisa menjawab sampai hasilnya kembali.",
-          "Di telepon, 2.5 detik hening terdengar seperti panggilan terputus. Penelepon berkata \"Halo?\", yang kemudian membingungkan detektor giliran."
+          "Di telepon, <b>2.5 detik hening</b> terdengar seperti panggilan terputus. Penelepon berkata \"Halo?\", yang kemudian membingungkan detektor giliran."
         ],
         "subs": {
           "caller": "\"…Halo?\""
@@ -1099,7 +1099,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Isi jeda dengan frasa yang natural",
         "text": [
-          "Saat tool call dimulai dan diperkirakan butuh lebih dari sekitar satu detik, putar frasa pendek yang sudah direkam: \"Saya cek dulu, ya.\" Tidak memakan waktu LLM dan mengisi waktu tunggu dengan jujur.",
+          "Saat tool call dimulai dan diperkirakan butuh lebih dari sekitar satu detik, putar <b>frasa pendek yang sudah direkam</b>: \"Saya cek dulu, ya.\" Tidak memakan waktu LLM dan mengisi waktu tunggu dengan jujur.",
           "Rotasi beberapa frasa agar tidak terdengar kaku, dan jika pencarian berlangsung lama, tambahkan kalimat progres seperti \"Masih saya carikan.\""
         ],
         "subs": {
@@ -2358,7 +2358,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Jembatani audio telepon ke agent",
         "text": [
-          "Media gateway mengubah audio telepon pita sempit menjadi stream yang diharapkan ASR-mu, dan mengubah audio TTS kembali menjadi RTP. Ia juga meneruskan tombol keypad yang ditekan (DTMF) sebagai event yang bersih.",
+          "<b>Media gateway</b> mengubah audio telepon pita sempit menjadi stream yang diharapkan ASR-mu, dan mengubah audio TTS kembali menjadi RTP. Ia juga meneruskan tombol keypad yang ditekan (DTMF) sebagai event yang bersih.",
           "Untuk nomor polis 12 digit, \"silakan ketik di keypad Anda\" mengalahkan speech recognition di pinggir jalan yang berangin."
         ],
         "flows": [
@@ -2387,7 +2387,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Uji dengan penelepon simulasi sebelum peluncuran",
         "text": [
-          "Sebelum go-live, 500 penelepon simulasi menelepon lewat jalur telepon yang sebenarnya: pengemudi yang marah, aksen yang kental, bising jalan tol, seseorang yang memberi nomor polis yang salah.",
+          "Sebelum go-live, 500 <b>penelepon simulasi</b> menelepon lewat jalur telepon yang sebenarnya: pengemudi yang marah, aksen yang kental, bising jalan tol, seseorang yang memberi nomor polis yang salah.",
           "LLM judge menilai setiap transkrip terhadap hasil yang diharapkan. Percobaan pertama lulus 87%, dan kegagalannya menjadi daftar perbaikan."
         ],
         "metrics": [
@@ -2405,7 +2405,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ukur yang penting di production",
         "text": [
           "Saat live, tim memantau beberapa angka per hari: penyelesaian tugas (klaim dibuka dengan benar), tingkat transfer, latensi voice-to-voice di p50 dan p95, interupsi per panggilan, dan biaya per menit.",
-          "p95 lebih penting daripada rata-rata: 1 dari 20 panggilan paling lambat itulah tempat penelepon menutup telepon."
+          "<b>p95</b> lebih penting daripada rata-rata: 1 dari 20 giliran paling lambat itulah tempat penelepon menutup telepon."
         ],
         "metrics": [
           {

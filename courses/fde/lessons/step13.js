@@ -43,7 +43,7 @@ window.LESSONS.push({
       title: 'Cascade, part 2: the LLM decides',
       text: [
         'The transcript goes to the LLM with the conversation so far. It decides what to do, calls the clinic calendar if needed, and starts writing a reply.',
-        'Only the <em>first</em> tokens matter for the budget, because everything after them is streamed. Time to first token here is about 350 ms.',
+        'Only the <em>first</em> tokens matter for the budget, because everything after them is streamed. <b>Time to first token</b> here is about 350 ms.',
       ],
       focus: ['asr', 'llm', 'a-l'],
       flows: [{ edge: 'a-l', label: 'text' }],
@@ -52,7 +52,7 @@ window.LESSONS.push({
     {
       title: 'Cascade, part 3: speak, then add it up',
       text: [
-        'Streaming TTS turns the first words into audio in about 150 ms, and the network adds about 100 ms. WebRTC (built for real-time audio) keeps that lower than a plain WebSocket would on a bad connection.',
+        'Streaming TTS turns the first words into audio in about 150 ms, and the network adds about 100 ms. <b>WebRTC</b> (built for real-time audio) keeps that lower than a plain WebSocket would on a bad connection.',
         'Total: about 1,000 ms. Over budget, but every stage is visible and can be tuned separately.',
       ],
       focus: ['llm', 'tts', 'caller', 'l-t', 't-c'],
@@ -63,8 +63,8 @@ window.LESSONS.push({
     {
       title: 'The alternative: one speech-to-speech model',
       text: [
-        'A speech-to-speech model hears audio and answers in audio directly. No hand-offs between models, so replies can start in 400–600 ms, and it hears tone: a worried patient sounds worried.',
-        'The catch: there is no text in the middle to check or log, exact wording and tool calls are harder to control, and there are fewer models to choose from at a higher price per minute.',
+        'A <b>speech-to-speech model</b> hears audio and answers in audio. No hand-offs, so replies can start in 400–600 ms, and it hears tone: a worried patient sounds worried.',
+        'The catch: no text in the middle to check or log, wording and tool calls are harder to control, and there are fewer models, at a higher price per minute.',
       ],
       focus: ['caller', 's2s', 'c-s', 's-c'],
       flows: [{ edge: 'c-s', label: 'audio' }, { edge: 's-c', label: 'audio', tone: 'good', delay: 0.6 }],
@@ -357,8 +357,8 @@ window.LESSONS.push({
     {
       title: 'Why the agent still cuts in',
       text: [
-        'Back on the utility\'s billing line: the turn detector brought cut-offs down to 2%, about 100 calls a day. You listen to 40 of them. Most are callers updating their phone number or email.',
-        'Every wait still ends on a fixed <b>silence threshold</b>: at most 2 s of quiet, then the agent talks. "Um… let me find it…" plus 3.5 s of searching loses the turn.',
+        'Back on the billing line, cut-offs are down to 2%, about 100 calls a day. Of the 40 you listen to, most are callers updating a phone number or email.',
+        'Every wait still ends on a fixed <b>silence threshold</b>: after 2 s of quiet, the agent talks. "Um… let me find it…" plus 3.5 s of searching loses the turn.',
       ],
       focus: ['s1', 's2', 'd1', 'agent', 'g1', 's1-d1', 'd1-a'],
       flows: [{ edge: 's1-d1', label: '2 s quiet', tone: 'warn' }, { edge: 'd1-a', label: 'reply', tone: 'bad', delay: 0.9 }],
@@ -619,7 +619,7 @@ window.LESSONS.push({
     {
       title: 'Streaming TTS speaks while it synthesizes',
       text: [
-        'A streaming TTS model starts sending audio from the first words of the sentence, in small frames, instead of rendering the whole sentence first. Audio begins about 120 ms after the text arrives.',
+        'A <b>streaming TTS</b> model starts sending audio from the first words of the sentence, in small frames, instead of rendering the whole sentence first. Audio begins about 120 ms after the text arrives.',
         'Now the reply starts in about half a second, while the rest of the answer is still being written.',
       ],
       focus: ['chunk', 'tts', 'caller', 'ch-t', 't-c'],
@@ -632,7 +632,7 @@ window.LESSONS.push({
       title: 'A slow tool call means dead air',
       text: [
         '"Is my refill ready?" needs a lookup in the pharmacy system, which takes about 2.5 seconds. The LLM cannot answer until it returns.',
-        'On a phone, 2.5 seconds of silence sounds like a dropped call. Callers say "Hello?", which then confuses the turn detector.',
+        'On a phone, 2.5 seconds of silence, or <b>dead air</b>, sounds like a dropped call. Callers say "Hello?", which then confuses the turn detector.',
       ],
       focus: ['llm', 'api', 'l-api', 'caller'],
       flows: [{ edge: 'l-api', label: 'lookup' }, { edge: 'l-api', label: 'result', reverse: true, delay: 1.6 }],
@@ -643,7 +643,7 @@ window.LESSONS.push({
     {
       title: 'Fill the gap with a natural phrase',
       text: [
-        'When a tool call starts and is expected to take more than about a second, play a short pre-recorded phrase: "Let me check that for you." It costs no LLM time and fills the wait honestly.',
+        'When a tool call starts and is expected to take more than about a second, play a <b>short pre-recorded phrase</b>: "Let me check that for you." It costs no LLM time and fills the wait honestly.',
         'Rotate a few phrases so it does not sound canned, and if the lookup runs long, add a progress line like "Still pulling that up."',
       ],
       focus: ['filler', 'caller', 'f-c', 'api', 'l-api'],
@@ -1386,7 +1386,7 @@ window.LESSONS.push({
     {
       title: 'Bridge phone audio to the agent',
       text: [
-        'The media gateway turns the narrow-band phone audio into the stream your ASR expects, and turns TTS audio back into RTP. It also passes keypad presses (DTMF) as clean events.',
+        'The <b>media gateway</b> turns the narrow-band phone audio into the stream your ASR expects, and turns TTS audio back into RTP. It also passes keypad presses (DTMF) as clean events.',
         'For a 12-digit policy number, "please type it on your keypad" beats speech recognition on a windy roadside.',
       ],
       focus: ['media', 'agent', 'm-a'],
@@ -1409,7 +1409,7 @@ window.LESSONS.push({
     {
       title: 'Test with simulated callers before launch',
       text: [
-        'Before go-live, 500 simulated callers dial in through the real phone path: an angry driver, a heavy accent, highway noise, someone who gives the wrong policy number.',
+        'Before go-live, 500 <b>simulated callers</b> dial in through the real phone path: an angry driver, a heavy accent, highway noise, someone who gives the wrong policy number.',
         'An LLM judge grades each transcript against the expected outcome. The first run passes 87%, and the failures become a fix list.',
       ],
       focus: ['sim', 'carrier', 'agent', 'evals', 's-ca', 'a-e'],
@@ -1421,7 +1421,7 @@ window.LESSONS.push({
       title: 'Measure what matters in production',
       text: [
         'Live, the team tracks a few numbers per day: task completion (claim opened correctly), transfer rate, voice-to-voice latency at p50 and p95, interruptions per call, and cost per minute.',
-        'p95 matters more than the average: the slowest 1 call in 20 is where callers hang up.',
+        '<b>p95</b> matters more than the average: the slowest 1 turn in 20 is where callers hang up.',
       ],
       focus: ['agent', 'evals', 'a-e'],
       flows: [{ edge: 'a-e', label: 'call', tone: 'good', count: 3 }],

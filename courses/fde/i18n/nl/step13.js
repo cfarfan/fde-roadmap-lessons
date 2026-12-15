@@ -77,7 +77,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Cascade, deel 2: het LLM beslist",
         "text": [
           "Het transcript gaat met het gesprek tot nu toe naar het LLM. Dat beslist wat het moet doen, roept zo nodig de praktijkagenda aan en begint een antwoord te schrijven.",
-          "Alleen de <em>eerste</em> tokens tellen mee voor het budget, want alles daarna wordt gestreamd. De time to first token is hier zo'n 350 ms."
+          "Alleen de <em>eerste</em> tokens tellen mee voor het budget, want alles daarna wordt gestreamd. De <b>time to first token</b> is hier zo'n 350 ms."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cascade, deel 3: spreken, en dan optellen",
         "text": [
-          "Streaming TTS zet de eerste woorden in zo'n 150 ms om in audio, en het netwerk voegt zo'n 100 ms toe. WebRTC (gebouwd voor realtime audio) houdt dat bij een slechte verbinding lager dan een gewone WebSocket.",
+          "Streaming TTS zet de eerste woorden in zo'n 150 ms om in audio, en het netwerk voegt zo'n 100 ms toe. <b>WebRTC</b> (gebouwd voor realtime audio) houdt dat bij een slechte verbinding lager dan een gewone WebSocket.",
           "Totaal: zo'n 1.000 ms. Over budget, maar elke fase is zichtbaar en apart te tunen."
         ],
         "metrics": [
@@ -130,8 +130,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Het alternatief: één speech-to-speech-model",
         "text": [
-          "Een speech-to-speech-model hoort audio en antwoordt direct in audio. Geen overdrachten tussen modellen, dus antwoorden kunnen in 400–600 ms beginnen, en het hoort toon: een bezorgde patiënt klinkt bezorgd.",
-          "Het addertje: er is geen tekst in het midden om te controleren of te loggen, exacte bewoording en tool calls zijn lastiger te sturen, en er zijn minder modellen om uit te kiezen, tegen een hogere prijs per minuut."
+          "Een <b>speech-to-speech-model</b> hoort audio en antwoordt in audio. Geen overdrachten, dus antwoorden kunnen in 400–600 ms beginnen, en het hoort toon: een bezorgde patiënt klinkt bezorgd.",
+          "Het addertje: geen tekst in het midden om te controleren of te loggen, bewoording en tool calls zijn lastiger te sturen, en er zijn minder modellen, duurder per minuut."
         ],
         "metrics": [
           {
@@ -605,7 +605,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Waarom de agent nog steeds invalt",
         "text": [
-          "Terug bij de factuurlijn van het energiebedrijf: de beurtdetector bracht het afkappen terug tot 2%, zo'n 100 gesprekken per dag. Je luistert er 40 terug. De meeste zijn bellers die hun telefoonnummer of e-mailadres wijzigen.",
+          "Terug bij de factuurlijn: het afkappen is gedaald tot 2%, zo'n 100 gesprekken per dag. Van de 40 die je terugluistert, wijzigen de meeste bellers hun telefoonnummer of e-mailadres.",
           "Elke wachttijd eindigt nog op een vaste <b>stiltedrempel</b>: hooguit 2 s stilte, dan praat de agent. \"Eh… even zoeken…\" plus 3,5 s zoeken kost de beurt."
         ],
         "metrics": [
@@ -1058,7 +1058,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Streaming TTS spreekt terwijl hij synthetiseert",
         "text": [
-          "Een streaming TTS-model begint audio te sturen vanaf de eerste woorden van de zin, in kleine frames, in plaats van eerst de hele zin te renderen. De audio begint zo'n 120 ms nadat de tekst binnenkomt.",
+          "Een <b>streaming TTS-model</b> begint audio te sturen vanaf de eerste woorden van de zin, in kleine frames, in plaats van eerst de hele zin te renderen. De audio begint zo'n 120 ms nadat de tekst binnenkomt.",
           "Nu begint het antwoord na ongeveer een halve seconde, terwijl de rest van het antwoord nog wordt geschreven."
         ],
         "subs": {
@@ -1080,7 +1080,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Een trage tool call betekent dode stilte",
         "text": [
           "\"Ligt mijn herhaalrecept klaar?\" vraagt om een opzoeking in het apotheeksysteem, en die duurt zo'n 2,5 seconden. Het LLM kan pas antwoorden als die terugkomt.",
-          "Aan de telefoon klinkt 2,5 seconden stilte als een weggevallen verbinding. Bellers zeggen \"Hallo?\", wat de beurtdetector vervolgens in de war brengt."
+          "Aan de telefoon klinkt <b>2,5 seconden stilte</b> als een weggevallen verbinding. Bellers zeggen \"Hallo?\", wat de beurtdetector vervolgens in de war brengt."
         ],
         "subs": {
           "caller": "\"…Hallo?\""
@@ -1099,7 +1099,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Vul het gat met een natuurlijke zin",
         "text": [
-          "Als een tool call begint en naar verwachting langer dan zo'n seconde duurt, speel dan een kort vooraf opgenomen zinnetje af: \"Even voor je kijken.\" Het kost geen LLM-tijd en vult het wachten eerlijk op.",
+          "Als een tool call begint en naar verwachting langer dan zo'n seconde duurt, speel dan een <b>kort vooraf opgenomen zinnetje</b> af: \"Even voor je kijken.\" Het kost geen LLM-tijd en vult het wachten eerlijk op.",
           "Wissel een paar zinnetjes af zodat het niet ingeblikt klinkt, en voeg bij een lange opzoeking een voortgangsregel toe zoals \"Ik ben het nog aan het ophalen.\""
         ],
         "subs": {
@@ -2358,7 +2358,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Verbind telefoonaudio met de agent",
         "text": [
-          "De media-gateway zet de smalbandige telefoonaudio om in de stream die je ASR verwacht, en zet TTS-audio weer om in RTP. Hij geeft ook toetsaanslagen (DTMF) door als schone events.",
+          "De <b>media-gateway</b> zet de smalbandige telefoonaudio om in de stream die je ASR verwacht, en zet TTS-audio weer om in RTP. Hij geeft ook toetsaanslagen (DTMF) door als schone events.",
           "Voor een polisnummer van 12 cijfers wint \"toets het in op je toetsenblok\" het van spraakherkenning langs een winderige snelweg."
         ],
         "flows": [
@@ -2387,7 +2387,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Test met gesimuleerde bellers vóór de lancering",
         "text": [
-          "Vóór go-live bellen 500 gesimuleerde bellers in via het echte telefoonpad: een boze bestuurder, een zwaar accent, snelweglawaai, iemand die het verkeerde polisnummer geeft.",
+          "Vóór go-live bellen 500 <b>gesimuleerde bellers</b> in via het echte telefoonpad: een boze bestuurder, een zwaar accent, snelweglawaai, iemand die het verkeerde polisnummer geeft.",
           "Een LLM-judge beoordeelt elk transcript tegen de verwachte uitkomst. De eerste run slaagt voor 87%, en de fouten worden een lijst met fixes."
         ],
         "metrics": [
@@ -2405,7 +2405,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Meet wat ertoe doet in productie",
         "text": [
           "Live volgt het team een paar getallen per dag: taak voltooid (claim correct aangemaakt), overdrachtspercentage, voice-to-voice-latency op p50 en p95, onderbrekingen per gesprek en kosten per minuut.",
-          "p95 telt zwaarder dan het gemiddelde: bij het traagste gesprek op de 20 hangen bellers op."
+          "<b>p95</b> telt zwaarder dan het gemiddelde: bij de traagste beurt op de 20 hangen bellers op."
         ],
         "metrics": [
           {

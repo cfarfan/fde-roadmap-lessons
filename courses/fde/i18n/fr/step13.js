@@ -77,7 +77,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Cascade, partie 2 : le LLM décide",
         "text": [
           "La transcription part au LLM avec la conversation jusqu'ici. Il décide quoi faire, appelle l'agenda du cabinet si besoin et commence à rédiger une réponse.",
-          "Seuls les <em>premiers</em> tokens comptent pour le budget, car tout ce qui suit est streamé. Le délai avant le premier token est ici d'environ 350 ms."
+          "Seuls les <em>premiers</em> tokens comptent pour le budget, car tout ce qui suit est streamé. Le <b>délai avant le premier token</b> est ici d'environ 350 ms."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cascade, partie 3 : parler, puis additionner",
         "text": [
-          "Le TTS en streaming transforme les premiers mots en audio en environ 150 ms, et le réseau ajoute environ 100 ms. WebRTC (conçu pour l'audio temps réel) garde ce délai plus bas qu'un simple WebSocket sur une mauvaise connexion.",
+          "Le TTS en streaming transforme les premiers mots en audio en environ 150 ms, et le réseau ajoute environ 100 ms. <b>WebRTC</b> (conçu pour l'audio temps réel) garde ce délai plus bas qu'un simple WebSocket sur une mauvaise connexion.",
           "Total : environ 1 000 ms. Hors budget, mais chaque étape est visible et peut être réglée séparément."
         ],
         "metrics": [
@@ -130,8 +130,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "L'alternative : un seul modèle speech-to-speech",
         "text": [
-          "Un modèle speech-to-speech entend l'audio et répond directement en audio. Aucun relais entre modèles, donc les réponses peuvent démarrer en 400–600 ms, et il entend le ton : un patient inquiet a l'air inquiet.",
-          "Le hic : il n'y a pas de texte au milieu à vérifier ou journaliser, la formulation exacte et les tool calls sont plus difficiles à contrôler, et il y a moins de modèles au choix, pour un prix à la minute plus élevé."
+          "Un <b>modèle speech-to-speech</b> entend l'audio et répond en audio. Aucun relais, donc les réponses peuvent démarrer en 400–600 ms, et il entend le ton : un patient inquiet a l'air inquiet.",
+          "Le hic : pas de texte au milieu à vérifier ou journaliser, la formulation et les tool calls sont plus difficiles à contrôler, et il y a moins de modèles, plus chers à la minute."
         ],
         "metrics": [
           {
@@ -605,7 +605,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pourquoi l'agent coupe encore la parole",
         "text": [
-          "Retour sur la ligne facturation du fournisseur d'énergie : le détecteur de tour a fait tomber les coupures à 2%, environ 100 appels par jour. Vous en écoutez 40. La plupart sont des appelants qui mettent à jour leur numéro de téléphone ou leur e-mail.",
+          "Retour sur la ligne facturation : les coupures sont tombées à 2%, environ 100 appels par jour. Sur les 40 que vous écoutez, la plupart mettent à jour leur numéro de téléphone ou leur e-mail.",
           "Chaque attente finit toujours sur un <b>seuil de silence</b> fixe : au plus 2 s de calme, puis l'agent parle. « Euh… je le cherche… » suivi de 3,5 s de recherche, et le tour est perdu."
         ],
         "metrics": [
@@ -1058,7 +1058,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Le TTS en streaming parle pendant qu'il synthétise",
         "text": [
-          "Un modèle TTS en streaming commence à envoyer l'audio dès les premiers mots de la phrase, en petites trames, au lieu de rendre d'abord la phrase entière. L'audio démarre environ 120 ms après l'arrivée du texte.",
+          "Un modèle <b>TTS en streaming</b> commence à envoyer l'audio dès les premiers mots de la phrase, en petites trames, au lieu de rendre d'abord la phrase entière. L'audio démarre environ 120 ms après l'arrivée du texte.",
           "La réponse démarre maintenant en une demi-seconde environ, pendant que le reste est encore en cours d'écriture."
         ],
         "subs": {
@@ -1080,7 +1080,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Un tool call lent, c'est du blanc",
         "text": [
           "« Mon renouvellement est prêt ? » exige une recherche dans le système de la pharmacie, qui prend environ 2,5 secondes. Le LLM ne peut pas répondre avant le retour.",
-          "Au téléphone, 2,5 secondes de silence ressemblent à un appel coupé. Les appelants disent « Allô ? », ce qui embrouille ensuite le détecteur de tour."
+          "Au téléphone, <b>2,5 secondes de silence</b> ressemblent à un appel coupé. Les appelants disent « Allô ? », ce qui embrouille ensuite le détecteur de tour."
         ],
         "subs": {
           "caller": "« …Allô ? »"
@@ -1099,7 +1099,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Combler le vide avec une phrase naturelle",
         "text": [
-          "Quand un tool call démarre et doit prendre plus d'une seconde environ, jouez une courte phrase préenregistrée : « Je vérifie cela pour vous. » Elle ne coûte aucun temps de LLM et comble l'attente honnêtement.",
+          "Quand un tool call démarre et doit prendre plus d'une seconde environ, jouez une <b>courte phrase préenregistrée</b> : « Je vérifie cela pour vous. » Elle ne coûte aucun temps de LLM et comble l'attente honnêtement.",
           "Alternez quelques phrases pour que cela ne sonne pas mécanique, et si la recherche traîne, ajoutez une phrase de progression comme « Je suis toujours en train de le chercher. »"
         ],
         "subs": {
@@ -2358,7 +2358,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Relier l'audio téléphonique à l'agent",
         "text": [
-          "La passerelle média transforme l'audio téléphonique bande étroite en flux attendu par votre ASR, et retransforme l'audio TTS en RTP. Elle transmet aussi les touches du clavier (DTMF) sous forme d'événements propres.",
+          "La <b>passerelle média</b> transforme l'audio téléphonique bande étroite en flux attendu par votre ASR, et retransforme l'audio TTS en RTP. Elle transmet aussi les touches du clavier (DTMF) sous forme d'événements propres.",
           "Pour un numéro de police à 12 chiffres, « tapez-le sur votre clavier » vaut mieux que la reconnaissance vocale au bord d'une route venteuse."
         ],
         "flows": [
@@ -2387,7 +2387,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tester avec des appelants simulés avant le lancement",
         "text": [
-          "Avant la mise en service, 500 appelants simulés appellent via le vrai circuit téléphonique : un conducteur en colère, un fort accent, du bruit d'autoroute, quelqu'un qui donne un mauvais numéro de police.",
+          "Avant la mise en service, 500 <b>appelants simulés</b> appellent via le vrai circuit téléphonique : un conducteur en colère, un fort accent, du bruit d'autoroute, quelqu'un qui donne un mauvais numéro de police.",
           "Un LLM juge note chaque transcription par rapport au résultat attendu. Le premier run réussit à 87%, et les échecs deviennent une liste de corrections."
         ],
         "metrics": [
@@ -2405,7 +2405,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Mesurer ce qui compte en production",
         "text": [
           "En production, l'équipe suit quelques chiffres par jour : taux de tâches accomplies (sinistre correctement ouvert), taux de transfert, latence voix à voix au p50 et au p95, interruptions par appel et coût par minute.",
-          "Le p95 compte plus que la moyenne : c'est sur l'appel le plus lent sur 20 que les appelants raccrochent."
+          "Le <b>p95</b> compte plus que la moyenne : c'est sur le tour de parole le plus lent sur 20 que les appelants raccrochent."
         ],
         "metrics": [
           {

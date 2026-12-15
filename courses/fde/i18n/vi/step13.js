@@ -77,7 +77,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Cascade, phần 2: LLM quyết định",
         "text": [
           "Bản ghi được gửi tới LLM cùng cuộc hội thoại đến giờ. Nó quyết định làm gì, gọi lịch hẹn của phòng khám nếu cần, và bắt đầu viết câu trả lời.",
-          "Chỉ những token <em>đầu tiên</em> mới quan trọng với ngân sách, vì mọi thứ sau đó đều được stream. Thời gian ra token đầu tiên ở đây khoảng 350 ms."
+          "Chỉ những token <em>đầu tiên</em> mới quan trọng với ngân sách, vì mọi thứ sau đó đều được stream. <b>Thời gian ra token đầu tiên</b> ở đây khoảng 350 ms."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cascade, phần 3: nói, rồi cộng tổng",
         "text": [
-          "TTS streaming biến những từ đầu tiên thành âm thanh trong khoảng 150 ms, và mạng thêm khoảng 100 ms. WebRTC (xây cho âm thanh thời gian thực) giữ con số này thấp hơn so với một WebSocket thường khi kết nối kém.",
+          "TTS streaming biến những từ đầu tiên thành âm thanh trong khoảng 150 ms, và mạng thêm khoảng 100 ms. <b>WebRTC</b> (xây cho âm thanh thời gian thực) giữ con số này thấp hơn so với một WebSocket thường khi kết nối kém.",
           "Tổng: khoảng 1,000 ms. Vượt ngân sách, nhưng mọi giai đoạn đều nhìn thấy được và có thể tinh chỉnh riêng."
         ],
         "metrics": [
@@ -130,8 +130,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Phương án thay thế: một model speech-to-speech",
         "text": [
-          "Một model speech-to-speech nghe âm thanh và trả lời trực tiếp bằng âm thanh. Không có bước chuyển giao giữa các model, nên câu trả lời có thể bắt đầu trong 400–600 ms, và nó nghe được giọng điệu: một bệnh nhân lo lắng nghe có vẻ lo lắng.",
-          "Điểm trừ: không có văn bản ở giữa để kiểm tra hay log, câu chữ chính xác và lời gọi tool khó kiểm soát hơn, và có ít model để chọn hơn với giá mỗi phút cao hơn."
+          "Một <b>model speech-to-speech</b> nghe âm thanh và trả lời bằng âm thanh. Không có bước chuyển giao, nên câu trả lời có thể bắt đầu trong 400–600 ms, và nó nghe được giọng điệu: bệnh nhân lo lắng nghe có vẻ lo lắng.",
+          "Điểm trừ: không có văn bản ở giữa để kiểm tra hay log, câu chữ và lời gọi tool khó kiểm soát hơn, và có ít model hơn, giá mỗi phút cao hơn."
         ],
         "metrics": [
           {
@@ -605,7 +605,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Vì sao agent vẫn chen ngang",
         "text": [
-          "Quay lại đường dây thanh toán của công ty điện nước: turn detector đã đưa tỉ lệ cắt lời xuống 2%, khoảng 100 cuộc gọi mỗi ngày. Bạn nghe 40 cuộc trong số đó. Phần lớn là người gọi cập nhật số điện thoại hoặc email.",
+          "Quay lại đường dây thanh toán: tỉ lệ cắt lời đã xuống 2%, khoảng 100 cuộc gọi mỗi ngày. Trong 40 cuộc bạn nghe, phần lớn là người gọi cập nhật số điện thoại hoặc email.",
           "Mỗi lần chờ vẫn kết thúc ở một <b>ngưỡng im lặng</b> cố định: tối đa 2 s yên tĩnh, rồi agent nói. \"Ờ… để tôi tìm…\" cộng 3.5 s lục tìm là mất lượt."
         ],
         "metrics": [
@@ -1058,7 +1058,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Streaming TTS vừa tổng hợp vừa nói",
         "text": [
-          "Một model TTS streaming bắt đầu gửi âm thanh từ những từ đầu tiên của câu, theo từng frame nhỏ, thay vì dựng xong cả câu trước. Âm thanh bắt đầu khoảng 120 ms sau khi văn bản tới.",
+          "Một <b>model TTS streaming</b> bắt đầu gửi âm thanh từ những từ đầu tiên của câu, theo từng frame nhỏ, thay vì dựng xong cả câu trước. Âm thanh bắt đầu khoảng 120 ms sau khi văn bản tới.",
           "Giờ câu trả lời bắt đầu sau khoảng nửa giây, trong khi phần còn lại vẫn đang được viết."
         ],
         "subs": {
@@ -1080,7 +1080,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Một lời gọi tool chậm nghĩa là khoảng lặng chết",
         "text": [
           "\"Thuốc tái kê của tôi có chưa?\" cần tra cứu trong hệ thống nhà thuốc, mất khoảng 2.5 giây. LLM không thể trả lời cho đến khi kết quả về.",
-          "Trên điện thoại, 2.5 giây im lặng nghe như cuộc gọi bị rớt. Người gọi nói \"A lô?\", điều này lại làm turn detector bối rối."
+          "Trên điện thoại, <b>2.5 giây im lặng</b> nghe như cuộc gọi bị rớt. Người gọi nói \"A lô?\", điều này lại làm turn detector bối rối."
         ],
         "subs": {
           "caller": "\"…A lô?\""
@@ -1099,7 +1099,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Lấp khoảng trống bằng một câu tự nhiên",
         "text": [
-          "Khi một lời gọi tool bắt đầu và dự kiến mất hơn khoảng một giây, hãy phát một câu ngắn được ghi sẵn: \"Để tôi kiểm tra giúp bạn.\" Nó không tốn thời gian LLM và lấp khoảng chờ một cách trung thực.",
+          "Khi một lời gọi tool bắt đầu và dự kiến mất hơn khoảng một giây, hãy phát một <b>câu ngắn được ghi sẵn</b>: \"Để tôi kiểm tra giúp bạn.\" Nó không tốn thời gian LLM và lấp khoảng chờ một cách trung thực.",
           "Xoay vòng vài câu để không nghe như đọc kịch bản, và nếu tra cứu kéo dài, thêm một câu báo tiến độ như \"Tôi vẫn đang tìm thông tin đó.\""
         ],
         "subs": {
@@ -2358,7 +2358,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bắc cầu âm thanh điện thoại tới agent",
         "text": [
-          "Media gateway biến âm thanh điện thoại băng hẹp thành luồng mà ASR của bạn cần, và biến âm thanh TTS ngược lại thành RTP. Nó cũng chuyển các phím bấm (DTMF) thành sự kiện sạch.",
+          "<b>Media gateway</b> biến âm thanh điện thoại băng hẹp thành luồng mà ASR của bạn cần, và biến âm thanh TTS ngược lại thành RTP. Nó cũng chuyển các phím bấm (DTMF) thành sự kiện sạch.",
           "Với số hợp đồng 12 chữ số, \"vui lòng bấm trên bàn phím\" thắng nhận dạng giọng nói bên lề đường lộng gió."
         ],
         "flows": [
@@ -2387,7 +2387,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kiểm thử bằng người gọi giả lập trước khi ra mắt",
         "text": [
-          "Trước go-live, 500 người gọi giả lập gọi vào qua đường điện thoại thật: một tài xế tức giận, một giọng địa phương nặng, tiếng ồn xa lộ, một người đọc sai số hợp đồng.",
+          "Trước go-live, 500 <b>người gọi giả lập</b> gọi vào qua đường điện thoại thật: một tài xế tức giận, một giọng địa phương nặng, tiếng ồn xa lộ, một người đọc sai số hợp đồng.",
           "Một LLM judge chấm từng bản ghi so với kết quả mong đợi. Lượt chạy đầu đạt 87%, và các ca thất bại trở thành danh sách cần sửa."
         ],
         "metrics": [
@@ -2405,7 +2405,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Đo những gì quan trọng trên production",
         "text": [
           "Khi chạy thật, đội theo dõi vài con số mỗi ngày: tỷ lệ hoàn thành tác vụ (mở hồ sơ bồi thường đúng), tỷ lệ chuyển máy, độ trễ giọng tới giọng ở p50 và p95, số lần ngắt lời mỗi cuộc gọi, và chi phí mỗi phút.",
-          "p95 quan trọng hơn trung bình: 1 cuộc gọi chậm nhất trong 20 cuộc là nơi người gọi cúp máy."
+          "<b>p95</b> quan trọng hơn trung bình: 1 lượt nói chậm nhất trong 20 lượt là nơi người gọi cúp máy."
         ],
         "metrics": [
           {

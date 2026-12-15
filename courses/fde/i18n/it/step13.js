@@ -77,7 +77,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Cascata, parte 2: l'LLM decide",
         "text": [
           "La trascrizione va all'LLM insieme alla conversazione finora. Decide cosa fare, chiama il calendario dello studio se serve e inizia a scrivere una risposta.",
-          "Per il budget contano solo i <em>primi</em> token, perché tutto ciò che viene dopo è in streaming. Qui il time to first token è di circa 350 ms."
+          "Per il budget contano solo i <em>primi</em> token, perché tutto ciò che viene dopo è in streaming. Qui il <b>time to first token</b> è di circa 350 ms."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cascata, parte 3: parla, poi fai la somma",
         "text": [
-          "Il TTS in streaming trasforma le prime parole in audio in circa 150 ms, e la rete aggiunge circa 100 ms. WebRTC (pensato per l'audio in tempo reale) lo tiene più basso di quanto farebbe un semplice WebSocket su una connessione scadente.",
+          "Il TTS in streaming trasforma le prime parole in audio in circa 150 ms, e la rete aggiunge circa 100 ms. <b>WebRTC</b> (pensato per l'audio in tempo reale) lo tiene più basso di quanto farebbe un semplice WebSocket su una connessione scadente.",
           "Totale: circa 1,000 ms. Fuori budget, ma ogni fase è visibile e si può regolare separatamente."
         ],
         "metrics": [
@@ -130,8 +130,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "L'alternativa: un unico modello speech-to-speech",
         "text": [
-          "Un modello speech-to-speech ascolta audio e risponde direttamente in audio. Nessun passaggio tra modelli, quindi le risposte possono partire in 400–600 ms, e sente il tono: un paziente preoccupato suona preoccupato.",
-          "Il rovescio: non c'è testo nel mezzo da controllare o registrare, la formulazione esatta e le tool call sono più difficili da controllare, e ci sono meno modelli tra cui scegliere a un prezzo al minuto più alto."
+          "Un <b>modello speech-to-speech</b> ascolta audio e risponde in audio. Nessun passaggio, quindi le risposte possono partire in 400–600 ms, e sente il tono: un paziente preoccupato suona preoccupato.",
+          "Il rovescio: non c'è testo nel mezzo da controllare o registrare, formulazione e tool call sono più difficili da controllare, e ci sono meno modelli, più cari al minuto."
         ],
         "metrics": [
           {
@@ -605,7 +605,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Perché l'agente interrompe ancora",
         "text": [
-          "Di nuovo sulla linea bollette della utility: il turn detector ha portato le interruzioni al 2%, circa 100 chiamate al giorno. Ne ascolti 40. Per lo più sono clienti che aggiornano numero di telefono o email.",
+          "Di nuovo sulla linea bollette: le interruzioni sono scese al 2%, circa 100 chiamate al giorno. Delle 40 che ascolti, la maggior parte sono clienti che aggiornano telefono o email.",
           "Ogni attesa finisce ancora su una <b>soglia di silenzio</b> fissa: al massimo 2 s di quiete, poi l'agente parla. \"Ehm… fammi cercare…\" più 3.5 s di ricerca e il turno è perso."
         ],
         "metrics": [
@@ -1058,7 +1058,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Il TTS in streaming parla mentre sintetizza",
         "text": [
-          "Un modello TTS in streaming inizia a mandare audio dalle prime parole della frase, in piccoli frame, invece di renderizzare prima l'intera frase. L'audio inizia circa 120 ms dopo l'arrivo del testo.",
+          "Un modello <b>TTS in streaming</b> inizia a mandare audio dalle prime parole della frase, in piccoli frame, invece di renderizzare prima l'intera frase. L'audio inizia circa 120 ms dopo l'arrivo del testo.",
           "Ora la risposta parte in circa mezzo secondo, mentre il resto della risposta viene ancora scritto."
         ],
         "subs": {
@@ -1080,7 +1080,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Una tool call lenta significa silenzio morto",
         "text": [
           "\"La mia ricetta è pronta?\" richiede una ricerca nel sistema della farmacia, che impiega circa 2.5 secondi. L'LLM non può rispondere finché non torna.",
-          "Al telefono, 2.5 secondi di silenzio sembrano una chiamata caduta. I chiamanti dicono \"Pronto?\", il che poi confonde il turn detector."
+          "Al telefono, <b>2.5 secondi di silenzio</b> sembrano una chiamata caduta. I chiamanti dicono \"Pronto?\", il che poi confonde il turn detector."
         ],
         "subs": {
           "caller": "\"…Pronto?\""
@@ -1099,7 +1099,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Riempi il vuoto con una frase naturale",
         "text": [
-          "Quando parte una tool call che dovrebbe durare più di circa un secondo, riproduci una breve frase preregistrata: \"Controllo subito per lei.\" Non costa tempo di LLM e riempie l'attesa in modo onesto.",
+          "Quando parte una tool call che dovrebbe durare più di circa un secondo, riproduci una <b>breve frase preregistrata</b>: \"Controllo subito per lei.\" Non costa tempo di LLM e riempie l'attesa in modo onesto.",
           "Alterna qualche frase così non suona registrata, e se la ricerca si allunga aggiungi una frase di avanzamento come \"Sto ancora recuperando i dati.\""
         ],
         "subs": {
@@ -2358,7 +2358,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Collega l'audio telefonico all'agente",
         "text": [
-          "Il media gateway trasforma l'audio telefonico a banda stretta nello stream che si aspetta il tuo ASR, e riconverte l'audio del TTS in RTP. Passa anche la pressione dei tasti (DTMF) come eventi puliti.",
+          "Il <b>media gateway</b> trasforma l'audio telefonico a banda stretta nello stream che si aspetta il tuo ASR, e riconverte l'audio del TTS in RTP. Passa anche la pressione dei tasti (DTMF) come eventi puliti.",
           "Per un numero di polizza di 12 cifre, \"lo digiti sul tastierino\" batte il riconoscimento vocale sul ciglio di una strada ventosa."
         ],
         "flows": [
@@ -2387,7 +2387,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Testa con chiamanti simulati prima del lancio",
         "text": [
-          "Prima del go-live, 500 chiamanti simulati telefonano attraverso il vero percorso telefonico: un guidatore arrabbiato, un accento forte, rumore autostradale, qualcuno che dà il numero di polizza sbagliato.",
+          "Prima del go-live, 500 <b>chiamanti simulati</b> telefonano attraverso il vero percorso telefonico: un guidatore arrabbiato, un accento forte, rumore autostradale, qualcuno che dà il numero di polizza sbagliato.",
           "Un LLM giudice valuta ogni trascrizione rispetto all'esito atteso. Il primo run passa all'87%, e i fallimenti diventano una lista di correzioni."
         ],
         "metrics": [
@@ -2405,7 +2405,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Misura ciò che conta in produzione",
         "text": [
           "Dal vivo, il team tiene traccia di pochi numeri al giorno: completamento del compito (sinistro aperto correttamente), tasso di trasferimento, latenza voce-a-voce a p50 e p95, interruzioni per chiamata e costo al minuto.",
-          "Il p95 conta più della media: la chiamata più lenta su 20 è quella in cui i chiamanti riattaccano."
+          "Il <b>p95</b> conta più della media: il turno più lento su 20 è quello in cui i chiamanti riattaccano."
         ],
         "metrics": [
           {

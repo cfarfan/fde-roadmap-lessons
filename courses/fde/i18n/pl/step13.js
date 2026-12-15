@@ -77,7 +77,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Kaskada, część 2: LLM decyduje",
         "text": [
           "Transkrypt trafia do LLM razem z dotychczasową rozmową. Model decyduje, co zrobić, w razie potrzeby sprawdza kalendarz kliniki i zaczyna pisać odpowiedź.",
-          "Dla budżetu liczą się tylko <em>pierwsze</em> tokeny, bo wszystko po nich jest streamowane. Czas do pierwszego tokenu to tu około 350 ms."
+          "Dla budżetu liczą się tylko <em>pierwsze</em> tokeny, bo wszystko po nich jest streamowane. <b>Czas do pierwszego tokenu</b> to tu około 350 ms."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kaskada, część 3: mów, a potem zsumuj",
         "text": [
-          "Streamingowy TTS zamienia pierwsze słowa w audio w około 150 ms, a sieć dokłada około 100 ms. WebRTC (zbudowany do audio w czasie rzeczywistym) utrzymuje to niżej niż zwykły WebSocket przy słabym połączeniu.",
+          "Streamingowy TTS zamienia pierwsze słowa w audio w około 150 ms, a sieć dokłada około 100 ms. <b>WebRTC</b> (zbudowany do audio w czasie rzeczywistym) utrzymuje to niżej niż zwykły WebSocket przy słabym połączeniu.",
           "Łącznie: około 1000 ms. Ponad budżet, ale każdy etap jest widoczny i można go stroić osobno."
         ],
         "metrics": [
@@ -130,8 +130,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Alternatywa: jeden model speech-to-speech",
         "text": [
-          "Model speech-to-speech słyszy audio i odpowiada bezpośrednio audio. Brak przekazań między modelami, więc odpowiedzi mogą zaczynać się po 400–600 ms, a model słyszy ton: zmartwiony pacjent brzmi na zmartwionego.",
-          "Haczyk: w środku nie ma tekstu do sprawdzenia ani zalogowania, dokładne sformułowania i wywołania narzędzi są trudniejsze do kontrolowania, a modeli do wyboru jest mniej i są droższe za minutę."
+          "<b>Model speech-to-speech</b> słyszy audio i odpowiada audio. Bez przekazań odpowiedzi mogą zaczynać się po 400–600 ms, a model słyszy ton: zmartwiony pacjent brzmi na zmartwionego.",
+          "Haczyk: w środku nie ma tekstu do sprawdzenia ani zalogowania, sformułowania i wywołania narzędzi trudniej kontrolować, a modeli jest mniej i są droższe za minutę."
         ],
         "metrics": [
           {
@@ -605,7 +605,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Dlaczego agent wciąż wchodzi w słowo",
         "text": [
-          "Wracamy na infolinię rozliczeń firmy energetycznej: detektor tury zmniejszył ucięcia do 2%, czyli około 100 rozmów dziennie. Odsłuchujesz 40 z nich. Większość to dzwoniący, którzy zmieniają numer telefonu albo e-mail.",
+          "Wracamy na infolinię rozliczeń: ucięć jest już tylko 2%, około 100 rozmów dziennie. Z 40 odsłuchanych większość to dzwoniący, którzy zmieniają numer telefonu albo e-mail.",
           "Każde czekanie wciąż kończy się na stałym <b>progu ciszy</b>: najwyżej 2 s spokoju, potem agent mówi. „Eee… zaraz znajdę…” plus 3,5 s szukania i tura przepada."
         ],
         "metrics": [
@@ -1058,7 +1058,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Streamingowy TTS mówi w trakcie syntezy",
         "text": [
-          "Streamingowy model TTS zaczyna wysyłać audio od pierwszych słów zdania, w małych ramkach, zamiast najpierw renderować całe zdanie. Audio zaczyna się około 120 ms po dotarciu tekstu.",
+          "<b>Streamingowy model TTS</b> zaczyna wysyłać audio od pierwszych słów zdania, w małych ramkach, zamiast najpierw renderować całe zdanie. Audio zaczyna się około 120 ms po dotarciu tekstu.",
           "Teraz odpowiedź startuje po mniej więcej pół sekundy, podczas gdy reszta wciąż jest pisana."
         ],
         "subs": {
@@ -1080,7 +1080,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Wolne wywołanie narzędzia to martwa cisza",
         "text": [
           "„Czy moja recepta jest gotowa?” wymaga sprawdzenia w systemie apteki, co trwa około 2,5 sekundy. LLM nie może odpowiedzieć, dopóki wynik nie wróci.",
-          "Przez telefon 2,5 sekundy ciszy brzmi jak zerwane połączenie. Dzwoniący mówią „Halo?”, co z kolei myli detektor tury."
+          "Przez telefon <b>2,5 sekundy ciszy</b> brzmi jak zerwane połączenie. Dzwoniący mówią „Halo?”, co z kolei myli detektor tury."
         ],
         "subs": {
           "caller": "„…Halo?”"
@@ -1099,7 +1099,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Wypełnij lukę naturalną frazą",
         "text": [
-          "Gdy startuje wywołanie narzędzia, które ma potrwać dłużej niż około sekundę, odtwórz krótką nagraną wcześniej frazę: „Już to dla pana sprawdzam”. Nie kosztuje czasu LLM i uczciwie wypełnia czekanie.",
+          "Gdy startuje wywołanie narzędzia, które ma potrwać dłużej niż około sekundę, odtwórz <b>krótką nagraną wcześniej frazę</b>: „Już to dla pana sprawdzam”. Nie kosztuje czasu LLM i uczciwie wypełnia czekanie.",
           "Rotuj kilka fraz, żeby nie brzmiało to sztucznie, a jeśli sprawdzanie się przeciąga, dodaj linijkę o postępie, np. „Jeszcze chwilka, wyszukuję”."
         ],
         "subs": {
@@ -2358,7 +2358,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Połącz audio telefonu z agentem",
         "text": [
-          "Media gateway zamienia wąskopasmowe audio telefonu w strumień, którego oczekuje twój ASR, a audio z TTS z powrotem w RTP. Przekazuje też naciśnięcia klawiatury (DTMF) jako czyste zdarzenia.",
+          "<b>Media gateway</b> zamienia wąskopasmowe audio telefonu w strumień, którego oczekuje twój ASR, a audio z TTS z powrotem w RTP. Przekazuje też naciśnięcia klawiatury (DTMF) jako czyste zdarzenia.",
           "Przy 12-cyfrowym numerze polisy „proszę wpisać go na klawiaturze” wygrywa z rozpoznawaniem mowy na wietrznym poboczu."
         ],
         "flows": [
@@ -2387,7 +2387,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Testuj symulowanymi dzwoniącymi przed startem",
         "text": [
-          "Przed startem 500 symulowanych dzwoniących wybiera numer przez prawdziwą ścieżkę telefoniczną: zdenerwowany kierowca, silny akcent, hałas autostrady, ktoś, kto podaje zły numer polisy.",
+          "Przed startem 500 <b>symulowanych dzwoniących</b> wybiera numer przez prawdziwą ścieżkę telefoniczną: zdenerwowany kierowca, silny akcent, hałas autostrady, ktoś, kto podaje zły numer polisy.",
           "LLM-sędzia ocenia każdy transkrypt względem oczekiwanego wyniku. Pierwszy przebieg zalicza 87%, a porażki stają się listą poprawek."
         ],
         "metrics": [
@@ -2405,7 +2405,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Mierz na produkcji to, co ważne",
         "text": [
           "Na żywo zespół śledzi kilka liczb dziennie: ukończenie zadania (szkoda poprawnie zarejestrowana), odsetek transferów, opóźnienie głos-do-głosu na p50 i p95, przerwania na rozmowę i koszt za minutę.",
-          "p95 liczy się bardziej niż średnia: najwolniejsza 1 rozmowa na 20 to ta, przy której dzwoniący się rozłączają."
+          "<b>p95</b> liczy się bardziej niż średnia: najwolniejsza 1 tura na 20 to ta, przy której dzwoniący się rozłączają."
         ],
         "metrics": [
           {
