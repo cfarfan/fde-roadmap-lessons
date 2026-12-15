@@ -56,8 +56,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLM: „Czy AI przeczyta nasze akta kredytowe?”",
         "text": [
-          "Wchodzisz do banku. Szef działu kredytów pyta: „Czy AI streści 40-stronicowe akta kredytowe w minutę?”. To zadanie dla <b>LLM</b>, dużego modelu językowego wytrenowanego na ogromnych ilościach tekstu, by przewidywać kolejne słowo.",
-          "Twoja aplikacja wysyła plik i instrukcję jako prompt; model odsyła streszczenie. Wszystko inne na tym ekranie jest zbudowane wokół tego jednego wywołania."
+          "Szef działu kredytów w banku pyta: „Czy AI streści 40-stronicowe akta kredytowe w minutę?”. To zadanie dla <b>LLM</b>, dużego modelu językowego wytrenowanego na ogromnych ilościach tekstu, by przewidywać kolejne słowo.",
+          "Twoja aplikacja wysyła plik i instrukcję jako prompt; model odsyła streszczenie. Wszystko inne opiera się na tym wywołaniu."
         ],
         "takeaway": "LLM zamienia prompt w tekst. Wie tylko to, na czym go wytrenowano, plus to, co mu wyślesz.",
         "metrics": [
@@ -129,8 +129,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Agent: „Czy zrobi całą analizę sam?”",
         "text": [
-          "Teraz bank chce czegoś więcej niż odpowiedzi: „Sprawdź konto, porównaj z polityką i przygotuj projekt notatki decyzyjnej”. <b>Agent</b> to LLM w pętli, który wybiera następną akcję, wywołuje narzędzie, czyta wynik i powtarza, aż zadanie będzie gotowe.",
-          "Te same elementy co wcześniej; różnica polega na tym, że to model decyduje o kolejności kroków. Człowiek wciąż zatwierdza końcową notatkę."
+          "Teraz bank chce czegoś więcej niż odpowiedzi: „Sprawdź konto, porównaj z polityką, przygotuj projekt notatki decyzyjnej”. <b>Agent</b> to LLM w pętli: wybiera następną akcję, wywołuje narzędzie, czyta wynik i powtarza do skutku.",
+          "Te same elementy co wcześniej, ale to model decyduje o kolejności kroków. Człowiek wciąż zatwierdza końcową notatkę."
         ],
         "takeaway": "Agent = LLM + narzędzia + pętla. Potężny i trudniejszy do testowania.",
         "subs": {

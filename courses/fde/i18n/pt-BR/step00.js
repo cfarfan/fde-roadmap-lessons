@@ -27,8 +27,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLM: \"A IA consegue ler nossos dossiês de crédito?\"",
         "text": [
-          "Você entra em um banco. O diretor de crédito pergunta: \"A IA consegue resumir um dossiê de crédito de 40 páginas em um minuto?\" Isso é trabalho para um <b>LLM</b>, um modelo de linguagem grande treinado com enormes quantidades de texto para prever a próxima palavra.",
-          "Seu app envia o dossiê e uma instrução como prompt; o modelo devolve um resumo. Todo o resto nesta tela é construído em volta dessa única chamada."
+          "O diretor de crédito de um banco pergunta: \"A IA consegue resumir um dossiê de crédito de 40 páginas em um minuto?\" Isso é trabalho para um <b>LLM</b>, um modelo de linguagem grande treinado com enormes quantidades de texto para prever a próxima palavra.",
+          "Seu app envia o dossiê e uma instrução como prompt; o modelo devolve um resumo. Todo o resto se apoia nessa chamada."
         ],
         "takeaway": "Um LLM transforma um prompt em texto. Ele só sabe o que aprendeu no treinamento mais o que você envia.",
         "metrics": [
@@ -74,8 +74,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Agente: \"Ele consegue fazer a análise inteira?\"",
         "text": [
-          "Agora o banco quer mais do que respostas: \"Verifique a conta, compare com a política e redija o parecer de decisão.\" Um <b>agente</b> é um LLM em um loop que escolhe a próxima ação, chama uma ferramenta, lê o resultado e repete até a tarefa terminar.",
-          "As mesmas peças de antes; a diferença é que o modelo decide a ordem dos passos. Um humano ainda aprova o parecer final."
+          "Agora o banco quer mais do que respostas: \"Verifique a conta, compare com a política, redija o parecer de decisão.\" Um <b>agente</b> é um LLM em um loop: escolhe a próxima ação, chama uma ferramenta, lê o resultado e repete até terminar.",
+          "As mesmas peças de antes, mas o modelo decide a ordem dos passos. Um humano ainda aprova o parecer final."
         ],
         "takeaway": "Agente = LLM + ferramentas + um loop. Poderoso, e mais difícil de testar.",
         "subs": { "app": "loop do agente: planejar → agir → checar" },

@@ -56,8 +56,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLM: \"AI kredi dosyalarımızı okuyabilir mi?\"",
         "text": [
-          "Bir bankaya giriyorsun. Kredi bölümü başkanı soruyor: \"AI 40 sayfalık bir kredi dosyasını bir dakikada özetleyebilir mi?\" Bu bir <b>LLM</b> işi: bir sonraki kelimeyi tahmin etmek için devasa miktarda metinle eğitilmiş büyük bir dil modeli.",
-          "Uygulaman dosyayı ve bir talimatı prompt olarak gönderir; model bir özet yazar. Bu ekrandaki diğer her şey bu tek çağrının etrafına kurulu."
+          "Bir bankanın kredi bölümü başkanı soruyor: \"AI 40 sayfalık bir kredi dosyasını bir dakikada özetleyebilir mi?\" Bu bir <b>LLM</b> işi: bir sonraki kelimeyi tahmin etmek için devasa miktarda metinle eğitilmiş büyük bir dil modeli.",
+          "Uygulaman dosyayı ve bir talimatı prompt olarak gönderir; model bir özet yazar. Geri kalan her şey bu çağrının üzerine kurulur."
         ],
         "takeaway": "LLM bir prompt'u metne çevirir. Sadece eğitildiği şeyleri ve senin gönderdiklerini bilir.",
         "metrics": [
@@ -129,8 +129,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Agent: \"İncelemenin tamamını o yapamaz mı?\"",
         "text": [
-          "Banka artık cevaptan fazlasını istiyor: \"Hesabı kontrol et, politikayla karşılaştır ve karar memosunu taslak olarak yaz.\" Bir <b>agent</b>, döngü içinde çalışan bir LLM'dir: sıradaki eylemi seçer, bir aracı çağırır, sonucu okur ve görev bitene kadar tekrarlar.",
-          "Parçalar öncekiyle aynı; fark, adımların sırasına modelin karar vermesi. Son memoyu yine bir insan onaylar."
+          "Banka artık cevaptan fazlasını istiyor: \"Hesabı kontrol et, politikayla karşılaştır, karar memosunu taslak olarak yaz.\" Bir <b>agent</b>, döngü içinde çalışan bir LLM'dir: sıradaki eylemi seçer, bir aracı çağırır, sonucu okur ve iş bitene kadar tekrarlar.",
+          "Parçalar öncekiyle aynı, ama adımların sırasına model karar verir. Son memoyu yine bir insan onaylar."
         ],
         "takeaway": "Agent = LLM + araçlar + döngü. Güçlü, ama test etmesi daha zor.",
         "subs": {

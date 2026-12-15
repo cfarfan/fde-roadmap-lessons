@@ -28,8 +28,8 @@ window.LESSONS.push({
     {
       title: 'LLM: "Can AI read our loan files?"',
       text: [
-        'You walk into a bank. The head of lending asks: "Can AI summarize a 40-page loan file in a minute?" That is a job for an <b>LLM</b>, a large language model trained on huge amounts of text to predict the next word.',
-        'Your app sends the file and an instruction as a prompt; the model writes back a summary. Everything else on this screen is built around that one call.',
+        'A bank\'s head of lending asks: "Can AI summarize a 40-page loan file in a minute?" That is a job for an <b>LLM</b>, a large language model trained on huge amounts of text to predict the next word.',
+        'Your app sends the file and an instruction as a prompt; the model writes a summary. Everything else builds on that call.',
       ],
       focus: ['user', 'app', 'llm', 'u-a', 'a-l', 'l-a'],
       flows: [{ edge: 'u-a', label: 'file' }, { edge: 'a-l', label: 'prompt', delay: 0.6 }, { edge: 'l-a', label: 'summary', tone: 'good', delay: 1.2 }],
@@ -73,8 +73,8 @@ window.LESSONS.push({
     {
       title: 'Agent: "Can it just do the whole review?"',
       text: [
-        'Now the bank asks for more than answers: "Check the account, compare it to policy, and draft the decision memo." An <b>agent</b> is an LLM in a loop that picks the next action, calls a tool, reads the result, and repeats until the task is done.',
-        'Same parts as before; the difference is that the model decides the order of steps. A human still approves the final memo.',
+        'Now the bank wants more than answers: "Check the account, compare it to policy, draft the decision memo." An <b>agent</b> is an LLM in a loop: it picks the next action, calls a tool, reads the result, and repeats until done.',
+        'Same parts as before, but the model decides the order of steps. A human still approves the final memo.',
       ],
       focus: ['app', 'llm', 'mcp', 'rag', 'a-l', 'l-a', 'a-m', 'r-a'],
       flows: [

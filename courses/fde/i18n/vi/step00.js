@@ -56,8 +56,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLM: \"AI có đọc được hồ sơ vay của chúng tôi không?\"",
         "text": [
-          "Bạn bước vào một ngân hàng. Trưởng bộ phận tín dụng hỏi: \"AI có tóm tắt được một hồ sơ vay 40 trang trong một phút không?\" Đó là việc của một <b>LLM</b>, mô hình ngôn ngữ lớn được huấn luyện trên lượng văn bản khổng lồ để dự đoán từ tiếp theo.",
-          "Ứng dụng của bạn gửi hồ sơ kèm một chỉ dẫn dưới dạng prompt; model viết lại một bản tóm tắt. Mọi thứ khác trên màn hình này đều được xây quanh lời gọi đó."
+          "Trưởng bộ phận tín dụng của một ngân hàng hỏi: \"AI có tóm tắt được một hồ sơ vay 40 trang trong một phút không?\" Đó là việc của một <b>LLM</b>, mô hình ngôn ngữ lớn được huấn luyện trên lượng văn bản khổng lồ để dự đoán từ tiếp theo.",
+          "Ứng dụng của bạn gửi hồ sơ kèm một chỉ dẫn dưới dạng prompt; model viết lại một bản tóm tắt. Mọi thứ khác đều xây trên lời gọi đó."
         ],
         "takeaway": "LLM biến prompt thành văn bản. Nó chỉ biết những gì nó được huấn luyện cộng với những gì bạn gửi cho nó.",
         "metrics": [
@@ -129,8 +129,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Agent: \"Nó có tự làm cả quy trình thẩm định không?\"",
         "text": [
-          "Giờ ngân hàng muốn nhiều hơn câu trả lời: \"Kiểm tra tài khoản, đối chiếu với chính sách, rồi soạn tờ trình quyết định.\" Một <b>agent</b> là một LLM chạy trong vòng lặp: chọn hành động tiếp theo, gọi tool, đọc kết quả, rồi lặp lại cho đến khi xong việc.",
-          "Vẫn là những thành phần như trước; khác biệt là model tự quyết định thứ tự các bước. Một người vẫn duyệt tờ trình cuối cùng."
+          "Giờ ngân hàng muốn nhiều hơn câu trả lời: \"Kiểm tra tài khoản, đối chiếu với chính sách, soạn tờ trình quyết định.\" Một <b>agent</b> là một LLM chạy trong vòng lặp: chọn hành động tiếp theo, gọi tool, đọc kết quả, rồi lặp lại đến khi xong.",
+          "Vẫn là những thành phần như trước, nhưng model tự quyết định thứ tự các bước. Một người vẫn duyệt tờ trình cuối cùng."
         ],
         "takeaway": "Agent = LLM + tool + vòng lặp. Mạnh mẽ, nhưng khó kiểm thử hơn.",
         "subs": {

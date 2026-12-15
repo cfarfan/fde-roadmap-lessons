@@ -56,8 +56,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLM: „Kann KI unsere Kreditakten lesen?“",
         "text": [
-          "Du kommst in eine Bank. Die Leiterin des Kreditgeschäfts fragt: „Kann KI eine 40-seitige Kreditakte in einer Minute zusammenfassen?“ Das ist ein Job für ein <b>LLM</b>, ein großes Sprachmodell, das auf riesigen Textmengen trainiert wurde, um das nächste Wort vorherzusagen.",
-          "Deine App schickt die Akte und eine Anweisung als Prompt; das Modell schreibt eine Zusammenfassung zurück. Alles andere auf diesem Bildschirm ist um diesen einen Aufruf herum gebaut."
+          "Die Leiterin des Kreditgeschäfts einer Bank fragt: „Kann KI eine 40-seitige Kreditakte in einer Minute zusammenfassen?“ Das ist ein Job für ein <b>LLM</b>, ein großes Sprachmodell, das auf riesigen Textmengen darauf trainiert wurde, das nächste Wort vorherzusagen.",
+          "Deine App schickt die Akte und eine Anweisung als Prompt; das Modell schreibt eine Zusammenfassung zurück. Alles andere baut auf diesem Aufruf auf."
         ],
         "takeaway": "Ein LLM macht aus einem Prompt Text. Es weiß nur, worauf es trainiert wurde, plus das, was du ihm schickst.",
         "metrics": [
@@ -129,8 +129,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Agent: „Kann es nicht gleich die ganze Prüfung machen?“",
         "text": [
-          "Jetzt will die Bank mehr als Antworten: „Prüf das Konto, vergleich es mit der Richtlinie und entwirf das Entscheidungsmemo.“ Ein <b>Agent</b> ist ein LLM in einer Schleife, das die nächste Aktion wählt, ein Tool aufruft, das Ergebnis liest und das wiederholt, bis die Aufgabe erledigt ist.",
-          "Gleiche Bausteine wie vorher; der Unterschied ist, dass das Modell die Reihenfolge der Schritte bestimmt. Ein Mensch gibt das finale Memo trotzdem frei."
+          "Jetzt will die Bank mehr als Antworten: „Prüf das Konto, vergleich es mit der Richtlinie, entwirf das Entscheidungsmemo.“ Ein <b>Agent</b> ist ein LLM in einer Schleife: Es wählt die nächste Aktion, ruft ein Tool auf, liest das Ergebnis und wiederholt das, bis es fertig ist.",
+          "Gleiche Bausteine wie vorher, aber das Modell bestimmt die Reihenfolge der Schritte. Ein Mensch gibt das finale Memo trotzdem frei."
         ],
         "takeaway": "Agent = LLM + Tools + Schleife. Mächtig und schwerer zu testen.",
         "subs": {

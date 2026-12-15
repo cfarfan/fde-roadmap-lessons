@@ -56,8 +56,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLM : « L'IA peut-elle lire nos dossiers de prêt ? »",
         "text": [
-          "Vous entrez dans une banque. Le responsable du crédit demande : « L'IA peut-elle résumer un dossier de prêt de 40 pages en une minute ? » C'est un travail pour un <b>LLM</b>, un grand modèle de langage entraîné sur d'énormes quantités de texte pour prédire le mot suivant.",
-          "Votre app envoie le dossier et une instruction sous forme de prompt ; le modèle renvoie un résumé. Tout le reste de cet écran est construit autour de cet unique appel."
+          "Le responsable du crédit d'une banque demande : « L'IA peut-elle résumer un dossier de prêt de 40 pages en une minute ? » C'est un travail pour un <b>LLM</b>, un grand modèle de langage entraîné sur d'énormes quantités de texte pour prédire le mot suivant.",
+          "Votre app envoie le dossier et une instruction sous forme de prompt ; le modèle renvoie un résumé. Tout le reste s'appuie sur cet appel."
         ],
         "takeaway": "Un LLM transforme un prompt en texte. Il ne sait que ce qu'il a appris à l'entraînement, plus ce que vous lui envoyez.",
         "metrics": [
@@ -129,8 +129,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Agent : « Peut-il faire tout l'examen du dossier ? »",
         "text": [
-          "La banque veut maintenant plus que des réponses : « Vérifie le compte, compare-le à la politique et rédige la note de décision. » Un <b>agent</b> est un LLM dans une boucle qui choisit l'action suivante, appelle un outil, lit le résultat et recommence jusqu'à ce que la tâche soit finie.",
-          "Mêmes pièces qu'avant ; la différence, c'est que le modèle décide de l'ordre des étapes. Un humain approuve toujours la note finale."
+          "La banque veut maintenant plus que des réponses : « Vérifie le compte, compare-le à la politique, rédige la note de décision. » Un <b>agent</b> est un LLM dans une boucle : il choisit l'action suivante, appelle un outil, lit le résultat et recommence jusqu'au bout.",
+          "Mêmes pièces qu'avant, mais le modèle décide de l'ordre des étapes. Un humain approuve toujours la note finale."
         ],
         "takeaway": "Agent = LLM + outils + une boucle. Puissant, et plus difficile à tester.",
         "subs": {

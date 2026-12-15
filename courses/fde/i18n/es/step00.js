@@ -56,8 +56,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLM: \"¿La IA puede leer nuestros expedientes?\"",
         "text": [
-          "Entras a un banco. La jefa de crédito pregunta: \"¿La IA puede resumir un expediente de crédito de 40 páginas en un minuto?\" Ese es trabajo para un <b>LLM</b>, un modelo de lenguaje grande entrenado con enormes cantidades de texto para predecir la siguiente palabra.",
-          "Tu app envía el expediente y una instrucción como prompt; el modelo responde con un resumen. Todo lo demás en esta pantalla se construye alrededor de esa única llamada."
+          "La jefa de crédito de un banco pregunta: \"¿La IA puede resumir un expediente de crédito de 40 páginas en un minuto?\" Ese es trabajo para un <b>LLM</b>, un modelo de lenguaje grande entrenado con enormes cantidades de texto para predecir la siguiente palabra.",
+          "Tu app envía el expediente y una instrucción como prompt; el modelo responde con un resumen. Todo lo demás se construye sobre esa llamada."
         ],
         "takeaway": "Un LLM convierte un prompt en texto. Solo sabe lo que aprendió en su entrenamiento más lo que tú le envías.",
         "metrics": [
@@ -129,8 +129,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Agente: \"¿Puede hacer toda la revisión?\"",
         "text": [
-          "Ahora el banco pide más que respuestas: \"Revisa la cuenta, compárala con la política y redacta el memo de decisión.\" Un <b>agente</b> es un LLM en un loop que elige la siguiente acción, llama a una herramienta, lee el resultado y repite hasta terminar la tarea.",
-          "Las mismas piezas de antes; la diferencia es que el modelo decide el orden de los pasos. Una persona sigue aprobando el memo final."
+          "Ahora el banco quiere más que respuestas: \"Revisa la cuenta, compárala con la política, redacta el memo de decisión.\" Un <b>agente</b> es un LLM en un loop: elige la siguiente acción, llama a una herramienta, lee el resultado y repite hasta terminar.",
+          "Las mismas piezas de antes, pero el modelo decide el orden de los pasos. Una persona sigue aprobando el memo final."
         ],
         "takeaway": "Agente = LLM + herramientas + un loop. Potente, y más difícil de probar.",
         "subs": {

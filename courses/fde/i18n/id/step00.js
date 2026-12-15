@@ -56,8 +56,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLM: \"Bisakah AI membaca berkas kredit kami?\"",
         "text": [
-          "Kamu masuk ke sebuah bank. Kepala divisi kredit bertanya: \"Bisakah AI merangkum berkas kredit 40 halaman dalam satu menit?\" Itu tugas untuk <b>LLM</b>, large language model yang dilatih dengan teks dalam jumlah sangat besar untuk memprediksi kata berikutnya.",
-          "Aplikasimu mengirim berkas dan sebuah instruksi sebagai prompt; model membalas dengan ringkasan. Semua hal lain di layar ini dibangun di sekitar satu panggilan itu."
+          "Kepala divisi kredit sebuah bank bertanya: \"Bisakah AI merangkum berkas kredit 40 halaman dalam satu menit?\" Itu tugas untuk <b>LLM</b>, large language model yang dilatih dengan teks dalam jumlah sangat besar untuk memprediksi kata berikutnya.",
+          "Aplikasimu mengirim berkas dan sebuah instruksi sebagai prompt; model membalas dengan ringkasan. Semua hal lain dibangun di atas panggilan itu."
         ],
         "takeaway": "LLM mengubah prompt menjadi teks. Ia hanya tahu apa yang dipelajarinya saat training ditambah apa yang kamu kirimkan.",
         "metrics": [
@@ -129,8 +129,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Agent: \"Bisakah ia mengerjakan seluruh review?\"",
         "text": [
-          "Kini bank meminta lebih dari sekadar jawaban: \"Cek rekeningnya, bandingkan dengan kebijakan, dan buat draf memo keputusan.\" <b>Agent</b> adalah LLM dalam sebuah loop yang memilih aksi berikutnya, memanggil tool, membaca hasilnya, dan mengulang sampai tugas selesai.",
-          "Komponennya sama seperti sebelumnya; bedanya, model yang menentukan urutan langkah. Manusia tetap menyetujui memo akhirnya."
+          "Kini bank meminta lebih dari sekadar jawaban: \"Cek rekeningnya, bandingkan dengan kebijakan, buat draf memo keputusan.\" <b>Agent</b> adalah LLM dalam sebuah loop: memilih aksi berikutnya, memanggil tool, membaca hasilnya, dan mengulang sampai selesai.",
+          "Komponennya sama seperti sebelumnya, tetapi model yang menentukan urutan langkah. Manusia tetap menyetujui memo akhirnya."
         ],
         "takeaway": "Agent = LLM + tool + loop. Kuat, dan lebih sulit diuji.",
         "subs": {

@@ -56,8 +56,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLM: \"L'AI può leggere le nostre pratiche di prestito?\"",
         "text": [
-          "Entri in una banca. Il responsabile crediti chiede: \"L'AI può riassumere una pratica di 40 pagine in un minuto?\" È un lavoro per un <b>LLM</b>, un large language model addestrato su enormi quantità di testo per prevedere la parola successiva.",
-          "La tua app invia la pratica e un'istruzione come prompt; il modello risponde con un riassunto. Tutto il resto su questo schermo è costruito attorno a quella singola chiamata."
+          "Il responsabile crediti di una banca chiede: \"L'AI può riassumere una pratica di 40 pagine in un minuto?\" È un lavoro per un <b>LLM</b>, un large language model addestrato su enormi quantità di testo per prevedere la parola successiva.",
+          "La tua app invia la pratica e un'istruzione come prompt; il modello risponde con un riassunto. Tutto il resto si basa su quella chiamata."
         ],
         "takeaway": "Un LLM trasforma un prompt in testo. Sa solo ciò su cui è stato addestrato più ciò che gli invii.",
         "metrics": [
@@ -129,8 +129,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Agente: \"Può fare tutta la valutazione da solo?\"",
         "text": [
-          "Ora la banca chiede più delle risposte: \"Controlla il conto, confrontalo con la policy e scrivi la bozza del memo di decisione.\" Un <b>agente</b> è un LLM in un ciclo che sceglie l'azione successiva, chiama un tool, legge il risultato e ripete finché il compito non è finito.",
-          "Stessi pezzi di prima; la differenza è che il modello decide l'ordine dei passaggi. Un umano approva comunque il memo finale."
+          "Ora la banca chiede più delle risposte: \"Controlla il conto, confrontalo con la policy, scrivi la bozza del memo di decisione.\" Un <b>agente</b> è un LLM in un ciclo: sceglie l'azione successiva, chiama un tool, legge il risultato e ripete fino alla fine.",
+          "Stessi pezzi di prima, ma il modello decide l'ordine dei passaggi. Un umano approva comunque il memo finale."
         ],
         "takeaway": "Agente = LLM + tool + un ciclo. Potente, e più difficile da testare.",
         "subs": {

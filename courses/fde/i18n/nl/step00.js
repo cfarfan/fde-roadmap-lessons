@@ -56,8 +56,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LLM: \"Kan AI onze kredietdossiers lezen?\"",
         "text": [
-          "Je loopt een bank binnen. Het hoofd kredietverlening vraagt: \"Kan AI een kredietdossier van 40 pagina's in een minuut samenvatten?\" Dat is een klus voor een <b>LLM</b>, een groot taalmodel dat op enorme hoeveelheden tekst is getraind om het volgende woord te voorspellen.",
-          "Je app stuurt het dossier en een instructie als prompt; het model schrijft een samenvatting terug. Al het andere op dit scherm is rond die ene aanroep gebouwd."
+          "Het hoofd kredietverlening van een bank vraagt: \"Kan AI een kredietdossier van 40 pagina's in een minuut samenvatten?\" Dat is een klus voor een <b>LLM</b>, een groot taalmodel dat op enorme hoeveelheden tekst is getraind om het volgende woord te voorspellen.",
+          "Je app stuurt het dossier en een instructie als prompt; het model schrijft een samenvatting terug. Al het andere bouwt op die aanroep voort."
         ],
         "takeaway": "Een LLM maakt van een prompt tekst. Het weet alleen waarop het getraind is plus wat jij meestuurt.",
         "metrics": [
@@ -129,8 +129,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Agent: \"Kan het niet gewoon de hele beoordeling doen?\"",
         "text": [
-          "Nu wil de bank meer dan antwoorden: \"Controleer de rekening, vergelijk die met het beleid en stel het beslismemo op.\" Een <b>agent</b> is een LLM in een lus die de volgende actie kiest, een tool aanroept, het resultaat leest en dat herhaalt tot de taak klaar is.",
-          "Dezelfde onderdelen als hiervoor; het verschil is dat het model de volgorde van de stappen bepaalt. Een mens keurt het uiteindelijke memo nog steeds goed."
+          "Nu wil de bank meer dan antwoorden: \"Controleer de rekening, vergelijk die met het beleid, stel het beslismemo op.\" Een <b>agent</b> is een LLM in een lus: het kiest de volgende actie, een tool aanroept, het resultaat leest en herhaalt tot het klaar is.",
+          "Dezelfde onderdelen als hiervoor, maar het model bepaalt de volgorde van de stappen. Een mens keurt het uiteindelijke memo nog steeds goed."
         ],
         "takeaway": "Agent = LLM + tools + een lus. Krachtig, en lastiger te testen.",
         "subs": {
