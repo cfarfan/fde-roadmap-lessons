@@ -484,7 +484,7 @@ Object.assign(FR_I18N.lessons, {
           "Er liest den Traceback, korrigiert den Vergleich und führt erneut aus. In diesem Zyklus aus Editieren, Testen und Korrigieren verdienen Coding-Agenten ihr Geld: Die Test-Suite ist der Verifier."
         ],
         "subs": {
-          "tests": "410 bestanden, 2 fehlgeschlagen"
+          "tests": "417 bestanden, 2 fehlgeschlagen"
         },
         "flows": [
           "ausführen",

@@ -484,7 +484,7 @@ Object.assign(FR_I18N.lessons, {
           "Ia membaca traceback, memperbaiki perbandingannya, dan menjalankan lagi. Siklus edit, test, perbaiki inilah tempat coding agent membuktikan nilainya: test suite adalah verifier-nya."
         ],
         "subs": {
-          "tests": "410 lolos, 2 gagal"
+          "tests": "417 lolos, 2 gagal"
         },
         "flows": [
           "jalankan",

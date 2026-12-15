@@ -484,7 +484,7 @@ Object.assign(FR_I18N.lessons, {
           "Legge il traceback, corregge il confronto e riesegue. Questo ciclo modifica, test, correzione è dove i coding agent si guadagnano lo stipendio: la suite di test è il verificatore."
         ],
         "subs": {
-          "tests": "410 passati, 2 falliti"
+          "tests": "417 passati, 2 falliti"
         },
         "flows": [
           "esegui",

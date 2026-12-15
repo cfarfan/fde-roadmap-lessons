@@ -484,7 +484,7 @@ Object.assign(FR_I18N.lessons, {
           "Traceback'i okur, karşılaştırmayı düzeltir ve tekrar çalıştırır. Bu düzenle, test et, düzelt döngüsü coding agent'ların ekmeğini kazandığı yerdir: test suite doğrulayıcıdır."
         ],
         "subs": {
-          "tests": "410 geçti, 2 kaldı"
+          "tests": "417 geçti, 2 kaldı"
         },
         "flows": [
           "çalıştır",

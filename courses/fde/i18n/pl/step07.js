@@ -484,7 +484,7 @@ Object.assign(FR_I18N.lessons, {
           "Czyta traceback, poprawia porównanie i uruchamia ponownie. Ten cykl edycja, test, poprawka to miejsce, gdzie coding agenci zarabiają na siebie: zestaw testów jest weryfikatorem."
         ],
         "subs": {
-          "tests": "410 przeszło, 2 nie"
+          "tests": "417 przeszło, 2 nie"
         },
         "flows": [
           "uruchom",

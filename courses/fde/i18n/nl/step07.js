@@ -484,7 +484,7 @@ Object.assign(FR_I18N.lessons, {
           "Hij leest de traceback, repareert de vergelijking en draait opnieuw. Deze cyclus van bewerken, testen, repareren is waar coding agents hun geld waard zijn: de testsuite is de verifier."
         ],
         "subs": {
-          "tests": "410 geslaagd, 2 gefaald"
+          "tests": "417 geslaagd, 2 gefaald"
         },
         "flows": [
           "draaien",

@@ -484,7 +484,7 @@ Object.assign(FR_I18N.lessons, {
           "Nó đọc traceback, sửa phép so sánh, và chạy lại. Chu trình sửa, test, sửa tiếp này là nơi coding agent chứng tỏ giá trị: bộ test chính là verifier."
         ],
         "subs": {
-          "tests": "410 đạt, 2 lỗi"
+          "tests": "417 đạt, 2 lỗi"
         },
         "flows": [
           "chạy",

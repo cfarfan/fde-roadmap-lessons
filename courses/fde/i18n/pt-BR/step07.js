@@ -484,7 +484,7 @@ Object.assign(FR_I18N.lessons, {
           "Ele lê o traceback, corrige a comparação e roda de novo. Esse ciclo de editar, testar e corrigir é onde os agentes de código se pagam: a suíte de testes é o verificador."
         ],
         "subs": {
-          "tests": "410 passaram, 2 falharam"
+          "tests": "417 passaram, 2 falharam"
         },
         "flows": [
           "rodar",

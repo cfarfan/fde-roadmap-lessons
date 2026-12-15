@@ -484,7 +484,7 @@ Object.assign(FR_I18N.lessons, {
           "Il lit la traceback, corrige la comparaison et relance. Ce cycle modifier, tester, corriger, c'est là que les agents de code méritent leur place : la suite de tests est le vérificateur."
         ],
         "subs": {
-          "tests": "410 réussis, 2 en échec"
+          "tests": "417 réussis, 2 en échec"
         },
         "flows": [
           "lancer",

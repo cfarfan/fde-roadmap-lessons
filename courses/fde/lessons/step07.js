@@ -325,7 +325,7 @@ window.LESSONS.push({
       focus: ['edit', 'tests', 'e-t', 't-e'],
       flows: [{ edge: 'e-t', label: 'run' }, { edge: 't-e', label: '2 ✗', tone: 'bad', delay: 0.9 }],
       states: { tests: 'bad' },
-      subs: { tests: '410 passed, 2 failed' },
+      subs: { tests: '417 passed, 2 failed' },
     },
     {
       title: 'Green on the second run',
