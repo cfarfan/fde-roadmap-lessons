@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Hendel 1: quantization verkleint de rekening",
         "text": [
-          "<b>Quantization</b> zag je in de les over zelf hosten: gewichten van 16 bit worden 4 bit, dus 140 GB krimpt tot zo'n 35 GB en het model past op één GPU. De rekening halveert.",
+          "<b>Quantization</b> zag je in stap 0: gewichten van 16 bit worden 4 bit, dus 140 GB krimpt tot zo'n 35 GB en het model past op één GPU. De rekening halveert.",
           "Decode wordt ook sneller (30 → 20 ms per token), omdat elk token minder bytes leest. Draai de evals opnieuw: de kwaliteit zakt een beetje."
         ],
         "subs": {

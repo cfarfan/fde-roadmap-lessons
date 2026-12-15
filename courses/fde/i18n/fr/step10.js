@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Levier 1 : la quantification réduit la facture",
         "text": [
-          "Vous avez vu la <b>quantification</b> dans la leçon sur l'auto-hébergement : les poids 16 bits passent à 4 bits, 140 Go deviennent environ 35 Go et un seul GPU suffit pour le modèle. La facture est divisée par deux.",
+          "Vous avez vu la <b>quantification</b> à l'étape 0 : les poids 16 bits passent à 4 bits, 140 Go deviennent environ 35 Go et un seul GPU suffit pour le modèle. La facture est divisée par deux.",
           "Le décodage accélère aussi (30 → 20 ms par token), puisque chaque token lit moins d'octets. Relancez les evals : la qualité baisse un peu."
         ],
         "subs": {

@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Palanca 1: la cuantización achica la factura",
         "text": [
-          "Viste la <b>cuantización</b> en la lección de self-hosting: los pesos de 16 bits pasan a 4 bits, así 140 GB bajan a unos 35 GB y una sola GPU aloja el modelo. La factura baja a la mitad.",
+          "Viste la <b>cuantización</b> en el paso 0: los pesos de 16 bits pasan a 4 bits, así 140 GB bajan a unos 35 GB y una sola GPU aloja el modelo. La factura baja a la mitad.",
           "El decode también se acelera (30 → 20 ms por token), porque cada token lee menos bytes. Vuelve a correr las evals: la calidad baja un poco."
         ],
         "subs": {

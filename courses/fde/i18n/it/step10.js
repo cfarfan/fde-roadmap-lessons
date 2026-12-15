@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Leva 1: la quantizzazione riduce la bolletta",
         "text": [
-          "Hai visto la <b>quantizzazione</b> nella lezione sul self-hosting: i pesi a 16 bit diventano a 4 bit, quindi 140 GB scendono a circa 35 GB e una sola GPU contiene il modello. La bolletta si dimezza.",
+          "Hai visto la <b>quantizzazione</b> nello step 0: i pesi a 16 bit diventano a 4 bit, quindi 140 GB scendono a circa 35 GB e una sola GPU contiene il modello. La bolletta si dimezza.",
           "Anche il decode accelera (30 → 20 ms per token), perché ogni token legge meno byte. Rifai le eval: la qualità cala un po'."
         ],
         "subs": {

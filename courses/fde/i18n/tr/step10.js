@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kaldıraç 1: quantization faturayı küçültür",
         "text": [
-          "<b>Quantization</b>'ı self-hosting dersinde gördün: 16-bit ağırlıklar 4-bit olur, böylece 140 GB yaklaşık 35 GB'a iner ve modeli tek GPU taşır. Fatura yarıya düşer.",
+          "<b>Quantization</b>'ı 0. adımda gördün: 16-bit ağırlıklar 4-bit olur, böylece 140 GB yaklaşık 35 GB'a iner ve modeli tek GPU taşır. Fatura yarıya düşer.",
           "Decode da hızlanır (token başına 30 → 20 ms), çünkü her token daha az byte okur. Eval'leri yeniden çalıştır: kalite biraz düşer."
         ],
         "subs": {

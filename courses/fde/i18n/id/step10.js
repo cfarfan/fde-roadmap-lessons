@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tuas 1: kuantisasi memangkas tagihan",
         "text": [
-          "Kamu sudah bertemu <b>kuantisasi</b> di pelajaran self-hosting: bobot 16-bit menjadi 4-bit, jadi 140 GB menyusut ke sekitar 35 GB dan satu GPU cukup memuat modelnya. Tagihan turun separuh.",
+          "Kamu sudah bertemu <b>kuantisasi</b> di langkah 0: bobot 16-bit menjadi 4-bit, jadi 140 GB menyusut ke sekitar 35 GB dan satu GPU cukup memuat modelnya. Tagihan turun separuh.",
           "Decode juga lebih cepat (30 → 20 ms per token), karena setiap token membaca lebih sedikit byte. Jalankan ulang eval: kualitasnya turun sedikit."
         ],
         "subs": {

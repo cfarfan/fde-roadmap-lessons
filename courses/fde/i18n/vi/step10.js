@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Đòn bẩy 1: quantization thu nhỏ hóa đơn",
         "text": [
-          "Bạn đã gặp <b>quantization</b> trong bài tự host: trọng số 16-bit thành 4-bit, nên 140 GB co lại còn khoảng 35 GB và một GPU chứa được model. Hóa đơn giảm một nửa.",
+          "Bạn đã gặp <b>quantization</b> ở bước 0: trọng số 16-bit thành 4-bit, nên 140 GB co lại còn khoảng 35 GB và một GPU chứa được model. Hóa đơn giảm một nửa.",
           "Decode cũng nhanh hơn (30 → 20 ms mỗi token), vì mỗi token đọc ít byte hơn. Chạy lại eval: chất lượng giảm nhẹ."
         ],
         "subs": {

@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Alavanca 1: a quantização encolhe a conta",
         "text": [
-          "Você viu <b>quantização</b> na lição de self-hosting: pesos de 16 bits viram 4 bits, então 140 GB caem para uns 35 GB e uma GPU comporta o modelo. A conta cai pela metade.",
+          "Você viu <b>quantização</b> na etapa 0: pesos de 16 bits viram 4 bits, então 140 GB caem para uns 35 GB e uma GPU comporta o modelo. A conta cai pela metade.",
           "O decode também acelera (30 → 20 ms por token), já que cada token lê menos bytes. Rode as evals de novo: a qualidade cai um pouco."
         ],
         "subs": {

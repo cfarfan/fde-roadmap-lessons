@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Hebel 1: Quantisierung senkt die Rechnung",
         "text": [
-          "<b>Quantisierung</b> kennst du aus der Lektion zum Self-Hosting: Aus 16-Bit-Gewichten werden 4-Bit-Gewichte, 140 GB schrumpfen auf etwa 35 GB, und eine GPU fasst das Modell. Die Rechnung halbiert sich.",
+          "<b>Quantisierung</b> kennst du aus Schritt 0: Aus 16-Bit-Gewichten werden 4-Bit-Gewichte, 140 GB schrumpfen auf etwa 35 GB, und eine GPU fasst das Modell. Die Rechnung halbiert sich.",
           "Auch das Decoding wird schneller (30 → 20 ms pro Token), weil jeder Token weniger Bytes liest. Lass die Evals erneut laufen: Die Qualität sinkt ein wenig."
         ],
         "subs": {

@@ -270,7 +270,7 @@ window.LESSONS.push({
     {
       title: 'Lever 1: quantization shrinks the bill',
       text: [
-        'You met <b>quantization</b> in the self-hosting lesson: 16-bit weights become 4-bit, so 140 GB shrinks to about 35 GB and one GPU holds the model. The bill halves.',
+        'You met <b>quantization</b> in step 0: 16-bit weights become 4-bit, so 140 GB shrinks to about 35 GB and one GPU holds the model. The bill halves.',
         'Decode speeds up too (30 → 20 ms per token), since each token reads fewer bytes. Rerun the evals: quality dips a little.',
       ],
       focus: ['quant', 'model', 'cost', 'lat', 'q-m', 'm-c'],

@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Dźwignia 1: kwantyzacja zmniejsza rachunek",
         "text": [
-          "<b>Kwantyzację</b> poznałeś w lekcji o self-hostingu: wagi 16-bitowe stają się 4-bitowe, więc 140 GB kurczy się do około 35 GB i model mieści się na jednym GPU. Rachunek spada o połowę.",
+          "<b>Kwantyzację</b> poznałeś w kroku 0: wagi 16-bitowe stają się 4-bitowe, więc 140 GB kurczy się do około 35 GB i model mieści się na jednym GPU. Rachunek spada o połowę.",
           "Decode też przyspiesza (30 → 20 ms na token), bo każdy token czyta mniej bajtów. Puść ewaluacje ponownie: jakość nieco spada."
         ],
         "subs": {
