@@ -1049,7 +1049,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Menunggu seluruh jawaban itu lambat",
         "text": [
-          "Jalur isi ulang resep sebuah jaringan apotek. Versi pertama menunggu balasan penuh LLM (1.6 dtk), lalu mengubah semuanya menjadi suara (0.6 dtk). Penelepon tidak mendengar apa pun selama 2.4 detik setelah selesai bicara.",
+          "Jalur isi ulang resep sebuah jaringan apotek. Versi pertama menunggu balasan penuh LLM (1.6 dtk), lalu mengubah semuanya menjadi suara (0.8 dtk). Penelepon tidak mendengar apa pun selama 2.4 detik setelah selesai bicara.",
           "Penelepon menilai kecepatan dari <b>waktu sampai audio pertama</b>, bukan dari kapan kata terakhir selesai."
         ],
         "metrics": [
@@ -1096,7 +1096,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Waktu ke audio pertama",
-            "value": "2.4 → 0.55 dtk"
+            "value": "2.4 → ≈ 0.5 dtk"
           }
         ],
         "flows": [

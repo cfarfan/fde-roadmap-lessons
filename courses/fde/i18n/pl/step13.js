@@ -1049,7 +1049,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Czekanie na całą odpowiedź jest wolne",
         "text": [
-          "Infolinia recept sieci aptek. Pierwsza wersja czeka na pełną odpowiedź LLM (1,6 s), a potem zamienia całość w mowę (0,6 s). Dzwoniący nie słyszy nic przez 2,4 sekundy po tym, jak skończy mówić.",
+          "Infolinia recept sieci aptek. Pierwsza wersja czeka na pełną odpowiedź LLM (1,6 s), a potem zamienia całość w mowę (0,8 s). Dzwoniący nie słyszy nic przez 2,4 sekundy po tym, jak skończy mówić.",
           "Dzwoniący oceniają szybkość po <b>czasie do pierwszego audio</b>, a nie po tym, kiedy kończy się ostatnie słowo."
         ],
         "metrics": [
@@ -1096,7 +1096,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Czas do 1. audio",
-            "value": "2,4 s → 0,55 s"
+            "value": "2,4 s → ≈ 0,5 s"
           }
         ],
         "flows": [

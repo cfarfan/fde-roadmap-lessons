@@ -1049,7 +1049,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Wachten op het hele antwoord is traag",
         "text": [
-          "De receptenlijn van een apotheekketen. De eerste versie wacht op het volledige antwoord van het LLM (1,6 s) en zet het dan helemaal om in spraak (0,6 s). De beller hoort 2,4 seconden niets nadat hij is gestopt met praten.",
+          "De receptenlijn van een apotheekketen. De eerste versie wacht op het volledige antwoord van het LLM (1,6 s) en zet het dan helemaal om in spraak (0,8 s). De beller hoort 2,4 seconden niets nadat hij is gestopt met praten.",
           "Bellers beoordelen snelheid op de <b>tijd tot de eerste audio</b>, niet op wanneer het laatste woord eindigt."
         ],
         "metrics": [
@@ -1096,7 +1096,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Tijd tot eerste audio",
-            "value": "2,4 s → 0,55 s"
+            "value": "2,4 s → ≈ 0,5 s"
           }
         ],
         "flows": [

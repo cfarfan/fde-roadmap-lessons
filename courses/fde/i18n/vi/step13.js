@@ -1049,7 +1049,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chờ toàn bộ câu trả lời thì chậm",
         "text": [
-          "Đường dây tái kê thuốc của một chuỗi nhà thuốc. Phiên bản đầu đợi toàn bộ câu trả lời của LLM (1.6 s), rồi biến tất cả thành giọng nói (0.6 s). Người gọi không nghe thấy gì trong 2.4 giây sau khi họ ngừng nói.",
+          "Đường dây tái kê thuốc của một chuỗi nhà thuốc. Phiên bản đầu đợi toàn bộ câu trả lời của LLM (1.6 s), rồi biến tất cả thành giọng nói (0.8 s). Người gọi không nghe thấy gì trong 2.4 giây sau khi họ ngừng nói.",
           "Người gọi đánh giá tốc độ bằng <b>thời gian ra âm thanh đầu tiên</b>, không phải lúc từ cuối cùng kết thúc."
         ],
         "metrics": [
@@ -1096,7 +1096,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Âm thanh đầu tiên",
-            "value": "2.4 s → 0.55 s"
+            "value": "2.4 s → ≈ 0.5 s"
           }
         ],
         "flows": [

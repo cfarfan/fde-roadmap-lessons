@@ -1049,7 +1049,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tüm cevabı beklemek yavaştır",
         "text": [
-          "Bir eczane zincirinin reçete yenileme hattı. İlk versiyon LLM'in tam cevabını (1.6 sn) bekliyor, sonra hepsini sese çeviriyor (0.6 sn). Arayan konuşmayı bitirdikten sonra 2.4 saniye hiçbir şey duymuyor.",
+          "Bir eczane zincirinin reçete yenileme hattı. İlk versiyon LLM'in tam cevabını (1.6 sn) bekliyor, sonra hepsini sese çeviriyor (0.8 sn). Arayan konuşmayı bitirdikten sonra 2.4 saniye hiçbir şey duymuyor.",
           "Arayanlar hızı son kelimenin bittiği ana göre değil, <b>ilk sese kadar geçen süreye</b> göre değerlendirir."
         ],
         "metrics": [
@@ -1096,7 +1096,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "İlk ses süresi",
-            "value": "2.4 sn → 0.55 sn"
+            "value": "2.4 sn → ≈ 0.5 sn"
           }
         ],
         "flows": [

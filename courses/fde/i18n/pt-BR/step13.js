@@ -1049,7 +1049,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Esperar a resposta inteira é lento",
         "text": [
-          "A linha de renovação de receitas de uma rede de farmácias. A primeira versão espera a resposta completa do LLM (1,6 s) e depois transforma tudo em fala (0,6 s). Quem ligou não ouve nada por 2,4 segundos depois de parar de falar.",
+          "A linha de renovação de receitas de uma rede de farmácias. A primeira versão espera a resposta completa do LLM (1,6 s) e depois transforma tudo em fala (0,8 s). Quem ligou não ouve nada por 2,4 segundos depois de parar de falar.",
           "As pessoas julgam a velocidade pelo <b>tempo até o primeiro áudio</b>, não pelo momento em que a última palavra termina."
         ],
         "metrics": [
@@ -1096,7 +1096,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Tempo até 1º áudio",
-            "value": "2,4 s → 0,55 s"
+            "value": "2,4 s → ≈ 0,5 s"
           }
         ],
         "flows": [

@@ -611,7 +611,7 @@ window.LESSONS.push({
     {
       title: 'Waiting for the whole answer is slow',
       text: [
-        'A pharmacy chain\'s refill line. The first version waits for the LLM\'s full reply (1.6 s), then turns all of it into speech (0.6 s). The caller hears nothing for 2.4 seconds after they stop talking.',
+        'A pharmacy chain\'s refill line. The first version waits for the LLM\'s full reply (1.6 s), then turns all of it into speech (0.8 s). The caller hears nothing for 2.4 seconds after they stop talking.',
         'Callers judge speed by the <b>time to first audio</b>, not by when the last word ends.',
       ],
       focus: ['llm', 'tts', 'caller', 'l-t', 't-c'],
@@ -640,7 +640,7 @@ window.LESSONS.push({
       flows: [{ edge: 'ch-t', label: 'text' }, { edge: 't-c', label: 'audio', tone: 'good', delay: 0.4, count: 3 }],
       states: { caller: 'good', tts: 'good' },
       subs: { tts: 'streaming audio frames', caller: 'hears the reply start' },
-      metrics: [{ label: 'Time to first audio', value: '2.4 s → 0.55 s', tone: 'good' }],
+      metrics: [{ label: 'Time to first audio', value: '2.4 s → ≈ 0.5 s', tone: 'good' }],
     },
     {
       title: 'A slow tool call means dead air',

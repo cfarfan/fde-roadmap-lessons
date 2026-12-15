@@ -1049,7 +1049,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Auf die ganze Antwort zu warten ist langsam",
         "text": [
-          "Die Rezept-Hotline einer Apothekenkette. Die erste Version wartet auf die vollständige Antwort des LLM (1,6 s) und wandelt sie dann komplett in Sprache um (0,6 s). Der Anrufer hört 2,4 Sekunden lang nichts, nachdem er aufgehört hat zu sprechen.",
+          "Die Rezept-Hotline einer Apothekenkette. Die erste Version wartet auf die vollständige Antwort des LLM (1,6 s) und wandelt sie dann komplett in Sprache um (0,8 s). Der Anrufer hört 2,4 Sekunden lang nichts, nachdem er aufgehört hat zu sprechen.",
           "Anrufer beurteilen Tempo nach der <b>Zeit bis zum ersten Audio</b>, nicht danach, wann das letzte Wort endet."
         ],
         "metrics": [
@@ -1096,7 +1096,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Zeit bis 1. Audio",
-            "value": "2,4 s → 0,55 s"
+            "value": "2,4 s → ≈ 0,5 s"
           }
         ],
         "flows": [

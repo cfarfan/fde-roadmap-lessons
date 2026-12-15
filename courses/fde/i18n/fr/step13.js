@@ -1049,7 +1049,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Attendre toute la réponse, c'est lent",
         "text": [
-          "La ligne de renouvellement d'ordonnances d'une chaîne de pharmacies. La première version attend la réponse complète du LLM (1,6 s), puis la transforme entièrement en voix (0,6 s). L'appelant n'entend rien pendant 2,4 secondes après avoir fini de parler.",
+          "La ligne de renouvellement d'ordonnances d'une chaîne de pharmacies. La première version attend la réponse complète du LLM (1,6 s), puis la transforme entièrement en voix (0,8 s). L'appelant n'entend rien pendant 2,4 secondes après avoir fini de parler.",
           "Les appelants jugent la vitesse au <b>délai avant le premier son</b>, pas au moment où le dernier mot se termine."
         ],
         "metrics": [
@@ -1096,7 +1096,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Délai 1er son",
-            "value": "2,4 s → 0,55 s"
+            "value": "2,4 s → ≈ 0,5 s"
           }
         ],
         "flows": [
