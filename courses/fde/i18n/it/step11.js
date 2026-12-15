@@ -66,7 +66,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Gradino 1: un buon prompt con esempi",
         "text": [
-          "Parti dal gradino più economico: istruzioni chiare più cinque lettere d'esempio nel prompt (few-shot). Richiede un pomeriggio e non va addestrato nulla.",
+          "Parti dal gradino più economico: istruzioni chiare più cinque lettere d'esempio nel prompt (<b>few-shot</b>). Richiede un pomeriggio e non va addestrato nulla.",
           "Su 200 sinistri di test, il 78% delle bozze ha le sezioni e i codici giusti. Non male, ma il prompt è lungo 1,800 token e gli errori sono costosi da correggere a mano."
         ],
         "metrics": [
@@ -87,7 +87,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Gradino 2: i fatti sbagliati sono un problema di RAG",
         "text": [
-          "Ordina i fallimenti. Alcune lettere citano una clausola della polizza cambiata il mese scorso. Questa è <em>conoscenza</em> mancante, e il fine-tuning è un pessimo rimedio: i fatti cotti nei pesi invecchiano al prossimo aggiornamento della policy.",
+          "Ordina i fallimenti. Alcune lettere citano una clausola della polizza cambiata il mese scorso. Questa è <em>conoscenza</em> mancante, e il fine-tuning è un pessimo rimedio: i fatti cotti nei pesi <b>invecchiano</b> al prossimo aggiornamento della policy.",
           "Recupera invece le clausole attuali al momento della richiesta. Ora i fatti sono giusti, ma lo stile della casa è ancora altalenante."
         ],
         "subs": {
@@ -111,7 +111,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Gradino 3: fine-tuning per il comportamento",
         "text": [
-          "Gli errori rimasti riguardano il <em>comportamento</em>: tono, ordine delle sezioni, i codici di rifiuto esatti. È ciò in cui il fine-tuning è bravo, perché cambia come scrive il modello, non cosa sa.",
+          "Gli errori rimasti riguardano il <em>comportamento</em>: tono, ordine delle sezioni, i codici di rifiuto esatti. È ciò in cui il fine-tuning è bravo, perché <b>cambia come scrive il modello</b>, non cosa sa.",
           "Dopo il fine-tuning, il modello segue il formato senza il prompt lungo, il che riduce anche costo e latenza di ogni richiesta."
         ],
         "subs": {
@@ -135,7 +135,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sono i dati a decidere il risultato",
         "text": [
-          "Qui il fine-tuning è instruction tuning: coppie di <em>input</em> (fatti del sinistro + clausole recuperate) e la <em>lettera ideale</em>. Delle 40,000 vecchie lettere, molte sono superate o incoerenti, quindi il team ne seleziona 3,000 buone.",
+          "Qui il fine-tuning è <b>instruction tuning</b>: coppie di <em>input</em> (fatti del sinistro + clausole recuperate) e la <em>lettera ideale</em>. Delle 40,000 vecchie lettere, molte sono superate o incoerenti, quindi il team ne seleziona 3,000 buone.",
           "300 coppie vengono tenute da parte e mai usate nel training. Sono il modo in cui dimostrerai che il modello è migliorato."
         ],
         "flows": [
@@ -190,10 +190,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Quale situazione rende il fine-tuning più conveniente?",
         "options": [
-          "Al modello mancano le modifiche di policy del mese scorso",
-          "Gli utenti vogliono citazioni dei documenti fonte",
+          "Al modello mancano le modifiche di policy del mese scorso, che toccano un terzo delle risposte",
+          "Gli utenti vogliono che ogni risposta citi il documento fonte da cui proviene",
           "Un formato di output rigido viene rispettato l'80% delle volte con un prompt da 2,000 token, a 50,000 richieste al giorno, ed esistono migliaia di buoni esempi",
-          "Il cliente ha 40,000 documenti"
+          "Il cliente ha 40,000 documenti e vuole che il modello li conosca tutti"
         ],
         "why": "Un comportamento coerente ad alto volume, con buoni esempi disponibili, è il caso classico. Le altre opzioni sono problemi di conoscenza o di citazione."
       }
@@ -245,7 +245,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "I dati non possono uscire, e c'è una sola GPU",
         "text": [
           "Uno studio legale vuole un modello open da 8 miliardi di parametri ottimizzato per estrarre clausole dai contratti. I contratti non possono lasciare la loro rete, e la loro macchina ML ha una sola GPU da 24 GB.",
-          "Un fine-tuning completo aggiorna ogni peso e tiene lo stato dell'ottimizzatore per ciascuno: circa 16 byte per parametro, quindi circa 128 GB. Non ci sta."
+          "Un <b>fine-tuning completo</b> aggiorna ogni peso e tiene lo stato dell'ottimizzatore per ciascuno: circa 16 byte per parametro, quindi circa 128 GB. Non ci sta."
         ],
         "subs": {
           "gpu": "servono ~128 GB, ne ha 24"
@@ -264,7 +264,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Congela il modello base",
         "text": [
-          "L'intuizione dietro LoRA (Low-Rank Adaptation): il cambiamento richiesto da un compito è piccolo rispetto a tutto ciò che il modello sa già. Quindi lascia i pesi originali esattamente come sono.",
+          "L'intuizione dietro <b>LoRA (Low-Rank Adaptation)</b>: il cambiamento richiesto da un compito è piccolo rispetto a tutto ciò che il modello sa già. Quindi lascia i pesi originali esattamente come sono.",
           "I pesi congelati non hanno bisogno di gradienti né di stato dell'ottimizzatore, ed è lì che finiva la maggior parte della memoria."
         ],
         "subs": {
@@ -299,7 +299,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LoRA da solo è ancora stretto",
         "text": [
-          "La base congelata deve comunque stare nella memoria della GPU. In precisione a 16 bit, 8 miliardi di pesi occupano 16 GB, e le attivazioni per i contratti lunghi ne aggiungono diversi altri.",
+          "La base congelata deve comunque stare nella memoria della GPU. In precisione a 16 bit, 8 miliardi di pesi occupano 16 GB, e le <b>attivazioni</b> per i contratti lunghi ne aggiungono diversi altri.",
           "Gira intorno ai 22 GB, con batch corti e niente spazio per documenti più lunghi. Fattibile, ma a un contratto lungo di distanza da un crash per memoria esaurita."
         ],
         "subs": {
@@ -319,7 +319,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "QLoRA: salva la base a 4 bit",
         "text": [
-          "QLoRA tiene la base congelata in forma a 4 bit, circa 5 GB, ed espande ogni layer a 16 bit solo mentre ci calcola. Gli adapter si addestrano comunque in precisione piena, quindi la qualità resta vicina a quella del LoRA semplice.",
+          "<b>QLoRA</b> tiene la base congelata in forma a 4 bit, circa 5 GB, ed espande ogni layer a 16 bit solo mentre ci calcola. Gli adapter si addestrano comunque a 16 bit, quindi la qualità resta vicina a quella del LoRA semplice.",
           "Ora il training usa circa 10 GB, lasciando spazio per contratti da 8k token. L'intero fine-tuning gira durante la notte sulla GPU dello studio."
         ],
         "subs": {
@@ -344,7 +344,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Gli adapter sono file piccoli e intercambiabili",
         "text": [
           "Il risultato del training è solo A e B per ogni layer: un file da 80 MB. Lo studio ne addestra uno per gli NDA, uno per le locazioni, uno per le M&A, e li serve tutti su una sola copia del modello base.",
-          "Il prefix tuning è un cugino ancora più leggero: addestra qualche token virtuale messo davanti all'input. Costa ancora meno, ma di solito è meno accurato di LoRA sui compiti difficili."
+          "Il <b>prefix tuning</b> è un cugino più leggero: addestra qualche token virtuale davanti all'input. Costa ancora meno, ma di solito è meno accurato di LoRA sui compiti difficili."
         ],
         "takeaway": "LoRA addestra una minuscola aggiunta; QLoRA rimpicciolisce la base congelata così tutto sta su una GPU.",
         "flows": [
@@ -357,10 +357,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Perché LoRA richiede molta meno memoria GPU di un fine-tuning completo?",
         "options": [
-          "Elimina metà dei layer del modello",
+          "Memorizza tutti i pesi a 4 bit, il che divide la memoria per quattro",
           "I pesi base sono congelati, quindi solo i piccoli adapter hanno bisogno di gradienti e stato dell'ottimizzatore",
-          "Si addestra su meno esempi",
-          "Esegue il modello sulla CPU"
+          "Si addestra su esempi più pochi e più corti, così le attivazioni restano piccole",
+          "Sposta lo stato dell'ottimizzatore nella memoria della CPU durante il training"
         ],
         "why": "La maggior parte della memoria di un fine-tuning completo sono gradienti e stato dell'ottimizzatore per ogni peso. LoRA li tiene solo per le minuscole matrici A e B."
       },
@@ -369,7 +369,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Gli adapter vengono addestrati a 4 bit",
           "Il modello base congelato è salvato a 4 bit, mentre gli adapter si addestrano a precisione più alta",
-          "I dati di training sono compressi",
+          "I gradienti sono salvati a 4 bit per risparmiare memoria dell'ottimizzatore",
           "Il rank degli adapter viene diviso per quattro"
         ],
         "why": "Quantizzare la base congelata fa risparmiare la maggior parte della memoria; gli adapter addestrabili restano a precisione più alta per mantenere la qualità."
@@ -483,7 +483,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Imitare non significa essere preferiti",
         "text": [
           "Gli operatori che inviano le bozze le modificano ancora: troppe scuse, troppo lunghe, offrono rimborsi troppo presto. Il teacher aveva le stesse abitudini, quindi lo student le ha copiate.",
-          "Raccogli preferenze: mostra agli operatori due bozze per la stessa email e chiedi quale è migliore. 5,000 coppie <em>scelta vs scartata</em> di questo tipo catturano il loro gusto."
+          "<b>Raccogli preferenze</b>: mostra agli operatori due bozze per la stessa email e chiedi quale è migliore. 5,000 coppie <em>scelta vs scartata</em> di questo tipo catturano il loro gusto."
         ],
         "metrics": [
           {
@@ -548,8 +548,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Non richiede dati di preferenza umani",
           "Salta il reward model separato e il ciclo di RL, addestrando direttamente su coppie scelta vs scartata",
-          "Rende il modello più grande",
-          "Funziona senza un modello base"
+          "Addestra un reward model migliore con meno coppie di preferenza",
+          "Lascia che il modello esplori nuove risposte online durante il training"
         ],
         "why": "La DPO usa comunque coppie di preferenza, ma le trasforma in un semplice obiettivo di training, quindi non c'è un reward model o reinforcement learning da gestire."
       },
@@ -558,8 +558,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Lo student è troppo piccolo per imparare",
           "La distillazione imita gli output del teacher, difetti compresi",
-          "LoRA aggiunge scuse",
-          "La temperature era troppo bassa"
+          "Gli adapter LoRA sono troppo piccoli per disimparare lo stile del modello base",
+          "Le 50,000 email erano per lo più reclami che richiedevano scuse"
         ],
         "why": "Uno student impara dalle risposte del teacher. Per andare oltre le abitudini del teacher serve un segnale diverso, come le preferenze umane."
       }

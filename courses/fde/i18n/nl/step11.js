@@ -66,7 +66,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sport 1: een goede prompt met voorbeelden",
         "text": [
-          "Begin bij de goedkoopste sport: duidelijke instructies plus vijf voorbeeldbrieven in de prompt (few-shot). Het kost een middag en er hoeft niets getraind te worden.",
+          "Begin bij de goedkoopste sport: duidelijke instructies plus vijf voorbeeldbrieven in de prompt (<b>few-shot</b>). Het kost een middag en er hoeft niets getraind te worden.",
           "Op 200 testclaims heeft 78% van de concepten de juiste secties en codes. Niet slecht, maar de prompt is 1.800 tokens lang en de missers zijn duur om met de hand te repareren."
         ],
         "metrics": [
@@ -87,7 +87,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sport 2: foute feiten zijn een RAG-probleem",
         "text": [
-          "Sorteer de fouten. Sommige brieven citeren een polisclausule die vorige maand veranderde. Dat is ontbrekende <em>kennis</em>, en fine-tuning is daar een slechte oplossing voor: feiten die in gewichten zijn ingebakken, verouderen bij de volgende polisupdate.",
+          "Sorteer de fouten. Sommige brieven citeren een polisclausule die vorige maand veranderde. Dat is ontbrekende <em>kennis</em>, en fine-tuning is daar een slechte oplossing voor: feiten die in gewichten zijn ingebakken, <b>verouderen</b> bij de volgende polisupdate.",
           "Haal in plaats daarvan de actuele clausules op tijdens het request. Nu kloppen de feiten, maar de huisstijl is nog wisselend."
         ],
         "subs": {
@@ -111,7 +111,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sport 3: fine-tunen voor gedrag",
         "text": [
-          "De resterende fouten gaan over <em>gedrag</em>: toon, volgorde van secties, de exacte afwijzingscodes. Daar is fine-tuning goed in, want het verandert hoe het model schrijft, niet wat het weet.",
+          "De resterende fouten gaan over <em>gedrag</em>: toon, volgorde van secties, de exacte afwijzingscodes. Daar is fine-tuning goed in, want het <b>verandert hoe het model schrijft</b>, niet wat het weet.",
           "Na fine-tuning volgt het model het formaat zonder de lange prompt, wat ook kosten en latency op elk request verlaagt."
         ],
         "subs": {
@@ -135,7 +135,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "De data bepaalt het resultaat",
         "text": [
-          "Fine-tuning is hier instruction tuning: paren van <em>input</em> (claimfeiten + opgehaalde clausules) en de <em>ideale brief</em>. Van de 40.000 oude brieven zijn er veel verouderd of inconsistent, dus het team selecteert er 3.000 goede.",
+          "Fine-tuning is hier <b>instruction tuning</b>: paren van <em>input</em> (claimfeiten + opgehaalde clausules) en de <em>ideale brief</em>. Van de 40.000 oude brieven zijn er veel verouderd of inconsistent, dus het team selecteert er 3.000 goede.",
           "300 paren worden apart gehouden en nooit gebruikt voor training. Daarmee bewijs je dat het model beter is geworden."
         ],
         "flows": [
@@ -190,10 +190,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "In welke situatie is fine-tuning het meest de moeite waard?",
         "options": [
-          "Het model mist de poliswijzigingen van vorige maand",
-          "Gebruikers willen bronvermeldingen naar documenten",
+          "Het model mist de poliswijzigingen van vorige maand, die een derde van de antwoorden raken",
+          "Gebruikers willen dat elk antwoord het brondocument noemt waar het vandaan komt",
           "Een strikt outputformaat wordt in 80% van de gevallen gehaald met een prompt van 2.000 tokens, bij 50.000 requests per dag, en er bestaan duizenden goede voorbeelden",
-          "De klant heeft 40.000 documenten"
+          "De klant heeft 40.000 documenten en wil dat het model ze allemaal kent"
         ],
         "why": "Consistent gedrag bij hoog volume, met goede voorbeelden beschikbaar, is het klassieke geval. De andere opties zijn kennis- of bronvermeldingsproblemen."
       }
@@ -245,7 +245,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "De data mag niet weg, en er is één GPU",
         "text": [
           "Een advocatenkantoor wil een open model van 8 miljard parameters dat getuned is om clausules uit contracten te halen. De contracten mogen hun netwerk niet verlaten, en hun ML-machine heeft één GPU van 24 GB.",
-          "Een volledige fine-tune werkt elk gewicht bij en houdt voor elk gewicht optimizer-state bij: ruwweg 16 bytes per parameter, dus zo'n 128 GB. Dat past niet."
+          "Een <b>volledige fine-tune</b> werkt elk gewicht bij en houdt voor elk gewicht optimizer-state bij: ruwweg 16 bytes per parameter, dus zo'n 128 GB. Dat past niet."
         ],
         "subs": {
           "gpu": "nodig ~128 GB, heeft 24"
@@ -264,7 +264,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bevries het basismodel",
         "text": [
-          "Het inzicht achter LoRA (Low-Rank Adaptation): de verandering die een taak nodig heeft, is klein vergeleken met alles wat het model al weet. Laat de originele gewichten dus precies zoals ze zijn.",
+          "Het inzicht achter <b>LoRA (Low-Rank Adaptation)</b>: de verandering die een taak nodig heeft, is klein vergeleken met alles wat het model al weet. Laat de originele gewichten dus precies zoals ze zijn.",
           "Bevroren gewichten hebben geen gradiënten en geen optimizer-state nodig, en daar ging het meeste geheugen naartoe."
         ],
         "subs": {
@@ -299,7 +299,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Alleen LoRA is nog steeds krap",
         "text": [
-          "De bevroren basis moet nog steeds in het GPU-geheugen staan. In 16-bit precisie nemen 8 miljard gewichten 16 GB in, en de activaties voor lange contracten voegen er nog een paar toe.",
+          "De bevroren basis moet nog steeds in het GPU-geheugen staan. In 16-bit precisie nemen 8 miljard gewichten 16 GB in, en de <b>activaties</b> voor lange contracten voegen er nog een paar toe.",
           "Het draait op zo'n 22 GB, met korte batches en geen ruimte voor langere documenten. Werkbaar, maar één lang contract verwijderd van een out-of-memory-crash."
         ],
         "subs": {
@@ -319,7 +319,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "QLoRA: sla de basis op in 4 bits",
         "text": [
-          "QLoRA bewaart de bevroren basis in 4-bit-vorm, zo'n 5 GB, en zet elke laag alleen naar 16-bit terwijl ermee gerekend wordt. De adapters trainen nog steeds in volle precisie, dus de kwaliteit blijft dicht bij gewone LoRA.",
+          "<b>QLoRA</b> bewaart de bevroren basis in 4-bit-vorm, zo'n 5 GB, en zet elke laag alleen naar 16-bit terwijl ermee gerekend wordt. De adapters trainen nog steeds in 16-bit, dus de kwaliteit blijft dicht bij gewone LoRA.",
           "Nu gebruikt de training zo'n 10 GB, met ruimte voor contracten van 8k tokens. De hele fine-tune draait 's nachts op de eigen GPU van het kantoor."
         ],
         "subs": {
@@ -344,7 +344,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Adapters zijn kleine, verwisselbare bestanden",
         "text": [
           "De output van de training is alleen A en B per laag: een bestand van 80 MB. Het kantoor traint er een voor NDA's, een voor huurcontracten, een voor M&A, en serveert ze allemaal op één kopie van het basismodel.",
-          "Prefix tuning is een nog lichtere neef: het traint een paar virtuele tokens die vóór de input worden gezet. Het is nog goedkoper, maar meestal minder nauwkeurig dan LoRA bij moeilijke taken."
+          "<b>Prefix tuning</b> is een lichtere neef: het traint een paar virtuele tokens vóór de input. Nog goedkoper, maar meestal minder nauwkeurig dan LoRA bij moeilijke taken."
         ],
         "takeaway": "LoRA traint een piepkleine toevoeging; QLoRA verkleint de bevroren basis zodat alles op één GPU past.",
         "flows": [
@@ -357,10 +357,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Waarom heeft LoRA zoveel minder GPU-geheugen nodig dan een volledige fine-tune?",
         "options": [
-          "Het verwijdert de helft van de lagen van het model",
+          "Het slaat alle gewichten op in 4-bit, wat het geheugen door vier deelt",
           "De basisgewichten zijn bevroren, dus alleen de kleine adapters hebben gradiënten en optimizer-state nodig",
-          "Het traint op minder voorbeelden",
-          "Het draait het model op de CPU"
+          "Het traint op minder en kortere voorbeelden, dus de activaties blijven klein",
+          "Het verplaatst de optimizer-state tijdens training naar CPU-geheugen"
         ],
         "why": "Het meeste geheugen bij een volledige fine-tune gaat naar gradiënten en optimizer-state voor elk gewicht. LoRA houdt die alleen bij voor de piepkleine matrices A en B."
       },
@@ -369,7 +369,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "De adapters worden in 4-bit getraind",
           "Het bevroren basismodel wordt in 4-bit opgeslagen, terwijl de adapters in hogere precisie trainen",
-          "De trainingsdata wordt gecomprimeerd",
+          "Gradiënten worden in 4-bit opgeslagen om optimizer-geheugen te sparen",
           "De rank van de adapters wordt gedeeld door vier"
         ],
         "why": "De bevroren basis kwantiseren bespaart het meeste geheugen; de trainbare adapters blijven in hogere precisie om de kwaliteit te behouden."
@@ -483,7 +483,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Imiteren is niet hetzelfde als verkozen worden",
         "text": [
           "De medewerkers die de concepten versturen, passen ze nog steeds aan: te veel excuses, te lang, biedt te vroeg terugbetaling aan. De teacher had die gewoontes ook, dus de student kopieerde ze.",
-          "Verzamel voorkeuren: laat medewerkers twee concepten voor dezelfde mail zien en vraag welke beter is. 5.000 van zulke paren <em>gekozen vs afgewezen</em> leggen hun smaak vast."
+          "<b>Verzamel voorkeuren</b>: laat medewerkers twee concepten voor dezelfde mail zien en vraag welke beter is. 5.000 van zulke paren <em>gekozen vs afgewezen</em> leggen hun smaak vast."
         ],
         "metrics": [
           {
@@ -548,8 +548,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Het heeft geen menselijke voorkeursdata nodig",
           "Het slaat het aparte reward model en de RL-lus over en traint direct op paren gekozen vs afgewezen",
-          "Het maakt het model groter",
-          "Het werkt zonder basismodel"
+          "Het traint een beter reward model met minder voorkeursparen",
+          "Het laat het model tijdens training online nieuwe antwoorden verkennen"
         ],
         "why": "DPO gebruikt nog steeds voorkeursparen, maar maakt er een eenvoudig trainingsdoel van, dus er is geen reward model of reinforcement learning te beheren."
       },
@@ -558,8 +558,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "De student is te klein om te leren",
           "Distillatie imiteert de outputs van de teacher, inclusief zijn gebreken",
-          "LoRA voegt excuses toe",
-          "De temperature was te laag"
+          "LoRA-adapters zijn te klein om de stijl van het basismodel af te leren",
+          "De 50.000 mails waren vooral klachten die om excuses vroegen"
         ],
         "why": "Een student leert van de antwoorden van de teacher. Om voorbij de gewoontes van de teacher te komen heb je een ander signaal nodig, zoals menselijke voorkeuren."
       }

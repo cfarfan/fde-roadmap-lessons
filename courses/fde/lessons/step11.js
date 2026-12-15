@@ -37,7 +37,7 @@ window.LESSONS.push({
     {
       title: 'Rung 1: a good prompt with examples',
       text: [
-        'Start with the cheapest rung: clear instructions plus five example letters in the prompt (few-shot). It takes an afternoon and nothing has to be trained.',
+        'Start with the cheapest rung: clear instructions plus five example letters in the prompt (<b>few-shot</b>). It takes an afternoon and nothing has to be trained.',
         'On 200 test claims, 78% of drafts have the right sections and codes. Not bad, but the prompt is 1,800 tokens long and the misses are expensive to fix by hand.',
       ],
       focus: ['cust', 'r1', 'out', 'c-r1', 'r1-out'],
@@ -48,7 +48,7 @@ window.LESSONS.push({
     {
       title: 'Rung 2: wrong facts are a RAG problem',
       text: [
-        'Sort the failures. Some letters cite a policy clause that changed last month. That is missing <em>knowledge</em>, and fine-tuning is a poor fix: facts baked into weights go stale at the next policy update.',
+        'Sort the failures. Some letters cite a policy clause that changed last month. That is missing <em>knowledge</em>, and fine-tuning is a poor fix: facts baked into weights <b>go stale</b> at the next policy update.',
         'Retrieve the current clauses at request time instead. Now the facts are right, but the house style is still hit-and-miss.',
       ],
       focus: ['r1', 'r2', 'out', 'r1-r2', 'r2-out'],
@@ -60,7 +60,7 @@ window.LESSONS.push({
     {
       title: 'Rung 3: fine-tune for behavior',
       text: [
-        'The remaining errors are about <em>behavior</em>: tone, section order, the exact denial codes. That is what fine-tuning is good at, because it changes how the model writes, not what it knows.',
+        'The remaining errors are about <em>behavior</em>: tone, section order, the exact denial codes. That is what fine-tuning is good at, because it <b>changes how the model writes</b>, not what it knows.',
         'After fine-tuning, the model follows the format without the long prompt, which also cuts cost and latency on every request.',
       ],
       focus: ['r2', 'r3', 'out', 'r2-r3', 'r3-out'],
@@ -72,7 +72,7 @@ window.LESSONS.push({
     {
       title: 'The data decides the result',
       text: [
-        'Fine-tuning here is instruction tuning: pairs of <em>input</em> (claim facts + retrieved clauses) and the <em>ideal letter</em>. Of the 40,000 old letters, many are outdated or inconsistent, so the team curates 3,000 good ones.',
+        'Fine-tuning here is <b>instruction tuning</b>: pairs of <em>input</em> (claim facts + retrieved clauses) and the <em>ideal letter</em>. Of the 40,000 old letters, many are outdated or inconsistent, so the team curates 3,000 good ones.',
         '300 pairs are held out and never trained on. They are how you will prove the model got better.',
       ],
       focus: ['data', 'r3', 'd-r3'],
@@ -111,7 +111,7 @@ window.LESSONS.push({
     },
     {
       q: 'Which situation makes fine-tuning most worth it?',
-      options: ['The model lacks last month\'s policy changes', 'Users want citations to source documents', 'A strict output format is hit 80% of the time with a 2,000-token prompt, at 50,000 requests a day, and thousands of good examples exist', 'The customer has 40,000 documents'],
+      options: ['The model lacks last month\'s policy changes, which affect a third of answers', 'Users want every answer to cite the source document it came from', 'A strict output format is hit 80% of the time with a 2,000-token prompt, at 50,000 requests a day, and thousands of good examples exist', 'The customer has 40,000 documents and wants the model to know them all'],
       answer: 2,
       why: 'Consistent behavior at high volume, with good examples available, is the classic case. The other options are knowledge or citation problems.',
     },
@@ -150,7 +150,7 @@ window.LESSONS.push({
       title: 'The data cannot leave, and there is one GPU',
       text: [
         'A law firm wants an 8-billion-parameter open model tuned to extract clauses from contracts. The contracts cannot leave their network, and their ML box has one 24 GB GPU.',
-        'A full fine-tune updates every weight and keeps optimizer state for each one: roughly 16 bytes per parameter, so about 128 GB. It does not fit.',
+        'A <b>full fine-tune</b> updates every weight and keeps optimizer state for each one: roughly 16 bytes per parameter, so about 128 GB. It does not fit.',
       ],
       focus: ['W', 'gpu'],
       states: { gpu: 'bad' },
@@ -160,7 +160,7 @@ window.LESSONS.push({
     {
       title: 'Freeze the base model',
       text: [
-        'The insight behind LoRA (Low-Rank Adaptation): the change a task needs is small compared with everything the model already knows. So leave the original weights exactly as they are.',
+        'The insight behind <b>LoRA (Low-Rank Adaptation)</b>: the change a task needs is small compared with everything the model already knows. So leave the original weights exactly as they are.',
         'Frozen weights need no gradients and no optimizer state, which is where most of the memory went.',
       ],
       focus: ['x', 'W', 'sum', 'x-W', 'W-s'],
@@ -181,7 +181,7 @@ window.LESSONS.push({
     {
       title: 'LoRA alone is still tight',
       text: [
-        'The frozen base still has to sit in GPU memory. In 16-bit precision, 8 billion weights take 16 GB, and the activations for long contracts add several more.',
+        'The frozen base still has to sit in GPU memory. In 16-bit precision, 8 billion weights take 16 GB, and the <b>activations</b> for long contracts add several more.',
         'It runs at around 22 GB, with short batches and no room for longer documents. Workable, but one long contract away from an out-of-memory crash.',
       ],
       focus: ['W', 'gpu', 'A', 'B'],
@@ -192,7 +192,7 @@ window.LESSONS.push({
     {
       title: 'QLoRA: store the base in 4 bits',
       text: [
-        'QLoRA keeps the frozen base in 4-bit form, about 5 GB, and expands each layer to 16-bit only while computing with it. The adapters still train in full precision, so quality stays close to plain LoRA.',
+        '<b>QLoRA</b> keeps the frozen base in 4-bit form, about 5 GB, and expands each layer to 16-bit only while computing with it. The adapters still train in 16-bit, so quality stays close to plain LoRA.',
         'Now training uses about 10 GB, leaving room for 8k-token contracts. The whole fine-tune runs overnight on the firm\'s own GPU.',
       ],
       focus: ['W', 'gpu', 'A', 'B', 'A-B'],
@@ -204,8 +204,8 @@ window.LESSONS.push({
     {
       title: 'Adapters are small, swappable files',
       text: [
-        'The output of training is just A and B for each layer: an 80 MB file. The firm trains one for NDAs, one for leases, one for M&A, and serves all of them on a single copy of the base model.',
-        'Prefix tuning is an even lighter cousin: it trains a few virtual tokens placed in front of the input. It is cheaper still, but usually less accurate than LoRA on hard tasks.',
+        'Training outputs A and B for each layer: an 80 MB file. The firm trains one for NDAs, one for leases, one for M&A, and serves all three from one base model.',
+        '<b>Prefix tuning</b> is a lighter cousin: it trains a few virtual tokens before the input. Cheaper still, but usually less accurate than LoRA on hard tasks.',
       ],
       focus: ['files', 'B', 'sum', 'f-B', 'B-s'],
       flows: [{ edge: 'f-B', label: 'lease', tone: 'accent' }, { edge: 'B-s', label: 'Δ', tone: 'good', delay: 0.8 }],
@@ -216,13 +216,13 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'Why does LoRA need so much less GPU memory than a full fine-tune?',
-      options: ['It deletes half the layers of the model', 'The base weights are frozen, so only the small adapters need gradients and optimizer state', 'It trains on fewer examples', 'It runs the model on the CPU'],
+      options: ['It stores all weights in 4-bit, which cuts memory by four', 'The base weights are frozen, so only the small adapters need gradients and optimizer state', 'It trains on fewer, shorter examples, so activations stay small', 'It moves the optimizer state to CPU memory during training'],
       answer: 1,
       why: 'Most full fine-tune memory is gradients and optimizer state for every weight. LoRA only keeps those for the tiny A and B matrices.',
     },
     {
       q: 'What does the Q in QLoRA change?',
-      options: ['The adapters are trained in 4-bit', 'The frozen base model is stored in 4-bit, while adapters train in higher precision', 'The training data is compressed', 'The rank of the adapters is quartered'],
+      options: ['The adapters are trained in 4-bit', 'The frozen base model is stored in 4-bit, while adapters train in higher precision', 'Gradients are stored in 4-bit to save optimizer memory', 'The rank of the adapters is quartered'],
       answer: 1,
       why: 'Quantizing the frozen base saves most of the memory; the trainable adapters stay in higher precision to keep quality.',
     },
@@ -296,7 +296,7 @@ window.LESSONS.push({
       title: 'Imitation is not the same as preferred',
       text: [
         'The agents who send the drafts still edit them: too many apologies, too long, offers refunds too early. The teacher had those habits too, so the student copied them.',
-        'Collect preferences: show agents two drafts for the same email and ask which is better. 5,000 such <em>chosen vs rejected</em> pairs capture their taste.',
+        'Collect <b>preferences</b>: show agents two drafts for the same email and ask which is better. 5,000 such <em>chosen vs rejected</em> pairs capture their taste.',
       ],
       focus: ['agents', 'pairs', 'a-p', 'student'],
       flows: [{ edge: 'a-p', label: 'A > B', count: 2 }],
@@ -338,13 +338,13 @@ window.LESSONS.push({
   quiz: [
     {
       q: 'What is the main practical advantage of DPO over classic RLHF?',
-      options: ['It needs no human preference data', 'It skips the separate reward model and RL loop, training directly on chosen vs rejected pairs', 'It makes the model larger', 'It works without a base model'],
+      options: ['It needs no human preference data', 'It skips the separate reward model and RL loop, training directly on chosen vs rejected pairs', 'It trains a better reward model from fewer preference pairs', 'It lets the model explore new replies online during training'],
       answer: 1,
       why: 'DPO still uses preference pairs, but turns them into a simple training objective, so there is no reward model or reinforcement learning to manage.',
     },
     {
       q: 'The distilled student copied the teacher\'s habit of over-apologizing. Why?',
-      options: ['The student is too small to learn', 'Distillation imitates the teacher\'s outputs, including its flaws', 'LoRA adds apologies', 'The temperature was too low'],
+      options: ['The student is too small to learn', 'Distillation imitates the teacher\'s outputs, including its flaws', 'LoRA adapters are too small to unlearn the base model\'s style', 'The 50,000 emails were mostly complaints that needed apologies'],
       answer: 1,
       why: 'A student learns from the teacher\'s answers. To go beyond the teacher\'s habits you need a different signal, such as human preferences.',
     },

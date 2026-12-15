@@ -66,7 +66,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Anak tangga 1: prompt yang baik dengan contoh",
         "text": [
-          "Mulai dari anak tangga termurah: instruksi yang jelas plus lima contoh surat di dalam prompt (few-shot). Cukup satu sore dan tidak ada yang perlu dilatih.",
+          "Mulai dari anak tangga termurah: instruksi yang jelas plus lima contoh surat di dalam prompt (<b>few-shot</b>). Cukup satu sore dan tidak ada yang perlu dilatih.",
           "Pada 200 klaim uji, 78% draf punya bagian dan kode yang benar. Lumayan, tetapi prompt-nya sepanjang 1,800 token dan kesalahannya mahal untuk diperbaiki manual."
         ],
         "metrics": [
@@ -87,7 +87,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Anak tangga 2: fakta salah adalah masalah RAG",
         "text": [
-          "Kelompokkan kegagalannya. Sebagian surat mengutip klausul polis yang berubah bulan lalu. Itu kekurangan <em>pengetahuan</em>, dan fine-tuning adalah solusi yang buruk: fakta yang tertanam di bobot jadi usang pada update polis berikutnya.",
+          "Kelompokkan kegagalannya. Sebagian surat mengutip klausul polis yang berubah bulan lalu. Itu kekurangan <em>pengetahuan</em>, dan fine-tuning adalah solusi yang buruk: fakta yang tertanam di bobot <b>jadi usang</b> pada update polis berikutnya.",
           "Sebaliknya, ambil klausul terkini saat request. Sekarang faktanya benar, tetapi gaya perusahaan masih belum konsisten."
         ],
         "subs": {
@@ -111,7 +111,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Anak tangga 3: fine-tune untuk perilaku",
         "text": [
-          "Kesalahan yang tersisa menyangkut <em>perilaku</em>: nada, urutan bagian, kode penolakan yang persis. Di situlah fine-tuning unggul, karena ia mengubah cara model menulis, bukan apa yang diketahuinya.",
+          "Kesalahan yang tersisa menyangkut <em>perilaku</em>: nada, urutan bagian, kode penolakan yang persis. Di situlah fine-tuning unggul, karena ia <b>mengubah cara model menulis</b>, bukan apa yang diketahuinya.",
           "Setelah fine-tuning, model mengikuti format tanpa prompt panjang, yang juga memangkas biaya dan latensi di setiap request."
         ],
         "subs": {
@@ -135,7 +135,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Data menentukan hasil",
         "text": [
-          "Fine-tuning di sini adalah instruction tuning: pasangan <em>input</em> (fakta klaim + klausul hasil retrieval) dan <em>surat ideal</em>. Dari 40,000 surat lama, banyak yang usang atau tidak konsisten, jadi tim mengkurasi 3,000 surat yang bagus.",
+          "Fine-tuning di sini adalah <b>instruction tuning</b>: pasangan <em>input</em> (fakta klaim + klausul hasil retrieval) dan <em>surat ideal</em>. Dari 40,000 surat lama, banyak yang usang atau tidak konsisten, jadi tim mengkurasi 3,000 surat yang bagus.",
           "300 pasangan disisihkan dan tidak pernah dipakai untuk training. Dengan itulah kamu akan membuktikan bahwa model menjadi lebih baik."
         ],
         "flows": [
@@ -190,10 +190,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Situasi mana yang membuat fine-tuning paling sepadan?",
         "options": [
-          "Model tidak tahu perubahan polis bulan lalu",
-          "Pengguna ingin sitasi ke dokumen sumber",
+          "Model tidak tahu perubahan polis bulan lalu, yang memengaruhi sepertiga jawaban",
+          "Pengguna ingin setiap jawaban mengutip dokumen sumber asalnya",
           "Format output yang ketat tercapai 80% dari waktu dengan prompt 2,000 token, pada 50,000 request per hari, dan ada ribuan contoh bagus",
-          "Pelanggan punya 40,000 dokumen"
+          "Pelanggan punya 40,000 dokumen dan ingin model mengetahui semuanya"
         ],
         "why": "Perilaku konsisten pada volume tinggi, dengan contoh bagus yang tersedia, adalah kasus klasiknya. Opsi lainnya adalah masalah pengetahuan atau sitasi."
       }
@@ -245,7 +245,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Data tidak boleh keluar, dan hanya ada satu GPU",
         "text": [
           "Sebuah firma hukum ingin model open 8 miliar parameter di-tuning untuk mengekstrak klausul dari kontrak. Kontrak tidak boleh keluar dari jaringan mereka, dan mesin ML mereka hanya punya satu GPU 24 GB.",
-          "Full fine-tune memperbarui setiap bobot dan menyimpan state optimizer untuk masing-masing: kira-kira 16 byte per parameter, jadi sekitar 128 GB. Tidak muat."
+          "<b>Full fine-tune</b> memperbarui setiap bobot dan menyimpan state optimizer untuk masing-masing: kira-kira 16 byte per parameter, jadi sekitar 128 GB. Tidak muat."
         ],
         "subs": {
           "gpu": "butuh ~128 GB, ada 24"
@@ -264,7 +264,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bekukan model dasar",
         "text": [
-          "Ide di balik LoRA (Low-Rank Adaptation): perubahan yang dibutuhkan sebuah tugas itu kecil dibandingkan semua yang sudah diketahui model. Jadi biarkan bobot aslinya persis seperti semula.",
+          "Ide di balik <b>LoRA (Low-Rank Adaptation)</b>: perubahan yang dibutuhkan sebuah tugas itu kecil dibandingkan semua yang sudah diketahui model. Jadi biarkan bobot aslinya persis seperti semula.",
           "Bobot yang dibekukan tidak butuh gradien maupun state optimizer, dan di situlah sebagian besar memori terpakai."
         ],
         "subs": {
@@ -299,7 +299,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "LoRA saja masih pas-pasan",
         "text": [
-          "Model dasar yang beku tetap harus ada di memori GPU. Dalam presisi 16-bit, 8 miliar bobot memakan 16 GB, dan aktivasi untuk kontrak panjang menambah beberapa GB lagi.",
+          "Model dasar yang beku tetap harus ada di memori GPU. Dalam presisi 16-bit, 8 miliar bobot memakan 16 GB, dan <b>aktivasi</b> untuk kontrak panjang menambah beberapa GB lagi.",
           "Ia berjalan di sekitar 22 GB, dengan batch pendek dan tanpa ruang untuk dokumen yang lebih panjang. Bisa jalan, tetapi satu kontrak panjang saja bisa memicu crash out-of-memory."
         ],
         "subs": {
@@ -319,7 +319,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "QLoRA: simpan model dasar dalam 4 bit",
         "text": [
-          "QLoRA menyimpan model dasar yang beku dalam bentuk 4-bit, sekitar 5 GB, dan mengembangkan setiap layer ke 16-bit hanya saat menghitung dengannya. Adapter tetap dilatih dalam presisi penuh, sehingga kualitasnya tetap dekat dengan LoRA biasa.",
+          "<b>QLoRA</b> menyimpan model dasar yang beku dalam bentuk 4-bit, sekitar 5 GB, dan mengembangkan setiap layer ke 16-bit hanya saat menghitung dengannya. Adapter tetap dilatih dalam 16-bit, sehingga kualitasnya tetap dekat dengan LoRA biasa.",
           "Kini training memakai sekitar 10 GB, menyisakan ruang untuk kontrak 8k token. Seluruh fine-tune berjalan semalam di GPU milik firma itu sendiri."
         ],
         "subs": {
@@ -344,7 +344,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Adapter adalah file kecil yang bisa ditukar",
         "text": [
           "Hasil training hanyalah A dan B untuk setiap layer: file 80 MB. Firma itu melatih satu untuk NDA, satu untuk kontrak sewa, satu untuk M&A, dan menyajikan semuanya di atas satu salinan model dasar.",
-          "Prefix tuning adalah kerabat yang lebih ringan lagi: ia melatih beberapa token virtual yang ditempatkan di depan input. Lebih murah lagi, tetapi biasanya kurang akurat dibanding LoRA untuk tugas sulit."
+          "<b>Prefix tuning</b> adalah kerabat yang lebih ringan: ia melatih beberapa token virtual di depan input. Lebih murah lagi, tetapi biasanya kurang akurat dibanding LoRA untuk tugas sulit."
         ],
         "takeaway": "LoRA melatih add-on kecil; QLoRA mengecilkan model dasar yang beku sehingga semuanya muat di satu GPU.",
         "flows": [
@@ -357,10 +357,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Mengapa LoRA butuh memori GPU jauh lebih sedikit daripada full fine-tune?",
         "options": [
-          "Ia menghapus separuh layer model",
+          "Ia menyimpan semua bobot dalam 4-bit, sehingga memori dibagi empat",
           "Bobot dasar dibekukan, jadi hanya adapter kecil yang butuh gradien dan state optimizer",
-          "Ia dilatih dengan lebih sedikit contoh",
-          "Ia menjalankan model di CPU"
+          "Ia dilatih dengan contoh yang lebih sedikit dan pendek, jadi aktivasinya kecil",
+          "Ia memindahkan state optimizer ke memori CPU selama training"
         ],
         "why": "Sebagian besar memori full fine-tune adalah gradien dan state optimizer untuk setiap bobot. LoRA hanya menyimpannya untuk matriks A dan B yang kecil."
       },
@@ -369,7 +369,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Adapter dilatih dalam 4-bit",
           "Model dasar yang beku disimpan dalam 4-bit, sementara adapter dilatih dengan presisi lebih tinggi",
-          "Data training dikompresi",
+          "Gradien disimpan dalam 4-bit untuk menghemat memori optimizer",
           "Rank adapter dibagi empat"
         ],
         "why": "Kuantisasi model dasar yang beku menghemat sebagian besar memori; adapter yang dilatih tetap dalam presisi lebih tinggi untuk menjaga kualitas."
@@ -483,7 +483,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Meniru tidak sama dengan disukai",
         "text": [
           "Agen yang mengirim draf masih menyuntingnya: terlalu banyak minta maaf, terlalu panjang, terlalu cepat menawarkan refund. Teacher juga punya kebiasaan itu, jadi student menirunya.",
-          "Kumpulkan preferensi: tunjukkan dua draf untuk email yang sama kepada agen dan tanyakan mana yang lebih baik. 5,000 pasangan <em>dipilih vs ditolak</em> seperti itu menangkap selera mereka."
+          "<b>Kumpulkan preferensi</b>: tunjukkan dua draf untuk email yang sama kepada agen dan tanyakan mana yang lebih baik. 5,000 pasangan <em>dipilih vs ditolak</em> seperti itu menangkap selera mereka."
         ],
         "metrics": [
           {
@@ -548,8 +548,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Tidak butuh data preferensi manusia",
           "Melewatkan reward model terpisah dan loop RL, melatih langsung dengan pasangan dipilih vs ditolak",
-          "Membuat model lebih besar",
-          "Bekerja tanpa model dasar"
+          "Ia melatih reward model yang lebih baik dari lebih sedikit pasangan preferensi",
+          "Ia membiarkan model menjelajahi balasan baru secara online selama training"
         ],
         "why": "DPO tetap memakai pasangan preferensi, tetapi mengubahnya menjadi objektif training yang sederhana, jadi tidak ada reward model atau reinforcement learning yang perlu dikelola."
       },
@@ -558,8 +558,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Student terlalu kecil untuk belajar",
           "Distilasi meniru output teacher, termasuk kekurangannya",
-          "LoRA menambahkan permintaan maaf",
-          "Temperature-nya terlalu rendah"
+          "Adapter LoRA terlalu kecil untuk menghapus gaya model dasar",
+          "50,000 email itu sebagian besar keluhan yang butuh permintaan maaf"
         ],
         "why": "Student belajar dari jawaban teacher. Untuk melampaui kebiasaan teacher, kamu butuh sinyal lain, seperti preferensi manusia."
       }

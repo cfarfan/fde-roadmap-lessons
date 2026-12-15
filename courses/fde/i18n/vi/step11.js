@@ -66,7 +66,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bậc 1: một prompt tốt kèm ví dụ",
         "text": [
-          "Bắt đầu với bậc rẻ nhất: chỉ dẫn rõ ràng cộng năm lá thư mẫu trong prompt (few-shot). Mất một buổi chiều và không phải huấn luyện gì.",
+          "Bắt đầu với bậc rẻ nhất: chỉ dẫn rõ ràng cộng năm lá thư mẫu trong prompt (<b>few-shot</b>). Mất một buổi chiều và không phải huấn luyện gì.",
           "Trên 200 hồ sơ test, 78% bản nháp có đúng các mục và mã. Không tệ, nhưng prompt dài 1,800 token và các ca sai tốn công sửa tay."
         ],
         "metrics": [
@@ -87,7 +87,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bậc 2: sai dữ kiện là vấn đề của RAG",
         "text": [
-          "Phân loại các lỗi. Một số lá thư trích một điều khoản chính sách đã thay đổi tháng trước. Đó là thiếu <em>kiến thức</em>, và fine-tuning là cách sửa kém: dữ kiện nướng vào trọng số sẽ lỗi thời ở lần cập nhật chính sách tiếp theo.",
+          "Phân loại các lỗi. Một số lá thư trích một điều khoản chính sách đã thay đổi tháng trước. Đó là thiếu <em>kiến thức</em>, và fine-tuning là cách sửa kém: dữ kiện nướng vào trọng số <b>sẽ lỗi thời</b> ở lần cập nhật chính sách tiếp theo.",
           "Thay vào đó, hãy truy xuất các điều khoản hiện hành lúc nhận request. Giờ dữ kiện đã đúng, nhưng văn phong công ty vẫn lúc trúng lúc trật."
         ],
         "subs": {
@@ -111,7 +111,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bậc 3: fine-tune cho hành vi",
         "text": [
-          "Các lỗi còn lại là về <em>hành vi</em>: giọng văn, thứ tự các mục, chính xác các mã từ chối. Đó là thứ fine-tuning làm tốt, vì nó thay đổi cách model viết, chứ không phải những gì nó biết.",
+          "Các lỗi còn lại là về <em>hành vi</em>: giọng văn, thứ tự các mục, chính xác các mã từ chối. Đó là thứ fine-tuning làm tốt, vì nó <b>thay đổi cách model viết</b>, chứ không phải những gì nó biết.",
           "Sau khi fine-tune, model tuân theo định dạng mà không cần prompt dài, điều này cũng cắt giảm chi phí và độ trễ ở mọi request."
         ],
         "subs": {
@@ -135,7 +135,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Dữ liệu quyết định kết quả",
         "text": [
-          "Fine-tuning ở đây là instruction tuning: các cặp gồm <em>đầu vào</em> (dữ kiện hồ sơ + điều khoản đã truy xuất) và <em>lá thư lý tưởng</em>. Trong 40,000 lá thư cũ, nhiều thư đã lỗi thời hoặc không nhất quán, nên đội chọn lọc ra 3,000 thư tốt.",
+          "Fine-tuning ở đây là <b>instruction tuning</b>: các cặp gồm <em>đầu vào</em> (dữ kiện hồ sơ + điều khoản đã truy xuất) và <em>lá thư lý tưởng</em>. Trong 40,000 lá thư cũ, nhiều thư đã lỗi thời hoặc không nhất quán, nên đội chọn lọc ra 3,000 thư tốt.",
           "300 cặp được giữ lại và không bao giờ dùng để huấn luyện. Chúng là cách bạn chứng minh model đã tốt hơn."
         ],
         "flows": [
@@ -190,10 +190,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Tình huống nào khiến fine-tuning đáng giá nhất?",
         "options": [
-          "Model thiếu các thay đổi chính sách tháng trước",
-          "Người dùng muốn trích dẫn tài liệu nguồn",
+          "Model thiếu các thay đổi chính sách tháng trước, ảnh hưởng đến một phần ba câu trả lời",
+          "Người dùng muốn mọi câu trả lời trích dẫn tài liệu nguồn của nó",
           "Một định dạng đầu ra nghiêm ngặt chỉ đạt 80% với prompt 2,000 token, ở mức 50,000 request mỗi ngày, và có hàng nghìn ví dụ tốt",
-          "Khách hàng có 40,000 tài liệu"
+          "Khách hàng có 40,000 tài liệu và muốn model biết hết"
         ],
         "why": "Hành vi nhất quán ở khối lượng lớn, với sẵn ví dụ tốt, là trường hợp kinh điển. Các phương án khác là vấn đề kiến thức hoặc trích dẫn."
       }
@@ -245,7 +245,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dữ liệu không được rời đi, và chỉ có một GPU",
         "text": [
           "Một công ty luật muốn tinh chỉnh một open model 8 tỷ tham số để trích xuất điều khoản từ hợp đồng. Hợp đồng không được rời khỏi mạng nội bộ của họ, và máy ML của họ có một GPU 24 GB.",
-          "Fine-tune toàn phần cập nhật mọi trọng số và giữ optimizer state cho từng cái: khoảng 16 byte mỗi tham số, tức khoảng 128 GB. Không vừa."
+          "<b>Fine-tune toàn phần</b> cập nhật mọi trọng số và giữ optimizer state cho từng cái: khoảng 16 byte mỗi tham số, tức khoảng 128 GB. Không vừa."
         ],
         "subs": {
           "gpu": "cần ~128 GB, có 24"
@@ -264,7 +264,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Đóng băng model gốc",
         "text": [
-          "Ý tưởng đằng sau LoRA (Low-Rank Adaptation): thay đổi mà một tác vụ cần là nhỏ so với mọi thứ model đã biết. Vì vậy hãy giữ nguyên các trọng số gốc.",
+          "Ý tưởng đằng sau <b>LoRA (Low-Rank Adaptation)</b>: thay đổi mà một tác vụ cần là nhỏ so với mọi thứ model đã biết. Vì vậy hãy giữ nguyên các trọng số gốc.",
           "Trọng số đóng băng không cần gradient và không cần optimizer state, vốn là nơi phần lớn bộ nhớ bị tiêu tốn."
         ],
         "subs": {
@@ -299,7 +299,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chỉ LoRA thì vẫn còn chật",
         "text": [
-          "Model gốc đóng băng vẫn phải nằm trong bộ nhớ GPU. Ở độ chính xác 16-bit, 8 tỷ trọng số chiếm 16 GB, và activation cho các hợp đồng dài thêm vài GB nữa.",
+          "Model gốc đóng băng vẫn phải nằm trong bộ nhớ GPU. Ở độ chính xác 16-bit, 8 tỷ trọng số chiếm 16 GB, và <b>activation</b> cho các hợp đồng dài thêm vài GB nữa.",
           "Nó chạy ở khoảng 22 GB, với batch ngắn và không còn chỗ cho tài liệu dài hơn. Dùng được, nhưng chỉ cách một hợp đồng dài là sập vì hết bộ nhớ."
         ],
         "subs": {
@@ -319,7 +319,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "QLoRA: lưu model gốc ở 4 bit",
         "text": [
-          "QLoRA giữ model gốc đóng băng ở dạng 4-bit, khoảng 5 GB, và chỉ giải nén từng lớp lên 16-bit khi tính toán với nó. Adapter vẫn huấn luyện ở độ chính xác đầy đủ, nên chất lượng vẫn gần với LoRA thường.",
+          "<b>QLoRA</b> giữ model gốc đóng băng ở dạng 4-bit, khoảng 5 GB, và chỉ giải nén từng lớp lên 16-bit khi tính toán với nó. Adapter vẫn huấn luyện ở 16-bit, nên chất lượng vẫn gần với LoRA thường.",
           "Giờ việc huấn luyện dùng khoảng 10 GB, còn dư chỗ cho hợp đồng 8k token. Toàn bộ lần fine-tune chạy qua đêm trên chính GPU của công ty luật."
         ],
         "subs": {
@@ -344,7 +344,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Adapter là các file nhỏ, hoán đổi được",
         "text": [
           "Kết quả huấn luyện chỉ là A và B cho mỗi lớp: một file 80 MB. Công ty luật huấn luyện một cái cho NDA, một cho hợp đồng thuê, một cho M&A, và phục vụ tất cả trên một bản duy nhất của model gốc.",
-          "Prefix tuning là một người họ hàng còn nhẹ hơn: nó huấn luyện vài token ảo đặt trước đầu vào. Rẻ hơn nữa, nhưng thường kém chính xác hơn LoRA ở các tác vụ khó."
+          "<b>Prefix tuning</b> là một người họ hàng nhẹ hơn: nó huấn luyện vài token ảo đặt trước đầu vào. Rẻ hơn nữa, nhưng thường kém chính xác hơn LoRA ở các tác vụ khó."
         ],
         "takeaway": "LoRA huấn luyện một phần gắn thêm rất nhỏ; QLoRA thu nhỏ model gốc đóng băng để tất cả vừa trên một GPU.",
         "flows": [
@@ -357,10 +357,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Vì sao LoRA cần ít bộ nhớ GPU hơn nhiều so với fine-tune toàn phần?",
         "options": [
-          "Nó xóa một nửa số lớp của model",
+          "Nó lưu mọi trọng số ở 4-bit, nên bộ nhớ giảm bốn lần",
           "Trọng số gốc bị đóng băng, nên chỉ các adapter nhỏ cần gradient và optimizer state",
-          "Nó huấn luyện trên ít ví dụ hơn",
-          "Nó chạy model trên CPU"
+          "Nó huấn luyện trên ít ví dụ hơn và ngắn hơn, nên activation nhỏ",
+          "Nó chuyển optimizer state sang bộ nhớ CPU khi huấn luyện"
         ],
         "why": "Phần lớn bộ nhớ của fine-tune toàn phần là gradient và optimizer state cho mọi trọng số. LoRA chỉ giữ chúng cho các ma trận A và B nhỏ xíu."
       },
@@ -369,7 +369,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Adapter được huấn luyện ở 4-bit",
           "Model gốc đóng băng được lưu ở 4-bit, trong khi adapter huấn luyện ở độ chính xác cao hơn",
-          "Dữ liệu huấn luyện được nén",
+          "Gradient được lưu ở 4-bit để tiết kiệm bộ nhớ optimizer",
           "Rank của adapter giảm còn một phần tư"
         ],
         "why": "Lượng tử hóa model gốc đóng băng tiết kiệm phần lớn bộ nhớ; các adapter huấn luyện được giữ ở độ chính xác cao hơn để giữ chất lượng."
@@ -483,7 +483,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Bắt chước không giống với được ưa thích",
         "text": [
           "Các nhân viên gửi bản nháp vẫn phải sửa chúng: xin lỗi quá nhiều, quá dài, đề nghị hoàn tiền quá sớm. Teacher cũng có những thói quen đó, nên student đã sao chép chúng.",
-          "Hãy thu thập sự ưa thích: cho nhân viên xem hai bản nháp cho cùng một email và hỏi cái nào tốt hơn. 5,000 cặp <em>được chọn vs bị loại</em> như vậy nắm bắt được gu của họ."
+          "Hãy <b>thu thập sự ưa thích</b>: cho nhân viên xem hai bản nháp cho cùng một email và hỏi cái nào tốt hơn. 5,000 cặp <em>được chọn vs bị loại</em> như vậy nắm bắt được gu của họ."
         ],
         "metrics": [
           {
@@ -548,8 +548,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Nó không cần dữ liệu ưa thích của con người",
           "Nó bỏ qua reward model riêng và vòng lặp RL, huấn luyện trực tiếp trên các cặp được chọn vs bị loại",
-          "Nó làm model lớn hơn",
-          "Nó hoạt động không cần base model"
+          "Nó huấn luyện reward model tốt hơn từ ít cặp ưa thích hơn",
+          "Nó cho model khám phá câu trả lời mới trực tuyến khi huấn luyện"
         ],
         "why": "DPO vẫn dùng các cặp ưa thích, nhưng biến chúng thành một mục tiêu huấn luyện đơn giản, nên không phải quản lý reward model hay reinforcement learning."
       },
@@ -558,8 +558,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Student quá nhỏ để học",
           "Distillation bắt chước đầu ra của teacher, kể cả các khuyết điểm",
-          "LoRA thêm lời xin lỗi",
-          "Temperature quá thấp"
+          "Adapter LoRA quá nhỏ để bỏ được phong cách của base model",
+          "50,000 email phần lớn là khiếu nại cần lời xin lỗi"
         ],
         "why": "Student học từ câu trả lời của teacher. Để vượt qua thói quen của teacher, bạn cần một tín hiệu khác, như sự ưa thích của con người."
       }

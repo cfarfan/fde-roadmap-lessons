@@ -66,7 +66,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Basamak 1: örnekli iyi bir prompt",
         "text": [
-          "En ucuz basamakla başla: net talimatlar artı prompt'ta beş örnek mektup (few-shot). Bir öğleden sonra sürer ve hiçbir şeyin eğitilmesi gerekmez.",
+          "En ucuz basamakla başla: net talimatlar artı prompt'ta beş örnek mektup (<b>few-shot</b>). Bir öğleden sonra sürer ve hiçbir şeyin eğitilmesi gerekmez.",
           "200 test hasarında taslakların %78'i doğru bölümlere ve kodlara sahip. Fena değil, ama prompt 1,800 token uzunluğunda ve kaçanları elle düzeltmek pahalı."
         ],
         "metrics": [
@@ -87,7 +87,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Basamak 2: yanlış bilgi bir RAG sorunudur",
         "text": [
-          "Hataları ayıkla. Bazı mektuplar geçen ay değişen bir poliçe maddesine atıf yapıyor. Bu eksik <em>bilgi</em>dir ve fine-tuning kötü bir çözümdür: ağırlıklara gömülen bilgiler bir sonraki poliçe güncellemesinde bayatlar.",
+          "Hataları ayıkla. Bazı mektuplar geçen ay değişen bir poliçe maddesine atıf yapıyor. Bu eksik <em>bilgi</em>dir ve fine-tuning kötü bir çözümdür: ağırlıklara gömülen bilgiler bir sonraki poliçe güncellemesinde <b>bayatlar</b>.",
           "Bunun yerine güncel maddeleri istek anında getir. Artık bilgiler doğru, ama şirket üslubu hâlâ bazen tutuyor bazen tutmuyor."
         ],
         "subs": {
@@ -111,7 +111,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Basamak 3: davranış için fine-tune",
         "text": [
-          "Kalan hatalar <em>davranış</em>la ilgili: ton, bölüm sırası, tam ret kodları. Fine-tuning tam olarak bunda iyidir, çünkü modelin ne bildiğini değil, nasıl yazdığını değiştirir.",
+          "Kalan hatalar <em>davranış</em>la ilgili: ton, bölüm sırası, tam ret kodları. Fine-tuning tam olarak bunda iyidir, çünkü modelin ne bildiğini değil, <b>nasıl yazdığını değiştirir</b>.",
           "Fine-tuning'den sonra model uzun prompt olmadan formata uyar; bu da her istekte maliyeti ve latency'yi düşürür."
         ],
         "subs": {
@@ -135,7 +135,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sonuca veri karar verir",
         "text": [
-          "Buradaki fine-tuning instruction tuning'dir: <em>girdi</em> (hasar bilgileri + getirilen maddeler) ve <em>ideal mektup</em> çiftleri. 40,000 eski mektubun çoğu güncel değil ya da tutarsız, bu yüzden ekip 3,000 iyi mektup seçiyor.",
+          "Buradaki fine-tuning <b>instruction tuning</b>'dir: <em>girdi</em> (hasar bilgileri + getirilen maddeler) ve <em>ideal mektup</em> çiftleri. 40,000 eski mektubun çoğu güncel değil ya da tutarsız, bu yüzden ekip 3,000 iyi mektup seçiyor.",
           "300 çift ayrılır ve asla eğitimde kullanılmaz. Modelin daha iyi olduğunu onlarla kanıtlayacaksın."
         ],
         "flows": [
@@ -190,10 +190,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Hangi durum fine-tuning'i en çok değerli kılar?",
         "options": [
-          "Modelde geçen ayın poliçe değişiklikleri eksik",
-          "Kullanıcılar kaynak dokümanlara atıf istiyor",
+          "Modelde geçen ayın poliçe değişiklikleri eksik ve bunlar cevapların üçte birini etkiliyor",
+          "Kullanıcılar her cevabın geldiği kaynak dokümana atıf yapmasını istiyor",
           "Katı bir çıktı formatı 2,000 token'lık bir prompt'la %80 tutturuluyor, günde 50,000 istek var ve binlerce iyi örnek mevcut",
-          "Müşterinin 40,000 dokümanı var"
+          "Müşterinin 40,000 dokümanı var ve modelin hepsini bilmesini istiyor"
         ],
         "why": "İyi örneklerin mevcut olduğu, yüksek hacimde tutarlı davranış klasik vakadır. Diğer seçenekler bilgi ya da atıf sorunlarıdır."
       }
@@ -245,7 +245,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Veri dışarı çıkamaz ve tek bir GPU var",
         "text": [
           "Bir hukuk bürosu, sözleşmelerden madde çıkarmak için ayarlanmış 8 milyar parametreli açık bir model istiyor. Sözleşmeler ağlarından çıkamaz ve ML makinelerinde tek bir 24 GB GPU var.",
-          "Tam bir fine-tune her ağırlığı günceller ve her biri için optimizer state tutar: parametre başına kabaca 16 bayt, yani yaklaşık 128 GB. Sığmaz."
+          "<b>Tam bir fine-tune</b> her ağırlığı günceller ve her biri için optimizer state tutar: parametre başına kabaca 16 bayt, yani yaklaşık 128 GB. Sığmaz."
         ],
         "subs": {
           "gpu": "~128 GB gerek, 24 var"
@@ -264,7 +264,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Temel modeli dondur",
         "text": [
-          "LoRA'nın (Low-Rank Adaptation) ardındaki fikir: bir görevin ihtiyaç duyduğu değişiklik, modelin zaten bildiği her şeye kıyasla küçüktür. O yüzden orijinal ağırlıkları olduğu gibi bırak.",
+          "<b>LoRA'nın (Low-Rank Adaptation)</b> ardındaki fikir: bir görevin ihtiyaç duyduğu değişiklik, modelin zaten bildiği her şeye kıyasla küçüktür. O yüzden orijinal ağırlıkları olduğu gibi bırak.",
           "Dondurulmuş ağırlıkların gradient'e ve optimizer state'e ihtiyacı yoktur; belleğin çoğu zaten oraya gidiyordu."
         ],
         "subs": {
@@ -299,7 +299,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tek başına LoRA hâlâ sıkışık",
         "text": [
-          "Dondurulmuş temel model hâlâ GPU belleğinde durmak zorunda. 16-bit hassasiyette 8 milyar ağırlık 16 GB tutar ve uzun sözleşmelerin activation'ları birkaç GB daha ekler.",
+          "Dondurulmuş temel model hâlâ GPU belleğinde durmak zorunda. 16-bit hassasiyette 8 milyar ağırlık 16 GB tutar ve uzun sözleşmelerin <b>activation'ları</b> birkaç GB daha ekler.",
           "Yaklaşık 22 GB'ta, kısa batch'lerle ve daha uzun dokümanlara yer kalmadan çalışır. İdare eder, ama out-of-memory çökmesine bir uzun sözleşme uzaklıkta."
         ],
         "subs": {
@@ -319,7 +319,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "QLoRA: temeli 4 bit'te sakla",
         "text": [
-          "QLoRA dondurulmuş temeli 4-bit biçiminde, yaklaşık 5 GB olarak tutar ve her katmanı sadece onunla hesap yaparken 16-bit'e açar. Adapter'lar hâlâ tam hassasiyette eğitilir, bu yüzden kalite düz LoRA'ya yakın kalır.",
+          "<b>QLoRA</b> dondurulmuş temeli 4-bit biçiminde, yaklaşık 5 GB olarak tutar ve her katmanı sadece onunla hesap yaparken 16-bit'e açar. Adapter'lar hâlâ 16-bit'te eğitilir, bu yüzden kalite düz LoRA'ya yakın kalır.",
           "Artık eğitim yaklaşık 10 GB kullanıyor ve 8k token'lık sözleşmelere yer kalıyor. Tüm fine-tune bir gecede büronun kendi GPU'sunda çalışıyor."
         ],
         "subs": {
@@ -344,7 +344,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Adapter'lar küçük, değiştirilebilir dosyalardır",
         "text": [
           "Eğitimin çıktısı her katman için sadece A ve B'dir: 80 MB'lık bir dosya. Büro NDA'lar için bir, kira sözleşmeleri için bir, M&A için bir tane eğitiyor ve hepsini temel modelin tek bir kopyası üzerinde sunuyor.",
-          "Prefix tuning daha da hafif bir kuzendir: girdinin önüne yerleştirilen birkaç sanal token'ı eğitir. Daha da ucuzdur, ama zor görevlerde genelde LoRA'dan daha az isabetlidir."
+          "<b>Prefix tuning</b> daha hafif bir kuzendir: girdinin önündeki birkaç sanal token'ı eğitir. Daha da ucuzdur, ama zor görevlerde genelde LoRA'dan daha az isabetlidir."
         ],
         "takeaway": "LoRA küçük bir eklenti eğitir; QLoRA dondurulmuş temeli küçültür, böylece hepsi tek GPU'ya sığar.",
         "flows": [
@@ -357,10 +357,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "LoRA neden tam bir fine-tune'dan çok daha az GPU belleğine ihtiyaç duyar?",
         "options": [
-          "Modelin katmanlarının yarısını siler",
+          "Tüm ağırlıkları 4-bit'te saklar ve belleği dörde böler",
           "Temel ağırlıklar dondurulmuştur, sadece küçük adapter'ların gradient'e ve optimizer state'e ihtiyacı vardır",
-          "Daha az örnekle eğitir",
-          "Modeli CPU'da çalıştırır"
+          "Daha az ve daha kısa örnekle eğitir, böylece activation'lar küçük kalır",
+          "Eğitim sırasında optimizer state'i CPU belleğine taşır"
         ],
         "why": "Tam fine-tune belleğinin çoğu her ağırlık için gradient ve optimizer state'tir. LoRA bunları sadece küçük A ve B matrisleri için tutar."
       },
@@ -369,7 +369,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Adapter'lar 4-bit'te eğitilir",
           "Dondurulmuş temel model 4-bit'te saklanır, adapter'lar daha yüksek hassasiyette eğitilir",
-          "Eğitim verisi sıkıştırılır",
+          "Optimizer belleğinden tasarruf için gradient'ler 4-bit'te saklanır",
           "Adapter'ların rank'ı dörtte birine iner"
         ],
         "why": "Dondurulmuş temeli quantize etmek belleğin çoğunu kurtarır; eğitilebilir adapter'lar kaliteyi korumak için daha yüksek hassasiyette kalır."
@@ -483,7 +483,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Taklit, tercih edilenle aynı şey değil",
         "text": [
           "Taslakları gönderen temsilciler hâlâ onları düzenliyor: çok fazla özür, çok uzun, iadeyi çok erken teklif ediyor. Teacher'da da bu alışkanlıklar vardı, student da onları kopyaladı.",
-          "Tercihleri topla: temsilcilere aynı e-posta için iki taslak göster ve hangisinin daha iyi olduğunu sor. Bu tür 5,000 <em>seçilen vs reddedilen</em> çifti onların zevkini yakalar."
+          "<b>Tercihleri topla</b>: temsilcilere aynı e-posta için iki taslak göster ve hangisinin daha iyi olduğunu sor. Bu tür 5,000 <em>seçilen vs reddedilen</em> çifti onların zevkini yakalar."
         ],
         "metrics": [
           {
@@ -548,8 +548,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "İnsan tercih verisine ihtiyaç duymaz",
           "Ayrı reward model'i ve RL döngüsünü atlar, doğrudan seçilen vs reddedilen çiftleri üzerinde eğitir",
-          "Modeli büyütür",
-          "Temel model olmadan çalışır"
+          "Daha az tercih çiftiyle daha iyi bir reward model eğitir",
+          "Modelin eğitim sırasında çevrimiçi yeni cevaplar keşfetmesine izin verir"
         ],
         "why": "DPO yine tercih çiftlerini kullanır ama onları basit bir eğitim hedefine çevirir; yönetilecek bir reward model ya da reinforcement learning yoktur."
       },
@@ -558,8 +558,8 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Student öğrenmek için çok küçük",
           "Distillation teacher'ın çıktılarını kusurları dahil taklit eder",
-          "LoRA özür ekler",
-          "Temperature çok düşüktü"
+          "LoRA adapter'ları temel modelin üslubunu unutturmak için fazla küçük",
+          "50,000 e-postanın çoğu özür gerektiren şikâyetlerdi"
         ],
         "why": "Student teacher'ın cevaplarından öğrenir. Teacher'ın alışkanlıklarının ötesine geçmek için insan tercihleri gibi farklı bir sinyale ihtiyacın var."
       }
