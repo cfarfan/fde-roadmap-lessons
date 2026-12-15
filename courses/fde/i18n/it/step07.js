@@ -424,7 +424,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Giorno 2 da un nuovo cliente, codice sconosciuto",
         "text": [
           "Un retailer chiede un'API che dica al bot di supporto se un ordine si può ancora rendere. Il loro codebase è di 180,000 righe che non hai mai visto.",
-          "Affidi il task a un coding agent che gira nel tuo terminale. Ha lo stesso tipo di harness di qualsiasi agente: un modello in un ciclo con tool per cercare, leggere, modificare ed eseguire comandi."
+          "Affidi il task a un <b>coding agent</b> che gira nel tuo terminale. Ha lo stesso tipo di harness di qualsiasi agente: un modello in un ciclo con tool per cercare, leggere, modificare ed eseguire comandi."
         ],
         "takeaway": "Un coding agent è un agente i cui tool sono la tua shell e i tuoi file.",
         "flows": [
@@ -435,7 +435,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Esplora prima di toccare qualsiasi cosa",
         "text": [
           "L'agente prima cerca nel repo (<code>grep</code> per \"return\", elenca l'app <code>orders/</code>) e legge solo i file che contano, invece di caricare tutto nel contesto.",
-          "Legge anche il file di note che il team tiene per gli agenti, che dice come eseguire i test e quali pattern seguire."
+          "Legge anche il <b>file di note</b> che il team tiene per gli agenti, che dice come eseguire i test e quali pattern seguire."
         ],
         "metrics": [
           {
@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pianifica, e fai approvare il piano all'umano",
         "text": [
-          "L'agente scrive un breve piano: una nuova funzione di servizio, una view, una route URL, una migrazione per un campo <code>return_window_days</code> e sei test.",
+          "L'agente scrive un <b>breve piano</b>: una nuova funzione di servizio, una view, una route URL, una migrazione per un campo <code>return_window_days</code> e sei test.",
           "Lo leggi in 30 secondi e correggi una cosa: gli articoli in saldo finale non si possono mai rendere. Correggere un piano costa molto meno che correggere 200 righe di codice."
         ],
         "subs": {
@@ -465,7 +465,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Modifica con cambi piccoli e mirati",
         "text": [
-          "L'agente modifica sostituendo frammenti esatti in file specifici invece di riscrivere file interi. Le modifiche piccole sono facili da rivedere e raramente rompono codice non correlato."
+          "L'agente modifica <b>sostituendo frammenti esatti</b> in file specifici invece di riscrivere file interi. Le modifiche piccole sono facili da rivedere e raramente rompono codice non correlato."
         ],
         "metrics": [
           {
@@ -481,7 +481,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Esegui i test e leggi i fallimenti",
         "text": [
           "L'agente esegue da solo la suite di test. Due test falliscono: ha confrontato una data con fuso orario con una senza.",
-          "Legge il traceback, corregge il confronto e riesegue. Questo ciclo modifica, test, correzione è dove i coding agent si guadagnano lo stipendio: la suite di test è il verificatore."
+          "Legge il traceback, corregge il confronto e riesegue. Questo <b>ciclo modifica, test, correzione</b> è dove i coding agent si guadagnano lo stipendio: la suite di test è il verificatore."
         ],
         "subs": {
           "tests": "417 passati, 2 falliti"
@@ -516,7 +516,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tu rivedi il diff; la modifica è tua",
         "text": [
-          "L'agente restituisce un diff. Lo leggi come la pull request di un collega, controlli la regola dei saldi finali e lo mandi nel processo di review del cliente.",
+          "L'agente restituisce un <b>diff</b>. Lo leggi come la pull request di un collega, controlli la regola dei saldi finali e lo mandi nel processo di review del cliente.",
           "È così che un FDE consegna un prototipo funzionante in pochi giorni: l'agente scrive e gestisce il ciclo dei test, tu metti il giudizio e il contesto del cliente."
         ],
         "takeaway": "Esplora, pianifica, modifica, testa, rivedi: l'umano approva il piano e il diff.",

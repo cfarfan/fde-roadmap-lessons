@@ -424,7 +424,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Yeni bir müşteride 2. gün, tanımadık kod",
         "text": [
           "Bir perakendeci, destek botuna bir siparişin hâlâ iade edilip edilemeyeceğini söyleyen bir API istiyor. Kod tabanları hiç görmediğin 180,000 satır.",
-          "Görevi terminalinde çalışan bir coding agent'a veriyorsun. Her agent'la aynı türden bir harness'ı var: arama, okuma, düzenleme ve komut çalıştırma tool'larına sahip, döngüdeki bir model."
+          "Görevi terminalinde çalışan bir <b>coding agent</b>'a veriyorsun. Her agent'la aynı türden bir harness'ı var: arama, okuma, düzenleme ve komut çalıştırma tool'larına sahip, döngüdeki bir model."
         ],
         "takeaway": "Coding agent, tool'ları senin shell'in ve dosyaların olan bir agent'tır.",
         "flows": [
@@ -435,7 +435,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Bir şeye dokunmadan önce keşfet",
         "text": [
           "Agent önce repo'yu arar (\"return\" için <code>grep</code>, <code>orders/</code> uygulamasını listeler) ve her şeyi context'e yüklemek yerine sadece önemli dosyaları okur.",
-          "Ekibin agent'lar için tuttuğu proje notları dosyasını da okur; testlerin nasıl çalıştırılacağını ve hangi kalıpların izleneceğini söyler."
+          "Ekibin agent'lar için tuttuğu <b>proje notları dosyasını</b> da okur; testlerin nasıl çalıştırılacağını ve hangi kalıpların izleneceğini söyler."
         ],
         "metrics": [
           {
@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Planla ve insanın onaylamasına izin ver",
         "text": [
-          "Agent kısa bir plan yazar: yeni bir service fonksiyonu, bir view, bir URL route, <code>return_window_days</code> alanı için bir migration ve altı test.",
+          "Agent <b>kısa bir plan</b> yazar: yeni bir service fonksiyonu, bir view, bir URL route, <code>return_window_days</code> alanı için bir migration ve altı test.",
           "30 saniyede okuyup bir şeyi düzeltiyorsun: indirimli son satış ürünleri asla iade edilemez. Bir planı düzeltmek 200 satır kodu düzeltmekten çok daha ucuzdur."
         ],
         "subs": {
@@ -465,7 +465,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Küçük, hedefli değişikliklerle düzenle",
         "text": [
-          "Agent dosyaların tamamını yeniden yazmak yerine belirli dosyalardaki tam kod parçalarını değiştirerek düzenler. Küçük düzenlemeleri incelemek kolaydır ve ilgisiz kodu nadiren bozarlar."
+          "Agent dosyaların tamamını yeniden yazmak yerine belirli dosyalardaki <b>tam kod parçalarını</b> değiştirerek düzenler. Küçük düzenlemeleri incelemek kolaydır ve ilgisiz kodu nadiren bozarlar."
         ],
         "metrics": [
           {
@@ -481,7 +481,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Testleri çalıştır ve hataları oku",
         "text": [
           "Agent test suite'i kendisi çalıştırır. İki test başarısız: timezone bilgili bir tarihi timezone'suz biriyle karşılaştırmış.",
-          "Traceback'i okur, karşılaştırmayı düzeltir ve tekrar çalıştırır. Bu düzenle, test et, düzelt döngüsü coding agent'ların ekmeğini kazandığı yerdir: test suite doğrulayıcıdır."
+          "Traceback'i okur, karşılaştırmayı düzeltir ve tekrar çalıştırır. Bu <b>düzenle, test et, düzelt döngüsü</b> coding agent'ların ekmeğini kazandığı yerdir: test suite doğrulayıcıdır."
         ],
         "subs": {
           "tests": "417 geçti, 2 kaldı"
@@ -516,7 +516,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Diff'i sen incelersin; değişikliğin sahibi sensin",
         "text": [
-          "Agent bir diff teslim eder. Onu bir takım arkadaşının pull request'i gibi okur, son satış kuralını kontrol eder ve müşterinin inceleme sürecine gönderirsin.",
+          "Agent bir <b>diff</b> teslim eder. Onu bir takım arkadaşının pull request'i gibi okur, son satış kuralını kontrol eder ve müşterinin inceleme sürecine gönderirsin.",
           "Bir FDE çalışan bir prototipi birkaç günde böyle çıkarır: yazmayı ve test döngüsünü agent yapar, muhakemeyi ve müşteri bağlamını sen sağlarsın."
         ],
         "takeaway": "Keşfet, planla, düzenle, test et, incele: planı ve diff'i insan onaylar.",

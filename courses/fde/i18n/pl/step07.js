@@ -424,7 +424,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dzień 2 u nowego klienta, nieznany kod",
         "text": [
           "Sprzedawca prosi o API, które powie botowi supportu, czy zamówienie można jeszcze zwrócić. Jego kod to 180 000 linii, których nigdy nie widziałeś.",
-          "Przekazujesz zadanie coding agentowi działającemu w twoim terminalu. Ma ten sam rodzaj harnessu co każdy agent: model w pętli z narzędziami do szukania, czytania, edytowania i uruchamiania komend."
+          "Przekazujesz zadanie <b>coding agentowi</b> działającemu w twoim terminalu. Ma ten sam rodzaj harnessu co każdy agent: model w pętli z narzędziami do szukania, czytania, edytowania i uruchamiania komend."
         ],
         "takeaway": "Coding agent to agent, którego narzędziami są twój shell i twoje pliki.",
         "flows": [
@@ -435,7 +435,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Eksploruj, zanim cokolwiek dotkniesz",
         "text": [
           "Agent najpierw przeszukuje repo (<code>grep</code> po „return”, listuje aplikację <code>orders/</code>) i czyta tylko pliki, które mają znaczenie, zamiast ładować wszystko do kontekstu.",
-          "Czyta też plik z notatkami projektu, który zespół prowadzi dla agentów, a który mówi, jak uruchamiać testy i jakich wzorców się trzymać."
+          "Czyta też <b>plik z notatkami projektu</b>, który zespół prowadzi dla agentów, a który mówi, jak uruchamiać testy i jakich wzorców się trzymać."
         ],
         "metrics": [
           {
@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zaplanuj i daj człowiekowi zatwierdzić plan",
         "text": [
-          "Agent pisze krótki plan: nowa funkcja serwisowa, widok, trasa URL, migracja dla pola <code>return_window_days</code> i sześć testów.",
+          "Agent pisze <b>krótki plan</b>: nowa funkcja serwisowa, widok, trasa URL, migracja dla pola <code>return_window_days</code> i sześć testów.",
           "Czytasz go w 30 sekund i poprawiasz jedną rzecz: towarów z wyprzedaży końcowej nigdy nie można zwrócić. Poprawienie planu jest dużo tańsze niż poprawianie 200 linii kodu."
         ],
         "subs": {
@@ -465,7 +465,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Edytuj małymi, celowanymi zmianami",
         "text": [
-          "Agent edytuje, zamieniając dokładne fragmenty w konkretnych plikach, zamiast przepisywać całe pliki. Małe edycje łatwo zrecenzować i rzadko psują niezwiązany kod."
+          "Agent edytuje, <b>zamieniając dokładne fragmenty</b> w konkretnych plikach, zamiast przepisywać całe pliki. Małe edycje łatwo zrecenzować i rzadko psują niezwiązany kod."
         ],
         "metrics": [
           {
@@ -481,7 +481,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Uruchom testy i przeczytaj błędy",
         "text": [
           "Agent sam uruchamia zestaw testów. Dwa testy nie przechodzą: porównał datę ze strefą czasową z datą bez strefy.",
-          "Czyta traceback, poprawia porównanie i uruchamia ponownie. Ten cykl edycja, test, poprawka to miejsce, gdzie coding agenci zarabiają na siebie: zestaw testów jest weryfikatorem."
+          "Czyta traceback, poprawia porównanie i uruchamia ponownie. Ten <b>cykl edycja, test, poprawka</b> to miejsce, gdzie coding agenci zarabiają na siebie: zestaw testów jest weryfikatorem."
         ],
         "subs": {
           "tests": "417 przeszło, 2 nie"
@@ -516,7 +516,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Recenzujesz diff; zmiana należy do ciebie",
         "text": [
-          "Agent oddaje diff. Czytasz go jak pull request kolegi z zespołu, sprawdzasz regułę wyprzedaży i wysyłasz do procesu review klienta.",
+          "Agent oddaje <b>diff</b>. Czytasz go jak pull request kolegi z zespołu, sprawdzasz regułę wyprzedaży i wysyłasz do procesu review klienta.",
           "Tak FDE dostarcza działający prototyp w kilka dni: agent pisze kod i kręci pętlą testów, ty dostarczasz osąd i kontekst klienta."
         ],
         "takeaway": "Eksploruj, planuj, edytuj, testuj, recenzuj: człowiek zatwierdza plan i diff.",

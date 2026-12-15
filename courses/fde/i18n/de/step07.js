@@ -424,7 +424,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Tag 2 bei einem neuen Kunden, unbekannter Code",
         "text": [
           "Ein Händler möchte eine API, die dem Supportbot sagt, ob eine Bestellung noch zurückgegeben werden kann. Seine Codebasis umfasst 180.000 Zeilen, die du nie gesehen hast.",
-          "Du übergibst die Aufgabe an einen Coding-Agenten in deinem Terminal. Er hat dieselbe Art Harness wie jeder Agent: ein Modell in einer Schleife mit Tools zum Suchen, Lesen, Editieren und Ausführen von Befehlen."
+          "Du übergibst die Aufgabe an einen <b>Coding-Agenten</b> in deinem Terminal. Er hat dieselbe Art Harness wie jeder Agent: ein Modell in einer Schleife mit Tools zum Suchen, Lesen, Editieren und Ausführen von Befehlen."
         ],
         "takeaway": "Ein Coding-Agent ist ein Agent, dessen Tools deine Shell und deine Dateien sind.",
         "flows": [
@@ -435,7 +435,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Erst erkunden, dann etwas anfassen",
         "text": [
           "Der Agent durchsucht zuerst das Repo (<code>grep</code> nach \"return\", listet die App <code>orders/</code> auf) und liest nur die Dateien, auf die es ankommt, statt alles in den Kontext zu laden.",
-          "Er liest auch die Notizdatei, die das Team für Agenten pflegt und die sagt, wie man Tests ausführt und welchen Mustern man folgt."
+          "Er liest auch die <b>Notizdatei</b>, die das Team für Agenten pflegt und die sagt, wie man Tests ausführt und welchen Mustern man folgt."
         ],
         "metrics": [
           {
@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Planen und den Menschen freigeben lassen",
         "text": [
-          "Der Agent schreibt einen kurzen Plan: eine neue Service-Funktion, eine View, eine URL-Route, eine Migration für ein Feld <code>return_window_days</code> und sechs Tests.",
+          "Der Agent schreibt einen <b>kurzen Plan</b>: eine neue Service-Funktion, eine View, eine URL-Route, eine Migration für ein Feld <code>return_window_days</code> und sechs Tests.",
           "Du liest ihn in 30 Sekunden und korrigierst eine Sache: Final-Sale-Artikel sind nie rückgabefähig. Einen Plan zu korrigieren ist viel günstiger, als 200 Zeilen Code zu korrigieren."
         ],
         "subs": {
@@ -465,7 +465,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Mit kleinen, gezielten Änderungen editieren",
         "text": [
-          "Der Agent editiert, indem er exakte Snippets in bestimmten Dateien ersetzt, statt ganze Dateien neu zu schreiben. Kleine Änderungen sind leicht zu reviewen und machen selten unbeteiligten Code kaputt."
+          "Der Agent editiert, indem er <b>exakte Snippets</b> in bestimmten Dateien ersetzt, statt ganze Dateien neu zu schreiben. Kleine Änderungen sind leicht zu reviewen und machen selten unbeteiligten Code kaputt."
         ],
         "metrics": [
           {
@@ -481,7 +481,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Tests ausführen und die Fehlschläge lesen",
         "text": [
           "Der Agent führt die Test-Suite selbst aus. Zwei Tests schlagen fehl: Er hat ein zeitzonenbewusstes Datum mit einem naiven verglichen.",
-          "Er liest den Traceback, korrigiert den Vergleich und führt erneut aus. In diesem Zyklus aus Editieren, Testen und Korrigieren verdienen Coding-Agenten ihr Geld: Die Test-Suite ist der Verifier."
+          "Er liest den Traceback, korrigiert den Vergleich und führt erneut aus. In diesem <b>Zyklus aus Editieren, Testen und Korrigieren</b> verdienen Coding-Agenten ihr Geld: Die Test-Suite ist der Verifier."
         ],
         "subs": {
           "tests": "417 bestanden, 2 fehlgeschlagen"
@@ -516,7 +516,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Du reviewst den Diff; die Änderung gehört dir",
         "text": [
-          "Der Agent gibt einen Diff zurück. Du liest ihn wie den Pull Request eines Teamkollegen, prüfst die Final-Sale-Regel und schickst ihn in den Review-Prozess des Kunden.",
+          "Der Agent gibt einen <b>Diff</b> zurück. Du liest ihn wie den Pull Request eines Teamkollegen, prüfst die Final-Sale-Regel und schickst ihn in den Review-Prozess des Kunden.",
           "So liefert ein FDE in wenigen Tagen einen funktionierenden Prototyp: Der Agent übernimmt das Tippen und die Testschleife, du lieferst das Urteilsvermögen und den Kundenkontext."
         ],
         "takeaway": "Erkunden, planen, editieren, testen, reviewen: Der Mensch gibt Plan und Diff frei.",

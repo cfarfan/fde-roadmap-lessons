@@ -424,7 +424,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Hari ke-2 di pelanggan baru, kode yang asing",
         "text": [
           "Sebuah peritel meminta API yang memberi tahu bot support apakah sebuah order masih bisa diretur. Codebase mereka 180,000 baris yang belum pernah kamu lihat.",
-          "Kamu menyerahkan tugas itu ke coding agent yang berjalan di terminalmu. Harness-nya sejenis dengan agent mana pun: model dalam loop dengan tool untuk mencari, membaca, mengedit, dan menjalankan perintah."
+          "Kamu menyerahkan tugas itu ke <b>coding agent</b> yang berjalan di terminalmu. Harness-nya sejenis dengan agent mana pun: model dalam loop dengan tool untuk mencari, membaca, mengedit, dan menjalankan perintah."
         ],
         "takeaway": "Coding agent adalah agent yang tool-nya adalah shell dan file-mu.",
         "flows": [
@@ -435,7 +435,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Jelajahi sebelum menyentuh apa pun",
         "text": [
           "Agent pertama-tama mencari di repo (<code>grep</code> untuk \"return\", menampilkan isi app <code>orders/</code>) dan hanya membaca file yang penting, alih-alih memuat semuanya ke konteks.",
-          "Ia juga membaca file catatan proyek yang disimpan tim untuk agent, yang menjelaskan cara menjalankan test dan pola mana yang harus diikuti."
+          "Ia juga membaca <b>file catatan proyek</b> yang disimpan tim untuk agent, yang menjelaskan cara menjalankan test dan pola mana yang harus diikuti."
         ],
         "metrics": [
           {
@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Rencanakan, dan biarkan manusia menyetujuinya",
         "text": [
-          "Agent menulis rencana singkat: satu fungsi service baru, satu view, satu URL route, satu migrasi untuk field <code>return_window_days</code>, dan enam test.",
+          "Agent menulis <b>rencana singkat</b>: satu fungsi service baru, satu view, satu URL route, satu migrasi untuk field <code>return_window_days</code>, dan enam test.",
           "Kamu membacanya dalam 30 detik dan mengoreksi satu hal: barang final-sale tidak pernah bisa diretur. Memperbaiki rencana jauh lebih murah daripada memperbaiki 200 baris kode."
         ],
         "subs": {
@@ -465,7 +465,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Edit dengan perubahan kecil dan terarah",
         "text": [
-          "Agent mengedit dengan mengganti potongan kode yang persis di file tertentu, bukan menulis ulang seluruh file. Edit kecil mudah di-review dan jarang merusak kode yang tidak terkait."
+          "Agent mengedit dengan <b>mengganti potongan kode yang persis</b> di file tertentu, bukan menulis ulang seluruh file. Edit kecil mudah di-review dan jarang merusak kode yang tidak terkait."
         ],
         "metrics": [
           {
@@ -481,7 +481,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Jalankan test dan baca kegagalannya",
         "text": [
           "Agent menjalankan test suite sendiri. Dua test gagal: ia membandingkan tanggal yang timezone-aware dengan yang naive.",
-          "Ia membaca traceback, memperbaiki perbandingannya, dan menjalankan lagi. Siklus edit, test, perbaiki inilah tempat coding agent membuktikan nilainya: test suite adalah verifier-nya."
+          "Ia membaca traceback, memperbaiki perbandingannya, dan menjalankan lagi. <b>Siklus edit, test, perbaiki</b> inilah tempat coding agent membuktikan nilainya: test suite adalah verifier-nya."
         ],
         "subs": {
           "tests": "417 lolos, 2 gagal"
@@ -516,7 +516,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kamu me-review diff-nya; kamu pemilik perubahannya",
         "text": [
-          "Agent menyerahkan sebuah diff. Kamu membacanya seperti pull request rekan tim, mengecek aturan final-sale, lalu mendorongnya ke proses review pelanggan.",
+          "Agent menyerahkan sebuah <b>diff</b>. Kamu membacanya seperti pull request rekan tim, mengecek aturan final-sale, lalu mendorongnya ke proses review pelanggan.",
           "Begini cara FDE mengirim prototipe yang berfungsi dalam hitungan hari: agent mengerjakan pengetikan dan loop test, kamu menyumbang penilaian dan konteks pelanggan."
         ],
         "takeaway": "Jelajahi, rencanakan, edit, test, review: manusia menyetujui rencana dan diff-nya.",

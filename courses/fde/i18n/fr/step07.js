@@ -424,7 +424,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Jour 2 chez un nouveau client, code inconnu",
         "text": [
           "Un distributeur demande une API qui indique au bot de support si une commande peut encore être retournée. Sa base de code fait 180 000 lignes que vous n'avez jamais vues.",
-          "Vous confiez la tâche à un agent de code qui tourne dans votre terminal. Il a le même genre de harness que n'importe quel agent : un modèle dans une boucle, avec des outils pour chercher, lire, modifier et lancer des commandes."
+          "Vous confiez la tâche à un <b>agent de code</b> qui tourne dans votre terminal. Il a le même genre de harness que n'importe quel agent : un modèle dans une boucle, avec des outils pour chercher, lire, modifier et lancer des commandes."
         ],
         "takeaway": "Un agent de code est un agent dont les outils sont votre shell et vos fichiers.",
         "flows": [
@@ -435,7 +435,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Explorer avant de toucher à quoi que ce soit",
         "text": [
           "L'agent commence par chercher dans le dépôt (<code>grep</code> sur « return », liste de l'app <code>orders/</code>) et ne lit que les fichiers qui comptent, au lieu de tout charger dans le contexte.",
-          "Il lit aussi le fichier de notes que l'équipe tient pour les agents, qui indique comment lancer les tests et quels patterns suivre."
+          "Il lit aussi le <b>fichier de notes</b> que l'équipe tient pour les agents, qui indique comment lancer les tests et quels patterns suivre."
         ],
         "metrics": [
           {
@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Planifier, et laisser l'humain valider",
         "text": [
-          "L'agent rédige un plan court : une nouvelle fonction de service, une vue, une route URL, une migration pour un champ <code>return_window_days</code>, et six tests.",
+          "L'agent rédige un <b>plan court</b> : une nouvelle fonction de service, une vue, une route URL, une migration pour un champ <code>return_window_days</code>, et six tests.",
           "Vous le lisez en 30 secondes et corrigez un point : les articles soldés ne sont jamais retournables. Corriger un plan coûte bien moins cher que corriger 200 lignes de code."
         ],
         "subs": {
@@ -465,7 +465,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Modifier par petits changements ciblés",
         "text": [
-          "L'agent modifie en remplaçant des extraits exacts dans des fichiers précis plutôt qu'en réécrivant des fichiers entiers. Les petites modifications sont faciles à relire et cassent rarement du code sans rapport."
+          "L'agent modifie en <b>remplaçant des extraits exacts</b> dans des fichiers précis plutôt qu'en réécrivant des fichiers entiers. Les petites modifications sont faciles à relire et cassent rarement du code sans rapport."
         ],
         "metrics": [
           {
@@ -481,7 +481,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Lancer les tests et lire les échecs",
         "text": [
           "L'agent lance lui-même la suite de tests. Deux tests échouent : il a comparé une date avec fuseau horaire à une date naïve.",
-          "Il lit la traceback, corrige la comparaison et relance. Ce cycle modifier, tester, corriger, c'est là que les agents de code méritent leur place : la suite de tests est le vérificateur."
+          "Il lit la traceback, corrige la comparaison et relance. Ce <b>cycle modifier, tester, corriger</b>, c'est là que les agents de code méritent leur place : la suite de tests est le vérificateur."
         ],
         "subs": {
           "tests": "417 réussis, 2 en échec"
@@ -516,7 +516,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Vous relisez le diff ; le changement vous appartient",
         "text": [
-          "L'agent rend un diff. Vous le lisez comme la pull request d'un collègue, vérifiez la règle des soldes, et le soumettez au processus de revue du client.",
+          "L'agent rend un <b>diff</b>. Vous le lisez comme la pull request d'un collègue, vérifiez la règle des soldes, et le soumettez au processus de revue du client.",
           "C'est ainsi qu'un FDE livre un prototype fonctionnel en quelques jours : l'agent tape et fait tourner la boucle de tests, vous apportez le jugement et le contexte client."
         ],
         "takeaway": "Explorer, planifier, modifier, tester, relire : l'humain valide le plan et le diff.",

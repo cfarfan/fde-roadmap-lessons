@@ -424,7 +424,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ngày thứ 2 ở khách hàng mới, code xa lạ",
         "text": [
           "Một nhà bán lẻ yêu cầu một API cho bot hỗ trợ biết đơn hàng còn đổi trả được hay không. Codebase của họ có 180,000 dòng mà bạn chưa từng thấy.",
-          "Bạn giao tác vụ cho một coding agent chạy trong terminal. Nó có cùng loại harness như mọi agent: một model trong vòng lặp với các tool để tìm kiếm, đọc, sửa và chạy lệnh."
+          "Bạn giao tác vụ cho một <b>coding agent</b> chạy trong terminal. Nó có cùng loại harness như mọi agent: một model trong vòng lặp với các tool để tìm kiếm, đọc, sửa và chạy lệnh."
         ],
         "takeaway": "Coding agent là một agent có tool là shell và file của bạn.",
         "flows": [
@@ -435,7 +435,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Khám phá trước khi động vào bất cứ thứ gì",
         "text": [
           "Agent trước tiên tìm kiếm trong repo (<code>grep</code> từ \"return\", liệt kê app <code>orders/</code>) và chỉ đọc những file quan trọng, thay vì nạp mọi thứ vào context.",
-          "Nó cũng đọc file ghi chú dự án mà đội duy trì cho agent, nói cách chạy test và các khuôn mẫu cần theo."
+          "Nó cũng đọc <b>file ghi chú dự án</b> mà đội duy trì cho agent, nói cách chạy test và các khuôn mẫu cần theo."
         ],
         "metrics": [
           {
@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Lập kế hoạch, và để con người duyệt",
         "text": [
-          "Agent viết một kế hoạch ngắn: một hàm service mới, một view, một URL route, một migration cho trường <code>return_window_days</code>, và sáu test.",
+          "Agent viết một <b>kế hoạch ngắn</b>: một hàm service mới, một view, một URL route, một migration cho trường <code>return_window_days</code>, và sáu test.",
           "Bạn đọc nó trong 30 giây và sửa một điểm: hàng final-sale không bao giờ được đổi trả. Sửa một kế hoạch rẻ hơn nhiều so với sửa 200 dòng code."
         ],
         "subs": {
@@ -465,7 +465,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sửa bằng những thay đổi nhỏ, có chủ đích",
         "text": [
-          "Agent sửa bằng cách thay thế chính xác từng đoạn code trong các file cụ thể thay vì viết lại cả file. Các chỉnh sửa nhỏ dễ review và hiếm khi làm hỏng code không liên quan."
+          "Agent sửa bằng cách <b>thay thế chính xác từng đoạn code</b> trong các file cụ thể thay vì viết lại cả file. Các chỉnh sửa nhỏ dễ review và hiếm khi làm hỏng code không liên quan."
         ],
         "metrics": [
           {
@@ -481,7 +481,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chạy test và đọc lỗi",
         "text": [
           "Agent tự chạy bộ test. Hai test thất bại: nó so sánh một ngày có múi giờ với một ngày không có múi giờ.",
-          "Nó đọc traceback, sửa phép so sánh, và chạy lại. Chu trình sửa, test, sửa tiếp này là nơi coding agent chứng tỏ giá trị: bộ test chính là verifier."
+          "Nó đọc traceback, sửa phép so sánh, và chạy lại. <b>Chu trình sửa, test, sửa tiếp</b> này là nơi coding agent chứng tỏ giá trị: bộ test chính là verifier."
         ],
         "subs": {
           "tests": "417 đạt, 2 lỗi"
@@ -516,7 +516,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bạn review diff; bạn chịu trách nhiệm thay đổi",
         "text": [
-          "Agent trả lại một diff. Bạn đọc nó như pull request của một đồng nghiệp, kiểm tra luật final-sale, và đẩy nó vào quy trình review của khách hàng.",
+          "Agent trả lại một <b>diff</b>. Bạn đọc nó như pull request của một đồng nghiệp, kiểm tra luật final-sale, và đẩy nó vào quy trình review của khách hàng.",
           "Đây là cách FDE ra được prototype chạy được trong vài ngày: agent lo phần gõ code và vòng lặp test, bạn cung cấp óc phán đoán và bối cảnh của khách hàng."
         ],
         "takeaway": "Khám phá, lập kế hoạch, sửa, test, review: con người duyệt kế hoạch và diff.",

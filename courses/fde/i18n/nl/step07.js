@@ -424,7 +424,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dag 2 bij een nieuwe klant, onbekende code",
         "text": [
           "Een retailer vraagt om een API die de supportbot vertelt of een order nog geretourneerd kan worden. Hun codebase is 180.000 regels die je nog nooit hebt gezien.",
-          "Je geeft de taak aan een coding agent in je terminal. Die heeft dezelfde soort harness als elke agent: een model in een lus met tools om te zoeken, lezen, bewerken en commando's te draaien."
+          "Je geeft de taak aan een <b>coding agent</b> in je terminal. Die heeft dezelfde soort harness als elke agent: een model in een lus met tools om te zoeken, lezen, bewerken en commando's te draaien."
         ],
         "takeaway": "Een coding agent is een agent waarvan de tools je shell en je bestanden zijn.",
         "flows": [
@@ -435,7 +435,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Verken voordat je iets aanraakt",
         "text": [
           "De agent doorzoekt eerst de repo (<code>grep</code> op \"return\", toont de app <code>orders/</code>) en leest alleen de bestanden die ertoe doen, in plaats van alles in de context te laden.",
-          "Hij leest ook het notitiebestand dat het team voor agents bijhoudt, waarin staat hoe je tests draait en welke patronen je volgt."
+          "Hij leest ook het <b>notitiebestand</b> dat het team voor agents bijhoudt, waarin staat hoe je tests draait en welke patronen je volgt."
         ],
         "metrics": [
           {
@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Plan, en laat de mens het goedkeuren",
         "text": [
-          "De agent schrijft een kort plan: een nieuwe servicefunctie, een view, een URL-route, een migratie voor een veld <code>return_window_days</code> en zes tests.",
+          "De agent schrijft een <b>kort plan</b>: een nieuwe servicefunctie, een view, een URL-route, een migratie voor een veld <code>return_window_days</code> en zes tests.",
           "Je leest het in 30 seconden en corrigeert één ding: final-sale-artikelen zijn nooit retourneerbaar. Een plan corrigeren is veel goedkoper dan 200 regels code."
         ],
         "subs": {
@@ -465,7 +465,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bewerk met kleine, gerichte wijzigingen",
         "text": [
-          "De agent bewerkt door exacte fragmenten in specifieke bestanden te vervangen, in plaats van hele bestanden te herschrijven. Kleine wijzigingen zijn makkelijk te reviewen en breken zelden ongerelateerde code."
+          "De agent bewerkt door <b>exacte fragmenten</b> in specifieke bestanden te vervangen, in plaats van hele bestanden te herschrijven. Kleine wijzigingen zijn makkelijk te reviewen en breken zelden ongerelateerde code."
         ],
         "metrics": [
           {
@@ -481,7 +481,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Draai de tests en lees de fouten",
         "text": [
           "De agent draait de testsuite zelf. Twee tests falen: hij vergeleek een tijdzonebewuste datum met een naïeve.",
-          "Hij leest de traceback, repareert de vergelijking en draait opnieuw. Deze cyclus van bewerken, testen, repareren is waar coding agents hun geld waard zijn: de testsuite is de verifier."
+          "Hij leest de traceback, repareert de vergelijking en draait opnieuw. Deze <b>cyclus van bewerken, testen, repareren</b> is waar coding agents hun geld waard zijn: de testsuite is de verifier."
         ],
         "subs": {
           "tests": "417 geslaagd, 2 gefaald"
@@ -516,7 +516,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Jij reviewt de diff; jij bent eigenaar van de wijziging",
         "text": [
-          "De agent levert een diff op. Je leest hem als de pull request van een teamgenoot, checkt de final-sale-regel en zet hem in het reviewproces van de klant.",
+          "De agent levert een <b>diff</b> op. Je leest hem als de pull request van een teamgenoot, checkt de final-sale-regel en zet hem in het reviewproces van de klant.",
           "Zo levert een FDE binnen dagen een werkend prototype op: de agent doet het typwerk en de testlus, jij levert het oordeel en de klantcontext."
         ],
         "takeaway": "Verkennen, plannen, bewerken, testen, reviewen: de mens keurt het plan en de diff goed.",

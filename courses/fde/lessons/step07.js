@@ -279,7 +279,7 @@ window.LESSONS.push({
       title: 'Day 2 at a new customer, unfamiliar code',
       text: [
         'A retailer asks for an API that tells the support bot whether an order can still be returned. Their codebase is 180,000 lines you have never seen.',
-        'You hand the task to a coding agent running in your terminal. It has the same kind of harness as any agent: a model in a loop with tools to search, read, edit and run commands.',
+        'You hand the task to a <b>coding agent</b> running in your terminal. It has the same kind of harness as any agent: a model in a loop with tools to search, read, edit and run commands.',
       ],
       focus: ['fde', 'agent', 'f-a'],
       flows: [{ edge: 'f-a', label: 'task' }],
@@ -289,7 +289,7 @@ window.LESSONS.push({
       title: 'Explore before touching anything',
       text: [
         'The agent first searches the repo (<code>grep</code> for "return", lists the <code>orders/</code> app) and reads only the files that matter, instead of loading everything into context.',
-        'It also reads the project notes file the team keeps for agents, which says how to run tests and which patterns to follow.',
+        'It also reads the <b>project notes file</b> the team keeps for agents, which says how to run tests and which patterns to follow.',
       ],
       focus: ['agent', 'repo', 'a-r', 'r-a'],
       flows: [{ edge: 'a-r', label: 'grep' }, { edge: 'r-a', label: 'file', tone: 'info', delay: 0.8, count: 2 }],
@@ -299,7 +299,7 @@ window.LESSONS.push({
     {
       title: 'Plan, and let the human approve it',
       text: [
-        'The agent writes a short plan: a new service function, a view, a URL route, a migration for a <code>return_window_days</code> field, and six tests.',
+        'The agent writes a <b>short plan</b>: a new service function, a view, a URL route, a migration for a <code>return_window_days</code> field, and six tests.',
         'You read it in 30 seconds and correct one thing: final-sale items are never returnable. Fixing a plan is far cheaper than fixing 200 lines of code.',
       ],
       focus: ['agent', 'plan', 'a-p'],
@@ -310,7 +310,7 @@ window.LESSONS.push({
     {
       title: 'Edit with small, targeted changes',
       text: [
-        'The agent edits by replacing exact snippets in specific files rather than rewriting whole files. Small edits are easy to review and rarely break unrelated code.',
+        'The agent edits by <b>replacing exact snippets</b> in specific files rather than rewriting whole files. Small edits are easy to review and rarely break unrelated code.',
       ],
       focus: ['plan', 'edit', 'p-e'],
       flows: [{ edge: 'p-e', label: 'edit', count: 3 }],
@@ -320,7 +320,7 @@ window.LESSONS.push({
       title: 'Run the tests and read the failures',
       text: [
         'The agent runs the test suite itself. Two tests fail: it compared a timezone-aware date with a naive one.',
-        'It reads the traceback, fixes the comparison, and runs again. This edit, test, fix cycle is where coding agents earn their keep: the test suite is the verifier.',
+        'It reads the traceback, fixes the comparison, and runs again. This <b>edit, test, fix cycle</b> is where coding agents earn their keep: the test suite is the verifier.',
       ],
       focus: ['edit', 'tests', 'e-t', 't-e'],
       flows: [{ edge: 'e-t', label: 'run' }, { edge: 't-e', label: '2 ✗', tone: 'bad', delay: 0.9 }],
@@ -341,7 +341,7 @@ window.LESSONS.push({
     {
       title: 'You review the diff; you own the change',
       text: [
-        'The agent hands back a diff. You read it like a teammate\'s pull request, check the final-sale rule, and push it to the customer\'s review process.',
+        'The agent hands back a <b>diff</b>. You read it like a teammate\'s pull request, check the final-sale rule, and push it to the customer\'s review process.',
         'This is how an FDE ships a working prototype in days: the agent does the typing and the test loop, you supply the judgment and the customer context.',
       ],
       focus: ['tests', 'diff', 'fde', 't-d', 'd-f'],

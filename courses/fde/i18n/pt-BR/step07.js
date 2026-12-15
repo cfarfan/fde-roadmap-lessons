@@ -424,7 +424,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dia 2 em um cliente novo, código desconhecido",
         "text": [
           "Um varejista pede uma API que diga ao bot de suporte se um pedido ainda pode ser devolvido. A base de código deles tem 180.000 linhas que você nunca viu.",
-          "Você entrega a tarefa a um agente de código rodando no seu terminal. Ele tem o mesmo tipo de harness de qualquer agente: um modelo em um loop com ferramentas para buscar, ler, editar e rodar comandos."
+          "Você entrega a tarefa a um <b>agente de código</b> rodando no seu terminal. Ele tem o mesmo tipo de harness de qualquer agente: um modelo em um loop com ferramentas para buscar, ler, editar e rodar comandos."
         ],
         "takeaway": "Um agente de código é um agente cujas ferramentas são o seu shell e os seus arquivos.",
         "flows": [
@@ -435,7 +435,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Explore antes de mexer em qualquer coisa",
         "text": [
           "O agente primeiro busca no repo (<code>grep</code> por \"return\", lista o app <code>orders/</code>) e lê só os arquivos que importam, em vez de carregar tudo no contexto.",
-          "Ele também lê o arquivo de notas do projeto que o time mantém para agentes, que diz como rodar os testes e quais padrões seguir."
+          "Ele também lê o <b>arquivo de notas do projeto</b> que o time mantém para agentes, que diz como rodar os testes e quais padrões seguir."
         ],
         "metrics": [
           {
@@ -452,7 +452,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Planeje, e deixe o humano aprovar",
         "text": [
-          "O agente escreve um plano curto: uma nova função de serviço, uma view, uma rota de URL, uma migration para um campo <code>return_window_days</code> e seis testes.",
+          "O agente escreve um <b>plano curto</b>: uma nova função de serviço, uma view, uma rota de URL, uma migration para um campo <code>return_window_days</code> e seis testes.",
           "Você lê em 30 segundos e corrige uma coisa: itens de venda final nunca podem ser devolvidos. Corrigir um plano é muito mais barato que corrigir 200 linhas de código."
         ],
         "subs": {
@@ -465,7 +465,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Edite com mudanças pequenas e pontuais",
         "text": [
-          "O agente edita substituindo trechos exatos em arquivos específicos, em vez de reescrever arquivos inteiros. Edições pequenas são fáceis de revisar e raramente quebram código não relacionado."
+          "O agente edita <b>substituindo trechos exatos</b> em arquivos específicos, em vez de reescrever arquivos inteiros. Edições pequenas são fáceis de revisar e raramente quebram código não relacionado."
         ],
         "metrics": [
           {
@@ -481,7 +481,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Rode os testes e leia as falhas",
         "text": [
           "O agente roda a suíte de testes sozinho. Dois testes falham: ele comparou uma data com fuso horário com uma sem fuso.",
-          "Ele lê o traceback, corrige a comparação e roda de novo. Esse ciclo de editar, testar e corrigir é onde os agentes de código se pagam: a suíte de testes é o verificador."
+          "Ele lê o traceback, corrige a comparação e roda de novo. Esse <b>ciclo de editar, testar e corrigir</b> é onde os agentes de código se pagam: a suíte de testes é o verificador."
         ],
         "subs": {
           "tests": "417 passaram, 2 falharam"
@@ -516,7 +516,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Você revisa o diff; a mudança é sua",
         "text": [
-          "O agente devolve um diff. Você o lê como o pull request de um colega, confere a regra de venda final e o envia ao processo de revisão do cliente.",
+          "O agente devolve um <b>diff</b>. Você o lê como o pull request de um colega, confere a regra de venda final e o envia ao processo de revisão do cliente.",
           "É assim que um FDE entrega um protótipo funcionando em dias: o agente digita e roda o loop de testes, você entra com o julgamento e o contexto do cliente."
         ],
         "takeaway": "Explorar, planejar, editar, testar, revisar: o humano aprova o plano e o diff.",
