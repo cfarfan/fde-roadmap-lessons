@@ -74,7 +74,7 @@ window.LESSONS.push({
     {
       title: 'Choose for the use case',
       text: [
-        'This clinic needs reliable calendar actions, exact wording for policies, and transcripts for compliance review. The FDE picks the <b>cascade</b>, and plans to win back the missing 200 ms with streaming tricks (two lessons from now).',
+        'This clinic needs reliable calendar actions, exact wording for policies, and transcripts for compliance review. The FDE picks the <b>cascade</b>, and plans to win back the missing 200 ms with streaming tricks (later in this step).',
         'For open-ended, emotional conversation with few tools, speech-to-speech can be the better call.',
       ],
       focus: ['asr', 'llm', 'tts', 'a-l', 'l-t', 't-c', 'c-a'],

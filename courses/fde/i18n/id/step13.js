@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pilih sesuai use case",
         "text": [
-          "Klinik ini butuh aksi kalender yang andal, kata-kata yang persis untuk kebijakan, dan transkrip untuk tinjauan compliance. FDE memilih <b>cascade</b>, dan berencana merebut kembali 200 ms yang kurang dengan trik streaming (dua pelajaran lagi).",
+          "Klinik ini butuh aksi kalender yang andal, kata-kata yang persis untuk kebijakan, dan transkrip untuk tinjauan compliance. FDE memilih <b>cascade</b>, dan berencana merebut kembali 200 ms yang kurang dengan trik streaming (nanti di langkah ini).",
           "Untuk percakapan terbuka dan emosional dengan sedikit tool, speech-to-speech bisa menjadi pilihan yang lebih baik."
         ],
         "takeaway": "Cascade = kontrol dan visibilitas; speech-to-speech = kecepatan dan nada alami. Anggarkan setiap milidetik, apa pun pilihannya.",

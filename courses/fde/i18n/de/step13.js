@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Nach dem Use Case wählen",
         "text": [
-          "Diese Praxiskette braucht zuverlässige Kalenderaktionen, exakte Formulierungen bei Regeln und Transkripte für die Compliance-Prüfung. Der FDE wählt die <b>Kaskade</b> und plant, die fehlenden 200 ms mit Streaming-Tricks zurückzuholen (zwei Lektionen weiter).",
+          "Diese Praxiskette braucht zuverlässige Kalenderaktionen, exakte Formulierungen bei Regeln und Transkripte für die Compliance-Prüfung. Der FDE wählt die <b>Kaskade</b> und plant, die fehlenden 200 ms mit Streaming-Tricks zurückzuholen (später in diesem Schritt).",
           "Für offene, emotionale Gespräche mit wenigen Tools kann Speech-to-Speech die bessere Wahl sein."
         ],
         "takeaway": "Kaskade = Kontrolle und Sichtbarkeit; Speech-to-Speech = Tempo und natürlicher Ton. Budgetiere in beiden Fällen jede Millisekunde.",

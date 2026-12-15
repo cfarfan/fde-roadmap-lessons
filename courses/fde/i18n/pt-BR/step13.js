@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Escolha pelo caso de uso",
         "text": [
-          "Esta clínica precisa de ações confiáveis na agenda, redação exata para as políticas e transcrições para a revisão de compliance. O FDE escolhe a <b>cascata</b> e planeja recuperar os 200 ms que faltam com truques de streaming (daqui a duas lições).",
+          "Esta clínica precisa de ações confiáveis na agenda, redação exata para as políticas e transcrições para a revisão de compliance. O FDE escolhe a <b>cascata</b> e planeja recuperar os 200 ms que faltam com truques de streaming (mais adiante nesta etapa).",
           "Para conversas abertas e emocionais, com poucas tools, o speech-to-speech pode ser a melhor escolha."
         ],
         "takeaway": "Cascata = controle e visibilidade; speech-to-speech = velocidade e tom natural. Em qualquer caso, orce cada milissegundo.",

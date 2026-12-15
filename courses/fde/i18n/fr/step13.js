@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Choisir selon le cas d'usage",
         "text": [
-          "Ce cabinet a besoin d'actions fiables sur l'agenda, d'une formulation exacte des règles et de transcriptions pour la revue de conformité. Le FDE choisit la <b>cascade</b>, et prévoit de regagner les 200 ms manquantes avec des astuces de streaming (dans deux leçons).",
+          "Ce cabinet a besoin d'actions fiables sur l'agenda, d'une formulation exacte des règles et de transcriptions pour la revue de conformité. Le FDE choisit la <b>cascade</b>, et prévoit de regagner les 200 ms manquantes avec des astuces de streaming (plus loin dans cette étape).",
           "Pour une conversation ouverte et émotionnelle avec peu d'outils, le speech-to-speech peut être le meilleur choix."
         ],
         "takeaway": "Cascade = contrôle et visibilité ; speech-to-speech = vitesse et ton naturel. Dans les deux cas, budgétez chaque milliseconde.",

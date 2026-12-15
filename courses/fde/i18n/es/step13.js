@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Elige según el caso de uso",
         "text": [
-          "Esta clínica necesita acciones de agenda confiables, redacción exacta para las políticas y transcripciones para revisiones de cumplimiento. El FDE elige la <b>cascada</b> y planea recuperar los 200 ms que faltan con trucos de streaming (dentro de dos lecciones).",
+          "Esta clínica necesita acciones de agenda confiables, redacción exacta para las políticas y transcripciones para revisiones de cumplimiento. El FDE elige la <b>cascada</b> y planea recuperar los 200 ms que faltan con trucos de streaming (más adelante en este paso).",
           "Para una conversación abierta y emocional con pocas herramientas, speech-to-speech puede ser la mejor opción."
         ],
         "takeaway": "Cascada = control y visibilidad; speech-to-speech = velocidad y tono natural. En ambos casos, presupuesta cada milisegundo.",

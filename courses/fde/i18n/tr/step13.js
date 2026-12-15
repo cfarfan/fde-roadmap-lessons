@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kullanım senaryosuna göre seç",
         "text": [
-          "Bu kliniğin güvenilir takvim işlemlerine, politikalar için tam ifadelere ve uyum incelemesi için transkriptlere ihtiyacı var. FDE <b>cascade</b>'i seçiyor ve eksik 200 ms'yi streaming numaralarıyla (iki ders sonra) geri kazanmayı planlıyor.",
+          "Bu kliniğin güvenilir takvim işlemlerine, politikalar için tam ifadelere ve uyum incelemesi için transkriptlere ihtiyacı var. FDE <b>cascade</b>'i seçiyor ve eksik 200 ms'yi streaming numaralarıyla (bu adımın ilerleyen derslerinde) geri kazanmayı planlıyor.",
           "Az tool'lu, açık uçlu, duygusal sohbetler için speech-to-speech daha iyi bir tercih olabilir."
         ],
         "takeaway": "Cascade = kontrol ve görünürlük; speech-to-speech = hız ve doğal ton. Her iki durumda da her milisaniyeyi bütçele.",

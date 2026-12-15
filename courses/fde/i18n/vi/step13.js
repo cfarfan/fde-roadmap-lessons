@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chọn theo use case",
         "text": [
-          "Phòng khám này cần thao tác lịch hẹn đáng tin cậy, câu chữ chính xác cho các chính sách, và bản ghi để rà soát tuân thủ. FDE chọn <b>cascade</b>, và lên kế hoạch giành lại 200 ms còn thiếu bằng các mẹo streaming (hai bài nữa).",
+          "Phòng khám này cần thao tác lịch hẹn đáng tin cậy, câu chữ chính xác cho các chính sách, và bản ghi để rà soát tuân thủ. FDE chọn <b>cascade</b>, và lên kế hoạch giành lại 200 ms còn thiếu bằng các mẹo streaming (ở phần sau của bước này).",
           "Với hội thoại mở, nhiều cảm xúc và ít tool, speech-to-speech có thể là lựa chọn tốt hơn."
         ],
         "takeaway": "Cascade = kiểm soát và khả năng quan sát; speech-to-speech = tốc độ và giọng điệu tự nhiên. Dù cách nào cũng phải tính từng mili giây.",

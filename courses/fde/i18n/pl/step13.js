@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Wybieraj pod przypadek użycia",
         "text": [
-          "Ta klinika potrzebuje niezawodnych akcji w kalendarzu, dokładnych sformułowań przy zasadach i transkryptów do przeglądu compliance. FDE wybiera <b>kaskadę</b> i planuje odzyskać brakujące 200 ms trikami ze streamingiem (za dwie lekcje).",
+          "Ta klinika potrzebuje niezawodnych akcji w kalendarzu, dokładnych sformułowań przy zasadach i transkryptów do przeglądu compliance. FDE wybiera <b>kaskadę</b> i planuje odzyskać brakujące 200 ms trikami ze streamingiem (dalej w tym kroku).",
           "Przy otwartej, emocjonalnej rozmowie z niewieloma narzędziami speech-to-speech może być lepszym wyborem."
         ],
         "takeaway": "Kaskada = kontrola i widoczność; speech-to-speech = szybkość i naturalny ton. W obu przypadkach planuj budżet co do milisekundy.",

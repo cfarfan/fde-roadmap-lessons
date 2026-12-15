@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kies voor de use case",
         "text": [
-          "Deze praktijk heeft betrouwbare agenda-acties nodig, exacte bewoording voor beleid en transcripten voor compliance-review. De FDE kiest de <b>cascade</b>, en is van plan de ontbrekende 200 ms terug te winnen met streamingtrucs (twee lessen verderop).",
+          "Deze praktijk heeft betrouwbare agenda-acties nodig, exacte bewoording voor beleid en transcripten voor compliance-review. De FDE kiest de <b>cascade</b>, en is van plan de ontbrekende 200 ms terug te winnen met streamingtrucs (verderop in deze stap).",
           "Voor open, emotionele gesprekken met weinig tools kan speech-to-speech de betere keuze zijn."
         ],
         "takeaway": "Cascade = controle en zichtbaarheid; speech-to-speech = snelheid en natuurlijke toon. Budgetteer hoe dan ook elke milliseconde.",
