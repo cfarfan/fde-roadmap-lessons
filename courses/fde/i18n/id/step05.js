@@ -483,7 +483,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Sebelum pencarian, seseorang menentukan di mana memotong",
         "text": [
           "Sebuah bank ritel ingin asisten contact center-nya menjawab pertanyaan soal biaya dari ketentuan 38 produk kartu dan pinjamannya, sekitar 900 halaman PDF.",
-          "Tidak ada yang di-embed secara utuh. Chunker memotong setiap dokumen menjadi potongan-potongan dulu, dan setiap potongan dicari secara terpisah. Potongannya menentukan apa yang bisa ditemukan pencarian."
+          "Tidak ada yang di-embed secara utuh. <b>Chunker</b> memotong setiap dokumen menjadi potongan-potongan dulu, dan setiap potongan dicari secara terpisah. Potongannya menentukan apa yang bisa ditemukan pencarian."
         ],
         "takeaway": "Chunk adalah unit retrieval: ia harus bermakna jika berdiri sendiri.",
         "metrics": [
@@ -499,7 +499,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chunk berukuran tetap memotong makna",
         "text": [
-          "Versi pertama memotong setiap 400 token, di mana pun jatuhnya. Chunk 212 memuat tabel biaya, tapi kata \"Kartu Platinum\" berakhir di chunk 211.",
+          "Versi pertama <b>memotong setiap 400 token</b>, di mana pun jatuhnya. Chunk 212 memuat tabel biaya, tapi kata \"Kartu Platinum\" berakhir di chunk 211.",
           "Saat ditanya soal denda telat Platinum, pencarian mengembalikan chunk berisi \"$39\" tanpa nama produk. Peringkatnya tidak lebih tinggi dari tabel kartu Gold, dan asisten mengutip yang salah 1 dari 4 kali."
         ],
         "metrics": [
@@ -519,7 +519,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Overlap membantu kalimat, bukan struktur",
         "text": [
-          "Perbaikan pertama yang umum adalah overlap: setiap chunk mengulang 60 token terakhir dari chunk sebelumnya, sehingga kalimat yang terpotong di batas tetap muncul utuh di suatu tempat.",
+          "Perbaikan pertama yang umum adalah <b>overlap</b>: setiap chunk mengulang 60 token terakhir dari chunk sebelumnya, sehingga kalimat yang terpotong di batas tetap muncul utuh di suatu tempat.",
           "Itu menyelamatkan kalimat yang terpotong, tapi judulnya ada 300 token di atas tabel, tetap di luar jangkauan. Overlap adalah asuransi murah, bukan obat."
         ],
         "subs": {
@@ -539,7 +539,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chunking yang sadar struktur",
         "text": [
-          "Sebagai gantinya, parse struktur dokumen: pecah berdasarkan judul dan bagian, dan jangan pernah memecah tabel. Setiap chunk membawa jalur judulnya, seperti \"Kartu Platinum › 5. Biaya › Telat bayar\".",
+          "Sebagai gantinya, <b>parse struktur dokumen</b>: pecah berdasarkan judul dan bagian, dan jangan pernah memecah tabel. Setiap chunk membawa jalur judulnya, seperti \"Kartu Platinum › 5. Biaya › Telat bayar\".",
           "PDF hasil scan perlu OCR dulu agar parser bisa melihat judul dan batas tabel. Ini sering menjadi bagian paling lambat dari proyek nyata."
         ],
         "takeaway": "Potong di tempat penulis memotong: bagian, butir daftar, tabel utuh.",
@@ -562,8 +562,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Contextual retrieval: tambahkan satu baris konteks",
         "text": [
-          "Beberapa chunk tetap kehilangan makna jika dicabut dari tempatnya: \"Biaya ini dibebaskan di tahun pertama\" (biaya apa? kartu yang mana?). Jadi sebelum embedding, sebuah LLM membaca setiap chunk bersama seluruh dokumennya dan menulis satu kalimat pendek yang menempatkannya dalam konteks.",
-          "Kalimat itu disimpan bersama chunk, di indeks vektor maupun indeks kata kunci. Biayanya satu panggilan LLM murah per chunk saat indexing, dan prompt caching pada dokumen menjaga biaya itu tetap rendah."
+          "Beberapa chunk tetap kehilangan makna jika dicabut dari tempatnya: \"Biaya ini dibebaskan di tahun pertama\" (biaya apa?). Jadi sebelum embedding, sebuah LLM membaca setiap chunk bersama dokumennya dan menambahkan satu kalimat yang menempatkannya: <b>contextual retrieval</b>.",
+          "Kedua indeks menyimpan kalimat itu bersama chunk. Biayanya: satu panggilan LLM murah per chunk saat indexing, dijaga tetap rendah oleh prompt caching."
         ],
         "subs": {
           "c3": "[Ketentuan Kartu Platinum, 2026, bagian biaya] Biaya ini dibebaskan di tahun pertama."
@@ -587,7 +587,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Pilih dengan mengukur, bukan dengan patokan kasar",
         "text": [
           "Chunk kecil cocok dengan presisi tapi membawa sedikit konteks; chunk besar membawa konteks tapi mengaburkan embedding dan memenuhi prompt. Antara 300 dan 800 token adalah titik awal yang umum.",
-          "FDE memutuskannya dengan data: 100 pertanyaan nyata dari log telepon, masing-masing dengan passage yang menjawabnya, dan recall@5 untuk setiap opsi chunking."
+          "FDE memutuskannya dengan data: 100 pertanyaan nyata dari log telepon, masing-masing dengan passage yang menjawabnya, dan <b>recall@5</b> untuk setiap opsi chunking."
         ],
         "takeaway": "Bangun set pertanyaan kecil dulu; lalu chunking menjadi pilihan yang bisa diukur.",
         "metrics": [

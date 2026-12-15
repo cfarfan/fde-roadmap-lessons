@@ -483,7 +483,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Avant la recherche, quelqu'un décide où couper",
         "text": [
           "Une banque de détail veut que l'assistant de son centre de contact réponde aux questions de frais à partir des conditions de ses 38 cartes et prêts, environ 900 pages de PDF.",
-          "Rien n'est embeddé en entier. Un chunker découpe d'abord chaque document en morceaux, et chaque morceau est cherché séparément. La découpe décide de ce qu'une recherche peut trouver."
+          "Rien n'est embeddé en entier. Un <b>chunker</b> découpe d'abord chaque document en morceaux, et chaque morceau est cherché séparément. La découpe décide de ce qu'une recherche peut trouver."
         ],
         "takeaway": "Un chunk est l'unité de retrieval : il doit avoir du sens à lui seul.",
         "metrics": [
@@ -499,7 +499,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Les chunks de taille fixe coupent à travers le sens",
         "text": [
-          "La première version coupe tous les 400 tokens, où que ça tombe. Le chunk 212 contient le tableau des frais, mais les mots « Carte Platinum » ont atterri dans le chunk 211.",
+          "La première version <b>coupe tous les 400 tokens</b>, où que ça tombe. Le chunk 212 contient le tableau des frais, mais les mots « Carte Platinum » ont atterri dans le chunk 211.",
           "Interrogée sur les frais de retard Platinum, la recherche renvoie un chunk avec « 39 $ » et aucun nom de produit. Il n'est pas mieux classé que le tableau de la carte Gold, et l'assistant cite le mauvais une fois sur quatre."
         ],
         "metrics": [
@@ -519,7 +519,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Le chevauchement aide les phrases, pas la structure",
         "text": [
-          "Une première correction courante est le chevauchement (overlap) : chaque chunk répète les 60 derniers tokens du précédent, si bien qu'une phrase coupée à une frontière apparaît entière quelque part.",
+          "Une première correction courante est le <b>chevauchement</b> (overlap) : chaque chunk répète les 60 derniers tokens du précédent, si bien qu'une phrase coupée à une frontière apparaît entière quelque part.",
           "Cela sauve les phrases coupées, mais le titre est 300 tokens au-dessus du tableau, toujours hors de portée. Le chevauchement est une assurance bon marché, pas un remède."
         ],
         "subs": {
@@ -539,7 +539,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Un chunking qui suit la structure",
         "text": [
-          "À la place, analysez la structure du document : découpez selon les titres et les sections, et ne coupez jamais un tableau. Chaque chunk porte son chemin de titres, par exemple « Carte Platinum › 5. Frais › Retard de paiement ».",
+          "À la place, <b>analysez la structure du document</b> : découpez selon les titres et les sections, et ne coupez jamais un tableau. Chaque chunk porte son chemin de titres, par exemple « Carte Platinum › 5. Frais › Retard de paiement ».",
           "Les PDF scannés ont d'abord besoin d'OCR pour que le parser voie les titres et les bordures de tableaux. C'est souvent la partie la plus lente d'une vraie mission."
         ],
         "takeaway": "Coupez là où l'auteur a coupé : sections, éléments de liste, tableaux entiers.",
@@ -562,8 +562,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Contextual retrieval : ajouter une ligne de contexte",
         "text": [
-          "Certains chunks perdent encore leur sens hors contexte : « Ces frais sont offerts la première année » (quels frais ? quelle carte ?). Alors, avant l'embedding, un LLM lit chaque chunk avec son document entier et écrit une courte phrase qui le situe.",
-          "Cette phrase est stockée avec le chunk, à la fois dans l'index vectoriel et dans l'index par mots-clés. Cela coûte un appel LLM bon marché par chunk à l'indexation, et le prompt caching sur le document maintient ce coût bas."
+          "Certains chunks perdent encore leur sens hors contexte : « Ces frais sont offerts la première année » (quels frais ?). Alors, avant l'embedding, un LLM lit chaque chunk avec son document et ajoute une phrase qui le situe : le <b>contextual retrieval</b>.",
+          "Les deux index stockent cette phrase avec le chunk. Coût : un appel LLM bon marché par chunk à l'indexation, que le prompt caching garde bas."
         ],
         "subs": {
           "c3": "[Conditions carte Platinum, 2026, section frais] Ces frais sont offerts la première année."
@@ -587,7 +587,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Choisir en mesurant, pas à l'intuition",
         "text": [
           "Les petits chunks correspondent précisément mais portent peu de contexte ; les gros portent du contexte mais brouillent l'embedding et remplissent le prompt. Entre 300 et 800 tokens est un point de départ courant.",
-          "Le FDE tranche avec des données : 100 vraies questions tirées des journaux d'appels, chacune avec le passage qui y répond, et le recall@5 de chaque option de chunking."
+          "Le FDE tranche avec des données : 100 vraies questions tirées des journaux d'appels, chacune avec le passage qui y répond, et le <b>recall@5</b> de chaque option de chunking."
         ],
         "takeaway": "Constituez d'abord un petit jeu de questions ; le chunking devient alors un choix mesurable.",
         "metrics": [

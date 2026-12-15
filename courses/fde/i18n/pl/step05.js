@@ -483,7 +483,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Zanim zaczniesz szukać, ktoś decyduje, gdzie ciąć",
         "text": [
           "Bank detaliczny chce, by asystent w jego contact center odpowiadał na pytania o opłaty na podstawie regulaminów 38 kart i kredytów, około 900 stron PDF-ów.",
-          "Nic nie jest osadzane w całości. Chunker najpierw tnie każdy dokument na kawałki, a każdy kawałek jest przeszukiwany osobno. Cięcie decyduje o tym, co wyszukiwanie może znaleźć."
+          "Nic nie jest osadzane w całości. <b>Chunker</b> najpierw tnie każdy dokument na kawałki, a każdy kawałek jest przeszukiwany osobno. Cięcie decyduje o tym, co wyszukiwanie może znaleźć."
         ],
         "takeaway": "Chunk to jednostka retrievalu: musi mieć sens sam w sobie.",
         "metrics": [
@@ -499,7 +499,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chunki o stałym rozmiarze tną przez znaczenie",
         "text": [
-          "Pierwsza wersja tnie co 400 tokenów, gdziekolwiek to wypadnie. Chunk 212 zawiera tabelę opłat, ale słowa „Karta Platinum” trafiły do chunka 211.",
+          "Pierwsza wersja <b>tnie co 400 tokenów</b>, gdziekolwiek to wypadnie. Chunk 212 zawiera tabelę opłat, ale słowa „Karta Platinum” trafiły do chunka 211.",
           "Przy pytaniu o opłatę za zwłokę na karcie Platinum wyszukiwanie zwraca chunk z „39 $” i bez nazwy produktu. Nie jest wyżej w rankingu niż tabela karty Gold, więc asystent w 1 na 4 przypadki cytuje złą."
         ],
         "metrics": [
@@ -519,7 +519,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Overlap pomaga zdaniom, nie strukturze",
         "text": [
-          "Częsta pierwsza poprawka to overlap (zakładka): każdy chunk powtarza ostatnie 60 tokenów poprzedniego, więc zdanie przecięte na granicy gdzieś pojawia się w całości.",
+          "Częsta pierwsza poprawka to <b>overlap</b> (zakładka): każdy chunk powtarza ostatnie 60 tokenów poprzedniego, więc zdanie przecięte na granicy gdzieś pojawia się w całości.",
           "To ratuje przecięte zdania, ale nagłówek jest 300 tokenów nad tabelą, wciąż poza zasięgiem. Overlap to tanie ubezpieczenie, nie lekarstwo."
         ],
         "subs": {
@@ -539,7 +539,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chunking świadomy struktury",
         "text": [
-          "Zamiast tego parsuj strukturę dokumentu: dziel po nagłówkach i sekcjach i nigdy nie dziel tabeli. Każdy chunk niesie ścieżkę nagłówków, np. „Karta Platinum › 5. Opłaty › Opóźniona spłata”.",
+          "Zamiast tego <b>parsuj strukturę dokumentu</b>: dziel po nagłówkach i sekcjach i nigdy nie dziel tabeli. Każdy chunk niesie ścieżkę nagłówków, np. „Karta Platinum › 5. Opłaty › Opóźniona spłata”.",
           "Zeskanowane PDF-y wymagają najpierw OCR, żeby parser widział nagłówki i krawędzie tabel. Często to najwolniejsza część prawdziwego wdrożenia."
         ],
         "takeaway": "Tnij tam, gdzie ciął autor: sekcje, punkty list, całe tabele.",
@@ -562,8 +562,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Contextual retrieval: dodaj linię kontekstu",
         "text": [
-          "Niektóre chunki nadal tracą sens poza swoim miejscem: „Ta opłata nie jest pobierana w pierwszym roku” (która opłata? która karta?). Dlatego przed embeddingiem LLM czyta każdy chunk razem z całym dokumentem i pisze jedno krótkie zdanie, które go osadza w kontekście.",
-          "To zdanie jest zapisywane razem z chunkiem, i w indeksie wektorowym, i w słownikowym. Kosztuje jedno tanie wywołanie LLM na chunk przy indeksowaniu, a prompt caching dokumentu utrzymuje ten koszt nisko."
+          "Niektóre chunki nadal tracą sens poza swoim miejscem: „Ta opłata nie jest pobierana w pierwszym roku” (która opłata?). Dlatego przed embeddingiem LLM czyta każdy chunk z jego dokumentem i dopisuje zdanie, które go osadza: <b>contextual retrieval</b>.",
+          "Oba indeksy zapisują to zdanie razem z chunkiem. Koszt: jedno tanie wywołanie LLM na chunk przy indeksowaniu, utrzymywane nisko dzięki prompt caching."
         ],
         "subs": {
           "c3": "[Regulamin karty Platinum, 2026, sekcja opłat] Ta opłata nie jest pobierana w pierwszym roku."
@@ -587,7 +587,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Wybieraj, mierząc, a nie na oko",
         "text": [
           "Małe chunki pasują precyzyjnie, ale niosą mało kontekstu; duże niosą kontekst, ale rozmywają embedding i zapychają prompt. Częsty punkt startowy to coś między 300 a 800 tokenów.",
-          "FDE rozstrzyga to danymi: 100 prawdziwych pytań z logów rozmów, każde z fragmentem, który na nie odpowiada, i recall@5 dla każdej opcji chunkingu."
+          "FDE rozstrzyga to danymi: 100 prawdziwych pytań z logów rozmów, każde z fragmentem, który na nie odpowiada, i <b>recall@5</b> dla każdej opcji chunkingu."
         ],
         "takeaway": "Najpierw zbuduj mały zestaw pytań; wtedy chunking staje się mierzalnym wyborem.",
         "metrics": [

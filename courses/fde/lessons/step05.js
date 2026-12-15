@@ -301,7 +301,7 @@ window.LESSONS.push({
       title: 'Before search, someone decides where to cut',
       text: [
         'A retail bank wants its contact-center assistant to answer fee questions from the terms of its 38 card and loan products, about 900 pages of PDFs.',
-        'Nothing gets embedded whole. A chunker cuts every document into pieces first, and each piece is searched on its own. The cut decides what a search can find.',
+        'Nothing gets embedded whole. A <b>chunker</b> cuts every document into pieces first, and each piece is searched on its own. The cut decides what a search can find.',
       ],
       focus: ['doc', 'chunker', 'd-c'],
       flows: [{ edge: 'd-c', label: 'PDF', count: 2 }],
@@ -311,7 +311,7 @@ window.LESSONS.push({
     {
       title: 'Fixed-size chunks cut through meaning',
       text: [
-        'The first version cuts every 400 tokens, wherever that lands. Chunk 212 holds the fee table, but the words "Platinum Card" ended up in chunk 211.',
+        'The first version <b>cuts every 400 tokens</b>, wherever that lands. Chunk 212 holds the fee table, but the words "Platinum Card" ended up in chunk 211.',
         'Asked about the Platinum late fee, search returns a chunk with "$39" and no product name. It ranks no higher than the Gold card\'s table, and the assistant quotes the wrong one 1 time in 4.',
       ],
       focus: ['chunker', 'c1', 'c2', 'c3', 'q', 'q-2', 'c-1', 'c-2', 'c-3'],
@@ -323,7 +323,7 @@ window.LESSONS.push({
     {
       title: 'Overlap helps sentences, not structure',
       text: [
-        'A common first fix is overlap: each chunk repeats the last 60 tokens of the previous one, so a sentence cut at a boundary appears whole somewhere.',
+        'A common first fix is <b>overlap</b>: each chunk repeats the last 60 tokens of the previous one, so a sentence cut at a boundary appears whole somewhere.',
         'That rescues split sentences, but the heading is 300 tokens above the table, still out of reach. Overlap is cheap insurance, not a cure.',
       ],
       focus: ['chunker', 'c1', 'c2'],
@@ -334,7 +334,7 @@ window.LESSONS.push({
     {
       title: 'Structure-aware chunking',
       text: [
-        'Instead, parse the document\'s structure: split on headings and sections, and never split a table. Each chunk carries its heading path, like "Platinum Card › 5. Fees › Late payment".',
+        'Instead, <b>parse the document\'s structure</b>: split on headings and sections, and never split a table. Each chunk carries its heading path, like "Platinum Card › 5. Fees › Late payment".',
         'Scanned PDFs need OCR first so the parser can see headings and table borders. This is often the slowest part of a real engagement.',
       ],
       focus: ['chunker', 'c1', 'c2', 'c3', 'q-2', 'q'],
@@ -352,8 +352,8 @@ window.LESSONS.push({
     {
       title: 'Contextual retrieval: add a line of context',
       text: [
-        'Some chunks still lose meaning out of place: "This fee is waived in the first year" (which fee? which card?). So before embedding, an LLM reads each chunk together with its whole document and writes one short sentence that situates it.',
-        'That sentence is stored with the chunk, in both the vector and the keyword index. It costs one cheap LLM call per chunk at indexing time, and prompt caching on the document keeps that cost low.',
+        'Some chunks still lose meaning out of place: "This fee is waived in the first year" (which fee?). So before embedding, an LLM reads each chunk with its document and adds one sentence that situates it: <b>contextual retrieval</b>.',
+        'Both indexes store that sentence with the chunk. Cost: one cheap LLM call per chunk at indexing, kept low by prompt caching.',
       ],
       focus: ['chunker', 'ctxw', 'c3', 'ch-w', 'w-3'],
       flows: [{ edge: 'ch-w', label: 'chunk' }, { edge: 'w-3', label: '+ context', tone: 'good', delay: 0.8 }],
@@ -365,7 +365,7 @@ window.LESSONS.push({
       title: 'Choose by measuring, not by rule of thumb',
       text: [
         'Small chunks match precisely but carry little context; big chunks carry context but blur the embedding and fill the prompt. Somewhere between 300 and 800 tokens is a common start.',
-        'The FDE settles it with data: 100 real questions from call logs, each with the passage that answers it, and recall@5 for every chunking option.',
+        'The FDE settles it with data: 100 real questions from call logs, each with the passage that answers it, and <b>recall@5</b> for every chunking option.',
       ],
       focus: ['c1', 'c2', 'c3', 'q', 'q-2'],
       flows: [{ edge: 'q-2', label: '✓', tone: 'good' }],

@@ -483,7 +483,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Vóór het zoeken beslist iemand waar geknipt wordt",
         "text": [
           "Een retailbank wil dat de assistent van zijn klantcontactcenter vragen over kosten beantwoordt op basis van de voorwaarden van zijn 38 kaart- en leenproducten, zo'n 900 pagina's pdf.",
-          "Niets wordt in zijn geheel ge-embed. Een chunker knipt eerst elk document in stukken, en elk stuk wordt los doorzocht. De knip bepaalt wat een zoekopdracht kan vinden."
+          "Niets wordt in zijn geheel ge-embed. Een <b>chunker</b> knipt eerst elk document in stukken, en elk stuk wordt los doorzocht. De knip bepaalt wat een zoekopdracht kan vinden."
         ],
         "takeaway": "Een chunk is de eenheid van retrieval: hij moet op zichzelf begrijpelijk zijn.",
         "metrics": [
@@ -499,7 +499,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chunks van vaste grootte knippen door betekenis heen",
         "text": [
-          "De eerste versie knipt elke 400 tokens, waar dat ook uitkomt. Chunk 212 bevat de kostentabel, maar de woorden \"Platinum Card\" belandden in chunk 211.",
+          "De eerste versie <b>knipt elke 400 tokens</b>, waar dat ook uitkomt. Chunk 212 bevat de kostentabel, maar de woorden \"Platinum Card\" belandden in chunk 211.",
           "Bij een vraag naar de boete voor te laat betalen op de Platinum-kaart geeft de zoekopdracht een chunk met \"$39\" en zonder productnaam. Die scoort niet hoger dan de tabel van de Gold-kaart, en de assistent noemt 1 op de 4 keer de verkeerde."
         ],
         "metrics": [
@@ -519,7 +519,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Overlap helpt zinnen, niet structuur",
         "text": [
-          "Een veelgebruikte eerste oplossing is overlap: elke chunk herhaalt de laatste 60 tokens van de vorige, zodat een zin die op een grens is doorgeknipt ergens heel voorkomt.",
+          "Een veelgebruikte eerste oplossing is <b>overlap</b>: elke chunk herhaalt de laatste 60 tokens van de vorige, zodat een zin die op een grens is doorgeknipt ergens heel voorkomt.",
           "Dat redt doorgeknipte zinnen, maar de kop staat 300 tokens boven de tabel, nog steeds buiten bereik. Overlap is een goedkope verzekering, geen geneesmiddel."
         ],
         "subs": {
@@ -539,7 +539,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Structuurbewuste chunking",
         "text": [
-          "Parse in plaats daarvan de structuur van het document: knip op koppen en secties, en knip nooit een tabel door. Elke chunk draagt zijn kopenpad mee, zoals \"Platinum Card › 5. Kosten › Te late betaling\".",
+          "<b>Parse in plaats daarvan de structuur van het document</b>: knip op koppen en secties, en knip nooit een tabel door. Elke chunk draagt zijn kopenpad mee, zoals \"Platinum Card › 5. Kosten › Te late betaling\".",
           "Gescande pdf's hebben eerst OCR nodig, zodat de parser koppen en tabelranden kan zien. Dit is vaak het traagste deel van een echt traject."
         ],
         "takeaway": "Knip waar de auteur knipte: secties, lijstitems, hele tabellen.",
@@ -562,8 +562,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Contextual retrieval: voeg een regel context toe",
         "text": [
-          "Sommige chunks verliezen nog steeds betekenis buiten hun plek: \"Deze kosten vervallen het eerste jaar\" (welke kosten? welke kaart?). Dus vóór het embedden leest een LLM elke chunk samen met het hele document en schrijft één korte zin die hem plaatst.",
-          "Die zin wordt met de chunk opgeslagen, zowel in de vectorindex als in de keywordindex. Het kost één goedkope LLM-call per chunk tijdens het indexeren, en prompt caching op het document houdt die kosten laag."
+          "Sommige chunks verliezen nog steeds betekenis buiten hun plek: \"Deze kosten vervallen het eerste jaar\" (welke kosten?). Dus vóór het embedden leest een LLM elke chunk met zijn document en voegt één zin toe die hem plaatst: <b>contextual retrieval</b>.",
+          "Beide indexen slaan die zin op bij de chunk. Kosten: één goedkope LLM-call per chunk tijdens het indexeren, laag gehouden door prompt caching."
         ],
         "subs": {
           "c3": "[Voorwaarden Platinum Card, 2026, kosten] Deze kosten vervallen het eerste jaar."
@@ -587,7 +587,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Kies door te meten, niet op gevoel",
         "text": [
           "Kleine chunks matchen precies maar dragen weinig context; grote chunks dragen context maar vervagen de embedding en vullen de prompt. Ergens tussen 300 en 800 tokens is een gebruikelijk begin.",
-          "De FDE beslist het met data: 100 echte vragen uit gesprekslogs, elk met de passage die het antwoord geeft, en recall@5 voor elke chunkingoptie."
+          "De FDE beslist het met data: 100 echte vragen uit gesprekslogs, elk met de passage die het antwoord geeft, en <b>recall@5</b> voor elke chunkingoptie."
         ],
         "takeaway": "Bouw eerst een kleine vragenset; dan wordt chunking een meetbare keuze.",
         "metrics": [

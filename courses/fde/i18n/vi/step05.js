@@ -483,7 +483,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Trước khi tìm kiếm, ai đó quyết định chỗ cắt",
         "text": [
           "Một ngân hàng bán lẻ muốn trợ lý tổng đài trả lời các câu hỏi về phí từ điều khoản của 38 sản phẩm thẻ và khoản vay, khoảng 900 trang PDF.",
-          "Không gì được embed nguyên khối. Chunker cắt mỗi tài liệu thành từng mảnh trước, và mỗi mảnh được tìm kiếm riêng. Chỗ cắt quyết định việc tìm kiếm có thể tìm thấy gì."
+          "Không gì được embed nguyên khối. <b>Chunker</b> cắt mỗi tài liệu thành từng mảnh trước, và mỗi mảnh được tìm kiếm riêng. Chỗ cắt quyết định việc tìm kiếm có thể tìm thấy gì."
         ],
         "takeaway": "Chunk là đơn vị của retrieval: nó phải tự có nghĩa khi đứng riêng.",
         "metrics": [
@@ -499,7 +499,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chunk kích thước cố định cắt ngang ý nghĩa",
         "text": [
-          "Phiên bản đầu cắt mỗi 400 token, rơi vào đâu thì cắt ở đó. Chunk 212 chứa bảng phí, nhưng chữ \"Thẻ Platinum\" lại nằm ở chunk 211.",
+          "Phiên bản đầu <b>cắt mỗi 400 token</b>, rơi vào đâu thì cắt ở đó. Chunk 212 chứa bảng phí, nhưng chữ \"Thẻ Platinum\" lại nằm ở chunk 211.",
           "Khi được hỏi về phí trễ hạn thẻ Platinum, tìm kiếm trả về một chunk có \"$39\" mà không có tên sản phẩm. Nó không được xếp hạng cao hơn bảng phí thẻ Gold, và trợ lý trích nhầm cứ 4 lần thì 1 lần."
         ],
         "metrics": [
@@ -519,7 +519,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Overlap giúp câu văn, không giúp cấu trúc",
         "text": [
-          "Cách sửa đầu tiên hay gặp là overlap: mỗi chunk lặp lại 60 token cuối của chunk trước, để một câu bị cắt ở ranh giới vẫn xuất hiện nguyên vẹn ở đâu đó.",
+          "Cách sửa đầu tiên hay gặp là <b>overlap</b>: mỗi chunk lặp lại 60 token cuối của chunk trước, để một câu bị cắt ở ranh giới vẫn xuất hiện nguyên vẹn ở đâu đó.",
           "Cách này cứu được các câu bị cắt, nhưng tiêu đề nằm cách bảng 300 token, vẫn ngoài tầm. Overlap là bảo hiểm rẻ, không phải thuốc chữa."
         ],
         "subs": {
@@ -539,7 +539,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chunking theo cấu trúc",
         "text": [
-          "Thay vào đó, hãy phân tích cấu trúc tài liệu: chia theo tiêu đề và mục, và không bao giờ chia cắt một bảng. Mỗi chunk mang theo đường dẫn tiêu đề của nó, như \"Thẻ Platinum › 5. Phí › Trễ hạn\".",
+          "Thay vào đó, hãy <b>phân tích cấu trúc tài liệu</b>: chia theo tiêu đề và mục, và không bao giờ chia cắt một bảng. Mỗi chunk mang theo đường dẫn tiêu đề của nó, như \"Thẻ Platinum › 5. Phí › Trễ hạn\".",
           "PDF dạng scan cần OCR trước để parser nhìn thấy tiêu đề và đường viền bảng. Đây thường là phần chậm nhất của một dự án thực tế."
         ],
         "takeaway": "Cắt ở nơi tác giả đã cắt: mục, mục danh sách, nguyên bảng.",
@@ -562,8 +562,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Contextual retrieval: thêm một dòng ngữ cảnh",
         "text": [
-          "Một số chunk vẫn mất nghĩa khi đứng lạc chỗ: \"Phí này được miễn trong năm đầu tiên\" (phí nào? thẻ nào?). Vì vậy trước khi embed, một LLM đọc từng chunk cùng toàn bộ tài liệu của nó và viết một câu ngắn định vị chunk đó.",
-          "Câu đó được lưu cùng chunk, trong cả vector index lẫn keyword index. Nó tốn một lời gọi LLM rẻ cho mỗi chunk lúc indexing, và prompt caching trên tài liệu giữ chi phí đó ở mức thấp."
+          "Một số chunk vẫn mất nghĩa khi đứng lạc chỗ: \"Phí này được miễn trong năm đầu tiên\" (phí nào?). Vì vậy trước khi embed, một LLM đọc từng chunk cùng tài liệu của nó và thêm một câu định vị chunk đó: <b>contextual retrieval</b>.",
+          "Cả hai index đều lưu câu đó cùng chunk. Chi phí: một lời gọi LLM rẻ cho mỗi chunk lúc indexing, được prompt caching giữ ở mức thấp."
         ],
         "subs": {
           "c3": "[Điều khoản thẻ Platinum, 2026, mục phí] Phí này được miễn trong năm đầu tiên."
@@ -587,7 +587,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Chọn bằng đo lường, không bằng kinh nghiệm",
         "text": [
           "Chunk nhỏ khớp chính xác nhưng mang ít ngữ cảnh; chunk lớn mang ngữ cảnh nhưng làm nhòe embedding và lấp đầy prompt. Khoảng 300 đến 800 token là điểm khởi đầu phổ biến.",
-          "FDE quyết định bằng dữ liệu: 100 câu hỏi thật từ log cuộc gọi, mỗi câu kèm đoạn văn trả lời nó, và recall@5 cho từng phương án chunking."
+          "FDE quyết định bằng dữ liệu: 100 câu hỏi thật từ log cuộc gọi, mỗi câu kèm đoạn văn trả lời nó, và <b>recall@5</b> cho từng phương án chunking."
         ],
         "takeaway": "Hãy xây một bộ câu hỏi nhỏ trước; khi đó chunking trở thành một lựa chọn đo lường được.",
         "metrics": [

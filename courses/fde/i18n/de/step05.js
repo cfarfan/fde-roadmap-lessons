@@ -483,7 +483,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Vor der Suche entscheidet jemand, wo geschnitten wird",
         "text": [
           "Eine Privatkundenbank will, dass ihr Contact-Center-Assistent Gebührenfragen aus den Bedingungen ihrer 38 Karten- und Kreditprodukte beantwortet, etwa 900 Seiten PDF.",
-          "Nichts wird am Stück embeddet. Ein Chunker schneidet jedes Dokument zuerst in Stücke, und jedes Stück wird für sich durchsucht. Der Schnitt entscheidet, was eine Suche finden kann."
+          "Nichts wird am Stück embeddet. Ein <b>Chunker</b> schneidet jedes Dokument zuerst in Stücke, und jedes Stück wird für sich durchsucht. Der Schnitt entscheidet, was eine Suche finden kann."
         ],
         "takeaway": "Ein Chunk ist die Einheit des Retrievals: Er muss für sich allein Sinn ergeben.",
         "metrics": [
@@ -499,7 +499,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chunks fester Größe zerschneiden die Bedeutung",
         "text": [
-          "Die erste Version schneidet alle 400 Tokens, egal wo das landet. Chunk 212 enthält die Gebührentabelle, aber die Wörter „Platinum Card“ sind in Chunk 211 gelandet.",
+          "Die erste Version <b>schneidet alle 400 Tokens</b>, egal wo das landet. Chunk 212 enthält die Gebührentabelle, aber die Wörter „Platinum Card“ sind in Chunk 211 gelandet.",
           "Bei der Frage nach der Mahngebühr der Platinum-Karte liefert die Suche einen Chunk mit „39 $“ und ohne Produktnamen. Er rankt nicht höher als die Tabelle der Gold-Karte, und der Assistent nennt in 1 von 4 Fällen die falsche."
         ],
         "metrics": [
@@ -519,7 +519,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Overlap hilft Sätzen, nicht der Struktur",
         "text": [
-          "Eine übliche erste Lösung ist Overlap: Jeder Chunk wiederholt die letzten 60 Tokens des vorherigen, sodass ein an einer Grenze zerschnittener Satz irgendwo vollständig auftaucht.",
+          "Eine übliche erste Lösung ist <b>Overlap</b>: Jeder Chunk wiederholt die letzten 60 Tokens des vorherigen, sodass ein an einer Grenze zerschnittener Satz irgendwo vollständig auftaucht.",
           "Das rettet zerschnittene Sätze, aber die Überschrift steht 300 Tokens über der Tabelle, immer noch außer Reichweite. Overlap ist eine günstige Versicherung, keine Heilung."
         ],
         "subs": {
@@ -539,7 +539,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Strukturbewusstes Chunking",
         "text": [
-          "Parse stattdessen die Struktur des Dokuments: Teile an Überschriften und Abschnitten und zerteile nie eine Tabelle. Jeder Chunk trägt seinen Überschriftenpfad mit, etwa „Platinum Card › 5. Gebühren › Verspätete Zahlung“.",
+          "<b>Parse stattdessen die Struktur des Dokuments</b>: Teile an Überschriften und Abschnitten und zerteile nie eine Tabelle. Jeder Chunk trägt seinen Überschriftenpfad mit, etwa „Platinum Card › 5. Gebühren › Verspätete Zahlung“.",
           "Gescannte PDFs brauchen zuerst OCR, damit der Parser Überschriften und Tabellenränder sieht. Das ist in einem echten Projekt oft der langsamste Teil."
         ],
         "takeaway": "Schneide dort, wo der Autor geschnitten hat: Abschnitte, Listeneinträge, ganze Tabellen.",
@@ -562,8 +562,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Contextual Retrieval: eine Zeile Kontext ergänzen",
         "text": [
-          "Manche Chunks verlieren außerhalb ihres Umfelds trotzdem ihre Bedeutung: „Diese Gebühr entfällt im ersten Jahr“ (welche Gebühr? welche Karte?). Also liest vor dem Embedding ein LLM jeden Chunk zusammen mit seinem ganzen Dokument und schreibt einen kurzen Satz, der ihn einordnet.",
-          "Dieser Satz wird mit dem Chunk gespeichert, sowohl im Vektor- als auch im Keyword-Index. Das kostet beim Indexieren einen günstigen LLM-Aufruf pro Chunk, und Prompt Caching auf dem Dokument hält diese Kosten niedrig."
+          "Manche Chunks verlieren außerhalb ihres Umfelds trotzdem ihre Bedeutung: „Diese Gebühr entfällt im ersten Jahr“ (welche Gebühr?). Also liest vor dem Embedding ein LLM jeden Chunk mit seinem Dokument und ergänzt einen Satz, der ihn einordnet: <b>Contextual Retrieval</b>.",
+          "Beide Indizes speichern diesen Satz mit dem Chunk. Kosten: ein günstiger LLM-Aufruf pro Chunk beim Indexieren, durch Prompt Caching niedrig gehalten."
         ],
         "subs": {
           "c3": "[AGB Platinum Card, 2026, Abschnitt Gebühren] Diese Gebühr entfällt im ersten Jahr."
@@ -587,7 +587,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Wähle durch Messen, nicht nach Faustregel",
         "text": [
           "Kleine Chunks treffen präzise, tragen aber wenig Kontext; große Chunks tragen Kontext, verwässern aber das Embedding und füllen den Prompt. Irgendwo zwischen 300 und 800 Tokens ist ein üblicher Start.",
-          "Der FDE entscheidet das mit Daten: 100 echte Fragen aus Anrufprotokollen, jede mit der Passage, die sie beantwortet, und Recall@5 für jede Chunking-Variante."
+          "Der FDE entscheidet das mit Daten: 100 echte Fragen aus Anrufprotokollen, jede mit der Passage, die sie beantwortet, und <b>Recall@5</b> für jede Chunking-Variante."
         ],
         "takeaway": "Bau zuerst ein kleines Frage-Set; dann wird Chunking zu einer messbaren Entscheidung.",
         "metrics": [

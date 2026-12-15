@@ -483,7 +483,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Aramadan önce biri nereden kesileceğine karar verir",
         "text": [
           "Bir bireysel bankacılık bankası, çağrı merkezi asistanının 38 kart ve kredi ürününün şartlarından (yaklaşık 900 sayfa PDF) ücret sorularını cevaplamasını istiyor.",
-          "Hiçbir şey bütün halinde embed edilmez. Bir chunker önce her dokümanı parçalara keser ve her parça kendi başına aranır. Kesim, bir aramanın neyi bulabileceğine karar verir."
+          "Hiçbir şey bütün halinde embed edilmez. Bir <b>chunker</b> önce her dokümanı parçalara keser ve her parça kendi başına aranır. Kesim, bir aramanın neyi bulabileceğine karar verir."
         ],
         "takeaway": "Chunk, retrieval'ın birimidir: kendi başına anlamlı olmalı.",
         "metrics": [
@@ -499,7 +499,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Sabit boyutlu chunk'lar anlamın ortasından keser",
         "text": [
-          "İlk versiyon nereye denk gelirse gelsin her 400 token'da keser. Chunk 212 ücret tablosunu tutuyor, ama \"Platinum Card\" kelimeleri chunk 211'de kalmış.",
+          "İlk versiyon nereye denk gelirse gelsin <b>her 400 token'da keser</b>. Chunk 212 ücret tablosunu tutuyor, ama \"Platinum Card\" kelimeleri chunk 211'de kalmış.",
           "Platinum gecikme ücreti sorulduğunda arama \"$39\" içeren ve ürün adı olmayan bir chunk döndürüyor. Gold kartın tablosundan daha yükseğe sıralanmıyor ve asistan 4 seferde 1 yanlışını söylüyor."
         ],
         "metrics": [
@@ -519,7 +519,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Overlap cümlelere yardım eder, yapıya değil",
         "text": [
-          "Yaygın bir ilk çözüm overlap: her chunk bir öncekinin son 60 token'ını tekrarlar, böylece sınırda kesilen bir cümle bir yerde bütün olarak görünür.",
+          "Yaygın bir ilk çözüm <b>overlap</b>: her chunk bir öncekinin son 60 token'ını tekrarlar, böylece sınırda kesilen bir cümle bir yerde bütün olarak görünür.",
           "Bu bölünmüş cümleleri kurtarır, ama başlık tablonun 300 token yukarısında ve hâlâ erişilemez. Overlap ucuz bir sigortadır, tedavi değil."
         ],
         "subs": {
@@ -539,7 +539,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Yapıya duyarlı chunking",
         "text": [
-          "Bunun yerine dokümanın yapısını parse et: başlıklardan ve bölümlerden böl, bir tabloyu asla bölme. Her chunk başlık yolunu taşır, örneğin \"Platinum Card › 5. Fees › Late payment\".",
+          "Bunun yerine <b>dokümanın yapısını parse et</b>: başlıklardan ve bölümlerden böl, bir tabloyu asla bölme. Her chunk başlık yolunu taşır, örneğin \"Platinum Card › 5. Fees › Late payment\".",
           "Taranmış PDF'ler önce OCR ister ki parser başlıkları ve tablo sınırlarını görebilsin. Bu genelde gerçek bir projenin en yavaş kısmıdır."
         ],
         "takeaway": "Yazarın kestiği yerden kes: bölümler, liste maddeleri, bütün tablolar.",
@@ -562,8 +562,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Contextual retrieval: bir satır bağlam ekle",
         "text": [
-          "Bazı chunk'lar yerinden çıkınca hâlâ anlam kaybediyor: \"This fee is waived in the first year\" (hangi ücret? hangi kart?). Bu yüzden embed etmeden önce bir LLM her chunk'ı tüm dokümanıyla birlikte okur ve onu konumlandıran kısa bir cümle yazar.",
-          "Bu cümle chunk'la birlikte hem vektör hem keyword index'inde saklanır. Indexing sırasında chunk başına ucuz bir LLM çağrısına mal olur ve doküman üzerindeki prompt caching bu maliyeti düşük tutar."
+          "Bazı chunk'lar yerinden çıkınca hâlâ anlam kaybediyor: \"This fee is waived in the first year\" (hangi ücret?). Bu yüzden embed etmeden önce bir LLM her chunk'ı dokümanıyla birlikte okur ve onu konumlandıran bir cümle ekler: <b>contextual retrieval</b>.",
+          "İki index de bu cümleyi chunk'la birlikte saklar. Maliyet: indexing sırasında chunk başına ucuz bir LLM çağrısı; prompt caching bunu düşük tutar."
         ],
         "subs": {
           "c3": "[Platinum Card şartları, 2026, ücretler bölümü] This fee is waived in the first year."
@@ -587,7 +587,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Pratik kurala göre değil, ölçerek seç",
         "text": [
           "Küçük chunk'lar hassas eşleşir ama az bağlam taşır; büyük chunk'lar bağlam taşır ama embedding'i bulanıklaştırır ve prompt'u doldurur. 300 ile 800 token arası yaygın bir başlangıçtır.",
-          "FDE bunu veriyle çözer: çağrı loglarından 100 gerçek soru, her biri onu cevaplayan pasajla birlikte ve her chunking seçeneği için recall@5."
+          "FDE bunu veriyle çözer: çağrı loglarından 100 gerçek soru, her biri onu cevaplayan pasajla birlikte ve her chunking seçeneği için <b>recall@5</b>."
         ],
         "takeaway": "Önce küçük bir soru seti kur; sonra chunking ölçülebilir bir seçim olur.",
         "metrics": [

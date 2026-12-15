@@ -483,7 +483,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Antes da busca, alguém decide onde cortar",
         "text": [
           "Um banco de varejo quer que o assistente da central de atendimento responda perguntas sobre tarifas com base nos termos de seus 38 produtos de cartão e empréstimo, cerca de 900 páginas de PDF.",
-          "Nada recebe embedding inteiro. Um chunker primeiro corta cada documento em pedaços, e cada pedaço é buscado sozinho. O corte decide o que uma busca consegue encontrar."
+          "Nada recebe embedding inteiro. Um <b>chunker</b> primeiro corta cada documento em pedaços, e cada pedaço é buscado sozinho. O corte decide o que uma busca consegue encontrar."
         ],
         "takeaway": "Um chunk é a unidade de recuperação: ele precisa fazer sentido sozinho.",
         "metrics": [
@@ -499,7 +499,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chunks de tamanho fixo cortam o significado",
         "text": [
-          "A primeira versão corta a cada 400 tokens, onde quer que caia. O chunk 212 tem a tabela de tarifas, mas as palavras \"Cartão Platinum\" ficaram no chunk 211.",
+          "A primeira versão <b>corta a cada 400 tokens</b>, onde quer que caia. O chunk 212 tem a tabela de tarifas, mas as palavras \"Cartão Platinum\" ficaram no chunk 211.",
           "Quando perguntam sobre a multa por atraso do Platinum, a busca devolve um chunk com \"$39\" e nenhum nome de produto. Ele não fica acima da tabela do cartão Gold, e o assistente cita a errada 1 vez em cada 4."
         ],
         "metrics": [
@@ -519,7 +519,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Overlap ajuda frases, não estrutura",
         "text": [
-          "Uma primeira correção comum é o overlap (sobreposição): cada chunk repete os últimos 60 tokens do anterior, para que uma frase cortada na fronteira apareça inteira em algum lugar.",
+          "Uma primeira correção comum é o <b>overlap</b> (sobreposição): cada chunk repete os últimos 60 tokens do anterior, para que uma frase cortada na fronteira apareça inteira em algum lugar.",
           "Isso salva frases divididas, mas o título está 300 tokens acima da tabela, ainda fora de alcance. Overlap é um seguro barato, não uma cura."
         ],
         "subs": {
@@ -539,7 +539,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chunking que respeita a estrutura",
         "text": [
-          "Em vez disso, analise a estrutura do documento: divida por títulos e seções, e nunca divida uma tabela. Cada chunk carrega o caminho de títulos, como \"Cartão Platinum › 5. Tarifas › Pagamento em atraso\".",
+          "Em vez disso, <b>analise a estrutura do documento</b>: divida por títulos e seções, e nunca divida uma tabela. Cada chunk carrega o caminho de títulos, como \"Cartão Platinum › 5. Tarifas › Pagamento em atraso\".",
           "PDFs escaneados precisam de OCR antes, para que o parser enxergue títulos e bordas de tabelas. Muitas vezes essa é a parte mais lenta de um projeto real."
         ],
         "takeaway": "Corte onde o autor cortou: seções, itens de lista, tabelas inteiras.",
@@ -562,8 +562,8 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Contextual retrieval: adicione uma linha de contexto",
         "text": [
-          "Alguns chunks ainda perdem o sentido fora do lugar: \"Esta tarifa é isenta no primeiro ano\" (qual tarifa? qual cartão?). Então, antes do embedding, um LLM lê cada chunk junto com o documento inteiro e escreve uma frase curta que o situa.",
-          "Essa frase é armazenada com o chunk, tanto no índice vetorial quanto no de palavras-chave. Custa uma chamada barata de LLM por chunk na indexação, e o prompt caching do documento mantém esse custo baixo."
+          "Alguns chunks ainda perdem o sentido fora do lugar: \"Esta tarifa é isenta no primeiro ano\" (qual tarifa?). Então, antes do embedding, um LLM lê cada chunk com o seu documento e acrescenta uma frase que o situa: <b>contextual retrieval</b>.",
+          "Os dois índices guardam essa frase com o chunk. Custo: uma chamada barata de LLM por chunk na indexação, mantida baixa pelo prompt caching."
         ],
         "subs": {
           "c3": "[Termos do Cartão Platinum, 2026, seção de tarifas] Esta tarifa é isenta no primeiro ano."
@@ -587,7 +587,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Escolha medindo, não por regra de bolso",
         "text": [
           "Chunks pequenos casam com precisão, mas carregam pouco contexto; chunks grandes carregam contexto, mas borram o embedding e enchem o prompt. Algo entre 300 e 800 tokens é um ponto de partida comum.",
-          "O FDE decide com dados: 100 perguntas reais dos logs de atendimento, cada uma com o trecho que a responde, e o recall@5 de cada opção de chunking."
+          "O FDE decide com dados: 100 perguntas reais dos logs de atendimento, cada uma com o trecho que a responde, e o <b>recall@5</b> de cada opção de chunking."
         ],
         "takeaway": "Monte primeiro um pequeno conjunto de perguntas; aí o chunking vira uma escolha mensurável.",
         "metrics": [
