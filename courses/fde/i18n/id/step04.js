@@ -63,7 +63,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zero-shot: tanya saja",
         "text": [
-          "Percobaan pertama hanya mengirim email ditambah \"Ini masuk antrean mana?\". Model memahami email-nya, tapi balasannya tidak konsisten: kadang sebuah label, kadang satu paragraf, kadang nama antrean yang tidak ada.",
+          "Percobaan pertama, <b>zero-shot</b>, hanya mengirim email ditambah \"Ini masuk antrean mana?\". Model memahami email-nya, tapi balasannya tidak konsisten: kadang sebuah label, kadang satu paragraf, kadang nama antrean yang tidak ada.",
           "Pada 200 email yang dilabeli manual oleh tim, hasilnya benar 71%, dan parser-mu gagal pada 9% balasan."
         ],
         "subs": {
@@ -114,7 +114,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Tunjukkan, jangan hanya bilang: contoh few-shot",
         "text": [
           "Kesalahan yang tersisa adalah kasus tepi: penahanan bea cukai yang menyebabkan keterlambatan harus masuk ke <em>bea cukai</em>, karena bea cukai-lah yang membuka blokirnya. Aturan dalam bentuk prosa melewatkan ini; contoh mengajarkannya.",
-          "Kamu menambahkan lima email nyata beserta label yang benar ke prompt. Model langsung menangkap polanya. Inilah <b>in-context learning</b>: tidak ada bobot yang berubah, contoh-contohnya hanya ada di dalam konteks."
+          "Kamu menambahkan lima email nyata beserta label yang benar ke prompt. Model langsung menangkap polanya. Inilah <b>in-context learning</b>: tidak ada bobot yang berubah."
         ],
         "subs": {
           "out": "{\"queue\": \"customs\", \"shipment_id\": \"MSKU448\"}"
@@ -139,7 +139,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pilih contoh seperti memilih test case",
         "text": [
-          "Contoh mana yang kamu pilih lebih penting daripada berapa banyak. Ambil dari kasus yang salah dijawab model, cakup setiap antrean, dan format persis seperti input nyata.",
+          "Contoh mana yang kamu pilih lebih penting daripada berapa banyak. Ambil dari <b>kasus yang salah dijawab model</b>, cakup setiap antrean, dan format persis seperti input nyata.",
           "Jika empat dari lima contoh berlabel \"keterlambatan\", model mulai condong ke \"keterlambatan\". Setelah 5 sampai 10 contoh yang bagus, setiap contoh tambahan sebagian besar hanya menambah token dan biaya."
         ],
         "takeaway": "Contoh yang bagus adalah kasus sulit, satu untuk setiap batas yang membingungkan.",
@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Setiap perubahan prompt diberi skor",
         "text": [
-          "200 email berlabel itu kini menjadi eval set-mu. Setiap edit prompt adalah perubahan berversi yang kamu jalankan ulang terhadapnya, sehingga \"rasanya lebih baik\" menjadi \"84% → 93%\".",
+          "200 email berlabel itu kini menjadi <b>eval set</b>-mu. Setiap edit prompt adalah perubahan berversi yang kamu jalankan ulang terhadapnya, sehingga \"rasanya lebih baik\" menjadi \"84% → 93%\".",
           "Angka itulah yang kamu tunjukkan kepada pelanggan, dan angka itu memberi tahu apakah kamu masih butuh fine-tuning. Di sini tidak."
         ],
         "takeaway": "Perlakukan prompt seperti kode: berversi, diuji pada set yang tetap, dibandingkan dengan angka.",

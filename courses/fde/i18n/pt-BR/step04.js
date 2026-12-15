@@ -36,7 +36,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zero-shot: só pergunte",
         "text": [
-          "A primeira tentativa envia apenas o e-mail mais \"Qual é a fila deste?\". O modelo entende o e-mail, mas as respostas variam: às vezes um rótulo, às vezes um parágrafo, às vezes um nome de fila que não existe.",
+          "A primeira tentativa, <b>zero-shot</b>, envia apenas o e-mail mais \"Qual é a fila deste?\". O modelo entende o e-mail, mas as respostas variam: às vezes um rótulo, às vezes um parágrafo, às vezes um nome de fila que não existe.",
           "Nos 200 e-mails que o time rotulou à mão, ele acerta 71%, e o seu parser falha em 9% das respostas."
         ],
         "subs": { "out": "\"Parece ser sobre um atraso, mas...\"" },
@@ -63,7 +63,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Mostre, não diga: exemplos few-shot",
         "text": [
           "Os erros restantes são casos de borda: uma retenção alfandegária que causa atraso deve ir para <em>customs</em>, porque é a alfândega que destrava o caso. Regras em texto não captam isso; exemplos ensinam.",
-          "Você adiciona ao prompt cinco e-mails reais com seus rótulos corretos. O modelo capta o padrão na hora. Isso é <b>in-context learning</b>: nenhum peso muda, os exemplos apenas ficam no contexto."
+          "Você adiciona ao prompt cinco e-mails reais com seus rótulos corretos. O modelo capta o padrão na hora. Isso é <b>in-context learning</b>: nenhum peso muda."
         ],
         "subs": { "out": "{\"queue\": \"customs\", \"shipment_id\": \"MSKU448\"}" },
         "metrics": [
@@ -75,7 +75,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Escolha exemplos como casos de teste",
         "text": [
-          "Quais exemplos você escolhe importa mais do que quantos. Pegue-os dos casos que o modelo errou, cubra todas as filas e formate-os exatamente como a entrada real.",
+          "Quais exemplos você escolhe importa mais do que quantos. Pegue-os dos <b>casos que o modelo errou</b>, cubra todas as filas e formate-os exatamente como a entrada real.",
           "Se quatro de cinco exemplos dizem \"delay\", o modelo começa a pender para \"delay\". Passando de 5 a 10 bons exemplos, cada um a mais adiciona sobretudo tokens e custo."
         ],
         "takeaway": "Bons exemplos são os casos difíceis, um por fronteira confusa.",
@@ -85,7 +85,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Toda mudança de prompt recebe um score",
         "text": [
-          "Os 200 e-mails rotulados agora são o seu conjunto de eval. Cada edição do prompt é uma mudança versionada que você roda de novo contra ele, então \"parece melhor\" vira \"84% → 93%\".",
+          "Os 200 e-mails rotulados agora são o seu <b>conjunto de eval</b>. Cada edição do prompt é uma mudança versionada que você roda de novo contra ele, então \"parece melhor\" vira \"84% → 93%\".",
           "Esse número é o que você mostra ao cliente, e ele diz se você ainda precisa de fine-tuning. Aqui, não precisa."
         ],
         "takeaway": "Trate prompts como código: versionados, testados em um conjunto fixo, comparados por número.",

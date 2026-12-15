@@ -63,7 +63,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zero-Shot: einfach fragen",
         "text": [
-          "Der erste Versuch schickt nur die E-Mail plus „Welche Queue ist das?“. Das Modell versteht die E-Mail, aber die Antworten schwanken: mal ein Label, mal ein Absatz, mal ein Queue-Name, den es nicht gibt.",
+          "Der erste Versuch, <b>Zero-Shot</b>, schickt nur die E-Mail plus „Welche Queue ist das?“. Das Modell versteht die E-Mail, aber die Antworten schwanken: mal ein Label, mal ein Absatz, mal ein Queue-Name, den es nicht gibt.",
           "Bei 200 E-Mails, die das Team von Hand gelabelt hat, liegt es zu 71% richtig, und dein Parser scheitert an 9% der Antworten."
         ],
         "subs": {
@@ -114,7 +114,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Zeigen statt erklären: Few-Shot-Beispiele",
         "text": [
           "Die restlichen Fehler sind Grenzfälle: Ein Zollstopp, der eine Verspätung verursacht, gehört in <em>Zoll</em>, weil der Zoll das ist, was ihn auflöst. Regeln in Prosa übersehen das; Beispiele bringen es bei.",
-          "Du fügst fünf echte E-Mails mit ihren korrekten Labels in den Prompt ein. Das Modell übernimmt das Muster sofort daraus. Das ist <b>In-Context Learning</b>: Keine Gewichte ändern sich, die Beispiele stehen einfach im Kontext."
+          "Du fügst fünf echte E-Mails mit ihren korrekten Labels in den Prompt ein. Das Modell übernimmt das Muster sofort daraus. Das ist <b>In-Context Learning</b>: Keine Gewichte ändern sich."
         ],
         "subs": {
           "out": "{\"queue\": \"customs\", \"shipment_id\": \"MSKU448\"}"
@@ -139,7 +139,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Wähle Beispiele wie Testfälle",
         "text": [
-          "Welche Beispiele du wählst, zählt mehr als wie viele. Nimm sie aus den Fällen, die das Modell falsch hatte, deck jede Queue ab und formatiere sie genau wie echte Eingaben.",
+          "Welche Beispiele du wählst, zählt mehr als wie viele. Nimm sie aus den <b>Fällen, die das Modell falsch hatte</b>, deck jede Queue ab und formatiere sie genau wie echte Eingaben.",
           "Wenn vier von fünf Beispielen „Verspätung“ lauten, neigt das Modell zu „Verspätung“. Jenseits von 5 bis 10 guten Beispielen bringt jedes weitere vor allem Tokens und Kosten."
         ],
         "takeaway": "Gute Beispiele sind die schweren Fälle, eines pro verwirrender Grenze.",
@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Jede Prompt-Änderung wird bewertet",
         "text": [
-          "Die 200 gelabelten E-Mails sind jetzt dein Eval-Set. Jede Prompt-Änderung ist eine versionierte Änderung, die du dagegen erneut laufen lässt, und so wird aus „fühlt sich besser an“ ein „84% → 93%“.",
+          "Die 200 gelabelten E-Mails sind jetzt dein <b>Eval-Set</b>. Jede Prompt-Änderung ist eine versionierte Änderung, die du dagegen erneut laufen lässt, und so wird aus „fühlt sich besser an“ ein „84% → 93%“.",
           "Diese Zahl zeigst du dem Kunden, und sie sagt dir, ob du noch Fine-Tuning brauchst. Hier nicht."
         ],
         "takeaway": "Behandle Prompts wie Code: versioniert, auf einem festen Set getestet, per Zahl verglichen.",

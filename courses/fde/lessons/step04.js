@@ -38,7 +38,7 @@ window.LESSONS.push({
     {
       title: 'Zero-shot: just ask',
       text: [
-        'The first try sends only the email plus "Which queue is this?". The model understands the email, but the replies drift: sometimes a label, sometimes a paragraph, sometimes a queue name that does not exist.',
+        'The first try, <b>zero-shot</b>, sends only the email plus "Which queue is this?". The model understands the email, but the replies drift: sometimes a label, sometimes a paragraph, sometimes a queue name that does not exist.',
         'On 200 emails the team labeled by hand, it gets 71% right, and your parser fails on 9% of replies.',
       ],
       focus: ['email', 'msg', 'llm', 'out', 'e-m', 'm-l', 'l-o'],
@@ -63,7 +63,7 @@ window.LESSONS.push({
       title: 'Show, don\'t tell: few-shot examples',
       text: [
         'The remaining errors are edge cases: a customs hold that causes a delay should go to <em>customs</em>, because customs is what unblocks it. Rules in prose miss this; examples teach it.',
-        'You add five real emails with their correct labels to the prompt. The model picks up the pattern from them on the spot. This is <b>in-context learning</b>: no weights change, the examples just sit in the context.',
+        'You add five real emails with their correct labels to the prompt, and the model picks up the pattern on the spot. This is <b>in-context learning</b>: no weights change.',
       ],
       focus: ['shots', 'sys', 'msg', 'llm', 'out', 'f-l', 's-l', 'm-l', 'l-o'],
       flows: [{ edge: 'f-l', label: '5 ex.' }, { edge: 's-l', label: 'rules', delay: 0.3 }, { edge: 'm-l', label: 'msg', delay: 0.6 }, { edge: 'l-o', label: 'JSON', tone: 'good', delay: 1.3 }],
@@ -74,7 +74,7 @@ window.LESSONS.push({
     {
       title: 'Pick examples like test cases',
       text: [
-        'Which examples you choose matters more than how many. Take them from the cases the model got wrong, cover every queue, and format them exactly like real input.',
+        'Which examples you choose matters more than how many. Take them from <b>the cases the model got wrong</b>, cover every queue, and format them exactly like real input.',
         'If four of five examples say "delay", the model starts leaning toward "delay". Past 5 to 10 good examples, each extra one mostly adds tokens and cost.',
       ],
       focus: ['shots'],
@@ -86,7 +86,7 @@ window.LESSONS.push({
     {
       title: 'Every prompt change gets scored',
       text: [
-        'The 200 labeled emails are now your eval set. Each prompt edit is a versioned change that you rerun against it, so "it feels better" becomes "84% → 93%".',
+        'The 200 labeled emails are now your <b>eval set</b>. Each prompt edit is a versioned change that you rerun against it, so "it feels better" becomes "84% → 93%".',
         'That number is what you show the customer, and it tells you whether you still need fine-tuning. Here you do not.',
       ],
       focus: ['out', 'eval', 'o-e'],

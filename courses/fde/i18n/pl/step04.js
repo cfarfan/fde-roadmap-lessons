@@ -63,7 +63,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zero-shot: po prostu zapytaj",
         "text": [
-          "Pierwsza próba wysyła tylko mail plus „Do której kolejki to należy?”. Model rozumie maila, ale odpowiedzi się rozjeżdżają: raz etykieta, raz akapit, raz nazwa kolejki, która nie istnieje.",
+          "Pierwsza próba, <b>zero-shot</b>, wysyła tylko mail plus „Do której kolejki to należy?”. Model rozumie maila, ale odpowiedzi się rozjeżdżają: raz etykieta, raz akapit, raz nazwa kolejki, która nie istnieje.",
           "Na 200 mailach oznaczonych ręcznie przez zespół ma rację w 71% przypadków, a twój parser wywraca się na 9% odpowiedzi."
         ],
         "subs": {
@@ -114,7 +114,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Pokaż, nie opowiadaj: przykłady few-shot",
         "text": [
           "Pozostałe błędy to przypadki brzegowe: zatrzymanie w odprawie, które powoduje opóźnienie, powinno trafić do <em>odprawy celnej</em>, bo to odprawa je odblokowuje. Zasady opisane prozą tego nie łapią; przykłady tego uczą.",
-          "Dodajesz do promptu pięć prawdziwych maili z poprawnymi etykietami. Model od razu wyłapuje z nich wzorzec. To <b>in-context learning</b>: żadne wagi się nie zmieniają, przykłady po prostu leżą w kontekście."
+          "Dodajesz do promptu pięć prawdziwych maili z poprawnymi etykietami. Model od razu wyłapuje z nich wzorzec. To <b>in-context learning</b>: żadne wagi się nie zmieniają."
         ],
         "subs": {
           "out": "{\"queue\": \"customs\", \"shipment_id\": \"MSKU448\"}"
@@ -139,7 +139,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Dobieraj przykłady jak przypadki testowe",
         "text": [
-          "To, które przykłady wybierzesz, liczy się bardziej niż to, ile ich jest. Bierz je z przypadków, w których model się mylił, pokryj każdą kolejkę i formatuj je dokładnie jak prawdziwe wejście.",
+          "To, które przykłady wybierzesz, liczy się bardziej niż to, ile ich jest. Bierz je z <b>przypadków, w których model się mylił</b>, pokryj każdą kolejkę i formatuj je dokładnie jak prawdziwe wejście.",
           "Jeśli cztery z pięciu przykładów mówią „opóźnienie”, model zaczyna skłaniać się ku „opóźnieniu”. Powyżej 5–10 dobrych przykładów każdy kolejny głównie dokłada tokenów i kosztów."
         ],
         "takeaway": "Dobre przykłady to trudne przypadki, po jednym na każdą mylącą granicę.",
@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Każda zmiana promptu dostaje ocenę",
         "text": [
-          "200 oznaczonych maili to teraz twój zbiór eval. Każda edycja promptu to wersjonowana zmiana, którą ponownie na nim uruchamiasz, więc „wydaje się lepiej” zamienia się w „84% → 93%”.",
+          "200 oznaczonych maili to teraz twój <b>zbiór eval</b>. Każda edycja promptu to wersjonowana zmiana, którą ponownie na nim uruchamiasz, więc „wydaje się lepiej” zamienia się w „84% → 93%”.",
           "Tę liczbę pokazujesz klientowi i to ona mówi ci, czy nadal potrzebujesz fine-tuningu. Tutaj nie potrzebujesz."
         ],
         "takeaway": "Traktuj prompty jak kod: wersjonowane, testowane na stałym zbiorze, porównywane liczbami.",

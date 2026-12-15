@@ -63,7 +63,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zero-shot: chiedi e basta",
         "text": [
-          "Il primo tentativo manda solo l'email più \"In quale coda va?\". Il modello capisce l'email, ma le risposte vagano: a volte un'etichetta, a volte un paragrafo, a volte il nome di una coda che non esiste.",
+          "Il primo tentativo, <b>zero-shot</b>, manda solo l'email più \"In quale coda va?\". Il modello capisce l'email, ma le risposte vagano: a volte un'etichetta, a volte un paragrafo, a volte il nome di una coda che non esiste.",
           "Sulle 200 email che il team ha etichettato a mano ne indovina il 71%, e il tuo parser fallisce sul 9% delle risposte."
         ],
         "subs": {
@@ -114,7 +114,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Mostra, non dire: esempi few-shot",
         "text": [
           "Gli errori rimasti sono casi limite: un blocco doganale che causa un ritardo va in <em>dogana</em>, perché è la dogana che lo sblocca. Le regole in prosa non lo colgono; gli esempi lo insegnano.",
-          "Aggiungi al prompt cinque email reali con le loro etichette corrette. Il modello ne coglie lo schema sul momento. È l'<b>in-context learning</b>: nessun peso cambia, gli esempi stanno solo nel contesto."
+          "Aggiungi al prompt cinque email reali con le loro etichette corrette. Il modello ne coglie lo schema sul momento. È l'<b>in-context learning</b>: nessun peso cambia."
         ],
         "subs": {
           "out": "{\"queue\": \"dogana\", \"shipment_id\": \"MSKU448\"}"
@@ -139,7 +139,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Scegli gli esempi come casi di test",
         "text": [
-          "Quali esempi scegli conta più di quanti. Prendili dai casi che il modello ha sbagliato, copri ogni coda e formattali esattamente come l'input reale.",
+          "Quali esempi scegli conta più di quanti. Prendili dai <b>casi che il modello ha sbagliato</b>, copri ogni coda e formattali esattamente come l'input reale.",
           "Se quattro esempi su cinque dicono \"ritardo\", il modello inizia a pendere verso \"ritardo\". Oltre 5-10 buoni esempi, ognuno in più aggiunge soprattutto token e costo."
         ],
         "takeaway": "I buoni esempi sono i casi difficili, uno per ogni confine che confonde.",
@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ogni modifica al prompt viene valutata",
         "text": [
-          "Le 200 email etichettate ora sono il tuo eval set. Ogni modifica al prompt è un cambiamento versionato che rilanci su di esso, così \"sembra meglio\" diventa \"84% → 93%\".",
+          "Le 200 email etichettate ora sono il tuo <b>eval set</b>. Ogni modifica al prompt è un cambiamento versionato che rilanci su di esso, così \"sembra meglio\" diventa \"84% → 93%\".",
           "Quel numero è ciò che mostri al cliente, e ti dice se ti serve ancora il fine-tuning. Qui no."
         ],
         "takeaway": "Tratta i prompt come codice: versionati, testati su un set fisso, confrontati per numero.",

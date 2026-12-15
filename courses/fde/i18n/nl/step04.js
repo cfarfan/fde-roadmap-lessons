@@ -63,7 +63,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zero-shot: gewoon vragen",
         "text": [
-          "De eerste poging stuurt alleen de e-mail plus \"In welke wachtrij hoort dit?\". Het model begrijpt de mail, maar de antwoorden lopen uiteen: soms een label, soms een alinea, soms een wachtrij die niet bestaat.",
+          "De eerste poging, <b>zero-shot</b>, stuurt alleen de e-mail plus \"In welke wachtrij hoort dit?\". Het model begrijpt de mail, maar de antwoorden lopen uiteen: soms een label, soms een alinea, soms een wachtrij die niet bestaat.",
           "Op 200 e-mails die het team met de hand labelde, heeft het 71% goed, en je parser faalt op 9% van de antwoorden."
         ],
         "subs": {
@@ -114,7 +114,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Laat zien, vertel niet: few-shot-voorbeelden",
         "text": [
           "De resterende fouten zijn randgevallen: een douanestop die vertraging veroorzaakt, hoort bij <em>douane</em>, want de douane is wat hem vrijgeeft. Regels in proza missen dit; voorbeelden leren het.",
-          "Je voegt vijf echte e-mails met hun juiste labels aan de prompt toe. Het model pikt het patroon ter plekke op. Dit is <b>in-context learning</b>: er veranderen geen gewichten, de voorbeelden staan gewoon in de context."
+          "Je voegt vijf echte e-mails met hun juiste labels aan de prompt toe. Het model pikt het patroon ter plekke op. Dit is <b>in-context learning</b>: er veranderen geen gewichten."
         ],
         "subs": {
           "out": "{\"queue\": \"customs\", \"shipment_id\": \"MSKU448\"}"
@@ -139,7 +139,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kies voorbeelden zoals testcases",
         "text": [
-          "Welke voorbeelden je kiest, telt meer dan hoeveel. Neem ze uit de gevallen die het model fout had, dek elke wachtrij af en geef ze precies dezelfde opmaak als echte input.",
+          "Welke voorbeelden je kiest, telt meer dan hoeveel. Neem ze uit de <b>gevallen die het model fout had</b>, dek elke wachtrij af en geef ze precies dezelfde opmaak als echte input.",
           "Als vier van de vijf voorbeelden \"vertraging\" zeggen, gaat het model naar \"vertraging\" neigen. Voorbij 5 tot 10 goede voorbeelden voegt elk extra voorbeeld vooral tokens en kosten toe."
         ],
         "takeaway": "Goede voorbeelden zijn de lastige gevallen, één per verwarrende grens.",
@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Elke promptwijziging wordt gescoord",
         "text": [
-          "De 200 gelabelde e-mails zijn nu je evalset. Elke promptaanpassing is een geversioneerde wijziging die je er opnieuw tegen draait, zodat \"het voelt beter\" verandert in \"84% → 93%\".",
+          "De 200 gelabelde e-mails zijn nu je <b>evalset</b>. Elke promptaanpassing is een geversioneerde wijziging die je er opnieuw tegen draait, zodat \"het voelt beter\" verandert in \"84% → 93%\".",
           "Dat getal laat je de klant zien, en het vertelt je of je nog fine-tuning nodig hebt. Hier niet."
         ],
         "takeaway": "Behandel prompts als code: geversioneerd, getest op een vaste set, vergeleken op getal.",

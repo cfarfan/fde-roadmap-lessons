@@ -63,7 +63,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zero-shot : simplement demander",
         "text": [
-          "Le premier essai envoie seulement l'e-mail plus « Quelle file ? ». Le modèle comprend l'e-mail, mais les réponses dérivent : parfois une étiquette, parfois un paragraphe, parfois un nom de file qui n'existe pas.",
+          "Le premier essai, en <b>zero-shot</b>, envoie seulement l'e-mail plus « Quelle file ? ». Le modèle comprend l'e-mail, mais les réponses dérivent : parfois une étiquette, parfois un paragraphe, parfois un nom de file qui n'existe pas.",
           "Sur 200 e-mails étiquetés à la main par l'équipe, il en classe 71% correctement, et votre parser échoue sur 9% des réponses."
         ],
         "subs": {
@@ -114,7 +114,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Montrer plutôt qu'expliquer : les exemples few-shot",
         "text": [
           "Les erreurs restantes sont des cas limites : un blocage en douane qui cause un retard doit aller en <em>douane</em>, car c'est la douane qui le débloque. Des règles en prose ratent cela ; des exemples l'enseignent.",
-          "Vous ajoutez au prompt cinq vrais e-mails avec leur bonne étiquette. Le modèle en saisit le motif sur-le-champ. C'est l'<b>in-context learning</b> : aucun poids ne change, les exemples sont simplement dans le contexte."
+          "Vous ajoutez au prompt cinq vrais e-mails avec leur bonne étiquette. Le modèle en saisit le motif sur-le-champ. C'est l'<b>in-context learning</b> : aucun poids ne change."
         ],
         "subs": {
           "out": "{\"queue\": \"customs\", \"shipment_id\": \"MSKU448\"}"
@@ -139,7 +139,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Choisissez les exemples comme des cas de test",
         "text": [
-          "Le choix des exemples compte plus que leur nombre. Prenez-les parmi les cas où le modèle s'est trompé, couvrez chaque file et formatez-les exactement comme les vraies entrées.",
+          "Le choix des exemples compte plus que leur nombre. Prenez-les parmi les <b>cas où le modèle s'est trompé</b>, couvrez chaque file et formatez-les exactement comme les vraies entrées.",
           "Si quatre exemples sur cinq disent « retard », le modèle se met à pencher vers « retard ». Au-delà de 5 à 10 bons exemples, chaque exemple de plus ajoute surtout des tokens et du coût."
         ],
         "takeaway": "Les bons exemples sont les cas difficiles, un par frontière ambiguë.",
@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chaque changement de prompt est noté",
         "text": [
-          "Les 200 e-mails étiquetés sont désormais votre jeu d'eval. Chaque modification du prompt est un changement versionné que vous relancez dessus : « ça semble mieux » devient « 84% → 93% ».",
+          "Les 200 e-mails étiquetés sont désormais votre <b>jeu d'eval</b>. Chaque modification du prompt est un changement versionné que vous relancez dessus : « ça semble mieux » devient « 84% → 93% ».",
           "C'est ce chiffre que vous montrez au client, et il vous dit si vous avez encore besoin de fine-tuning. Ici, non."
         ],
         "takeaway": "Traitez les prompts comme du code : versionnés, testés sur un jeu fixe, comparés par un chiffre.",

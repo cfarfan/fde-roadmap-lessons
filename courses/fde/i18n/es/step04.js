@@ -63,7 +63,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zero-shot: solo pregunta",
         "text": [
-          "El primer intento envía solo el correo más \"¿A qué cola va esto?\". El modelo entiende el correo, pero las respuestas varían: a veces una etiqueta, a veces un párrafo, a veces un nombre de cola que no existe.",
+          "El primer intento, <b>zero-shot</b>, envía solo el correo más \"¿A qué cola va esto?\". El modelo entiende el correo, pero las respuestas varían: a veces una etiqueta, a veces un párrafo, a veces un nombre de cola que no existe.",
           "En 200 correos que el equipo etiquetó a mano, acierta 71%, y tu parser falla en 9% de las respuestas."
         ],
         "subs": {
@@ -114,7 +114,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Muestra, no expliques: ejemplos few-shot",
         "text": [
           "Los errores restantes son casos límite: una retención aduanera que causa un retraso debe ir a <em>customs</em> (aduana), porque la aduana es lo que lo destraba. Las reglas en prosa no lo capturan; los ejemplos lo enseñan.",
-          "Agregas al prompt cinco correos reales con sus etiquetas correctas. El modelo capta el patrón en el momento. Esto es <b>in-context learning</b> (aprendizaje en contexto): ningún peso cambia, los ejemplos solo están en el contexto."
+          "Agregas al prompt cinco correos reales con sus etiquetas correctas. El modelo capta el patrón en el momento. Esto es <b>in-context learning</b> (aprendizaje en contexto): ningún peso cambia."
         ],
         "subs": {
           "out": "{\"queue\": \"customs\", \"shipment_id\": \"MSKU448\"}"
@@ -139,7 +139,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Elige ejemplos como casos de prueba",
         "text": [
-          "Qué ejemplos eliges importa más que cuántos. Tómalos de los casos en que el modelo falló, cubre todas las colas y dales exactamente el formato de la entrada real.",
+          "Qué ejemplos eliges importa más que cuántos. Tómalos de <b>los casos en que el modelo falló</b>, cubre todas las colas y dales exactamente el formato de la entrada real.",
           "Si cuatro de cinco ejemplos dicen \"delay\", el modelo empieza a inclinarse hacia \"delay\". Pasados 5 a 10 buenos ejemplos, cada uno extra sobre todo agrega tokens y costo."
         ],
         "takeaway": "Los buenos ejemplos son los casos difíciles, uno por cada frontera confusa.",
@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cada cambio de prompt se mide",
         "text": [
-          "Los 200 correos etiquetados son ahora tu set de evaluación. Cada edición del prompt es un cambio versionado que vuelves a correr contra él, así que \"se siente mejor\" se convierte en \"84% → 93%\".",
+          "Los 200 correos etiquetados son ahora tu <b>set de evaluación</b>. Cada edición del prompt es un cambio versionado que vuelves a correr contra él, así que \"se siente mejor\" se convierte en \"84% → 93%\".",
           "Ese número es lo que le muestras al cliente, y te dice si todavía necesitas fine-tuning. Aquí no."
         ],
         "takeaway": "Trata los prompts como código: versionados, probados con un set fijo, comparados por número.",

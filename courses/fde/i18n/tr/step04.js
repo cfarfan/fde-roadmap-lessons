@@ -63,7 +63,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zero-shot: sadece sor",
         "text": [
-          "İlk deneme sadece e-postayı ve \"Bu hangi kuyruk?\" sorusunu gönderiyor. Model e-postayı anlıyor ama cevaplar kayıyor: bazen bir etiket, bazen bir paragraf, bazen var olmayan bir kuyruk adı.",
+          "İlk deneme, yani <b>zero-shot</b>, sadece e-postayı ve \"Bu hangi kuyruk?\" sorusunu gönderiyor. Model e-postayı anlıyor ama cevaplar kayıyor: bazen bir etiket, bazen bir paragraf, bazen var olmayan bir kuyruk adı.",
           "Ekibin elle etiketlediği 200 e-postada %71'ini doğru biliyor ve parser'ın cevapların %9'unda hata veriyor."
         ],
         "subs": {
@@ -114,7 +114,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Anlatma, göster: few-shot örnekler",
         "text": [
           "Kalan hatalar uç durumlar: gecikmeye yol açan bir gümrük beklemesi <em>gümrük</em>'e gitmeli, çünkü onu çözen gümrük. Düz yazıdaki kurallar bunu kaçırır; örnekler öğretir.",
-          "Prompt'a doğru etiketleriyle beş gerçek e-posta ekliyorsun. Model kalıbı onlardan anında kapıyor. Bu <b>in-context learning</b>'dir: hiçbir ağırlık değişmez, örnekler sadece context'te durur."
+          "Prompt'a doğru etiketleriyle beş gerçek e-posta ekliyorsun. Model kalıbı onlardan anında kapıyor. Bu <b>in-context learning</b>'dir: hiçbir ağırlık değişmez."
         ],
         "subs": {
           "out": "{\"queue\": \"customs\", \"shipment_id\": \"MSKU448\"}"
@@ -139,7 +139,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Örnekleri test vakası gibi seç",
         "text": [
-          "Hangi örnekleri seçtiğin kaç tane seçtiğinden daha önemli. Onları modelin yanlış yaptığı vakalardan al, her kuyruğu kapsa ve gerçek girdiyle tam olarak aynı formatta yaz.",
+          "Hangi örnekleri seçtiğin kaç tane seçtiğinden daha önemli. Onları <b>modelin yanlış yaptığı vakalardan</b> al, her kuyruğu kapsa ve gerçek girdiyle tam olarak aynı formatta yaz.",
           "Beş örnekten dördü \"gecikme\" diyorsa model \"gecikme\"ye meyletmeye başlar. 5 ila 10 iyi örnekten sonra her ek örnek çoğunlukla token ve maliyet ekler."
         ],
         "takeaway": "İyi örnekler zor vakalardır; her kafa karıştırıcı sınır için bir tane.",
@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Her prompt değişikliği puanlanır",
         "text": [
-          "200 etiketli e-posta artık senin eval set'in. Her prompt düzenlemesi, ona karşı yeniden çalıştırdığın versiyonlu bir değişiklik; böylece \"daha iyi gibi\" lafı \"%84 → %93\" olur.",
+          "200 etiketli e-posta artık senin <b>eval set</b>'in. Her prompt düzenlemesi, ona karşı yeniden çalıştırdığın versiyonlu bir değişiklik; böylece \"daha iyi gibi\" lafı \"%84 → %93\" olur.",
           "Müşteriye gösterdiğin bu sayıdır ve hâlâ fine-tuning'e ihtiyacın olup olmadığını söyler. Burada yok."
         ],
         "takeaway": "Prompt'lara kod gibi davran: versiyonlu, sabit bir sette test edilmiş, sayıyla karşılaştırılmış.",

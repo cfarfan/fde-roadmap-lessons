@@ -63,7 +63,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zero-shot: cứ hỏi thẳng",
         "text": [
-          "Lần thử đầu chỉ gửi email cùng câu \"Email này thuộc hàng đợi nào?\". Model hiểu email, nhưng câu trả lời lệch lạc: khi thì một nhãn, khi thì một đoạn văn, khi thì một tên hàng đợi không tồn tại.",
+          "Lần thử đầu, kiểu <b>zero-shot</b>, chỉ gửi email cùng câu \"Email này thuộc hàng đợi nào?\". Model hiểu email, nhưng câu trả lời lệch lạc: khi thì một nhãn, khi thì một đoạn văn, khi thì một tên hàng đợi không tồn tại.",
           "Trên 200 email đội đã gán nhãn bằng tay, nó đúng 71%, và parser của bạn thất bại với 9% câu trả lời."
         ],
         "subs": {
@@ -114,7 +114,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Cho xem, đừng chỉ kể: ví dụ few-shot",
         "text": [
           "Các lỗi còn lại là trường hợp biên: một lô hàng bị hải quan giữ dẫn đến trễ nên vào <em>hải quan</em>, vì hải quan là bên gỡ được nút thắt. Luật viết bằng lời bỏ sót điều này; ví dụ thì dạy được nó.",
-          "Bạn thêm năm email thật cùng nhãn đúng vào prompt. Model nắm bắt quy luật từ chúng ngay lập tức. Đây là <b>in-context learning</b>: không trọng số nào thay đổi, các ví dụ chỉ nằm trong context."
+          "Bạn thêm năm email thật cùng nhãn đúng vào prompt. Model nắm bắt quy luật từ chúng ngay lập tức. Đây là <b>in-context learning</b>: không trọng số nào thay đổi."
         ],
         "subs": {
           "out": "{\"queue\": \"customs\", \"shipment_id\": \"MSKU448\"}"
@@ -139,7 +139,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chọn ví dụ như chọn test case",
         "text": [
-          "Chọn ví dụ nào quan trọng hơn chọn bao nhiêu. Hãy lấy từ các trường hợp model làm sai, phủ đủ mọi hàng đợi, và định dạng chúng giống hệt đầu vào thật.",
+          "Chọn ví dụ nào quan trọng hơn chọn bao nhiêu. Hãy lấy từ <b>các trường hợp model làm sai</b>, phủ đủ mọi hàng đợi, và định dạng chúng giống hệt đầu vào thật.",
           "Nếu bốn trên năm ví dụ là \"trễ hàng\", model bắt đầu nghiêng về \"trễ hàng\". Quá 5 đến 10 ví dụ tốt, mỗi ví dụ thêm chủ yếu chỉ làm tăng token và chi phí."
         ],
         "takeaway": "Ví dụ tốt là các ca khó, mỗi ranh giới dễ nhầm một ví dụ.",
@@ -151,7 +151,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Mọi thay đổi prompt đều được chấm điểm",
         "text": [
-          "200 email đã gán nhãn giờ là tập eval của bạn. Mỗi lần sửa prompt là một thay đổi có phiên bản mà bạn chạy lại trên tập đó, nên \"cảm giác tốt hơn\" trở thành \"84% → 93%\".",
+          "200 email đã gán nhãn giờ là <b>tập eval</b> của bạn. Mỗi lần sửa prompt là một thay đổi có phiên bản mà bạn chạy lại trên tập đó, nên \"cảm giác tốt hơn\" trở thành \"84% → 93%\".",
           "Con số đó là thứ bạn đưa cho khách hàng xem, và nó cho bạn biết có còn cần fine-tuning hay không. Ở đây thì không."
         ],
         "takeaway": "Đối xử với prompt như code: có phiên bản, kiểm thử trên một tập cố định, so sánh bằng con số.",
