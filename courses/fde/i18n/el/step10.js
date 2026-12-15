@@ -101,7 +101,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Φάση 2, decode: ένα token τη φορά",
         "text": [
           "Στο <b>decode</b>, το μοντέλο παράγει ένα token ανά βήμα. Κάθε βήμα διαβάζει όλα τα βάρη του μοντέλου και το KV cache από τη μνήμη της GPU για να κάνει λίγες πράξεις, οπότε το decode είναι <em>memory-bandwidth-bound</em>.",
-          "Με 33 ms ανά token, τα 250 tokens θέλουν περίπου 7.5 δευτερόλεπτα. Εδώ το decode, όχι το prefill, είναι το μεγαλύτερο μέρος της αναμονής."
+          "Με 30 ms ανά token, τα 250 tokens θέλουν περίπου 7.5 δευτερόλεπτα. Εδώ το decode, όχι το prefill, είναι το μεγαλύτερο μέρος της αναμονής."
         ],
         "metrics": [
           {
@@ -110,7 +110,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Decode",
-            "value": "250 × 33 ms ≈ 7.5 s"
+            "value": "250 × 30 ms ≈ 7.5 s"
           }
         ],
         "flows": [

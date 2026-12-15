@@ -101,7 +101,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Fase 2, decode: één token tegelijk",
         "text": [
           "Bij <b>decode</b> produceert het model één token per stap. Elke stap leest alle modelgewichten en de KV-cache uit het GPU-geheugen om een klein beetje te rekenen, dus decode is <em>memory-bandwidth-bound</em>.",
-          "Met 33 ms per token duren 250 tokens zo'n 7,5 seconden. Decode, niet prefill, is hier het grootste deel van het wachten."
+          "Met 30 ms per token duren 250 tokens zo'n 7,5 seconden. Decode, niet prefill, is hier het grootste deel van het wachten."
         ],
         "metrics": [
           {
@@ -110,7 +110,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Decode",
-            "value": "250 × 33 ms ≈ 7,5 s"
+            "value": "250 × 30 ms ≈ 7,5 s"
           }
         ],
         "flows": [

@@ -101,7 +101,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Phase 2, Decode: ein Token nach dem anderen",
         "text": [
           "Im <b>Decode</b> erzeugt das Modell ein Token pro Schritt. Jeder Schritt liest alle Modellgewichte und den KV cache aus dem GPU-Speicher, um nur wenig zu rechnen, also ist Decode <em>durch die Speicherbandbreite begrenzt</em>.",
-          "Bei 33 ms pro Token dauern 250 Tokens etwa 7,5 Sekunden. Hier macht Decode, nicht Prefill, den Großteil der Wartezeit aus."
+          "Bei 30 ms pro Token dauern 250 Tokens etwa 7,5 Sekunden. Hier macht Decode, nicht Prefill, den Großteil der Wartezeit aus."
         ],
         "metrics": [
           {
@@ -110,7 +110,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Decode",
-            "value": "250 × 33 ms ≈ 7,5 s"
+            "value": "250 × 30 ms ≈ 7,5 s"
           }
         ],
         "flows": [

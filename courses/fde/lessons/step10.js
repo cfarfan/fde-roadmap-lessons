@@ -62,12 +62,12 @@ window.LESSONS.push({
       title: 'Phase 2, decode: one token at a time',
       text: [
         'In <b>decode</b>, the model produces one token per step. Each step reads all the model weights and the KV cache from GPU memory to do a small amount of math, so decode is <em>memory-bandwidth-bound</em>.',
-        'At 33 ms per token, 250 tokens take about 7.5 seconds. Decode, not prefill, is most of the wait here.',
+        'At 30 ms per token, 250 tokens take about 7.5 seconds. Decode, not prefill, is most of the wait here.',
       ],
       focus: ['prefill', 'decode', 'kv', 'app', 'p-d', 'kv-d', 'd-a'],
       flows: [{ edge: 'p-d', label: '1st' }, { edge: 'kv-d', label: 'K,V', tone: 'info', delay: 0.4 }, { edge: 'd-a', label: 'tok', delay: 0.8, count: 3 }],
       states: { decode: 'bad' },
-      metrics: [{ label: 'TTFT', value: '0.9 s', tone: 'warn' }, { label: 'Decode', value: '250 × 33 ms ≈ 7.5 s', tone: 'bad' }],
+      metrics: [{ label: 'TTFT', value: '0.9 s', tone: 'warn' }, { label: 'Decode', value: '250 × 30 ms ≈ 7.5 s', tone: 'bad' }],
     },
     {
       title: 'Fix each phase with the right lever',

@@ -101,7 +101,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Aşama 2, decode: her seferinde bir token",
         "text": [
           "<b>Decode</b>'da model adım başına bir token üretir. Her adım az miktarda matematik yapmak için tüm model ağırlıklarını ve KV cache'i GPU belleğinden okur, bu yüzden decode <em>memory-bandwidth-bound</em>'dur.",
-          "Token başına 33 ms'de 250 token yaklaşık 7.5 saniye sürer. Burada beklemenin çoğu prefill değil, decode."
+          "Token başına 30 ms'de 250 token yaklaşık 7.5 saniye sürer. Burada beklemenin çoğu prefill değil, decode."
         ],
         "metrics": [
           {
@@ -110,7 +110,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Decode",
-            "value": "250 × 33 ms ≈ 7.5 sn"
+            "value": "250 × 30 ms ≈ 7.5 sn"
           }
         ],
         "flows": [

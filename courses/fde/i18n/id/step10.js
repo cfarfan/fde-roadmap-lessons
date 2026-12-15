@@ -101,7 +101,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Fase 2, decode: satu token per langkah",
         "text": [
           "Dalam <b>decode</b>, model menghasilkan satu token per langkah. Setiap langkah membaca seluruh bobot model dan KV cache dari memori GPU untuk melakukan sedikit perhitungan, jadi decode bersifat <em>memory-bandwidth-bound</em>.",
-          "Dengan 33 ms per token, 250 token butuh sekitar 7.5 detik. Decode, bukan prefill, yang menjadi sebagian besar waktu tunggu di sini."
+          "Dengan 30 ms per token, 250 token butuh sekitar 7.5 detik. Decode, bukan prefill, yang menjadi sebagian besar waktu tunggu di sini."
         ],
         "metrics": [
           {
@@ -110,7 +110,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Decode",
-            "value": "250 × 33 ms ≈ 7.5 dtk"
+            "value": "250 × 30 ms ≈ 7.5 dtk"
           }
         ],
         "flows": [

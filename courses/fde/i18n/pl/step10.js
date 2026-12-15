@@ -101,7 +101,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Faza 2, decode: jeden token naraz",
         "text": [
           "W <b>decode</b> model produkuje jeden token na krok. Każdy krok czyta wszystkie wagi modelu i KV cache z pamięci GPU, żeby wykonać niewielką ilość obliczeń, więc decode jest <em>ograniczony przepustowością pamięci</em> (memory-bandwidth-bound).",
-          "Przy 33 ms na token 250 tokenów zajmuje około 7,5 sekundy. To decode, a nie prefill, stanowi tu większość czekania."
+          "Przy 30 ms na token 250 tokenów zajmuje około 7,5 sekundy. To decode, a nie prefill, stanowi tu większość czekania."
         ],
         "metrics": [
           {
@@ -110,7 +110,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Decode",
-            "value": "250 × 33 ms ≈ 7,5 s"
+            "value": "250 × 30 ms ≈ 7,5 s"
           }
         ],
         "flows": [

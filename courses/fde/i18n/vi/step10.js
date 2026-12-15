@@ -101,7 +101,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Pha 2, decode: từng token một",
         "text": [
           "Trong <b>decode</b>, model tạo ra một token mỗi bước. Mỗi bước đọc toàn bộ trọng số model và KV cache từ bộ nhớ GPU để làm một lượng toán nhỏ, nên decode bị giới hạn bởi <em>băng thông bộ nhớ</em> (memory-bandwidth-bound).",
-          "Ở 33 ms mỗi token, 250 token mất khoảng 7.5 giây. Ở đây decode, chứ không phải prefill, chiếm phần lớn thời gian chờ."
+          "Ở 30 ms mỗi token, 250 token mất khoảng 7.5 giây. Ở đây decode, chứ không phải prefill, chiếm phần lớn thời gian chờ."
         ],
         "metrics": [
           {
@@ -110,7 +110,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Decode",
-            "value": "250 × 33 ms ≈ 7.5 s"
+            "value": "250 × 30 ms ≈ 7.5 s"
           }
         ],
         "flows": [
