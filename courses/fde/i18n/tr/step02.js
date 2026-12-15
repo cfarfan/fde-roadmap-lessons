@@ -1359,7 +1359,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Bittiğini model söyler",
         "text": [
           "Döngü durması gerektiğini nereden bilir? Model, bir cevap tamamlandığında özel bir <b>end-of-sequence token</b>'ı üretmeyi öğrendi; tıpkı bir cümleyi noktayla bitirmeyi öğrendiği gibi.",
-          "Sunucu onu görür, stream'i kapatır ve <code>finish_reason: \"stop\"</code> bildirir. Token'ın kendisi asla ekrana ulaşmaz."
+          "Sunucu onu görür, stream'i kapatır ve <code>finish_reason: \"stop\"</code> (OpenAI) / <code>stop_reason: \"end_turn\"</code> (Anthropic) bildirir. Token'ın kendisi asla ekrana ulaşmaz."
         ],
         "takeaway": "Normal bitiş: model durmayı seçer.",
         "subs": {
@@ -1371,7 +1371,7 @@ Object.assign(FR_I18N.lessons, {
             "value": "300 token"
           },
           {
-            "label": "finish_reason",
+            "label": "Durma nedeni",
             "value": "stop"
           }
         ],
@@ -1389,7 +1389,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "metrics": [
           {
-            "label": "finish_reason",
+            "label": "Durma nedeni",
             "value": "stop"
           },
           {
@@ -1407,9 +1407,9 @@ Object.assign(FR_I18N.lessons, {
         "title": "max_tokens: kesin tavan",
         "text": [
           "Bir geliştirici para tasarrufu için <code>max_tokens: 40</code> ayarladı. Cevap 300 gerektiriyor, yani sunucu 40 token'dan sonra cümlenin ortasında öylece durur.",
-          "Cevap normal görünür, ama <b>finish_reason</b> <code>\"length\"</code> der: cevap bitmedi, kesildi. Bunu her cevapta kontrol et; tavanı yükselt ya da daha kısa cevaplar iste."
+          "Cevap normal görünür, ama <b>durma nedeni</b> <code>\"length\"</code> der (Anthropic: <code>\"max_tokens\"</code>): cevap bitmedi, kesildi. Bunu her cevapta kontrol et; tavanı yükselt ya da daha kısa cevaplar iste."
         ],
-        "takeaway": "\"length\" kesildi demektir. Asla tam bir cevap olarak gösterme.",
+        "takeaway": "\"length\" ya da \"max_tokens\" kesildi demektir. Asla tam bir cevap olarak gösterme.",
         "subs": {
           "rules": "end token · stop: \"\\nUser:\" · max_tokens 40",
           "app": "Your flight to Denver has been delayed by 45 minutes. New departure: 7:4"
@@ -1420,7 +1420,7 @@ Object.assign(FR_I18N.lessons, {
             "value": "40 token"
           },
           {
-            "label": "finish_reason",
+            "label": "Durma nedeni",
             "value": "length"
           }
         ],
@@ -1436,7 +1436,7 @@ Object.assign(FR_I18N.lessons, {
           "Yolun ortasında bir stream <b>kısmi çıktı</b>dır. JSON istediysen <code>{\"status\": \"dela</code> parse edilmez: parse etmeden önce sonu bekle.",
           "Yolcu 2 sn sonra Durdur'a basarsa stream'i kapat. Çoğu API üretimi durdurur, yani 300 değil yaklaşık 100 token ödersin."
         ],
-        "takeaway": "Hız için stream et, finish_reason'ı kontrol et, sadece bitince parse et ve kullanıcı durunca ödemeyi kes.",
+        "takeaway": "Hız için stream et, durma nedenini kontrol et, sadece bitince parse et ve kullanıcı durunca ödemeyi kes.",
         "subs": {
           "rules": "end token · stop: \"\\nUser:\" · max_tokens 300",
           "app": "Your flight to Denver has been delayed by 45 min… (durduruldu)"
@@ -1463,12 +1463,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Bir özetleyici JSON döndürüyor. Yaklaşık her 50 cevaptan biri parse edilemiyor ve hep aniden bitiyor. İlk neyi kontrol edersin?",
         "options": [
-          "Temperature'ı 0'a düşür",
-          "finish_reason'ı: muhtemelen \"length\", yani max_tokens çok düşük",
-          "Daha büyük context window'lu bir modele geç",
-          "Streaming'i kapat"
+          "Temperature: JSON kararlı olsun diye 0'a düşür",
+          "Durma nedeni: muhtemelen \"length\", max_tokens çok düşük",
+          "Context window: daha büyük olan bir modele geç",
+          "Streaming: JSON tek parça gelsin diye kapat"
         ],
-        "why": "finish_reason \"length\" ile gelen ani bitişler, çıktıyı max_tokens tavanının kestiği anlamına gelir. Tavanı yükselt ya da çıktıyı kısalt ve \"length\"i hata say."
+        "why": "Durma nedeni \"length\" olan ani bitişler (OpenAI'da finish_reason; Anthropic'in stop_reason'ında \"max_tokens\"), çıktıyı max_tokens tavanının kestiği anlamına gelir. Tavanı yükselt ya da çıktıyı kısalt ve bunu hata say."
       },
       {
         "q": "Bir müşteri diyor ki: \"Streaming cevaplarımızı hızlandırdı.\" Doğru cevap ne?",

@@ -1359,7 +1359,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Het model zegt wanneer het klaar is",
         "text": [
           "Hoe weet de lus wanneer hij moet stoppen? Het model leerde een speciaal <b>end-of-sequence-token</b> te produceren als een antwoord af is, zoals het leerde een zin met een punt te eindigen.",
-          "De server ziet het, sluit de stream en meldt <code>finish_reason: \"stop\"</code>. Het token zelf komt nooit op het scherm."
+          "De server ziet het, sluit de stream en meldt <code>finish_reason: \"stop\"</code> (OpenAI) / <code>stop_reason: \"end_turn\"</code> (Anthropic). Het token zelf komt nooit op het scherm."
         ],
         "takeaway": "Normaal einde: het model kiest zelf om te stoppen.",
         "subs": {
@@ -1371,7 +1371,7 @@ Object.assign(FR_I18N.lessons, {
             "value": "300 tokens"
           },
           {
-            "label": "finish_reason",
+            "label": "Stopreden",
             "value": "stop"
           }
         ],
@@ -1389,7 +1389,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "metrics": [
           {
-            "label": "finish_reason",
+            "label": "Stopreden",
             "value": "stop"
           },
           {
@@ -1407,9 +1407,9 @@ Object.assign(FR_I18N.lessons, {
         "title": "max_tokens: de harde limiet",
         "text": [
           "Een developer zette <code>max_tokens: 40</code> om geld te besparen. Het antwoord heeft er 300 nodig, dus na 40 tokens stopt de server gewoon, midden in een zin.",
-          "Het antwoord ziet er normaal uit, maar <b>finish_reason</b> zegt <code>\"length\"</code>: het antwoord is afgekapt, niet af. Controleer het bij elk antwoord, en verhoog de limiet of vraag om kortere antwoorden."
+          "Het antwoord ziet er normaal uit, maar de <b>stopreden</b> zegt <code>\"length\"</code> (Anthropic: <code>\"max_tokens\"</code>): het antwoord is afgekapt, niet af. Controleer het bij elk antwoord, en verhoog de limiet of vraag om kortere antwoorden."
         ],
-        "takeaway": "\"length\" betekent afgekapt. Toon het nooit als een volledig antwoord.",
+        "takeaway": "\"length\" of \"max_tokens\" betekent afgekapt. Toon het nooit als een volledig antwoord.",
         "subs": {
           "rules": "eindtoken · stop: \"\\nUser:\" · max_tokens 40",
           "app": "Je vlucht naar Denver heeft 45 minuten vertraging. Nieuw vertrek: 19:4"
@@ -1420,7 +1420,7 @@ Object.assign(FR_I18N.lessons, {
             "value": "40 tokens"
           },
           {
-            "label": "finish_reason",
+            "label": "Stopreden",
             "value": "length"
           }
         ],
@@ -1436,7 +1436,7 @@ Object.assign(FR_I18N.lessons, {
           "Halverwege is een stream <b>gedeeltelijke output</b>. Vroeg je om JSON, dan valt <code>{\"status\": \"dela</code> niet te parsen: wacht op het einde voordat je parset.",
           "Tikt de reiziger na 2 s op Stop, sluit dan de stream. De meeste API's stoppen dan met genereren, dus je betaalt voor zo'n 100 tokens, niet 300."
         ],
-        "takeaway": "Stream voor snelheid, check finish_reason, parse pas als het klaar is, en stop met betalen als de gebruiker stopt.",
+        "takeaway": "Stream voor snelheid, check de stopreden, parse pas als het klaar is, en stop met betalen als de gebruiker stopt.",
         "subs": {
           "rules": "eindtoken · stop: \"\\nUser:\" · max_tokens 300",
           "app": "Je vlucht naar Denver heeft 45 min vertraging… (gestopt)"
@@ -1463,12 +1463,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Een samenvatter geeft JSON terug. Zo'n 1 op de 50 antwoorden valt niet te parsen en eindigt steeds abrupt. Wat controleer je eerst?",
         "options": [
-          "Verlaag de temperature naar 0",
-          "De finish_reason: die is waarschijnlijk \"length\", dus max_tokens is te laag",
-          "Stap over op een model met een groter contextvenster",
-          "Zet streaming uit"
+          "De temperature: naar 0 zodat de JSON stabiel blijft",
+          "De stopreden: vast \"length\", dus max_tokens is te laag",
+          "Het contextvenster: naar een model met een groter venster",
+          "De streaming: uitzetten zodat de JSON in één stuk komt"
         ],
-        "why": "Abrupte eindes met finish_reason \"length\" betekenen dat de max_tokens-limiet de output afkapte. Verhoog de limiet of verkort de output, en behandel \"length\" als een fout."
+        "why": "Abrupte eindes met stopreden \"length\" (finish_reason bij OpenAI; \"max_tokens\" in de stop_reason van Anthropic) betekenen dat de max_tokens-limiet de output afkapte. Verhoog de limiet of verkort de output, en behandel het als een fout."
       },
       {
         "q": "Een klant zegt: \"Door streaming zijn onze antwoorden sneller.\" Wat is het juiste antwoord?",

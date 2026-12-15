@@ -1359,7 +1359,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "終わりはモデルが告げる",
         "text": [
           "ループはどうやって止めどきを知るのでしょう？ モデルは、回答が完成したら特別な<b>終了トークン</b>（end-of-sequence）を出すことを学んでいます。文の終わりに句点を打つことを学んだのと同じです。",
-          "サーバーはそれを見てストリームを閉じ、<code>finish_reason: \"stop\"</code> を返します。このトークン自体が画面に出ることはありません。"
+          "サーバーはそれを見てストリームを閉じ、<code>finish_reason: \"stop\"</code> (OpenAI) / <code>stop_reason: \"end_turn\"</code> (Anthropic) を返します。このトークン自体が画面に出ることはありません。"
         ],
         "takeaway": "通常の終わり方: モデルが止めることを選ぶ。",
         "subs": {
@@ -1371,7 +1371,7 @@ Object.assign(FR_I18N.lessons, {
             "value": "300トークン"
           },
           {
-            "label": "finish_reason",
+            "label": "停止理由",
             "value": "stop"
           }
         ],
@@ -1389,7 +1389,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "metrics": [
           {
-            "label": "finish_reason",
+            "label": "停止理由",
             "value": "stop"
           },
           {
@@ -1407,9 +1407,9 @@ Object.assign(FR_I18N.lessons, {
         "title": "max_tokens: 絶対的な上限",
         "text": [
           "開発者が節約のため <code>max_tokens: 40</code> に設定しました。返答には300必要なので、40トークンでサーバーはただ止まります。文の途中でも。",
-          "応答は普通に見えますが、<b>finish_reason</b> は <code>\"length\"</code> です。回答は完了したのではなく、切られたのです。毎回の応答で確認し、上限を上げるか、短い回答を求めましょう。"
+          "応答は普通に見えますが、<b>停止理由</b>は <code>\"length\"</code>（Anthropic では <code>\"max_tokens\"</code>）です。回答は完了したのではなく、切られたのです。毎回の応答で確認し、上限を上げるか、短い回答を求めましょう。"
         ],
-        "takeaway": "\"length\" は途中で切れたという意味。完成した回答として表示してはいけません。",
+        "takeaway": "\"length\" や \"max_tokens\" は途中で切れたという意味。完成した回答として表示してはいけません。",
         "subs": {
           "rules": "終了トークン · stop: \"\\nUser:\" · max_tokens 40",
           "app": "Your flight to Denver has been delayed by 45 minutes. New departure: 7:4"
@@ -1420,7 +1420,7 @@ Object.assign(FR_I18N.lessons, {
             "value": "40トークン"
           },
           {
-            "label": "finish_reason",
+            "label": "停止理由",
             "value": "length"
           }
         ],
@@ -1436,7 +1436,7 @@ Object.assign(FR_I18N.lessons, {
           "途中のストリームは<b>部分的な出力</b>です。JSON を求めた場合、<code>{\"status\": \"dela</code> はパースできません。パースは終わりまで待ちましょう。",
           "旅行者が2秒後に「停止」を押したら、ストリームを閉じます。たいていの API は生成をやめるので、支払うのは300ではなく約100トークン分です。"
         ],
-        "takeaway": "速さのためにストリーミングし、finish_reason を確認し、パースは完了後に、ユーザーが止めたら課金も止める。",
+        "takeaway": "速さのためにストリーミングし、停止理由を確認し、パースは完了後に、ユーザーが止めたら課金も止める。",
         "subs": {
           "rules": "終了トークン · stop: \"\\nUser:\" · max_tokens 300",
           "app": "Your flight to Denver has been delayed by 45 min…（停止）"
@@ -1463,12 +1463,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "要約ツールが JSON を返します。約50件に1件がパースに失敗し、いつも唐突に終わっています。まず何を確認しますか？",
         "options": [
-          "temperature を0に下げる",
-          "finish_reason: おそらく \"length\" で、max_tokens が低すぎる",
-          "コンテキストウィンドウの大きいモデルに切り替える",
-          "ストリーミングをオフにする"
+          "temperature：0に下げて JSON を安定させる",
+          "停止理由：おそらく \"length\" で、max_tokens が低すぎる",
+          "コンテキストウィンドウ：より大きいモデルに替える",
+          "ストリーミング：オフにして JSON を一括で受け取る"
         ],
-        "why": "finish_reason が \"length\" で唐突に終わるのは、max_tokens の上限で出力が切られたということです。上限を上げるか出力を短くし、\"length\" はエラーとして扱います。"
+        "why": "停止理由が \"length\"（OpenAI の finish_reason。Anthropic の stop_reason では \"max_tokens\"）で唐突に終わるのは、max_tokens の上限で出力が切られたということです。上限を上げるか出力を短くし、エラーとして扱います。"
       },
       {
         "q": "顧客が言います。「ストリーミングで回答が速くなりました」。正確な返事はどれですか？",

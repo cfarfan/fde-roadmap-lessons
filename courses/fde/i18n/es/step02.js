@@ -1359,7 +1359,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "El modelo dice cuándo terminó",
         "text": [
           "¿Cómo sabe el loop cuándo parar? El modelo aprendió a emitir un <b>token especial de fin de secuencia</b> cuando una respuesta está completa, igual que aprendió a terminar una oración con un punto.",
-          "El servidor lo ve, cierra el stream e informa <code>finish_reason: \"stop\"</code>. El token en sí nunca llega a la pantalla."
+          "El servidor lo ve, cierra el stream e informa <code>finish_reason: \"stop\"</code> (OpenAI) / <code>stop_reason: \"end_turn\"</code> (Anthropic). El token en sí nunca llega a la pantalla."
         ],
         "takeaway": "Final normal: el modelo decide parar.",
         "subs": {
@@ -1371,7 +1371,7 @@ Object.assign(FR_I18N.lessons, {
             "value": "300 tokens"
           },
           {
-            "label": "finish_reason",
+            "label": "Motivo de parada",
             "value": "stop"
           }
         ],
@@ -1389,7 +1389,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "metrics": [
           {
-            "label": "finish_reason",
+            "label": "Motivo de parada",
             "value": "stop"
           },
           {
@@ -1407,9 +1407,9 @@ Object.assign(FR_I18N.lessons, {
         "title": "max_tokens: el tope duro",
         "text": [
           "Un desarrollador puso <code>max_tokens: 40</code> para ahorrar. La respuesta necesita 300, así que después de 40 tokens el servidor simplemente para, a mitad de la oración.",
-          "La respuesta se ve normal, pero <b>finish_reason</b> dice <code>\"length\"</code>: la respuesta se cortó, no terminó. Revísalo en cada respuesta, y sube el tope o pide respuestas más cortas."
+          "La respuesta se ve normal, pero el <b>motivo de parada</b> dice <code>\"length\"</code> (Anthropic: <code>\"max_tokens\"</code>): la respuesta se cortó, no terminó. Revísalo en cada respuesta, y sube el tope o pide respuestas más cortas."
         ],
-        "takeaway": "\"length\" significa truncada. Nunca la muestres como respuesta completa.",
+        "takeaway": "\"length\" o \"max_tokens\" significa truncada. Nunca la muestres como respuesta completa.",
         "subs": {
           "rules": "token de fin · stop: \"\\nUser:\" · max_tokens 40",
           "app": "Tu vuelo a Denver se retrasó 45 minutos. Nueva salida: 7:4"
@@ -1420,7 +1420,7 @@ Object.assign(FR_I18N.lessons, {
             "value": "40 tokens"
           },
           {
-            "label": "finish_reason",
+            "label": "Motivo de parada",
             "value": "length"
           }
         ],
@@ -1436,7 +1436,7 @@ Object.assign(FR_I18N.lessons, {
           "A mitad de camino, un stream es <b>salida parcial</b>. Si pediste JSON, <code>{\"status\": \"dela</code> no se puede parsear: espera al final antes de parsear.",
           "Si el viajero toca Detener a los 2 s, cierra el stream. La mayoría de las APIs dejan de generar, así que pagas unos 100 tokens, no 300."
         ],
-        "takeaway": "Haz streaming por velocidad, revisa finish_reason, parsea solo al final y deja de pagar cuando el usuario se detiene.",
+        "takeaway": "Haz streaming por velocidad, revisa el motivo de parada, parsea solo al final y deja de pagar cuando el usuario se detiene.",
         "subs": {
           "rules": "token de fin · stop: \"\\nUser:\" · max_tokens 300",
           "app": "Tu vuelo a Denver se retrasó 45 min… (detenido)"
@@ -1463,12 +1463,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Un resumidor devuelve JSON. Cerca de 1 de cada 50 respuestas no se puede parsear y siempre termina de golpe. ¿Qué revisas primero?",
         "options": [
-          "Bajar la temperature a 0",
-          "El finish_reason: probablemente es \"length\", así que max_tokens es muy bajo",
-          "Cambiar a un modelo con ventana de contexto más grande",
-          "Apagar el streaming"
+          "La temperature: bajarla a 0 para que el JSON sea estable",
+          "El motivo de parada: quizá \"length\", y max_tokens es muy bajo",
+          "La ventana de contexto: pasar a un modelo con una mayor",
+          "El streaming: apagarlo para que el JSON llegue entero"
         ],
-        "why": "Los finales abruptos con finish_reason \"length\" significan que el tope de max_tokens cortó la salida. Sube el tope o acorta la salida, y trata \"length\" como un error."
+        "why": "Los finales abruptos con motivo de parada \"length\" (finish_reason en OpenAI; \"max_tokens\" en el stop_reason de Anthropic) significan que el tope de max_tokens cortó la salida. Sube el tope o acorta la salida, y trátalo como un error."
       },
       {
         "q": "Un cliente dice: \"El streaming hizo más rápidas nuestras respuestas.\" ¿Cuál es la respuesta precisa?",

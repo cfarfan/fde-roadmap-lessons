@@ -1359,7 +1359,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Model tự báo khi xong",
         "text": [
           "Làm sao vòng lặp biết khi nào dừng? Model đã học cách sinh ra một <b>end-of-sequence token</b> đặc biệt khi câu trả lời hoàn chỉnh, giống như nó học kết thúc câu bằng dấu chấm.",
-          "Server thấy token đó, đóng stream và báo <code>finish_reason: \"stop\"</code>. Bản thân token đó không bao giờ hiện lên màn hình."
+          "Server thấy token đó, đóng stream và báo <code>finish_reason: \"stop\"</code> (OpenAI) / <code>stop_reason: \"end_turn\"</code> (Anthropic). Bản thân token đó không bao giờ hiện lên màn hình."
         ],
         "takeaway": "Kết thúc bình thường: model tự chọn dừng.",
         "subs": {
@@ -1371,7 +1371,7 @@ Object.assign(FR_I18N.lessons, {
             "value": "300 token"
           },
           {
-            "label": "finish_reason",
+            "label": "Lý do dừng",
             "value": "stop"
           }
         ],
@@ -1389,7 +1389,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "metrics": [
           {
-            "label": "finish_reason",
+            "label": "Lý do dừng",
             "value": "stop"
           },
           {
@@ -1407,9 +1407,9 @@ Object.assign(FR_I18N.lessons, {
         "title": "max_tokens: giới hạn cứng",
         "text": [
           "Một developer đặt <code>max_tokens: 40</code> để tiết kiệm. Câu trả lời cần 300, nên sau 40 token server cứ thế dừng, giữa chừng câu.",
-          "Response trông bình thường, nhưng <b>finish_reason</b> ghi <code>\"length\"</code>: câu trả lời bị cắt, chưa xong. Hãy kiểm tra nó ở mọi response, và nâng giới hạn hoặc yêu cầu câu trả lời ngắn hơn."
+          "Response trông bình thường, nhưng <b>lý do dừng</b> ghi <code>\"length\"</code> (Anthropic: <code>\"max_tokens\"</code>): câu trả lời bị cắt, chưa xong. Hãy kiểm tra nó ở mọi response, và nâng giới hạn hoặc yêu cầu câu trả lời ngắn hơn."
         ],
-        "takeaway": "\"length\" nghĩa là bị cắt cụt. Đừng bao giờ hiển thị nó như câu trả lời hoàn chỉnh.",
+        "takeaway": "\"length\" hay \"max_tokens\" nghĩa là bị cắt cụt. Đừng bao giờ hiển thị nó như câu trả lời hoàn chỉnh.",
         "subs": {
           "rules": "end token · stop: \"\\nUser:\" · max_tokens 40",
           "app": "Your flight to Denver has been delayed by 45 minutes. New departure: 7:4"
@@ -1420,7 +1420,7 @@ Object.assign(FR_I18N.lessons, {
             "value": "40 token"
           },
           {
-            "label": "finish_reason",
+            "label": "Lý do dừng",
             "value": "length"
           }
         ],
@@ -1436,7 +1436,7 @@ Object.assign(FR_I18N.lessons, {
           "Giữa chừng, stream là <b>đầu ra dở dang</b>. Nếu bạn yêu cầu JSON, <code>{\"status\": \"dela</code> sẽ không parse được: hãy chờ đến cuối rồi mới parse.",
           "Nếu hành khách bấm Dừng sau 2 s, hãy đóng stream. Hầu hết API sẽ ngừng sinh, nên bạn trả cho khoảng 100 token, không phải 300."
         ],
-        "takeaway": "Stream để nhanh, kiểm tra finish_reason, chỉ parse khi xong, và ngừng trả tiền khi người dùng dừng.",
+        "takeaway": "Stream để nhanh, kiểm tra lý do dừng, chỉ parse khi xong, và ngừng trả tiền khi người dùng dừng.",
         "subs": {
           "rules": "end token · stop: \"\\nUser:\" · max_tokens 300",
           "app": "Your flight to Denver has been delayed by 45 min… (đã dừng)"
@@ -1463,12 +1463,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Một bộ tóm tắt trả về JSON. Khoảng 1 trên 50 response không parse được, và luôn kết thúc đột ngột. Bạn kiểm tra gì trước?",
         "options": [
-          "Giảm temperature về 0",
-          "finish_reason: có lẽ là \"length\", nên max_tokens quá thấp",
-          "Chuyển sang model có context window lớn hơn",
-          "Tắt streaming"
+          "Temperature: giảm về 0 để JSON ổn định",
+          "Lý do dừng: có lẽ là \"length\", max_tokens quá thấp",
+          "Context window: chuyển sang model có cửa sổ lớn hơn",
+          "Streaming: tắt đi để JSON đến nguyên khối"
         ],
-        "why": "Kết thúc đột ngột với finish_reason \"length\" nghĩa là giới hạn max_tokens đã cắt đầu ra. Hãy nâng giới hạn hoặc rút ngắn đầu ra, và coi \"length\" là lỗi."
+        "why": "Kết thúc đột ngột với lý do dừng \"length\" (finish_reason ở OpenAI; \"max_tokens\" trong stop_reason của Anthropic) nghĩa là giới hạn max_tokens đã cắt đầu ra. Hãy nâng giới hạn hoặc rút ngắn đầu ra, và coi đó là lỗi."
       },
       {
         "q": "Một khách hàng nói: \"Streaming làm câu trả lời của chúng tôi nhanh hơn.\" Câu trả lời chính xác là gì?",

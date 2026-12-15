@@ -1359,7 +1359,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Model memberi tahu kapan ia selesai",
         "text": [
           "Bagaimana loop tahu kapan berhenti? Model belajar mengeluarkan <b>token end-of-sequence</b> khusus saat jawaban lengkap, sama seperti ia belajar mengakhiri kalimat dengan titik.",
-          "Server melihatnya, menutup stream, dan melaporkan <code>finish_reason: \"stop\"</code>. Token itu sendiri tidak pernah sampai ke layar."
+          "Server melihatnya, menutup stream, dan melaporkan <code>finish_reason: \"stop\"</code> (OpenAI) / <code>stop_reason: \"end_turn\"</code> (Anthropic). Token itu sendiri tidak pernah sampai ke layar."
         ],
         "takeaway": "Akhir yang normal: model memilih untuk berhenti.",
         "subs": {
@@ -1371,7 +1371,7 @@ Object.assign(FR_I18N.lessons, {
             "value": "300 token"
           },
           {
-            "label": "finish_reason",
+            "label": "Alasan berhenti",
             "value": "stop"
           }
         ],
@@ -1389,7 +1389,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "metrics": [
           {
-            "label": "finish_reason",
+            "label": "Alasan berhenti",
             "value": "stop"
           },
           {
@@ -1407,9 +1407,9 @@ Object.assign(FR_I18N.lessons, {
         "title": "max_tokens: batas keras",
         "text": [
           "Seorang developer mengatur <code>max_tokens: 40</code> untuk berhemat. Balasannya butuh 300, jadi setelah 40 token server langsung berhenti, di tengah kalimat.",
-          "Respons terlihat normal, tapi <b>finish_reason</b> berbunyi <code>\"length\"</code>: jawabannya terpotong, bukan selesai. Cek ini di setiap respons, lalu naikkan batasnya atau minta jawaban yang lebih pendek."
+          "Respons terlihat normal, tapi <b>alasan berhenti</b> berbunyi <code>\"length\"</code> (Anthropic: <code>\"max_tokens\"</code>): jawabannya terpotong, bukan selesai. Cek ini di setiap respons, lalu naikkan batasnya atau minta jawaban yang lebih pendek."
         ],
-        "takeaway": "\"length\" berarti terpotong. Jangan pernah tampilkan sebagai jawaban lengkap.",
+        "takeaway": "\"length\" atau \"max_tokens\" berarti terpotong. Jangan pernah tampilkan sebagai jawaban lengkap.",
         "subs": {
           "rules": "token akhir · stop: \"\\nUser:\" · max_tokens 40",
           "app": "Penerbanganmu ke Denver ditunda 45 menit. Keberangkatan baru: 19:4"
@@ -1420,7 +1420,7 @@ Object.assign(FR_I18N.lessons, {
             "value": "40 token"
           },
           {
-            "label": "finish_reason",
+            "label": "Alasan berhenti",
             "value": "length"
           }
         ],
@@ -1436,7 +1436,7 @@ Object.assign(FR_I18N.lessons, {
           "Di tengah jalan, stream adalah <b>output parsial</b>. Jika kamu meminta JSON, <code>{\"status\": \"dela</code> tidak akan bisa di-parse: tunggu sampai akhir sebelum parsing.",
           "Jika penumpang menekan Stop setelah 2 dtk, tutup stream-nya. Kebanyakan API berhenti menghasilkan, jadi kamu membayar sekitar 100 token, bukan 300."
         ],
-        "takeaway": "Stream untuk kecepatan, cek finish_reason, parse hanya saat selesai, dan berhenti membayar saat pengguna berhenti.",
+        "takeaway": "Stream untuk kecepatan, cek alasan berhenti, parse hanya saat selesai, dan berhenti membayar saat pengguna berhenti.",
         "subs": {
           "rules": "token akhir · stop: \"\\nUser:\" · max_tokens 300",
           "app": "Penerbanganmu ke Denver ditunda 45 mnt… (dihentikan)"
@@ -1463,12 +1463,12 @@ Object.assign(FR_I18N.lessons, {
       {
         "q": "Sebuah summarizer mengembalikan JSON. Sekitar 1 dari 50 respons gagal di-parse, selalu berakhir tiba-tiba. Apa yang pertama kamu cek?",
         "options": [
-          "Turunkan temperature ke 0",
-          "finish_reason-nya: kemungkinan \"length\", jadi max_tokens terlalu rendah",
-          "Beralih ke model dengan context window lebih besar",
-          "Matikan streaming"
+          "Temperature: turunkan ke 0 agar JSON-nya stabil",
+          "Alasan berhenti: kemungkinan \"length\", max_tokens terlalu rendah",
+          "Context window: pindah ke model dengan window lebih besar",
+          "Streaming: matikan agar JSON datang utuh"
         ],
-        "why": "Akhir yang tiba-tiba dengan finish_reason \"length\" berarti batas max_tokens memotong output. Naikkan batasnya atau perpendek output-nya, dan perlakukan \"length\" sebagai error."
+        "why": "Akhir yang tiba-tiba dengan alasan berhenti \"length\" (finish_reason di OpenAI; \"max_tokens\" di stop_reason Anthropic) berarti batas max_tokens memotong output. Naikkan batasnya atau perpendek output-nya, dan perlakukan itu sebagai error."
       },
       {
         "q": "Seorang pelanggan berkata: \"Streaming membuat jawaban kami lebih cepat.\" Apa jawaban yang tepat?",
