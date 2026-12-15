@@ -1229,7 +1229,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Ανά αίτηση",
-            "value": "40 ενέργειες ≈ 2.5 λεπτά"
+            "value": "40 ενέργειες ≈ 2.7 λεπτά"
           },
           {
             "label": "Tokens",

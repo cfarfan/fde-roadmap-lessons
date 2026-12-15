@@ -833,7 +833,7 @@ window.LESSONS.push({
         { edge: 'h-p', delay: 1.5 },
       ],
       subs: { harness: 'action 23 of 40', portal: 'claim form, page 2 of 3' },
-      metrics: [{ label: 'Per claim', value: '40 actions ≈ 2.5 min', tone: 'warn' }, { label: 'Tokens', value: '≈ 60k / claim', tone: 'warn' }],
+      metrics: [{ label: 'Per claim', value: '40 actions ≈ 2.7 min', tone: 'warn' }, { label: 'Tokens', value: '≈ 60k / claim', tone: 'warn' }],
       takeaway: 'Computer use is the agent loop with screenshots as observations and clicks as actions.',
     },
     {

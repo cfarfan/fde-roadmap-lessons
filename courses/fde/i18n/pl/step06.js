@@ -1229,7 +1229,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Na szkodę",
-            "value": "40 akcji ≈ 2,5 min"
+            "value": "40 akcji ≈ 2,7 min"
           },
           {
             "label": "Tokeny",

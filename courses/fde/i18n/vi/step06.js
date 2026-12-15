@@ -1229,7 +1229,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Mỗi hồ sơ",
-            "value": "40 hành động ≈ 2.5 phút"
+            "value": "40 hành động ≈ 2.7 phút"
           },
           {
             "label": "Token",

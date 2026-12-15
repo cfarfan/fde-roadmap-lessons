@@ -1229,7 +1229,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Per klaim",
-            "value": "40 aksi ≈ 2.5 mnt"
+            "value": "40 aksi ≈ 2.7 mnt"
           },
           {
             "label": "Token",

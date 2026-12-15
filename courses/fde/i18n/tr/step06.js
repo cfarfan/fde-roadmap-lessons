@@ -1229,7 +1229,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Hasar başına",
-            "value": "40 eylem ≈ 2.5 dk"
+            "value": "40 eylem ≈ 2.7 dk"
           },
           {
             "label": "Token",

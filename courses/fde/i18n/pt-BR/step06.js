@@ -1229,7 +1229,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Por sinistro",
-            "value": "40 ações ≈ 2,5 min"
+            "value": "40 ações ≈ 2,7 min"
           },
           {
             "label": "Tokens",

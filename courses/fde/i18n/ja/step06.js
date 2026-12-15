@@ -1229,7 +1229,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "1件あたり",
-            "value": "40操作 ≈ 2.5分"
+            "value": "40操作 ≈ 2.7分"
           },
           {
             "label": "トークン",

@@ -1229,7 +1229,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Pro Schaden",
-            "value": "40 Aktionen ≈ 2,5 Min."
+            "value": "40 Aktionen ≈ 2,7 Min."
           },
           {
             "label": "Tokens",

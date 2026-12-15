@@ -1229,7 +1229,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "На заявление",
-            "value": "40 действий ≈ 2,5 мин"
+            "value": "40 действий ≈ 2,7 мин"
           },
           {
             "label": "Токены",
