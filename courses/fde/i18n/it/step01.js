@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Sposta la soglia, scambia l'una con l'altra",
         "text": [
           "Abbassa la soglia del modello da 0.5 a 0.3 e segnala 600 sinistri: 185 frodi prese (recall 92%), ma 415 falsi allarmi (precision 31%). Alzala e succede il contrario.",
-          "Niente pasti gratis. Il punto giusto è una decisione di business: una frode persa costa $8,000, una revisione circa $40 di tempo dell'ispettore. Metti entrambi i numeri davanti al cliente e lascia scegliere a lui."
+          "Il punto giusto è una decisione di business: una frode persa costa $8,000, una revisione circa $40 di tempo dell'ispettore. Metti entrambi i numeri davanti al cliente e lascia scegliere a lui."
         ],
         "takeaway": "Scegli la soglia confrontando il costo di una frode persa con quello di un falso allarme.",
         "subs": {

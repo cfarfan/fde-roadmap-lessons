@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Geser threshold, tukar yang satu dengan yang lain",
         "text": [
           "Turunkan threshold model dari 0.5 ke 0.3 dan ia menandai 600 klaim: 185 fraud tertangkap (recall 92%), tapi 415 alarm palsu (precision 31%). Naikkan, dan yang terjadi sebaliknya.",
-          "Tidak ada yang gratis. Titik yang tepat adalah keputusan bisnis: satu fraud yang terlewat merugikan $8,000, satu pemeriksaan butuh sekitar $40 waktu investigator. Tunjukkan kedua angka itu kepada pelanggan dan biarkan mereka memilih."
+          "Titik yang tepat adalah keputusan bisnis: satu fraud yang terlewat merugikan $8,000, satu pemeriksaan butuh sekitar $40 waktu investigator. Tunjukkan kedua angka itu kepada pelanggan dan biarkan mereka memilih."
         ],
         "takeaway": "Pilih threshold dari biaya fraud terlewat vs. biaya alarm palsu.",
         "subs": {

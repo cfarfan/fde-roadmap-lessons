@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Schwelle verschieben, das eine gegen das andere tauschen",
         "text": [
           "Senke die Schwelle des Modells von 0,5 auf 0,3, und es markiert 600 Fälle: 185 Betrugsfälle erkannt (Recall 92%), aber 415 Fehlalarme (Precision 31%). Hebst du sie an, passiert das Gegenteil.",
-          "Es gibt nichts umsonst. Der richtige Punkt ist eine Geschäftsentscheidung: Ein verpasster Betrug kostet 8.000 $, eine Prüfung etwa 40 $ Ermittlerzeit. Leg dem Kunden beide Zahlen vor und lass ihn wählen."
+          "Der richtige Punkt ist eine Geschäftsentscheidung: Ein verpasster Betrug kostet 8.000 $, eine Prüfung etwa 40 $ Ermittlerzeit. Leg dem Kunden beide Zahlen vor und lass ihn wählen."
         ],
         "takeaway": "Wähle die Schwelle anhand der Kosten eines verpassten Falls im Vergleich zu den Kosten eines Fehlalarms.",
         "subs": {

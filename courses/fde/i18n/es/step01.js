@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Mueve el umbral: cambias uno por el otro",
         "text": [
           "Baja el umbral del modelo de 0.5 a 0.3 y marca 600 reclamos: 185 fraudes detectados (recall 92%), pero 415 falsas alarmas (precision 31%). Súbelo y pasa lo contrario.",
-          "No hay almuerzo gratis. El punto correcto es una decisión de negocio: un fraude perdido cuesta $8,000, una revisión cuesta unos $40 de tiempo de investigador. Pon ambos números frente al cliente y deja que elija."
+          "El punto correcto es una decisión de negocio: un fraude perdido cuesta $8,000, una revisión, unos $40 de tiempo de investigador. Pon ambos números frente al cliente y deja que elija."
         ],
         "takeaway": "Elige el umbral según el costo de un fraude perdido vs. el de una falsa alarma.",
         "subs": {

@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Déplacez le seuil, échangez l'un contre l'autre",
         "text": [
           "Abaissez le seuil du modèle de 0,5 à 0,3 et il signale 600 sinistres : 185 fraudes détectées (rappel 92%), mais 415 fausses alertes (précision 31%). Remontez-le et c'est l'inverse.",
-          "Rien n'est gratuit. Le bon point est une décision métier : une fraude manquée coûte 8 000 $, un examen coûte environ 40 $ de temps d'enquêteur. Mettez les deux chiffres devant le client et laissez-le choisir."
+          "Le bon point est une décision métier : une fraude manquée coûte 8 000 $, un examen, environ 40 $ de temps d'enquêteur. Mettez les deux chiffres devant le client et laissez-le choisir."
         ],
         "takeaway": "Choisissez le seuil selon le coût d'un oubli face au coût d'une fausse alerte.",
         "subs": {

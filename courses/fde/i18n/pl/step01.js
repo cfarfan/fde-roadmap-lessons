@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Przesuń próg, wymień jedno na drugie",
         "text": [
           "Obniż próg modelu z 0.5 do 0.3, a zaflaguje 600 zgłoszeń: 185 złapanych oszustw (recall 92%), ale 415 fałszywych alarmów (precision 31%). Podnieś go, a stanie się odwrotnie.",
-          "Nie ma nic za darmo. Właściwy punkt to decyzja biznesowa: przeoczone oszustwo kosztuje 8000 $, przegląd to około 40 $ czasu śledczego. Pokaż obie liczby klientowi i pozwól mu wybrać."
+          "Właściwy punkt to decyzja biznesowa: przeoczone oszustwo kosztuje 8000 $, przegląd to około 40 $ czasu śledczego. Pokaż obie liczby klientowi i pozwól mu wybrać."
         ],
         "takeaway": "Dobierz próg na podstawie kosztu przeoczenia vs. kosztu fałszywego alarmu.",
         "subs": {

@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Threshold'u kaydır, birini diğerine tercih et",
         "text": [
           "Modelin threshold'unu 0.5'ten 0.3'e indir, 600 hasar işaretlesin: 185 fraud yakalanır (recall %92), ama 415 yanlış alarm olur (precision %31). Yükseltirsen tersi olur.",
-          "Bedava öğle yemeği yok. Doğru nokta bir iş kararıdır: kaçan bir fraud $8,000'a, bir inceleme yaklaşık $40'lık müfettiş zamanına mal olur. İki sayıyı da müşterinin önüne koy ve seçmesine izin ver."
+          "Doğru nokta bir iş kararıdır: kaçan bir fraud $8,000'a, bir inceleme yaklaşık $40'lık müfettiş zamanına mal olur. İki sayıyı da müşterinin önüne koy ve seçmesine izin ver."
         ],
         "takeaway": "Threshold'u kaçırmanın maliyeti ile yanlış alarmın maliyetine göre seç.",
         "subs": {

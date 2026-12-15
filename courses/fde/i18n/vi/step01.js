@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dịch ngưỡng, đánh đổi cái này lấy cái kia",
         "text": [
           "Hạ ngưỡng của model từ 0.5 xuống 0.3 và nó gắn cờ 600 hồ sơ: bắt được 185 ca gian lận (recall 92%), nhưng có 415 báo động nhầm (precision 31%). Nâng ngưỡng lên thì điều ngược lại xảy ra.",
-          "Không có bữa trưa miễn phí. Điểm phù hợp là một quyết định kinh doanh: bỏ sót một ca gian lận tốn $8,000, một lần xem xét tốn khoảng $40 thời gian điều tra viên. Đặt cả hai con số trước mặt khách hàng và để họ chọn."
+          "Điểm phù hợp là một quyết định kinh doanh: bỏ sót một ca gian lận tốn $8,000, một lần xem xét tốn khoảng $40 thời gian điều tra viên. Đặt cả hai con số trước mặt khách hàng và để họ chọn."
         ],
         "takeaway": "Chọn ngưỡng dựa trên cái giá của bỏ sót so với cái giá của báo động nhầm.",
         "subs": {

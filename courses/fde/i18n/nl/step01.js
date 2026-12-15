@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Verschuif de drempel, ruil het een in voor het ander",
         "text": [
           "Verlaag de drempel van het model van 0,5 naar 0,3 en het markeert 600 claims: 185 fraudegevallen gevangen (recall 92%), maar 415 valse alarmen (precision 31%). Verhoog hem en het omgekeerde gebeurt.",
-          "Niets is gratis. Het juiste punt is een bedrijfsbeslissing: gemiste fraude kost $8.000, een beoordeling kost ongeveer $40 aan onderzoekerstijd. Leg beide getallen aan de klant voor en laat hen kiezen."
+          "Het juiste punt is een bedrijfsbeslissing: gemiste fraude kost $8.000, een beoordeling ongeveer $40 aan onderzoekerstijd. Leg beide getallen aan de klant voor en laat hen kiezen."
         ],
         "takeaway": "Kies de drempel op basis van de kosten van een misser vs. de kosten van een vals alarm.",
         "subs": {

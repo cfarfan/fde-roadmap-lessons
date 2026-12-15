@@ -765,7 +765,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Mova o limiar, troque um pelo outro",
         "text": [
           "Baixe o limiar do modelo de 0,5 para 0,3 e ele sinaliza 600 sinistros: 185 fraudes pegas (recall de 92%), mas 415 alarmes falsos (precisão de 31%). Suba o limiar e acontece o oposto.",
-          "Não existe almoço grátis. O ponto certo é uma decisão de negócio: uma fraude perdida custa $8.000, uma revisão custa cerca de $40 do tempo de um investigador. Coloque os dois números na frente do cliente e deixe que ele escolha."
+          "O ponto certo é uma decisão de negócio: uma fraude perdida custa $8.000, uma revisão, cerca de $40 do tempo de um investigador. Coloque os dois números na frente do cliente e deixe que ele escolha."
         ],
         "takeaway": "Escolha o limiar pelo custo de uma fraude perdida vs. o custo de um alarme falso.",
         "subs": {
