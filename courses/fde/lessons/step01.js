@@ -457,7 +457,7 @@ window.LESSONS.push({
       title: 'Move the threshold, trade one for the other',
       text: [
         'Lower the threshold from 0.5 to 0.3 and the model flags 600 claims: 185 fraud caught (recall 92%), but 415 false alarms (precision 31%). Raise it and the opposite happens.',
-        'The right point is a business decision: a missed fraud costs $8,000, a review about $40 of investigator time. Put both numbers in front of the customer and let them choose.',
+        'The right point is a business decision: a missed fraud costs $8,000, a review about $40 of investigator time. Show the customer both numbers and let them choose.',
       ],
       focus: ['model', 'tp', 'fp', 'fn', 'm-tp', 'm-fp'],
       flows: [{ edge: 'm-tp', label: '185', tone: 'good' }, { edge: 'm-fp', label: '415', tone: 'bad', delay: 0.3, count: 2 }],
