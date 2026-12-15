@@ -428,7 +428,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Lange Chats: den alten Teil zusammenfassen",
         "text": [
-          "Ein Chat mit 200 Zügen über einen verlorenen Koffer würde pro Aufruf etwa 40.000 Tokens erneut senden: langsam, teuer, und die alten Züge verdrängen, was zählt.",
+          "Ein Chat mit 200 Zügen über einen verlorenen Koffer würde pro Aufruf etwa 30.000 Tokens erneut senden: langsam, teuer, und die alten Züge verdrängen, was zählt.",
           "Also behältst du die letzten 10 Züge wörtlich und ersetzt den Rest durch eine kurze <b>laufende Zusammenfassung</b>."
         ],
         "takeaway": "Kurzzeitgedächtnis endet mit dem Chat. Kürze es, oder bezahle es bei jedem Aufruf.",
@@ -438,7 +438,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Voller Verlauf",
-            "value": "≈ 40.000 Tok."
+            "value": "≈ 30.000 Tok."
           },
           {
             "label": "Zusammenf. + 10 Züge",

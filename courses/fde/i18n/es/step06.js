@@ -428,7 +428,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chats largos: resume la parte vieja",
         "text": [
-          "Un chat de 200 turnos sobre una maleta perdida reenviaría unos 40,000 tokens por llamada: lento, caro, y los turnos viejos tapan lo que importa.",
+          "Un chat de 200 turnos sobre una maleta perdida reenviaría unos 30,000 tokens por llamada: lento, caro, y los turnos viejos tapan lo que importa.",
           "Así que guardas los últimos 10 turnos palabra por palabra y reemplazas el resto con un <b>resumen continuo</b> corto."
         ],
         "takeaway": "La memoria de corto plazo termina con el chat. Recórtala, o la pagas en cada llamada.",
@@ -438,7 +438,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Historial completo",
-            "value": "≈ 40,000 tok"
+            "value": "≈ 30,000 tok"
           },
           {
             "label": "Resumen + 10 turnos",

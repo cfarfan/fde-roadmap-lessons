@@ -428,7 +428,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Długie czaty: streść starą część",
         "text": [
-          "Czat na 200 tur o zgubionym bagażu wysyłałby około 40 000 tokenów na wywołanie: wolno, drogo, a stare tury zagłuszają to, co ważne.",
+          "Czat na 200 tur o zgubionym bagażu wysyłałby około 30 000 tokenów na wywołanie: wolno, drogo, a stare tury zagłuszają to, co ważne.",
           "Dlatego zostawiasz ostatnie 10 tur słowo w słowo, a resztę zastępujesz krótkim <b>bieżącym podsumowaniem</b>."
         ],
         "takeaway": "Pamięć krótkoterminowa kończy się z czatem. Przycinaj ją albo płać za nią przy każdym wywołaniu.",
@@ -438,7 +438,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Pełna historia",
-            "value": "≈ 40 000 tok"
+            "value": "≈ 30 000 tok"
           },
           {
             "label": "Podsumowanie + 10 tur",

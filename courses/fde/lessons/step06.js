@@ -274,14 +274,14 @@ window.LESSONS.push({
     {
       title: 'Long chats: summarize the old part',
       text: [
-        'A 200-turn chat about a lost bag would resend about 40,000 tokens per call: slow, costly, and the old turns crowd out what matters.',
+        'A 200-turn chat about a lost bag would resend about 30,000 tokens per call: slow, costly, and the old turns crowd out what matters.',
         'So you keep the last 10 turns word for word and replace the rest with a short <b>running summary</b>.',
       ],
       focus: ['hist', 'app', 'h-a'],
       flows: [{ edge: 'h-a', label: 'summary + 10 turns', tone: 'good' }],
       states: { hist: 'good' },
       subs: { hist: 'summary + last 10 turns' },
-      metrics: [{ label: 'Full history', value: '≈ 40,000 tok', tone: 'bad' }, { label: 'Summary + 10 turns', value: '≈ 3,000 tok', tone: 'good' }],
+      metrics: [{ label: 'Full history', value: '≈ 30,000 tok', tone: 'bad' }, { label: 'Summary + 10 turns', value: '≈ 3,000 tok', tone: 'good' }],
       takeaway: 'Short-term memory ends with the chat. Trim it, or pay for it on every call.',
     },
     {

@@ -428,7 +428,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chats longs : résumer l'ancien",
         "text": [
-          "Un chat de 200 tours sur une valise perdue renverrait environ 40 000 tokens par appel : lent, coûteux, et les vieux tours étouffent ce qui compte.",
+          "Un chat de 200 tours sur une valise perdue renverrait environ 30 000 tokens par appel : lent, coûteux, et les vieux tours étouffent ce qui compte.",
           "Vous gardez donc les 10 derniers tours mot pour mot et remplacez le reste par un court <b>résumé glissant</b>."
         ],
         "takeaway": "La mémoire court terme meurt avec le chat. Taillez-la, ou payez-la à chaque appel.",
@@ -438,7 +438,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Historique complet",
-            "value": "≈ 40 000 tok"
+            "value": "≈ 30 000 tok"
           },
           {
             "label": "Résumé + 10 tours",

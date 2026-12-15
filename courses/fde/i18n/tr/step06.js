@@ -428,7 +428,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Uzun chat'ler: eski kısmı özetle",
         "text": [
-          "Kayıp bir bavulla ilgili 200 turluk bir chat, her çağrıda yaklaşık 40,000 token yeniden gönderir: yavaş, pahalı ve eski turlar önemli olanı bastırır.",
+          "Kayıp bir bavulla ilgili 200 turluk bir chat, her çağrıda yaklaşık 30,000 token yeniden gönderir: yavaş, pahalı ve eski turlar önemli olanı bastırır.",
           "Bu yüzden son 10 turu kelimesi kelimesine tutar, gerisini kısa bir <b>running summary</b> ile değiştirirsin."
         ],
         "takeaway": "Short-term memory chat ile biter. Onu kırp, yoksa her çağrıda bedelini ödersin.",
@@ -438,7 +438,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Tam geçmiş",
-            "value": "≈ 40,000 tok"
+            "value": "≈ 30,000 tok"
           },
           {
             "label": "Özet + 10 tur",

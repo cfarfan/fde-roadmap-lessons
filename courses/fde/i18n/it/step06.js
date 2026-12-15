@@ -428,7 +428,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chat lunghe: riassumi la parte vecchia",
         "text": [
-          "Una chat di 200 turni su un bagaglio smarrito reinvierebbe circa 40,000 token per call: lenta, costosa, e i turni vecchi soffocano ciò che conta.",
+          "Una chat di 200 turni su un bagaglio smarrito reinvierebbe circa 30,000 token per call: lenta, costosa, e i turni vecchi soffocano ciò che conta.",
           "Quindi tieni gli ultimi 10 turni parola per parola e sostituisci il resto con un breve <b>riassunto progressivo</b>."
         ],
         "takeaway": "La memoria a breve termine finisce con la chat. Tagliala, o la paghi a ogni call.",
@@ -438,7 +438,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Cronologia intera",
-            "value": "≈ 40,000 tok"
+            "value": "≈ 30,000 tok"
           },
           {
             "label": "Riassunto + 10 turni",

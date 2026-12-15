@@ -428,7 +428,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chat panjang: ringkas bagian lamanya",
         "text": [
-          "Chat 200 giliran soal koper hilang akan mengirim ulang sekitar 40,000 token per panggilan: lambat, mahal, dan giliran lama menenggelamkan yang penting.",
+          "Chat 200 giliran soal koper hilang akan mengirim ulang sekitar 30,000 token per panggilan: lambat, mahal, dan giliran lama menenggelamkan yang penting.",
           "Jadi kamu simpan 10 giliran terakhir apa adanya dan ganti sisanya dengan <b>ringkasan berjalan</b> yang singkat."
         ],
         "takeaway": "Memori jangka pendek berakhir bersama chat-nya. Pangkas, atau bayar di setiap panggilan.",
@@ -438,7 +438,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Riwayat penuh",
-            "value": "≈ 40,000 tok"
+            "value": "≈ 30,000 tok"
           },
           {
             "label": "Ringkasan + 10 giliran",

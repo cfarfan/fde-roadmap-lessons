@@ -428,7 +428,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chat dài: tóm tắt phần cũ",
         "text": [
-          "Một cuộc chat 200 lượt về hành lý thất lạc sẽ gửi lại khoảng 40,000 token mỗi lần gọi: chậm, tốn kém, và các lượt cũ chen lấn chỗ của những gì quan trọng.",
+          "Một cuộc chat 200 lượt về hành lý thất lạc sẽ gửi lại khoảng 30,000 token mỗi lần gọi: chậm, tốn kém, và các lượt cũ chen lấn chỗ của những gì quan trọng.",
           "Vì vậy bạn giữ nguyên văn 10 lượt cuối và thay phần còn lại bằng một <b>bản tóm tắt cập nhật dần</b> ngắn."
         ],
         "takeaway": "Short-term memory kết thúc cùng cuộc chat. Cắt gọn nó, hoặc trả tiền cho nó ở mỗi lần gọi.",
@@ -438,7 +438,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Toàn bộ lịch sử",
-            "value": "≈ 40,000 tok"
+            "value": "≈ 30,000 tok"
           },
           {
             "label": "Tóm tắt + 10 lượt",

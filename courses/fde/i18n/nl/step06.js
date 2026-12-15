@@ -428,7 +428,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Lange chats: vat het oude deel samen",
         "text": [
-          "Een chat van 200 beurten over een verloren koffer zou per call zo'n 40.000 tokens opnieuw sturen: traag, duur, en de oude beurten verdringen wat ertoe doet.",
+          "Een chat van 200 beurten over een verloren koffer zou per call zo'n 30.000 tokens opnieuw sturen: traag, duur, en de oude beurten verdringen wat ertoe doet.",
           "Dus houd je de laatste 10 beurten woord voor woord en vervang je de rest door een korte <b>doorlopende samenvatting</b>."
         ],
         "takeaway": "Kortetermijngeheugen eindigt met de chat. Snoei het, of betaal ervoor bij elke call.",
@@ -438,7 +438,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Hele geschiedenis",
-            "value": "≈ 40.000 tok"
+            "value": "≈ 30.000 tok"
           },
           {
             "label": "Samenvatting + 10",
