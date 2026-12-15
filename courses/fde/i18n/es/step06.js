@@ -69,7 +69,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Tu código ejecuta la llamada",
         "text": [
           "El backend recibe la solicitud y hace el trabajo real. Valida los argumentos, confirma que la reserva K7Q2LM pertenece al viajero conectado y llama a la API de reservas de la aerolínea con las credenciales propias del backend.",
-          "Aquí es donde el FDE pone permisos, timeouts y logging. El modelo nunca tiene una API key."
+          "Aquí es donde el FDE pone <b>permisos, timeouts y logging</b>. El modelo nunca tiene una API key."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ahora el modelo responde con palabras",
         "text": [
           "Con la reserva en el contexto, el modelo escribe la respuesta: el vuelo del viernes a las 14:05 tiene asientos y el cambio cuesta €75. ¿Procede?",
-          "En la práctica, primero llamaría a <code>search_flights</code> para el viernes de la misma forma. Un modelo que llama herramientas una y otra vez hasta terminar es exactamente el loop de agente de la siguiente lección."
+          "En la práctica, primero llamaría a <code>search_flights</code> para el viernes de la misma forma. Un modelo que llama herramientas una y otra vez hasta terminar es exactamente el <b>loop de agente</b> de la siguiente lección."
         ],
         "labels": {
           "l-a": "respuesta"
@@ -124,7 +124,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Las escrituras necesitan un sí de la persona",
         "text": [
-          "Leer una reserva es inofensivo; <code>change_booking</code> cobra a una tarjeta. El backend solo ejecuta herramientas de escritura después de que el viajero confirma explícitamente, y vuelve a verificar el cargo antes de cobrar.",
+          "Leer una reserva es inofensivo; <code>change_booking</code> cobra a una tarjeta. El backend solo ejecuta <b>herramientas de escritura</b> después de que el viajero confirma explícitamente, y vuelve a verificar el cargo antes de cobrar.",
           "Una lista corta de herramientas bien descritas, de solo lectura por defecto, con confirmación para todo lo que cambie dinero o datos: ese es el diseño inicial seguro."
         ],
         "takeaway": "Las tools de lectura corren libres; las de escritura necesitan un sí humano.",

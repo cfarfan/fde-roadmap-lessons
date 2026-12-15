@@ -69,7 +69,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Il tuo codice esegue la chiamata",
         "text": [
           "Il backend riceve la richiesta e fa il lavoro vero. Controlla gli argomenti, conferma che la prenotazione K7Q2LM appartenga al viaggiatore loggato e chiama l'API delle prenotazioni con le credenziali del backend.",
-          "È qui che l'FDE mette permessi, timeout e logging. Il modello non tiene mai in mano una chiave API."
+          "È qui che l'FDE mette <b>permessi, timeout e logging</b>. Il modello non tiene mai in mano una chiave API."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Ora il modello risponde a parole",
         "text": [
           "Con la prenotazione nel contesto, il modello scrive la risposta: il volo di venerdì delle 14:05 ha posti e il cambio costa €75. Procedere?",
-          "In pratica chiamerebbe prima <code>search_flights</code> per venerdì allo stesso modo. Un modello che chiama tool ancora e ancora finché ha finito è esattamente il ciclo dell'agente della prossima lezione."
+          "In pratica chiamerebbe prima <code>search_flights</code> per venerdì allo stesso modo. Un modello che chiama tool ancora e ancora finché ha finito è esattamente il <b>ciclo dell'agente</b> della prossima lezione."
         ],
         "labels": {
           "l-a": "risposta"
@@ -124,7 +124,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Le scritture richiedono un sì dall'umano",
         "text": [
-          "Leggere una prenotazione è innocuo; <code>change_booking</code> addebita una carta. Il backend esegue i tool di scrittura solo dopo una conferma esplicita del viaggiatore, e ricontrolla la penale prima di addebitare.",
+          "Leggere una prenotazione è innocuo; <code>change_booking</code> addebita una carta. Il backend esegue i <b>tool di scrittura</b> solo dopo una conferma esplicita del viaggiatore, e ricontrolla la penale prima di addebitare.",
           "Una breve lista di tool ben descritti, in sola lettura per default, con conferma per tutto ciò che tocca soldi o dati: questo è il design di partenza sicuro."
         ],
         "takeaway": "I tool di lettura girano liberi; quelli di scrittura richiedono un sì umano.",

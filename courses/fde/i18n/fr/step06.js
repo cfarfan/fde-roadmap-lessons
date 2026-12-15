@@ -69,7 +69,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Votre code exécute l'appel",
         "text": [
           "Le backend reçoit la requête et fait le vrai travail. Il vérifie les arguments, confirme que la réservation K7Q2LM appartient bien au voyageur connecté, et appelle l'API de réservation de la compagnie avec ses propres identifiants.",
-          "C'est là que le FDE place les permissions, les timeouts et les logs. Le modèle ne détient jamais de clé d'API."
+          "C'est là que le FDE place <b>les permissions, les timeouts et les logs</b>. Le modèle ne détient jamais de clé d'API."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Le modèle répond maintenant en mots",
         "text": [
           "Avec la réservation dans le contexte, le modèle rédige la réponse : le vol de vendredi à 14:05 a des places et le changement coûte 75 €. Faut-il confirmer ?",
-          "En pratique, il appellerait d'abord <code>search_flights</code> pour vendredi de la même manière. Un modèle qui appelle des outils encore et encore jusqu'à avoir fini, c'est exactement la boucle d'agent de la leçon suivante."
+          "En pratique, il appellerait d'abord <code>search_flights</code> pour vendredi de la même manière. Un modèle qui appelle des outils encore et encore jusqu'à avoir fini, c'est exactement la <b>boucle d'agent</b> de la leçon suivante."
         ],
         "labels": {
           "l-a": "réponse"
@@ -124,7 +124,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Les écritures exigent un oui humain",
         "text": [
-          "Lire une réservation est sans danger ; <code>change_booking</code> débite une carte. Le backend n'exécute les outils d'écriture qu'après confirmation explicite du voyageur, et revérifie les frais avant de débiter.",
+          "Lire une réservation est sans danger ; <code>change_booking</code> débite une carte. Le backend n'exécute les <b>outils d'écriture</b> qu'après confirmation explicite du voyageur, et revérifie les frais avant de débiter.",
           "Une courte liste d'outils bien décrits, en lecture seule par défaut, avec confirmation pour tout ce qui touche à l'argent ou aux données : voilà la conception de départ sûre."
         ],
         "takeaway": "Les outils de lecture tournent librement ; ceux d'écriture exigent un oui humain.",

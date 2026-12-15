@@ -46,7 +46,7 @@ window.LESSONS.push({
       title: 'Your code runs the call',
       text: [
         'The backend receives the request and does the real work. It checks the arguments, confirms that booking K7Q2LM belongs to the logged-in traveler, and calls the airline\'s booking API with the backend\'s own credentials.',
-        'This is where the FDE puts permissions, timeouts and logging. The model never holds an API key.',
+        'This is where the FDE puts <b>permissions, timeouts and logging</b>. The model never holds an API key.',
       ],
       focus: ['app', 'api', 'a-api'],
       flows: [{ edge: 'a-api', label: 'K7Q2LM' }],
@@ -68,7 +68,7 @@ window.LESSONS.push({
       title: 'Now the model answers in words',
       text: [
         'With the booking in context, the model writes the reply: Friday\'s 14:05 flight has seats and the change costs €75. Should it go ahead?',
-        'In practice it would first call <code>search_flights</code> for Friday the same way. A model calling tools again and again until it is done is exactly the agent loop in the next lesson.',
+        'In practice it would first call <code>search_flights</code> for Friday the same way. A model calling tools again and again until it is done is exactly the <b>agent loop</b> in the next lesson.',
       ],
       focus: ['llm', 'app', 'user', 'l-a', 'a-u'],
       flows: [{ edge: 'l-a', label: 'text', tone: 'good' }, { edge: 'a-u', label: 'reply', tone: 'good', delay: 0.8 }],
@@ -79,7 +79,7 @@ window.LESSONS.push({
     {
       title: 'Writes need a yes from the human',
       text: [
-        'Reading a booking is harmless; <code>change_booking</code> charges a card. The backend only runs write tools after the traveler explicitly confirms, and it re-checks the fee before charging.',
+        'Reading a booking is harmless; <code>change_booking</code> charges a card. The backend only runs <b>write tools</b> after the traveler explicitly confirms, and it re-checks the fee before charging.',
         'A short list of well-described tools, read-only by default, with confirmation for anything that changes money or data: that is the safe starting design.',
       ],
       focus: ['user', 'app', 'api', 'defs'],

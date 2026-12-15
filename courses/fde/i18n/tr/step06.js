@@ -69,7 +69,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Çağrıyı senin kodun çalıştırır",
         "text": [
           "Backend isteği alır ve asıl işi yapar. Argümanları kontrol eder, K7Q2LM rezervasyonunun giriş yapmış yolcuya ait olduğunu doğrular ve havayolunun rezervasyon API'sini backend'in kendi kimlik bilgileriyle çağırır.",
-          "FDE izinleri, timeout'ları ve loglamayı buraya koyar. Model asla bir API anahtarı tutmaz."
+          "FDE <b>izinleri, timeout'ları ve loglamayı</b> buraya koyar. Model asla bir API anahtarı tutmaz."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Şimdi model kelimelerle cevap verir",
         "text": [
           "Rezervasyon context'teyken model cevabı yazar: cuma 14:05 uçuşunda yer var ve değişiklik €75 tutuyor. Devam etsin mi?",
-          "Pratikte önce cuma için <code>search_flights</code>'ı da aynı şekilde çağırırdı. Bir modelin işi bitene kadar tool'ları tekrar tekrar çağırması, tam olarak sonraki dersteki agent döngüsüdür."
+          "Pratikte önce cuma için <code>search_flights</code>'ı da aynı şekilde çağırırdı. Bir modelin işi bitene kadar tool'ları tekrar tekrar çağırması, tam olarak sonraki dersteki <b>agent döngüsü</b>dür."
         ],
         "labels": {
           "l-a": "cevap"
@@ -124,7 +124,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Yazma işlemleri insandan bir evet ister",
         "text": [
-          "Bir rezervasyonu okumak zararsız; <code>change_booking</code> ise karttan para çeker. Backend yazma tool'larını sadece yolcu açıkça onayladıktan sonra çalıştırır ve ödeme almadan önce ücreti yeniden kontrol eder.",
+          "Bir rezervasyonu okumak zararsız; <code>change_booking</code> ise karttan para çeker. Backend <b>yazma tool'larını</b> sadece yolcu açıkça onayladıktan sonra çalıştırır ve ödeme almadan önce ücreti yeniden kontrol eder.",
           "İyi açıklanmış kısa bir tool listesi, varsayılan olarak salt okunur, parayı ya da veriyi değiştiren her şey için onay: güvenli başlangıç tasarımı budur."
         ],
         "takeaway": "Okuma tool'ları serbestçe çalışır; yazma tool'ları insandan bir evet ister.",

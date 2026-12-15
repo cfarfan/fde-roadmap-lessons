@@ -69,7 +69,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Jouw code voert de call uit",
         "text": [
           "De backend ontvangt het verzoek en doet het echte werk. Hij controleert de argumenten, bevestigt dat boeking K7Q2LM bij de ingelogde reiziger hoort en roept de boekings-API van de airline aan met de eigen credentials van de backend.",
-          "Hier zet de FDE permissies, timeouts en logging neer. Het model heeft nooit een API-key in handen."
+          "Hier zet de FDE <b>permissies, timeouts en logging</b> neer. Het model heeft nooit een API-key in handen."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Nu antwoordt het model in woorden",
         "text": [
           "Met de boeking in de context schrijft het model het antwoord: de vlucht van vrijdag 14:05 heeft plek en omboeken kost €75. Zal het doorgaan?",
-          "In de praktijk zou het eerst op dezelfde manier <code>search_flights</code> voor vrijdag aanroepen. Een model dat steeds opnieuw tools aanroept tot het klaar is, is precies de agent-lus uit de volgende les."
+          "In de praktijk zou het eerst op dezelfde manier <code>search_flights</code> voor vrijdag aanroepen. Een model dat steeds opnieuw tools aanroept tot het klaar is, is precies de <b>agent-lus</b> uit de volgende les."
         ],
         "labels": {
           "l-a": "antwoord"
@@ -124,7 +124,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Schrijfacties hebben een ja van de mens nodig",
         "text": [
-          "Een boeking lezen is onschuldig; <code>change_booking</code> belast een creditcard. De backend voert schrijftools alleen uit nadat de reiziger expliciet bevestigt, en controleert de kosten opnieuw vóór het afschrijven.",
+          "Een boeking lezen is onschuldig; <code>change_booking</code> belast een creditcard. De backend voert <b>schrijftools</b> alleen uit nadat de reiziger expliciet bevestigt, en controleert de kosten opnieuw vóór het afschrijven.",
           "Een korte lijst goed beschreven tools, standaard alleen-lezen, met bevestiging voor alles wat geld of data verandert: dat is het veilige startontwerp."
         ],
         "takeaway": "Leestools draaien vrij; schrijftools hebben een menselijke ja nodig.",

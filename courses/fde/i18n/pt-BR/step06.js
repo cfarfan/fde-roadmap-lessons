@@ -69,7 +69,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Seu código executa a chamada",
         "text": [
           "O backend recebe a requisição e faz o trabalho de verdade. Ele valida os argumentos, confirma que a reserva K7Q2LM pertence ao passageiro logado e chama a API de reservas da companhia com as credenciais do próprio backend.",
-          "É aqui que o FDE coloca permissões, timeouts e logging. O modelo nunca segura uma chave de API."
+          "É aqui que o FDE coloca <b>permissões, timeouts e logging</b>. O modelo nunca segura uma chave de API."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Agora o modelo responde em palavras",
         "text": [
           "Com a reserva no contexto, o modelo escreve a resposta: o voo de sexta às 14:05 tem lugares e a alteração custa €75. Pode seguir?",
-          "Na prática, ele primeiro chamaria <code>search_flights</code> para sexta do mesmo jeito. Um modelo chamando ferramentas repetidamente até terminar é exatamente o loop de agente da próxima lição."
+          "Na prática, ele primeiro chamaria <code>search_flights</code> para sexta do mesmo jeito. Um modelo chamando ferramentas repetidamente até terminar é exatamente o <b>loop de agente</b> da próxima lição."
         ],
         "labels": {
           "l-a": "resposta"
@@ -124,7 +124,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Escritas precisam de um sim do humano",
         "text": [
-          "Ler uma reserva é inofensivo; <code>change_booking</code> cobra um cartão. O backend só executa ferramentas de escrita depois que o passageiro confirma explicitamente, e confere a taxa de novo antes de cobrar.",
+          "Ler uma reserva é inofensivo; <code>change_booking</code> cobra um cartão. O backend só executa <b>ferramentas de escrita</b> depois que o passageiro confirma explicitamente, e confere a taxa de novo antes de cobrar.",
           "Uma lista curta de ferramentas bem descritas, somente leitura por padrão, com confirmação para tudo que mexe com dinheiro ou dados: esse é o design inicial seguro."
         ],
         "takeaway": "Tools de leitura rodam livremente; tools de escrita precisam de um sim humano.",

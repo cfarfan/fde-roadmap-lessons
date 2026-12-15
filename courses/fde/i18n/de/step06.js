@@ -69,7 +69,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Dein Code führt den Aufruf aus",
         "text": [
           "Das Backend empfängt die Anfrage und macht die eigentliche Arbeit. Es prüft die Argumente, bestätigt, dass die Buchung K7Q2LM der angemeldeten Reisenden gehört, und ruft die Buchungs-API der Airline mit den eigenen Zugangsdaten des Backends auf.",
-          "Hier setzt der FDE Berechtigungen, Timeouts und Logging um. Das Modell hält nie einen API-Key."
+          "Hier setzt der FDE <b>Berechtigungen, Timeouts und Logging</b> um. Das Modell hält nie einen API-Key."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Jetzt antwortet das Modell in Worten",
         "text": [
           "Mit der Buchung im Kontext schreibt das Modell die Antwort: Der Flug am Freitag um 14:05 hat freie Plätze, und die Umbuchung kostet 75 €. Soll es weitermachen?",
-          "In der Praxis würde es zuerst auf dieselbe Weise <code>search_flights</code> für Freitag aufrufen. Ein Modell, das immer wieder Tools aufruft, bis es fertig ist, ist genau die Agent-Schleife aus der nächsten Lektion."
+          "In der Praxis würde es zuerst auf dieselbe Weise <code>search_flights</code> für Freitag aufrufen. Ein Modell, das immer wieder Tools aufruft, bis es fertig ist, ist genau die <b>Agent-Schleife</b> aus der nächsten Lektion."
         ],
         "labels": {
           "l-a": "Antwort"
@@ -124,7 +124,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Schreibende Aktionen brauchen ein Ja vom Menschen",
         "text": [
-          "Eine Buchung zu lesen ist harmlos; <code>change_booking</code> belastet eine Karte. Das Backend führt schreibende Tools nur aus, nachdem die Reisende ausdrücklich bestätigt hat, und prüft die Gebühr vor der Belastung erneut.",
+          "Eine Buchung zu lesen ist harmlos; <code>change_booking</code> belastet eine Karte. Das Backend führt <b>schreibende Tools</b> nur aus, nachdem die Reisende ausdrücklich bestätigt hat, und prüft die Gebühr vor der Belastung erneut.",
           "Eine kurze Liste gut beschriebener Tools, standardmäßig nur lesend, mit Bestätigung für alles, was Geld oder Daten verändert: Das ist das sichere Ausgangsdesign."
         ],
         "takeaway": "Lesende Tools laufen frei; schreibende Tools brauchen ein menschliches Ja.",

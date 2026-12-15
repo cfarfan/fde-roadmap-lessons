@@ -69,7 +69,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Code của bạn thực hiện lời gọi",
         "text": [
           "Backend nhận yêu cầu và làm công việc thật. Nó kiểm tra tham số, xác nhận đặt chỗ K7Q2LM thuộc về hành khách đang đăng nhập, và gọi API đặt chỗ của hãng bằng thông tin xác thực của chính backend.",
-          "Đây là nơi FDE đặt phân quyền, timeout và logging. Model không bao giờ giữ API key."
+          "Đây là nơi FDE đặt <b>phân quyền, timeout và logging</b>. Model không bao giờ giữ API key."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Giờ model trả lời bằng lời",
         "text": [
           "Với đặt chỗ đã nằm trong context, model viết câu trả lời: chuyến 14:05 thứ Sáu còn chỗ và phí đổi là €75. Có muốn tiến hành không?",
-          "Trong thực tế, trước đó nó sẽ gọi <code>search_flights</code> cho thứ Sáu theo cùng cách. Một model gọi tool hết lần này đến lần khác cho đến khi xong chính là vòng lặp agent trong bài tiếp theo."
+          "Trong thực tế, trước đó nó sẽ gọi <code>search_flights</code> cho thứ Sáu theo cùng cách. Một model gọi tool hết lần này đến lần khác cho đến khi xong chính là <b>vòng lặp agent</b> trong bài tiếp theo."
         ],
         "labels": {
           "l-a": "trả lời"
@@ -124,7 +124,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Thao tác ghi cần con người đồng ý",
         "text": [
-          "Đọc một đặt chỗ thì vô hại; <code>change_booking</code> thì trừ tiền thẻ. Backend chỉ chạy tool ghi sau khi hành khách xác nhận rõ ràng, và kiểm tra lại phí trước khi trừ tiền.",
+          "Đọc một đặt chỗ thì vô hại; <code>change_booking</code> thì trừ tiền thẻ. Backend chỉ chạy <b>tool ghi</b> sau khi hành khách xác nhận rõ ràng, và kiểm tra lại phí trước khi trừ tiền.",
           "Một danh sách ngắn các tool được mô tả rõ, mặc định chỉ đọc, có xác nhận cho mọi thứ làm thay đổi tiền hoặc dữ liệu: đó là thiết kế khởi đầu an toàn."
         ],
         "takeaway": "Tool đọc chạy tự do; tool ghi cần con người đồng ý.",

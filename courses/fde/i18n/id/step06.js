@@ -69,7 +69,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Kodemu menjalankan panggilannya",
         "text": [
           "Backend menerima request itu dan mengerjakan pekerjaan sebenarnya. Ia mengecek argumen, memastikan booking K7Q2LM milik penumpang yang sedang login, lalu memanggil API booking maskapai dengan kredensial milik backend sendiri.",
-          "Di sinilah FDE menaruh izin akses, timeout, dan logging. Model tidak pernah memegang API key."
+          "Di sinilah FDE menaruh <b>izin akses, timeout, dan logging</b>. Model tidak pernah memegang API key."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Kini model menjawab dengan kata-kata",
         "text": [
           "Dengan booking di dalam konteks, model menulis balasan: penerbangan Jumat pukul 14:05 masih ada kursi dan perubahannya €75. Lanjutkan?",
-          "Dalam praktik, model akan lebih dulu memanggil <code>search_flights</code> untuk hari Jumat dengan cara yang sama. Model yang memanggil tool berulang kali sampai selesai adalah persis agent loop di pelajaran berikutnya."
+          "Dalam praktik, model akan lebih dulu memanggil <code>search_flights</code> untuk hari Jumat dengan cara yang sama. Model yang memanggil tool berulang kali sampai selesai adalah persis <b>agent loop</b> di pelajaran berikutnya."
         ],
         "labels": {
           "l-a": "jawaban"
@@ -124,7 +124,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Aksi tulis butuh \"ya\" dari manusia",
         "text": [
-          "Membaca booking itu aman; <code>change_booking</code> menagih kartu. Backend hanya menjalankan tool tulis setelah penumpang mengonfirmasi secara eksplisit, dan mengecek ulang biayanya sebelum menagih.",
+          "Membaca booking itu aman; <code>change_booking</code> menagih kartu. Backend hanya menjalankan <b>tool tulis</b> setelah penumpang mengonfirmasi secara eksplisit, dan mengecek ulang biayanya sebelum menagih.",
           "Daftar tool yang pendek dan dideskripsikan dengan baik, read-only secara default, dengan konfirmasi untuk apa pun yang mengubah uang atau data: itulah desain awal yang aman."
         ],
         "takeaway": "Tool baca jalan bebas; tool tulis butuh \"ya\" dari manusia.",

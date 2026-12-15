@@ -69,7 +69,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Twój kod wykonuje wywołanie",
         "text": [
           "Backend odbiera żądanie i wykonuje prawdziwą pracę. Sprawdza argumenty, potwierdza, że rezerwacja K7Q2LM należy do zalogowanego podróżnego, i wywołuje API rezerwacji linii z własnymi poświadczeniami backendu.",
-          "To tutaj FDE umieszcza uprawnienia, timeouty i logowanie. Model nigdy nie trzyma klucza API."
+          "To tutaj FDE umieszcza <b>uprawnienia, timeouty i logowanie</b>. Model nigdy nie trzyma klucza API."
         ],
         "metrics": [
           {
@@ -100,7 +100,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Teraz model odpowiada słowami",
         "text": [
           "Z rezerwacją w kontekście model pisze odpowiedź: w piątkowym locie o 14:05 są miejsca, a zmiana kosztuje 75 €. Czy ją wykonać?",
-          "W praktyce najpierw w ten sam sposób wywołałby <code>search_flights</code> dla piątku. Model wywołujący narzędzia raz za razem, aż skończy, to dokładnie pętla agenta z następnej lekcji."
+          "W praktyce najpierw w ten sam sposób wywołałby <code>search_flights</code> dla piątku. Model wywołujący narzędzia raz za razem, aż skończy, to dokładnie <b>pętla agenta</b> z następnej lekcji."
         ],
         "labels": {
           "l-a": "odpowiedź"
@@ -124,7 +124,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Zapis wymaga „tak” od człowieka",
         "text": [
-          "Odczyt rezerwacji jest nieszkodliwy; <code>change_booking</code> obciąża kartę. Backend uruchamia narzędzia zapisujące dopiero po wyraźnym potwierdzeniu przez podróżnego i ponownie sprawdza opłatę przed obciążeniem.",
+          "Odczyt rezerwacji jest nieszkodliwy; <code>change_booking</code> obciąża kartę. Backend uruchamia <b>narzędzia zapisujące</b> dopiero po wyraźnym potwierdzeniu przez podróżnego i ponownie sprawdza opłatę przed obciążeniem.",
           "Krótka lista dobrze opisanych narzędzi, domyślnie tylko do odczytu, z potwierdzeniem przy wszystkim, co zmienia pieniądze lub dane: to bezpieczny projekt na start."
         ],
         "takeaway": "Narzędzia do odczytu działają swobodnie; zapisujące wymagają „tak” od człowieka.",
